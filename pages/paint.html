@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>墙面涂刷规划：乳胶漆 vs 艺术漆与面积估算 · 厦门国贸天琴海 28F</title>
+  <style>
+    :root {
+      --bg: #f5f5ef;
+      --surface: #ffffff;
+      --surface-soft: #faf9f4;
+      --primary: #123d38;
+      --primary-deep: #0b2925;
+      --primary-tint: rgba(18, 61, 56, 0.08);
+      --accent: #c48850;
+      --accent-dark: #9c6532;
+      --accent-tint: rgba(196, 136, 80, 0.14);
+      --ink: #1c2422;
+      --ink-secondary: #4d5b57;
+      --ink-muted: #768580;
+      --border: #e2dfd5;
+      --border-strong: #cbc6b8;
+      --success: #1d6b57;
+      --success-tint: rgba(29, 107, 87, 0.1);
+      --warn: #a65d1e;
+      --warn-tint: rgba(196, 136, 80, 0.16);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 2px 10px rgba(18, 61, 56, 0.05);
+      --shadow-md: 0 10px 28px rgba(18, 61, 56, 0.08);
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Editorial Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 245, 239, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #f5f5ef;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand-text {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .brand-sub {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      display: block;
+      line-height: 1.2;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
+    }
+    .nav-link:hover {
+      color: var(--primary);
+      background: var(--primary-tint);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 6px 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--surface-soft);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #f5f5ef;
+    }
+    .btn-primary:hover {
+      background: var(--primary-deep);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #174b44 62%, #1d584f 100%);
+      color: #f5f5ef;
+      border-radius: var(--radius-lg);
+      padding: 32px 34px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196, 136, 80, 0.28) 0%, rgba(196, 136, 80, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-kicker {
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e8c996;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+    .hero-lead {
+      margin: 0 0 20px;
+      color: rgba(245, 245, 239, 0.86);
+      max-width: 800px;
+      font-size: 14px;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: #f5f5ef;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-pill strong { color: #e8c996; font-weight: 700; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-card.highlight {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #f5f5ef;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .kpi-card.highlight .kpi-label { color: #c7dcd6; }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 6px 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .kpi-card.highlight .kpi-value { color: #e8c996; }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .kpi-card.highlight .kpi-sub { color: rgba(245, 245, 239, 0.8); }
+
+    /* Section */
+    .section { margin-bottom: 32px; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-dark);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .section h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .section-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Controls Bar */
+    .control-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ctrl-group label {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .num-input {
+      width: 74px;
+      padding: 4px 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-align: right;
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .num-input:focus {
+      outline: 2px solid var(--accent);
+      background: #fff;
+    }
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .switch-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    /* Exclusions Strip */
+    .excl-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .excl-chip {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .excl-chip strong {
+      display: block;
+      color: var(--primary);
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+
+    /* Tables */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      background: var(--primary);
+      color: #f5f5ef;
+      text-align: left;
+      padding: 11px 13px;
+      font-weight: 600;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: var(--surface-soft); }
+    tfoot td {
+      background: #edf2ef;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 11px 13px;
+      border-top: 2px solid var(--primary);
+    }
+    .mono { font-family: var(--font-mono); }
+    .tbl-input {
+      width: 64px;
+      padding: 3px 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      text-align: right;
+      background: #fff;
+    }
+
+    /* Cross-check meter */
+    .crosscheck {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .badge-green { background: var(--success-tint); color: var(--success); }
+    .badge-gold { background: var(--accent-tint); color: var(--accent-dark); }
+    .badge-ink { background: var(--primary-tint); color: var(--primary); }
+
+    /* Plans Grid */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .plan-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+    .plan-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .plan-card.active {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #f3f7f5 100%);
+      box-shadow: var(--shadow-md);
+    }
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .plan-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      letter-spacing: 0.08em;
+    }
+    .plan-name {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+    .plan-price {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 2px 0;
+    }
+    .plan-card.active .plan-price { color: var(--accent-dark); }
+    .plan-breakdown {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+    .plan-pros {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin: 0;
+      padding-left: 16px;
+    }
+    .plan-pros li { margin-bottom: 4px; }
+
+    /* Brand Pills */
+    .brand-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .brand-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-box h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--primary);
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .chip {
+      background: var(--primary-tint);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .chip-gold {
+      background: var(--accent-tint);
+      color: var(--accent-dark);
+    }
+
+    /* Acceptance Checklist */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .check-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .check-item.done {
+      border-color: var(--success);
+      background: #f6fbf8;
+    }
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--success);
+      flex-shrink: 0;
+    }
+    .check-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 13.5px;
+      margin-bottom: 3px;
+    }
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+    .check-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .callout strong { color: var(--primary); }
+
+    .footer-note {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .excl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plan-grid { grid-template-columns: 1fr; }
+      .brand-row { grid-template-columns: 1fr; }
+      .check-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 18px 14px 48px; }
+      .hero { padding: 22px 20px; }
+      .hero h1 { font-size: 22px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .excl-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .topbar-actions, input[type="range"] { display: none !important; }
+      body { background: #fff; font-size: 12px; }
+      .container { max-width: 100%; padding: 0; }
+      .hero { background: #123d38 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .plan-card, .kpi-card, .table-card, .check-item { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">漆</span>
+        <span>
+          <span class="brand-text">墙面涂刷规划</span>
+          <span class="brand-sub">乳胶漆 vs 艺术漆 · 厦门国贸天琴海 28F</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="页面目录">
+        <a class="nav-link" href="#area-sec">涂刷面积估算</a>
+        <a class="nav-link" href="#plan-sec">三套造价对比</a>
+        <a class="nav-link" href="#compare-sec">乳胶漆 vs 艺术漆</a>
+        <a class="nav-link" href="#accept-sec">翻新验收要点</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn" id="btnReset" type="button">↺ 重置默认</button>
+        <button class="btn btn-primary" id="btnPrint" type="button">🖨 打印方案</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-kicker">WALL FINISH &amp; COATING PLANNER · XIAMEN COASTAL CLIMATE</div>
+      <h1>墙面涂刷规划：乳胶漆 vs 艺术漆与面积估算</h1>
+      <p class="hero-lead">
+        按天琴海 28F 套内约 70㎡ 实况透明拆分墙面与顶面净面积，明确扣除厨卫阳台瓷砖、玄关固定柜背与门窗洞口；结合<strong>厦门海边/回南天高湿气候</strong>，深度对比乳胶漆与艺术漆并实时测算三套落地预算。
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">套内面积 <strong>约 70 ㎡</strong></span>
+        <span class="hero-pill">默认层高 <strong>2.75 m</strong></span>
+        <span class="hero-pill">合理净涂刷面积 <strong>145–175 ㎡</strong></span>
+        <span class="hero-pill">经验系数校验 <strong>套内 × 2.2–2.5</strong></span>
+      </div>
+    </section>
+
+    <!-- Live KPI Strip -->
+    <section class="kpi-grid" aria-label="涂刷实时汇总">
+      <div class="kpi-card">
+        <span class="kpi-label">全屋涂刷净总面积</span>
+        <div class="kpi-value" id="kpiTotalArea">158.0 ㎡</div>
+        <span class="kpi-sub" id="kpiWallCeilSplit">墙面 98.4㎡ + 顶面 59.6㎡</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">等效面积系数（÷ 70㎡）</span>
+        <div class="kpi-value" id="kpiRatio">2.26 ×</div>
+        <span class="kpi-sub" id="kpiRatioStatus">符合行业经验 2.2–2.5×</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">当前选定方案</span>
+        <div class="kpi-value" id="kpiSelectedName" style="font-size:20px; font-family:var(--font-serif);">方案 B · 均衡点缀</div>
+        <span class="kpi-sub" id="kpiSelectedMeta">含 18㎡ 局部艺术漆点缀</span>
+      </div>
+      <div class="kpi-card highlight">
+        <span class="kpi-label">选定方案预估总造价</span>
+        <div class="kpi-value" id="kpiSelectedCost">¥12,880</div>
+        <span class="kpi-sub" id="kpiSelectedDiff">较全屋乳胶漆 +¥2,610</span>
+      </div>
+    </section>
+
+    <!-- Section 1: Transparent Area Estimator -->
+    <section class="section" id="area-sec">
+      <div class="section-head">
+        <div>
+          <span class="section-num">01 / AREA ESTIMATOR</span>
+          <h2>全屋涂刷面积透明估算器</h2>
+        </div>
+        <p class="section-desc">可调层高、切换新建定制柜背面是否照刷，并可微调各房间周长与门窗扣除</p>
+      </div>
+
+      <!-- Exclusions -->
+      <div class="excl-grid">
+        <div class="excl-chip">
+          <strong>厨房（5.4㎡）· 不刷</strong>
+          全墙瓷砖 + 既有吊顶与橱柜，0㎡ 计入
+        </div>
+        <div class="excl-chip">
+          <strong>主卫 + 公卫（6.6㎡）· 不刷</strong>
+          主卫 3.4㎡ + 公卫 3.2㎡，瓷砖硬装沿用
+        </div>
+        <div class="excl-chip">
+          <strong>封闭阳台（4.0㎡）· 不刷</strong>
+          墙面瓷砖 + 既有顶面，不计入乳胶漆
+        </div>
+        <div class="excl-chip">
+          <strong>玄关固定柜 + 门窗洞口</strong>
+          整排玄关柜背保留不刷；各房间已扣门窗
+        </div>
+      </div>
+
+      <!-- Global Controls -->
+      <div class="control-bar">
+        <div class="ctrl-group">
+          <label for="heightRange">实测/预估净层高：</label>
+          <input type="range" id="heightRange" min="2.50" max="3.10" step="0.05" value="2.75" style="width:150px;">
+          <input type="number" id="heightInput" class="num-input" min="2.40" max="3.30" step="0.05" value="2.75">
+          <span style="font-size:12.5px; color:var(--ink-muted);">米</span>
+        </div>
+
+        <label class="switch-label">
+          <input type="checkbox" id="chkPaintBehind">
+          <span>新建定制柜背面照刷防潮底漆/面漆（不扣除约 18.9㎡ 柜体遮挡）</span>
+        </label>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>空间区域</th>
+                <th>地面/顶面 (㎡)</th>
+                <th>墙面周长 (m)</th>
+                <th>毛墙面积 (㎡)</th>
+                <th>扣门窗/洞口 (㎡)</th>
+                <th>扣新建柜体 (㎡)</th>
+                <th>净墙面 (㎡)</th>
+                <th>墙+顶合计 (㎡)</th>
+              </tr>
+            </thead>
+            <tbody id="roomTableBody">
+              <!-- Rendered by JS -->
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>全屋涂刷净总计</td>
+                <td class="mono" id="ftCeil">59.6</td>
+                <td class="mono" id="ftPerim">—</td>
+                <td class="mono" id="ftGrossWall">—</td>
+                <td class="mono" id="ftOpenDed">—</td>
+                <td class="mono" id="ftCabDed">—</td>
+                <td class="mono" id="ftNetWall">—</td>
+                <td class="mono" id="ftGrandArea">—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="crosscheck">
+        <div>
+          <strong>行业经验系数交叉校验：</strong>
+          套内面积 <code>70 ㎡ × (2.2 ~ 2.5)</code> = <strong>154 ~ 175 ㎡</strong>。
+          当前测算净面积为 <strong class="mono" id="ccArea">158.0 ㎡</strong>（等效系数 <strong class="mono" id="ccRatio">2.26×</strong>）。
+        </div>
+        <span class="badge badge-green" id="ccBadge">校验通过 · 处于合理区间</span>
+      </div>
+    </section>
+
+    <!-- Section 2: Three Plans Live Calculator -->
+    <section class="section" id="plan-sec">
+      <div class="section-head">
+        <div>
+          <span class="section-num">02 / BUDGET SCENARIOS</span>
+          <h2>三套方案实时造价对比计算器</h2>
+        </div>
+        <p class="section-desc">联动上方实测/估算总面积，点击卡片切换倾向方案，支持微调单价与点缀面积</p>
+      </div>
+
+      <div class="control-bar">
+        <div class="ctrl-group">
+          <label for="latexPrice">中高端防霉乳胶漆（包工包料）：</label>
+          <input type="number" id="latexPrice" class="num-input" min="30" max="160" step="5" value="65">
+          <span style="font-size:12px; color:var(--ink-muted);">元/㎡</span>
+        </div>
+        <div class="ctrl-group">
+          <label for="artPrice">艺术漆（含腻子找平+施工）：</label>
+          <input type="number" id="artPrice" class="num-input" min="100" max="450" step="10" value="210">
+          <span style="font-size:12px; color:var(--ink-muted);">元/㎡</span>
+        </div>
+        <div class="ctrl-group">
+          <label for="accentAreaRange">方案 B 局部艺术漆面积：</label>
+          <input type="range" id="accentAreaRange" min="6" max="45" step="1" value="18" style="width:120px;">
+          <input type="number" id="accentAreaInput" class="num-input" min="0" max="80" step="1" value="18">
+          <span style="font-size:12px; color:var(--ink-muted);">㎡</span>
+        </div>
+      </div>
+
+      <div class="plan-grid" id="planGrid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="callout">
+        <strong>口径说明：</strong>
+        上述单价按精装/二手房常规「局部耐水腻子修补顺平 + 一底两面（乳胶漆）或冲筋找平+艺术漆工艺」包工包料估算。若现场验房发现原有墙面大面积起粉空鼓需<strong>全屋铲除重批耐水腻子+挂纤维网</strong>，建议额外预留 <strong>¥25–40/㎡</strong>（全屋约 +¥3,800–6,000）基层翻新预算。
+      </div>
+    </section>
+
+    <!-- Section 3: Deep Comparison Table -->
+    <section class="section" id="compare-sec">
+      <div class="section-head">
+        <div>
+          <span class="section-num">03 / LATEX VS ART PAINT</span>
+          <h2>乳胶漆 vs 艺术漆全维度深度对比（结合厦门气候）</h2>
+        </div>
+        <p class="section-desc">重点关注海边高湿回南天防霉、腻子基层门槛、后期磕碰修补与四套风格适配</p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:16%;">对比维度</th>
+                <th style="width:42%;">中高端防霉乳胶漆</th>
+                <th style="width:42%;">艺术漆（蛋壳光 / 微水泥 / 天鹅绒 / 雅晶石）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>包工包料参考单价</strong></td>
+                <td><span class="mono">¥45 – 95 / ㎡</span>（进口高端系如芬琳/佐敦约 ¥80–130/㎡，含顺平腻子与一底两面）。</td>
+                <td><span class="mono">¥150 – 320 / ㎡</span>（国产大牌 ¥140–220，纯进口品牌 ¥240–420+，不含大面冲筋找平另计项）。</td>
+              </tr>
+              <tr>
+                <td><strong>基层腻子要求</strong></td>
+                <td><strong>顺平即可</strong>（射灯/洗墙灯区域做局部垂平），对旧房翻新基层宽容度高。</td>
+                <td><strong>要求极高（冲筋垂平/极细打磨）</strong>，尤其蛋壳光带微光泽，墙面稍有波浪在斜光下立刻现形。</td>
+              </tr>
+              <tr>
+                <td><strong>厦门防霉耐潮表现</strong></td>
+                <td>需选<strong>高防霉等级（0 级防霉）+ 抗碱封闭底漆 + 耐水腻子</strong>，透气性好，回南天不易起泡。</td>
+                <td>成膜致密、耐水防潮防霉表现优异；但<strong>前提仍是耐水腻子基层</strong>，若墙体背水面渗水同样会鼓包。</td>
+              </tr>
+              <tr>
+                <td><strong>耐擦洗与抗开裂</strong></td>
+                <td>中高端款耐擦洗 1–3 万次以上；可选弹性乳胶漆覆盖细微发丝裂纹，适合有娃家庭。</td>
+                <td>漆膜硬度高、抗刮耐污极强（蛋壳光可直接湿布擦拭）；但偏脆，若楼体沉降开裂则裂纹明显。</td>
+              </tr>
+              <tr>
+                <td><strong>环保认证标准</strong></td>
+                <td>主流标配<strong>法国 A+、德国蓝天使、芬兰 M1、中国十环</strong>；认准“无添加/超低 VOC”。</td>
+                <td>同样需核查法国 A+ / 十环检测报告；<strong>警惕低价杂牌配套底胶与色浆 VOC 超标</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>后期局部修补难度</strong></td>
+                <td><span class="badge badge-green">极易修补</span> 留存原色小样，家具磕碰后局部砂纸轻磨+小滚筒补涂即可基本无痕。</td>
+                <td><span class="badge badge-gold">修补困难</span> 批刮纹理与光泽有方向性，局部修补极易留“补丁印”，往往需整面墙重做。</td>
+              </tr>
+              <tr>
+                <td><strong>四套风格匹配建议</strong></td>
+                <td>
+                  <strong>自然原木 / 胡桃木中古 / 柔和法式</strong>的百搭基底（暖白、珍珠白、菱花白、汝窑等哑光色），温馨不冰冷。
+                </td>
+                <td>
+                  <strong>意式极简</strong>首选大面微水泥/雅晶石/蛋壳光；其他风格推荐<strong>客厅电视墙或主卧床头局部点缀</strong>，克制提质感。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="brand-row">
+        <div class="brand-box">
+          <h3>乳胶漆常见参考品牌</h3>
+          <div class="chip-wrap">
+            <span class="chip">立邦 Nippon（抗甲醛/竹炭净味）</span>
+            <span class="chip">多乐士 Dulux（森呼吸淳零）</span>
+            <span class="chip">都芳 Düfa（德国蓝天使）</span>
+            <span class="chip">芬琳 Tikkurila（芬兰 M1）</span>
+            <span class="chip">佐敦 Jotun（北欧防霉强）</span>
+          </div>
+          <div style="font-size:12px; color:var(--ink-secondary);">
+            厦门选购建议：优先关注<strong>防霉 0 级</strong>与<strong>耐擦洗</strong>指标，务必同品牌配套抗碱底漆；调色前先买小样上墙试看自然光与晚间暖光效果。
+          </div>
+        </div>
+        <div class="brand-box">
+          <h3>艺术漆常见参考品牌</h3>
+          <div class="chip-wrap">
+            <span class="chip chip-gold">三棵树（国产稳妥）</span>
+            <span class="chip chip-gold">嘉宝莉（工艺成熟）</span>
+            <span class="chip chip-gold">立邦魔术漆（门店多）</span>
+            <span class="chip chip-gold">菲玛 FEMA（德系高人气）</span>
+            <span class="chip chip-gold">瓦帕茵特 Valpaint（意系进口）</span>
+          </div>
+          <div style="font-size:12px; color:var(--ink-secondary);">
+            选购核心：<strong>“三分漆，七分工艺”</strong>。务必要求看本地同城完工案例与技师手艺，并在合同中写明是否包含基层找平、阴阳角处理及后续免费补漆次数。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Renovation Acceptance Checklist -->
+    <section class="section" id="accept-sec">
+      <div class="section-head">
+        <div>
+          <span class="section-num">04 / RENOVATION ACCEPTANCE</span>
+          <h2>旧房 / 精装房翻新刷漆施工验收要点</h2>
+        </div>
+        <p class="section-desc" id="acceptProgress">已核对 0 / 6 项 · 现场施工与验收可直接勾选留档</p>
+      </div>
+
+      <div class="check-grid" id="checkGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>厦门湖里国贸天琴海 28F · 墙面涂刷规划与估算模型（数据自动保存于本机浏览器）</span>
+      <span>注：面积与造价均为前期估算，最终以现场激光实测、原基层铲除评估与施工合同为准。</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'tqh-paint-v1';
+      const FLOOR_AREA = 70.0;
+
+      function getDefaultState() {
+        return {
+          ceilingHeight: 2.75,
+          paintBehindCabinets: false,
+          latexPrice: 65,
+          artPrice: 210,
+          accentArea: 18,
+          selectedPlan: 'B', // 'A' | 'B' | 'C'
+          rooms: [
+            {
+              id: 'living',
+              name: '客厅 + 餐区',
+              ceil: 25.1,
+              perim: 21.0,
+              openDed: 20.5, // 阳台推拉门、玄关连通口、厨房/过道开口
+              cabDed: 4.8 // 餐边柜大面遮挡（电视地柜低不扣大面）
+            },
+            {
+              id: 'bedA',
+              name: '主卧 A',
+              ceil: 12.3,
+              perim: 14.2,
+              openDed: 10.2, // 转角窗、房门、主卫门
+              cabDed: 5.3 // 主卧衣柜
+            },
+            {
+              id: 'bedB',
+              name: '卧室 B',
+              ceil: 9.9,
+              perim: 12.8,
+              openDed: 7.5, // 左宽右窄黑框低窗台、房门
+              cabDed: 4.3 // 次卧衣柜
+            },
+            {
+              id: 'studyC',
+              name: '书房 C',
+              ceil: 8.5,
+              perim: 11.8,
+              openDed: 5.8, // 侧窗、房门
+              cabDed: 4.5 // 书柜/柜床遮挡
+            },
+            {
+              id: 'entry',
+              name: '玄关过道顶与局部墙',
+              ceil: 3.8,
+              perim: 8.2,
+              openDed: 17.0, // 扣固定玄关柜整排背面 + 入户门 + 厨卫/客餐开口
+              cabDed: 0.0
+            }
+          ],
+          checks: [
+            {
+              id: 'c1',
+              done: false,
+              title: '1. 原有乳胶漆基层起粉 / 空鼓排查',
+              desc: '用手掌用力擦拭原墙面看是否掉白粉，泼水后用铲刀测试附着力；若原腻子为非耐水腻子且大面积起皮空鼓，必须铲除至水泥砂浆层重做。'
+            },
+            {
+              id: 'c2',
+              done: false,
+              title: '2. 厦门高湿必备：防潮耐水腻子（N 型）',
+              desc: '严禁使用廉价普通石膏/非耐水腻子。重批或局部修补务必用国标 N 型耐水腻子，开槽与新旧墙交接处满挂耐碱玻纤网格布防裂。'
+            },
+            {
+              id: 'c3',
+              done: false,
+              title: '3. 标准工序：一底两面（严控重涂间隔）',
+              desc: '1 遍抗碱封闭底漆（锁住基层碱分、防返黄泛碱并省面漆）+ 2 遍面漆；每遍间隔严格按桶身说明干燥（潮湿天适当延长），不可兑水超标。'
+            },
+            {
+              id: 'c4',
+              done: false,
+              title: '4. 阴阳角顺直与定制柜靠墙垂平',
+              desc: '阳角加装 PVC 护角条防磕碰；餐边柜、主卧 A / 卧室 B / 书房 C 靠柜墙面及踢脚线位置用 2 米靠尺核查垂平度（误差 ≤ 3mm），减少后期收口缝。'
+            },
+            {
+              id: 'c5',
+              done: false,
+              title: '5. 强光手电 / 200W 施工灯斜照验收',
+              desc: '在腻子打磨后与面漆完工后，用强光手电贴墙斜照检查沙眼、流挂、滚筒印、色差与波浪纹（尤其是有射灯洗墙与局部艺术漆墙面）。'
+            },
+            {
+              id: 'c6',
+              done: false,
+              title: '6. 家具进场前留存补漆小样与色号档案',
+              desc: '定制柜与家电进场极易磕碰墙角。完工时用干净密封玻璃瓶各留 300–500ml 原色面漆（标注品牌、色号、批次），阴凉存放供安装后精修。'
+            }
+          ]
+        };
+      }
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = getDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            rooms: def.rooms.map(dr => {
+              const f = (parsed.rooms || []).find(r => r.id === dr.id);
+              return f ? { ...dr, ...f } : dr;
+            }),
+            checks: def.checks.map(dc => {
+              const f = (parsed.checks || []).find(c => c.id === dc.id);
+              return f ? { ...dc, done: !!f.done } : dc;
+            })
+          };
+        } catch (e) {
+          return getDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function fmtMoney(n) {
+        return '¥' + Math.round(n).toLocaleString('zh-CN');
+      }
+
+      function computeAreas() {
+        const h = Number(state.ceilingHeight) || 2.75;
+        let totCeil = 0, totGross = 0, totOpen = 0, totCab = 0, totNetWall = 0, totAll = 0;
+
+        const rows = state.rooms.map(r => {
+          const gross = +(r.perim * h).toFixed(1);
+          const cabUsed = state.paintBehindCabinets ? 0 : r.cabDed;
+          const netWall = Math.max(0, +(gross - r.openDed - cabUsed).toFixed(1));
+          const roomTotal = +(netWall + r.ceil).toFixed(1);
+
+          totCeil += r.ceil;
+          totGross += gross;
+          totOpen += r.openDed;
+          totCab += cabUsed;
+          totNetWall += netWall;
+          totAll += roomTotal;
+
+          return { ...r, gross, cabUsed, netWall, roomTotal };
+        });
+
+        return {
+          rows,
+          totCeil: +totCeil.toFixed(1),
+          totGross: +totGross.toFixed(1),
+          totOpen: +totOpen.toFixed(1),
+          totCab: +totCab.toFixed(1),
+          totNetWall: +totNetWall.toFixed(1),
+          totAll: +totAll.toFixed(1)
+        };
+      }
+
+      function computePlans(areas) {
+        const lp = Number(state.latexPrice) || 0;
+        const ap = Number(state.artPrice) || 0;
+        const acc = Math.min(areas.totNetWall, Math.max(0, Number(state.accentArea) || 0));
+
+        const planA = {
+          id: 'A',
+          code: 'PLAN A · 性价比首选',
+          name: '方案 A · 全屋中高端防霉乳胶漆',
+          cost: Math.round(areas.totAll * lp),
+          breakdown: `全屋墙+顶 ${areas.totAll} ㎡ × ¥${lp}/㎡`,
+          pros: [
+            '造价最克制，预算可优先留给定制柜与 85″ 电视/家电',
+            '后期磕碰极易局部无痕修补，适配自然原木/中古/法式',
+            '搭配耐水腻子 + 0 级防霉漆，从容应对厦门回南天'
+          ]
+        };
+
+        const bLatexArea = +(areas.totAll - acc).toFixed(1);
+        const planB = {
+          id: 'B',
+          code: 'PLAN B · 推荐均衡方案',
+          name: '方案 B · 乳胶漆 + 局部艺术漆点缀',
+          cost: Math.round(bLatexArea * lp + acc * ap),
+          breakdown: `局部艺术漆 ${acc} ㎡ × ¥${ap} + 其余乳胶漆 ${bLatexArea} ㎡ × ¥${lp}`,
+          pros: [
+            '客厅电视背景墙 + 主卧床头墙做艺术漆点缀，视觉层次立刻拉满',
+            '顶面与其余墙面用防霉乳胶漆，兼顾预算、防潮与后期修补便利',
+            '总价仅比全屋乳胶漆增加 ' + fmtMoney(Math.round(acc * (ap - lp)))
+          ]
+        };
+
+        // Plan C: all net walls art paint + ceilings latex (standard practice)
+        const planC = {
+          id: 'C',
+          code: 'PLAN C · 质感拉满',
+          name: '方案 C · 全屋墙面艺术漆（顶面乳胶漆）',
+          cost: Math.round(areas.totNetWall * ap + areas.totCeil * lp),
+          breakdown: `全屋净墙面 ${areas.totNetWall} ㎡ × ¥${ap} + 全屋顶面 ${areas.totCeil} ㎡ × ¥${lp}`,
+          pros: [
+            '蛋壳光/微水泥/天鹅绒一体质感，高度契合意式极简风格',
+            '表面硬度与耐擦洗极强，无接缝高级感突出',
+            '注意：需更高标准冲筋找平腻子，后期局部磕碰修补成本较高'
+          ]
+        };
+
+        return [planA, planB, planC];
+      }
+
+      function renderRoomTable(areas) {
+        const tbody = document.getElementById('roomTableBody');
+        tbody.innerHTML = areas.rows.map(r => `
+          <tr data-room="${r.id}">
+            <td><strong>${r.name}</strong></td>
+            <td class="mono">${r.ceil.toFixed(1)}</td>
+            <td><input type="number" class="tbl-input in-perim" step="0.2" min="0" max="50" value="${r.perim}"></td>
+            <td class="mono out-gross">${r.gross.toFixed(1)}</td>
+            <td><input type="number" class="tbl-input in-open" step="0.5" min="0" max="40" value="${r.openDed}"></td>
+            <td class="mono out-cab" style="color:${r.cabUsed > 0 ? 'var(--accent-dark)' : 'var(--ink-muted)'};">${r.cabUsed > 0 ? '-' + r.cabUsed.toFixed(1) : '0.0（照刷）'}</td>
+            <td class="mono out-net">${r.netWall.toFixed(1)}</td>
+            <td class="mono out-tot" style="font-weight:700; color:var(--primary);">${r.roomTotal.toFixed(1)}</td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('tr').forEach(tr => {
+          const id = tr.dataset.room;
+          const room = state.rooms.find(x => x.id === id);
+          if (!room) return;
+
+          tr.querySelector('.in-perim').addEventListener('input', e => {
+            room.perim = Math.max(0, parseFloat(e.target.value) || 0);
+            saveState();
+            updateDerivedOnly();
+          });
+          tr.querySelector('.in-open').addEventListener('input', e => {
+            room.openDed = Math.max(0, parseFloat(e.target.value) || 0);
+            saveState();
+            updateDerivedOnly();
+          });
+        });
+      }
+
+      function renderPlans(plans) {
+        const grid = document.getElementById('planGrid');
+        grid.innerHTML = plans.map(p => {
+          const active = state.selectedPlan === p.id;
+          return `
+            <article class="plan-card ${active ? 'active' : ''}" data-plan="${p.id}">
+              <div class="plan-top">
+                <span class="plan-code">${p.code}</span>
+                ${active ? '<span class="badge badge-ink">当前选定</span>' : ''}
+              </div>
+              <h3 class="plan-name">${p.name}</h3>
+              <div class="plan-price">${fmtMoney(p.cost)}</div>
+              <div class="plan-breakdown">${p.breakdown}</div>
+              <ul class="plan-pros">
+                ${p.pros.map(item => `<li>${item}</li>`).join('')}
+              </ul>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.plan-card').forEach(card => {
+          card.addEventListener('click', () => {
+            state.selectedPlan = card.dataset.plan;
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderChecklist() {
+        const grid = document.getElementById('checkGrid');
+        grid.innerHTML = state.checks.map(c => `
+          <label class="check-item ${c.done ? 'done' : ''}" data-chk="${c.id}">
+            <input type="checkbox" ${c.done ? 'checked' : ''}>
+            <div>
+              <div class="check-title">${c.title}</div>
+              <div class="check-desc">${c.desc}</div>
+            </div>
+          </label>
+        `).join('');
+
+        const doneCount = state.checks.filter(c => c.done).length;
+        document.getElementById('acceptProgress').textContent = `已核对 ${doneCount} / ${state.checks.length} 项 · 现场施工与验收可直接勾选留档`;
+
+        grid.querySelectorAll('.check-item').forEach(el => {
+          const id = el.dataset.chk;
+          const item = state.checks.find(x => x.id === id);
+          if (!item) return;
+          el.querySelector('input').addEventListener('change', e => {
+            item.done = e.target.checked;
+            saveState();
+            renderChecklist();
+          });
+        });
+      }
+
+      function updateDerivedOnly() {
+        const areas = computeAreas();
+        const plans = computePlans(areas);
+
+        // Update row outputs without rebuilding inputs
+        areas.rows.forEach(r => {
+          const tr = document.querySelector(`#roomTableBody tr[data-room="${r.id}"]`);
+          if (!tr) return;
+          tr.querySelector('.out-gross').textContent = r.gross.toFixed(1);
+          tr.querySelector('.out-cab').textContent = r.cabUsed > 0 ? '-' + r.cabUsed.toFixed(1) : '0.0（照刷）';
+          tr.querySelector('.out-cab').style.color = r.cabUsed > 0 ? 'var(--accent-dark)' : 'var(--ink-muted)';
+          tr.querySelector('.out-net').textContent = r.netWall.toFixed(1);
+          tr.querySelector('.out-tot').textContent = r.roomTotal.toFixed(1);
+        });
+
+        // Footer totals
+        document.getElementById('ftCeil').textContent = areas.totCeil.toFixed(1);
+        document.getElementById('ftGrossWall').textContent = areas.totGross.toFixed(1);
+        document.getElementById('ftOpenDed').textContent = '-' + areas.totOpen.toFixed(1);
+        document.getElementById('ftCabDed').textContent = areas.totCab > 0 ? '-' + areas.totCab.toFixed(1) : '0.0';
+        document.getElementById('ftNetWall').textContent = areas.totNetWall.toFixed(1);
+        document.getElementById('ftGrandArea').textContent = areas.totAll.toFixed(1) + ' ㎡';
+
+        // Cross-check
+        const ratio = areas.totAll / FLOOR_AREA;
+        document.getElementById('ccArea').textContent = areas.totAll.toFixed(1) + ' ㎡';
+        document.getElementById('ccRatio').textContent = ratio.toFixed(2) + '×';
+        const ccBadge = document.getElementById('ccBadge');
+        if (ratio >= 2.15 && ratio <= 2.55) {
+          ccBadge.className = 'badge badge-green';
+          ccBadge.textContent = '校验通过 · 处于合理区间';
+        } else if (ratio < 2.15) {
+          ccBadge.className = 'badge badge-gold';
+          ccBadge.textContent = '系数偏低 · 请核对门窗/柜体扣除';
+        } else {
+          ccBadge.className = 'badge badge-gold';
+          ccBadge.textContent = '系数偏高 · 含柜背照刷或高净空';
+        }
+
+        // KPIs
+        document.getElementById('kpiTotalArea').textContent = areas.totAll.toFixed(1) + ' ㎡';
+        document.getElementById('kpiWallCeilSplit').textContent = `墙面 ${areas.totNetWall.toFixed(1)}㎡ + 顶面 ${areas.totCeil.toFixed(1)}㎡`;
+        document.getElementById('kpiRatio').textContent = ratio.toFixed(2) + ' ×';
+        document.getElementById('kpiRatioStatus').textContent = (ratio >= 2.15 && ratio <= 2.55)
+          ? '符合行业经验 2.2–2.5×'
+          : (ratio > 2.55 ? '略高于 2.5×（含柜背或高挑空）' : '低于 2.2×（高扣除口径）');
+
+        const sel = plans.find(p => p.id === state.selectedPlan) || plans[1];
+        const planA = plans[0];
+        document.getElementById('kpiSelectedName').textContent = sel.name.replace('方案 ' + sel.id + ' · ', '方案 ' + sel.id + ' · ');
+        document.getElementById('kpiSelectedCost').textContent = fmtMoney(sel.cost);
+
+        if (sel.id === 'A') {
+          document.getElementById('kpiSelectedMeta').textContent = `全屋 ¥${state.latexPrice}/㎡ 防霉乳胶漆`;
+          document.getElementById('kpiSelectedDiff').textContent = '基准最低造价方案';
+        } else if (sel.id === 'B') {
+          document.getElementById('kpiSelectedMeta').textContent = `含 ${state.accentArea}㎡ 局部艺术漆点缀`;
+          document.getElementById('kpiSelectedDiff').textContent = '较全屋乳胶漆 +' + fmtMoney(sel.cost - planA.cost);
+        } else {
+          document.getElementById('kpiSelectedMeta').textContent = `墙面全艺术漆 ${areas.totNetWall}㎡ + 顶面乳胶漆`;
+          document.getElementById('kpiSelectedDiff').textContent = '较全屋乳胶漆 +' + fmtMoney(sel.cost - planA.cost);
+        }
+
+        renderPlans(plans);
+      }
+
+      function renderAll() {
+        document.getElementById('heightRange').value = Math.min(3.1, Math.max(2.5, state.ceilingHeight));
+        document.getElementById('heightInput').value = state.ceilingHeight;
+        document.getElementById('chkPaintBehind').checked = !!state.paintBehindCabinets;
+        document.getElementById('latexPrice').value = state.latexPrice;
+        document.getElementById('artPrice').value = state.artPrice;
+        document.getElementById('accentAreaRange').value = Math.min(45, Math.max(6, state.accentArea));
+        document.getElementById('accentAreaInput').value = state.accentArea;
+
+        const areas = computeAreas();
+        renderRoomTable(areas);
+        renderChecklist();
+        updateDerivedOnly();
+      }
+
+      // Event bindings
+      document.getElementById('heightRange').addEventListener('input', e => {
+        state.ceilingHeight = parseFloat(e.target.value) || 2.75;
+        document.getElementById('heightInput').value = state.ceilingHeight;
+        saveState();
+        updateDerivedOnly();
+      });
+      document.getElementById('heightInput').addEventListener('input', e => {
+        state.ceilingHeight = Math.max(2.2, Math.min(3.6, parseFloat(e.target.value) || 2.75));
+        document.getElementById('heightRange').value = Math.min(3.1, Math.max(2.5, state.ceilingHeight));
+        saveState();
+        updateDerivedOnly();
+      });
+      document.getElementById('chkPaintBehind').addEventListener('change', e => {
+        state.paintBehindCabinets = e.target.checked;
+        saveState();
+        updateDerivedOnly();
+      });
+      document.getElementById('latexPrice').addEventListener('input', e => {
+        state.latexPrice = Math.max(0, parseFloat(e.target.value) || 0);
+        saveState();
+        updateDerivedOnly();
+      });
+      document.getElementById('artPrice').addEventListener('input', e => {
+        state.artPrice = Math.max(0, parseFloat(e.target.value) || 0);
+        saveState();
+        updateDerivedOnly();
+      });
+      document.getElementById('accentAreaRange').addEventListener('input', e => {
+        state.accentArea = Math.max(0, parseFloat(e.target.value) || 0);
+        document.getElementById('accentAreaInput').value = state.accentArea;
+        saveState();
+        updateDerivedOnly();
+      });
+      document.getElementById('accentAreaInput').addEventListener('input', e => {
+        state.accentArea = Math.max(0, parseFloat(e.target.value) || 0);
+        document.getElementById('accentAreaRange').value = Math.min(45, Math.max(6, state.accentArea));
+        saveState();
+        updateDerivedOnly();
+      });
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        state = getDefaultState();
+        saveState();
+        renderAll();
+      });
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        window.print();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

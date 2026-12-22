@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网络拓扑与影音布线移交单 · 厦门国贸天琴海 28F</title>
+  <style>
+    :root {
+      --bg: #f5f5ef;
+      --surface: #ffffff;
+      --surface-soft: #faf9f4;
+      --primary: #123d38;
+      --primary-deep: #0b2925;
+      --primary-tint: rgba(18, 61, 56, 0.08);
+      --accent: #c48850;
+      --accent-dark: #9c6532;
+      --accent-tint: rgba(196, 136, 80, 0.14);
+      --ink: #1c2422;
+      --ink-secondary: #4d5b57;
+      --ink-muted: #768580;
+      --border: #e2dfd5;
+      --border-strong: #cbc6b8;
+      --success: #1d6b57;
+      --success-tint: rgba(29, 107, 87, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 2px 10px rgba(18, 61, 56, 0.05);
+      --shadow-md: 0 10px 28px rgba(18, 61, 56, 0.08);
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Editorial Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 245, 239, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #f5f5ef;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      background: var(--primary-tint);
+    }
+
+    .nav-link.active {
+      background: var(--primary);
+      color: #f5f5ef;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--primary);
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #f5f5ef;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border-strong);
+      color: var(--ink-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(18, 61, 56, 0.06);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #123d38 0%, #0d2e2a 65%, #164943 100%);
+      color: #f5f5ef;
+      border-radius: var(--radius-lg);
+      padding: 40px 42px 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 28px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196, 136, 80, 0.28) 0%, rgba(196, 136, 80, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e4ba90;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1.5px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: rgba(245, 245, 239, 0.78);
+      margin-bottom: 22px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-brief {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(245, 245, 239, 0.94);
+    }
+
+    .hero-brief strong {
+      color: #f0c9a2;
+    }
+
+    /* Metric Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .metric-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      background: var(--primary);
+    }
+
+    .metric-card.gold::before {
+      background: var(--accent);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .metric-card.gold .metric-value {
+      color: var(--accent-dark);
+    }
+
+    .metric-unit {
+      font-size: 14px;
+      font-weight: 500;
+      margin-left: 3px;
+      font-family: var(--font-sans);
+    }
+
+    .metric-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Section Header */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Card & Table */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead th {
+      background: #f0efe7;
+      color: var(--primary);
+      font-weight: 600;
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-soft);
+    }
+
+    .code-id {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .code-id.av {
+      color: var(--accent-dark);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-lan {
+      background: var(--primary-tint);
+      color: var(--primary);
+      border: 1px solid rgba(18, 61, 56, 0.2);
+    }
+
+    .badge-av {
+      background: var(--accent-tint);
+      color: var(--accent-dark);
+      border: 1px solid rgba(196, 136, 80, 0.38);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-lan { background: var(--primary); }
+    .dot-av { background: var(--accent); }
+
+    .callout-strip {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .callout-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    .callout-box.gold {
+      border-left-color: var(--accent);
+      background: #fdfbf7;
+    }
+
+    .callout-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 6px;
+    }
+
+    .callout-box.gold .callout-title {
+      color: var(--accent-dark);
+    }
+
+    /* Visual Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .figure-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: zoom-in;
+    }
+
+    .figure-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .figure-img-wrap {
+      background: #f0efe7;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .figure-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .figure-card:hover .figure-img-wrap img {
+      transform: scale(1.02);
+    }
+
+    .zoom-pill {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(18, 61, 56, 0.86);
+      color: #f5f5ef;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .figure-caption {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .figure-caption h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .figure-caption p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Coordination Grid */
+    .coord-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .coord-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .coord-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-tint);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .coord-card h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--primary);
+    }
+
+    .coord-card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--ink-secondary);
+      line-height: 1.75;
+    }
+
+    .highlight-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-tint);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* Checklist Section */
+    .checklist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-stats {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .progress-stats span {
+      font-family: var(--font-mono);
+      color: var(--accent-dark);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e9e6dc;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .check-group {
+      margin-bottom: 20px;
+    }
+
+    .check-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-group-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: var(--surface-soft);
+      border-color: var(--border);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+      margin-top: 2px;
+      border: 2px solid var(--border-strong);
+      border-radius: 5px;
+      background: #fff;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 5px;
+      height: 10px;
+      border: solid #f5f5ef;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .check-text {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .check-item.done .check-text {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    .save-status {
+      font-size: 12px;
+      color: var(--success);
+      margin-right: 8px;
+    }
+
+    /* Footer Provenance */
+    .doc-footer {
+      margin-top: 32px;
+      padding: 18px 22px;
+      background: #eeede4;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 24, 22, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .lightbox-inner img {
+      max-width: 90vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #f5f5ef;
+      gap: 16px;
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-serif);
+      font-size: 15px;
+    }
+
+    .lightbox-close {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .lightbox-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .callout-strip,
+      .gallery-grid,
+      .coord-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 28px 24px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 20px 14px 48px;
+      }
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+      .checklist-card {
+        padding: 18px 16px;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff;
+        color: #111;
+        font-size: 11pt;
+      }
+      .topbar,
+      .no-print,
+      .zoom-pill,
+      .lightbox {
+        display: none !important;
+      }
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+      .hero {
+        background: #123d38 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 18px 22px;
+        margin-bottom: 16px;
+        box-shadow: none;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .metric-card,
+      .card,
+      .callout-box,
+      .coord-card,
+      .figure-card,
+      .checklist-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .coord-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .section {
+        margin-bottom: 20px;
+      }
+      .badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .progress-fill {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">琴</span>
+        <span>
+          <span class="brand-text">天琴海 28F · 家装门户</span>
+          <span class="brand-sub">TIANQINHAI RESIDENCE · HANDOVER</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a class="nav-link" href="../index.html">平面图首页</a>
+        <a class="nav-link active" href="network.html">网络与影音布线</a>
+        <a class="nav-link" href="checklist.html">现场复尺与家电预留</a>
+        <button class="btn" type="button" onclick="window.print()">打印移交单</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">弱电与影音专项移交单 · HANDOVER 01</div>
+      <h1>新房网络拓扑与影音布线移交单</h1>
+      <div class="hero-meta">
+        <span>日期：2026-12-20</span>
+        <span>项目：厦门湖里国贸天琴海 28 层（产证约 98 ㎡ / 套内约 70 ㎡）</span>
+        <span>用途：供布局与水电图协调，现场复尺后再定施工点位</span>
+      </div>
+      <div class="hero-brief">
+        <strong>给主会话与水电制图的核心指令：</strong>请在现有家具平面图上叠加弱电层，沿用下表编号。先画<strong>四条回核心交换机的网络线</strong>（Cat6A），再单独画<strong>一条书房直达电视墙的影音线</strong>（不经交换机）。用不同线型标出两者，并在电源图和柜体立面上复核两端。未定位的点位用虚线标注。
+      </div>
+    </section>
+
+    <!-- Core Metrics -->
+    <section class="metrics-grid" aria-label="核心指标">
+      <article class="metric-card">
+        <span class="metric-label">局域网永久链路</span>
+        <div class="metric-value">4<span class="metric-unit">条 Cat6A</span></div>
+        <div class="metric-desc">L-01 / L-02 / L-03 / L-04 全部独立回核心交换机</div>
+      </article>
+      <article class="metric-card gold">
+        <span class="metric-label">独立影音直连专线</span>
+        <div class="metric-value">1<span class="metric-unit">条直连</span></div>
+        <div class="metric-desc">A-01 ↔ A-02 书房直达电视墙，严禁接入交换机</div>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">终端底盒计数口径</span>
+        <div class="metric-value">6<span class="metric-unit">处终端位</span></div>
+        <div class="metric-desc">独立 86 底盒口径，不含核心端、电源及 NAS 短跳线</div>
+      </article>
+      <article class="metric-card gold">
+        <span class="metric-label">核心交换机端口规划</span>
+        <div class="metric-value">7<span class="metric-unit">口占用</span></div>
+        <div class="metric-desc">2.5G 接入、10G 扩展预留（路由 1 + NAS 双口 2 + 终端/AP 4）</div>
+      </article>
+    </section>
+
+    <!-- Section 1: Cable & Point Table -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 01 · CABLING SCHEDULE</span>
+          <h2>线路编号与新房落位明细</h2>
+        </div>
+        <span class="section-sub">区分「局域网回核心」与「独立直连不经交换机」两类线型</span>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 120px;">编号</th>
+                <th style="width: 175px;">走线属性</th>
+                <th style="width: 32%;">规划用途与走线</th>
+                <th>结合新房的落位建议</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-id">L-01</span></td>
+                <td><span class="badge badge-lan"><span class="dot dot-lan"></span>局域网回核心</span></td>
+                <td>书房 Mac mini，单口 Cat6A 回核心</td>
+                <td>C 房北侧书桌旁，和 <code>A-01</code> 分开标识，插拔时无需移动柜床。</td>
+              </tr>
+              <tr>
+                <td><span class="code-id">L-02</span></td>
+                <td><span class="badge badge-lan"><span class="dot dot-lan"></span>局域网回核心</span></td>
+                <td>客厅电视有线访问 NAS，单口 Cat6A 回核心</td>
+                <td>客厅电视墙，与 <code>A-02</code> 一起核对电视支架、电视柜背板开孔和电源。</td>
+              </tr>
+              <tr>
+                <td><span class="code-id">L-03、L-04</span></td>
+                <td><span class="badge badge-lan"><span class="dot dot-lan"></span>局域网回核心</span></td>
+                <td>两台 Wi-Fi 7 AP 各一条 Cat6A，独立 2.5G 有线回程</td>
+                <td>先比较客餐厅与卧室区的无线覆盖，结合墙体和吊顶确定具体位置及安装方式（面板或吸顶）。</td>
+              </tr>
+              <tr>
+                <td><span class="code-id av">A-01 ↔ A-02</span></td>
+                <td><span class="badge badge-av"><span class="dot dot-av"></span>独立直连 · 不经交换机</span></td>
+                <td>C 房 Mac mini 输出画面至客厅电视，两端共用一条直连专线</td>
+                <td>单独预留可换线管，核对实际长度、转弯半径和接头通行空间。<strong>HDBaseT 专用 Cat6A 或光纤 HDMI 二选一</strong>，均不接交换机。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="callout-strip">
+        <div class="callout-box">
+          <h3 class="callout-title">计数口径说明</h3>
+          4 条局域网永久链路 + 1 条影音专线。若以上六处终端都用独立 86 底盒，共 <strong>6 个终端位置</strong>，不含核心端和电源。面板 AP 可直接用背部网口，吸顶安装另按设备确定出线方式。NAS 两根短跳线不计入墙内线。
+        </div>
+        <div class="callout-box gold">
+          <h3 class="callout-title">留给网络专项（端口与选型边界）</h3>
+          核心交换机当前规划占用 <strong>7 口</strong>，含路由上联 1、NAS 双 2.5G 短跳 2、房间与 AP 线路 4。按 <strong>2.5G 接入、10G 扩展预留</strong>复核设备。宽带速率、具体品牌型号及漫游转发配置无需写进装修施工图。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Reference Diagrams -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 02 · VISUAL REFERENCE</span>
+          <h2>拓扑与点位可视化参考图</h2>
+        </div>
+        <span class="section-sub">点击任意图纸可放大查看全图细节</span>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="figure-card" data-lightbox-src="../assets/network/wifi.png" data-lightbox-title="天琴海无线点位建议 · Wi-Fi 7 AP 覆盖与弱电参考">
+          <div class="figure-img-wrap">
+            <img src="../assets/network/wifi.png" alt="天琴海无线点位建议">
+            <span class="zoom-pill">点击查看大图</span>
+          </div>
+          <figcaption class="figure-caption">
+            <h3>天琴海无线点位建议</h3>
+            <p>对应 L-03、L-04 两台 Wi-Fi 7 AP 候选落位，需结合客餐厅与卧室墙体及吊顶实况最终定稿。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card" data-lightbox-src="../assets/network/switch.png" data-lightbox-title="家庭核心交换机端口规划图 · 7 口占用 / 2.5G 接入 10G 预留">
+          <div class="figure-img-wrap">
+            <img src="../assets/network/switch.png" alt="家庭核心交换机端口规划图">
+            <span class="zoom-pill">点击查看大图</span>
+          </div>
+          <figcaption class="figure-caption">
+            <h3>家庭核心交换机端口规划图</h3>
+            <p>7 口占用结构：路由上联 1 + 绿联 NAS 双 2.5G 短跳 2 + 房间与 AP 永久链路 4（A-01↔A-02 独立直连）。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 3: Furniture & Power Coordination -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 03 · COORDINATION</span>
+          <h2>家具布局与供电协调要点</h2>
+        </div>
+        <span class="section-sub">与家具平面、柜体立面、强电插座同步核对</span>
+      </div>
+
+      <div class="coord-grid">
+        <article class="coord-card">
+          <span class="coord-tag">卧室 A / B · 增项决策</span>
+          <h3>两间卧室是否预留有线空管</h3>
+          <p>卧室 A、B 各放一张床（当前试摆宽 1.8 米与 1.5 米）。当前拓扑未给两间卧室单列有线口。若考虑将来增加书桌或工位，需在<strong>封墙前决定是否加空管</strong>，并单列为水电增项，空管内预留牵引线。</p>
+        </article>
+
+        <article class="coord-card">
+          <span class="coord-tag">C 房书房 · 重点复尺</span>
+          <h3>1.2 × 0.6m 书桌与下翻床间距核对</h3>
+          <p>C 房用作书房。当前布局方案试摆北侧 <span class="highlight-num">1.2 × 0.6 m</span> 书桌，东侧可选下翻床。床体放下后，床尾与桌边模拟间距仅约 <span class="highlight-num">14 cm</span>，现场必须复尺并检查座椅收纳、L-01 / A-01 线缆弯折与插头空间。同时保留无床方案。</p>
+        </article>
+
+        <article class="coord-card">
+          <span class="coord-tag">核心汇聚区 · 散热与噪声</span>
+          <h3>光猫、主路由、交换机与绿联 NAS</h3>
+          <p>先查光纤入户位置、原弱电箱与可用管路。核心设备区按<strong>光猫、有线主路由、交换机、绿联 NAS</strong> 预留充足电源、通风散热、检修与跳线空间，并重点复核 <strong>NAS 运行噪声</strong>。AP 若用兼容 PoE 交换机端口或独立 2.5G 供电器，需计入相应供电需求。</p>
+        </article>
+
+        <article class="coord-card">
+          <span class="coord-tag">客厅影音与安防 · 终端供电</span>
+          <h3>收发器、PS5 / Switch 与摄像头</h3>
+          <p>书桌端与电视墙端分别核对影音收发器供电。客厅电视暂定 85 英寸（复核右墙接线），电视旁 <strong>PS5、Switch</strong> 采用短 HDMI 线直连与 Wi-Fi 接入，预留足够插座和电视 HDMI 输入口。无线摄像头本地录像至 NAS，具体位置、数量和供电方式待确认。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Checklist -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 04 · PRE-CONSTRUCTION CHECKLIST</span>
+          <h2>出图与封墙前核对清单</h2>
+        </div>
+        <div class="no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="save-status" id="saveStatus">自动保存已就绪</span>
+          <button class="btn btn-ghost" type="button" id="resetChecksBtn">清空勾选</button>
+          <button class="btn btn-accent" type="button" onclick="window.print()">打印核对单</button>
+        </div>
+      </div>
+
+      <div class="checklist-card">
+        <div class="progress-header">
+          <div class="progress-stats">
+            当前核对进度：<span id="checkCount">0 / 9</span> 项已完成（<span id="checkPct">0%</span>）
+          </div>
+          <div style="font-size:12.5px;color:var(--ink-muted);">勾选状态自动保存至本机浏览器</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="check-group">
+          <h3 class="check-group-title">一、实测图落位与高度标注（出图前）</h3>
+          <label class="check-item">
+            <input type="checkbox" data-id="n1">
+            <span class="check-text">在实测平面图上标出核心汇聚位置、客厅电视墙及 C 房北侧书桌位置。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="n2">
+            <span class="check-text">标出两个 Wi-Fi 7 AP 候选位置（L-03、L-04），并比较客餐厅与卧室覆盖效果。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="n3">
+            <span class="check-text">注明全部 6 处终端底盒安装高度与管线终点，未最终定位的点位统一用虚线标注。</span>
+          </label>
+        </div>
+
+        <div class="check-group">
+          <h3 class="check-group-title">二、影音专线、供电与柜体干涉核对（出图前）</h3>
+          <label class="check-item">
+            <input type="checkbox" data-id="n4">
+            <span class="check-text">确认 A-01 ↔ A-02 影音传输方式（HDBaseT 专用 Cat6A 或光纤 HDMI 二选一）及两端收发器供电位置。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="n5">
+            <span class="check-text">核对独立影音专线的穿管条件：实际路径长度、转弯半径与接头可换线通行空间。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="n6">
+            <span class="check-text">核对 C 房柜床收放、书桌插拔空间、柜门开合，以及客厅电视支架与电视柜背板开孔是否遮挡。</span>
+          </label>
+        </div>
+
+        <div class="check-group">
+          <h3 class="check-group-title">三、封墙前通断测试与影像归档（施工验收）</h3>
+          <label class="check-item">
+            <input type="checkbox" data-id="n7">
+            <span class="check-text">封墙前按编号（L-01~L-04、A-01~A-02）拍照记录所有两端底盒及墙地走线路径。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="n8">
+            <span class="check-text">分别测试四条 Cat6A 局域网永久链路和一条独立影音直连链路，确认导通与性能达标。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="n9">
+            <span class="check-text">卧室 A / B 增项空管或暂未装设备的预留空管全部穿好牵引线，并在两端做好编号标识。</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <div>说明：本表整合家庭网络逻辑拓扑与当前家具布局试摆；各点位最终落位仍需结合现场实测核实。</div>
+      <div><a href="checklist.html" style="color:var(--primary);font-weight:600;text-decoration:none;">前往：现场复尺与家电预留移交单 →</a></div>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大查看">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <button class="lightbox-close" type="button" id="lightboxClose">关闭 (ESC)</button>
+      </div>
+      <img id="lightboxImg" src="" alt="">
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'tqh-network-v1';
+      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
+      const countEl = document.getElementById('checkCount');
+      const pctEl = document.getElementById('checkPct');
+      const fillEl = document.getElementById('progressFill');
+      const saveStatus = document.getElementById('saveStatus');
+      const resetBtn = document.getElementById('resetChecksBtn');
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          const ss = String(now.getSeconds()).padStart(2, '0');
+          saveStatus.textContent = '已自动保存 ' + hh + ':' + mm + ':' + ss;
+        } catch (e) {
+          saveStatus.textContent = '本地存储不可用';
+        }
+      }
+
+      function renderProgress() {
+        const total = checkboxes.length;
+        const done = checkboxes.filter(cb => cb.checked).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        countEl.textContent = done + ' / ' + total;
+        pctEl.textContent = pct + '%';
+        fillEl.style.width = pct + '%';
+
+        checkboxes.forEach(cb => {
+          cb.closest('.check-item').classList.toggle('done', cb.checked);
+        });
+      }
+
+      const initialState = loadState();
+      checkboxes.forEach(cb => {
+        cb.checked = Boolean(initialState[cb.dataset.id]);
+        cb.addEventListener('change', () => {
+          const state = loadState();
+          state[cb.dataset.id] = cb.checked;
+          saveState(state);
+          renderProgress();
+        });
+      });
+      renderProgress();
+
+      resetBtn.addEventListener('click', () => {
+        if (!confirm('确定清空本页所有核对勾选记录吗？')) return;
+        checkboxes.forEach(cb => { cb.checked = false; });
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        saveStatus.textContent = '已重置';
+        renderProgress();
+      });
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('[data-lightbox-src]').forEach(card => {
+        card.addEventListener('click', () => {
+          lightboxImg.src = card.dataset.lightboxSrc;
+          lightboxImg.alt = card.dataset.lightboxTitle || '';
+          lightboxCaption.textContent = card.dataset.lightboxTitle || '';
+          lightbox.classList.add('open');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>项目总览 · 国贸天琴海 28F</title>
+  <style>
+    :root {
+      --bg: #f5f5ef;
+      --surface: #ffffff;
+      --deep: #123d38;
+      --deep-2: #164b44;
+      --accent: #c48850;
+      --accent-soft: #e8c996;
+      --mint: #e5f2ec;
+      --sand: #f7ecd9;
+      --ink: #17332f;
+      --muted: #566d68;
+      --line: #dbe1da;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.7 system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    .wrap {
+      width: min(1140px, 93%);
+      margin: 0 auto;
+      padding: 24px 0 56px;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 88% 18%, rgba(232, 201, 150, 0.16), transparent 42%),
+                  linear-gradient(135deg, var(--deep) 0%, var(--deep-2) 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 44px);
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 14px 36px rgba(18, 61, 56, 0.14);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-soft);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(27px, 3.5vw, 40px);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-desc {
+      margin: 0 0 22px;
+      color: #d6e8e2;
+      font-size: 15px;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--accent-soft);
+      color: #1c322d;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-gold:hover {
+      background: #f0d7ac;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #b4d0c7;
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 750;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--accent-soft);
+      margin-top: 3px;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 34px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      color: #164b44;
+      margin-bottom: 4px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: clamp(21px, 2.4vw, 27px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Layout & Retained 2-column grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 750;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-teal {
+      background: var(--mint);
+      color: #144d43;
+    }
+
+    .badge-gold {
+      background: var(--sand);
+      color: #8b501d;
+    }
+
+    .space-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .space-item {
+      background: #f6f8f5;
+      border: 1px solid #e1e8e2;
+      border-left: 4px solid var(--deep);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    .space-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+
+    .space-name {
+      font-weight: 750;
+      color: var(--deep);
+      font-size: 14.5px;
+    }
+
+    .space-tag {
+      font-size: 11.5px;
+      color: #164b44;
+      background: var(--mint);
+      padding: 1px 8px;
+      border-radius: 99px;
+      font-weight: 650;
+    }
+
+    .space-desc {
+      margin: 0;
+      font-size: 13.2px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .chip-group-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 4px 0 9px;
+    }
+
+    .chip-group-label + .chip-list {
+      margin-bottom: 16px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: #f2f6f3;
+      border: 1px solid #dce6e0;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .chip small {
+      color: var(--muted);
+      font-weight: 500;
+      margin-left: 5px;
+    }
+
+    .retained-note {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Modules Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mod-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      position: relative;
+      outline: none;
+    }
+
+    .mod-card:hover,
+    .mod-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: #9cb9ae;
+      box-shadow: 0 12px 26px rgba(18, 61, 56, 0.09);
+    }
+
+    .mod-card.is-must {
+      border-color: #b7d2c7;
+      background: linear-gradient(180deg, #f7fcf9 0%, #ffffff 42%);
+    }
+
+    .mod-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mod-cat {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 750;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-must {
+      background: var(--deep);
+      color: var(--accent-soft);
+    }
+
+    .status-pending {
+      background: var(--sand);
+      color: #8b501d;
+    }
+
+    .status-plan {
+      background: var(--mint);
+      color: #164b44;
+    }
+
+    .mod-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .mod-headline {
+      margin: 0 0 12px;
+      font-size: 13.8px;
+      color: #36504b;
+      line-height: 1.6;
+    }
+
+    .mod-budget {
+      background: #f4f7f4;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12.8px;
+      font-weight: 650;
+      color: var(--deep);
+      margin-bottom: 12px;
+    }
+
+    .mod-points {
+      margin: 0 0 14px;
+      padding-left: 17px;
+      font-size: 13px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .mod-points li {
+      margin-bottom: 4px;
+    }
+
+    .mod-foot {
+      border-top: 1px solid #edf1ec;
+      padding-top: 11px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .mod-next {
+      color: #6b4b2a;
+      line-height: 1.5;
+    }
+
+    .mod-next b {
+      color: #8b501d;
+    }
+
+    .mod-go {
+      color: var(--deep);
+      font-weight: 750;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .footer-note {
+      margin-top: 32px;
+      padding: 16px 20px;
+      background: #eef2ec;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .modules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .modules-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="appRoot">
+    <section class="hero" id="heroSection"></section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="sec-kicker">01 · LAYOUT &amp; RETAINED INVENTORY</div>
+          <h2>房屋格局与保留清单</h2>
+        </div>
+        <div class="sec-note">原始户型与自家硬装优先 · 模型不能代替现场量房</div>
+      </div>
+      <div class="grid-2" id="layoutRetainedGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="sec-kicker">02 · PLANNING MODULES</div>
+          <h2>各模块规划速览</h2>
+        </div>
+        <div class="sec-note">点击任意卡片直达对应分页，所有表单与勾选状态自动保存</div>
+      </div>
+      <div class="modules-grid" id="modulesGrid"></div>
+    </section>
+
+    <footer class="footer-note" id="footerNote"></footer>
+  </div>
+
+  <script src="../data/summary.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var FALLBACK_URLS = {
+        floorplan: 'floorplan.html',
+        tour3d: '../site/tour.html',
+        totalBudget: 'total-budget.html',
+        cabinets: 'cabinets.html',
+        paint: 'paint.html',
+        robot: '../guides/robot.html',
+        tv: 'tv.html',
+        fridge: '../guides/fridge.html',
+        laundry: '../guides/laundry.html',
+        smarthome: '../guides/smarthome.html',
+        network: 'network.html',
+        checklist: 'checklist.html',
+        budget: '../guides/budget.html'
+      };
+
+      function navigateTo(tabId) {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'navigate', tab: tabId }, '*');
+        } else if (FALLBACK_URLS[tabId]) {
+          window.location.href = FALLBACK_URLS[tabId];
+        }
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      var data = window.TQH_SUMMARY;
+      if (!data) {
+        document.getElementById('appRoot').innerHTML = '<p>未能加载项目总览数据。</p>';
+        return;
+      }
+
+      var p = data.project;
+      var heroEl = document.getElementById('heroSection');
+      heroEl.innerHTML =
+        '<div>' +
+          '<div class="kicker">' + esc(p.location) + ' · 业主交付总览 · ' + esc(data.updatedAt) + '</div>' +
+          '<h1>' + esc(p.name) + ' 家装规划总览</h1>' +
+          '<p class="hero-desc">产权 ' + esc(p.grossArea) + '（套内 ' + esc(p.usableArea) + '），' + esc(p.occupancy) + '，' + esc(p.capacityReserve) + '。全屋提供 ' + esc(p.styleCount) + ' 视觉方案，效果图与采购预算分区管理，优先打通 ' + esc(p.smartEcosystem.join(' · ')) + '。</p>' +
+          '<div class="hero-actions">' +
+            '<button class="btn btn-gold" type="button" data-nav="floorplan">📐 户型平面与效果图</button>' +
+            '<button class="btn btn-ghost" type="button" data-nav="tour3d">🌐 3D 模拟看房</button>' +
+            '<button class="btn btn-ghost" type="button" data-nav="totalBudget">📊 全屋装修总预算</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hero-stats">' +
+          '<div class="stat-box"><div class="stat-label">产权面积</div><div class="stat-val">98 ㎡</div><div class="stat-sub">' + esc(p.floor) + ' · ' + esc(p.location) + '</div></div>' +
+          '<div class="stat-box"><div class="stat-label">套内面积</div><div class="stat-val">70 ㎡</div><div class="stat-sub">三房两卫 · 封闭阳台</div></div>' +
+          '<div class="stat-box"><div class="stat-label">居住规划</div><div class="stat-val">2 人居</div><div class="stat-sub">预留未来三大一小</div></div>' +
+          '<div class="stat-box"><div class="stat-label">视觉方案</div><div class="stat-val">' + esc(p.styleCount) + '</div><div class="stat-sub">' + esc(p.smartEcosystem.join(' / ')) + '</div></div>' +
+        '</div>';
+
+      // Layout & Retained dual cards
+      var spaceHtml = p.roomLayout.map(function (r) {
+        return (
+          '<li class="space-item">' +
+            '<div class="space-head">' +
+              '<span class="space-name">' + esc(r.room) + '</span>' +
+              '<span class="space-tag">' + esc(r.tag) + '</span>' +
+            '</div>' +
+            '<p class="space-desc">' + esc(r.note) + '</p>' +
+          '</li>'
+        );
+      }).join('');
+
+      var fixedHtml = data.retained.fixedHardscape.map(function (item) {
+        return '<span class="chip">' + esc(item.name) + '<small>' + esc(item.note) + '</small></span>';
+      }).join('');
+
+      var appHtml = data.retained.appliances.map(function (item) {
+        return '<span class="chip">' + esc(item.name) + '<small>' + esc(item.location) + '</small></span>';
+      }).join('');
+
+      document.getElementById('layoutRetainedGrid').innerHTML =
+        '<article class="card">' +
+          '<h3 class="card-title"><span>核心空间规划定位</span><span class="badge badge-gold">4 大重点区域</span></h3>' +
+          '<ul class="space-list">' + spaceHtml + '</ul>' +
+        '</article>' +
+        '<article class="card">' +
+          '<h3 class="card-title"><span>保留固定硬装与留用设备</span><span class="badge badge-teal">不重复采购</span></h3>' +
+          '<div class="chip-group-label">保留固定硬装（3 项）</div>' +
+          '<div class="chip-list">' + fixedHtml + '</div>' +
+          '<div class="chip-group-label">已有留用设备（6 项）</div>' +
+          '<div class="chip-list">' + appHtml + '</div>' +
+          '<div class="retained-note">以上既有固定硬装与 6 项留用设备在预算表中均标为 ¥0 留用；收房清空租户家具家电后，所有新增定制柜与家具家电尺寸均以现场实测为准。</div>' +
+        '</article>';
+
+      // Modules grid
+      var modulesHtml = data.modules.map(function (m) {
+        var toneClass = m.statusTone === 'must' ? 'status-must' : (m.statusTone === 'pending' ? 'status-pending' : 'status-plan');
+        var cardClass = 'mod-card' + (m.statusTone === 'must' ? ' is-must' : '');
+        var pointsHtml = m.highlights.map(function (h) {
+          return '<li>' + esc(h) + '</li>';
+        }).join('');
+
+        return (
+          '<article class="' + cardClass + '" role="button" tabindex="0" data-nav="' + esc(m.tabId) + '" aria-label="进入' + esc(m.title) + '分页">' +
+            '<div class="mod-top">' +
+              '<span class="mod-cat">' + esc(m.category) + '</span>' +
+              '<span class="status-pill ' + toneClass + '">' + esc(m.status) + '</span>' +
+            '</div>' +
+            '<h3 class="mod-title">' + esc(m.title) + '</h3>' +
+            '<p class="mod-headline">' + esc(m.headline) + '</p>' +
+            '<div class="mod-budget">' + esc(m.budget) + '</div>' +
+            '<ul class="mod-points">' + pointsHtml + '</ul>' +
+            '<div class="mod-foot">' +
+              '<div class="mod-next"><b>下一步：</b>' + esc(m.nextAction) + '</div>' +
+              '<span class="mod-go">进入 →</span>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      document.getElementById('modulesGrid').innerHTML = modulesHtml;
+
+      // Footer
+      document.getElementById('footerNote').innerHTML =
+        '<span><b>规划原则：</b>' + esc(p.principles.join('；')) + '。</span>' +
+        '<span>' + esc(p.name) + ' · 家装规划交付版</span>';
+
+      // Bind navigation
+      document.querySelectorAll('[data-nav]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          navigateTo(el.getAttribute('data-nav'));
+        });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            navigateTo(el.getAttribute('data-nav'));
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

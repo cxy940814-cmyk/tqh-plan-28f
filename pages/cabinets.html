@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全屋定制柜规划与造价估算 · 厦门国贸天琴海 28F</title>
+  <style>
+    :root {
+      --bg: #f5f5ef;
+      --surface: #ffffff;
+      --surface-soft: #faf9f4;
+      --primary: #123d38;
+      --primary-deep: #0b2925;
+      --primary-tint: rgba(18, 61, 56, 0.08);
+      --accent: #c48850;
+      --accent-dark: #9c6532;
+      --accent-tint: rgba(196, 136, 80, 0.14);
+      --ink: #1c2422;
+      --ink-secondary: #4d5b57;
+      --ink-muted: #768580;
+      --border: #e2dfd5;
+      --border-strong: #cbc6b8;
+      --success: #1d6b57;
+      --success-tint: rgba(29, 107, 87, 0.1);
+      --warn: #a65d1e;
+      --warn-tint: rgba(196, 136, 80, 0.16);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 2px 10px rgba(18, 61, 56, 0.05);
+      --shadow-md: 0 10px 28px rgba(18, 61, 56, 0.08);
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Editorial Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 245, 239, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #f5f5ef;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand-text {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .brand-sub {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      display: block;
+      line-height: 1.2;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
+    }
+    .nav-link:hover {
+      color: var(--primary);
+      background: var(--primary-tint);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 6px 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--surface-soft);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #f5f5ef;
+    }
+    .btn-primary:hover {
+      background: var(--primary-deep);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Editorial Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #174b44 62%, #1d584f 100%);
+      color: #f5f5ef;
+      border-radius: var(--radius-lg);
+      padding: 32px 34px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196, 136, 80, 0.28) 0%, rgba(196, 136, 80, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-kicker {
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e8c996;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+    .hero-lead {
+      margin: 0 0 20px;
+      color: rgba(245, 245, 239, 0.86);
+      max-width: 780px;
+      font-size: 14px;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: #f5f5ef;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-pill strong { color: #e8c996; font-weight: 700; }
+
+    /* Retained Banner */
+    .retained-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .retained-title {
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .badge-green { background: var(--success-tint); color: var(--success); }
+    .badge-gold { background: var(--accent-tint); color: var(--accent-dark); }
+    .badge-ink { background: var(--primary-tint); color: var(--primary); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-card.highlight {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #f5f5ef;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .kpi-card.highlight .kpi-label { color: #c7dcd6; }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 6px 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .kpi-card.highlight .kpi-value { color: #e8c996; }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .kpi-card.highlight .kpi-sub { color: rgba(245, 245, 239, 0.8); }
+
+    /* Section Header */
+    .section {
+      margin-bottom: 32px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-dark);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .section h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .section-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Tier Selector */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .tier-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+      text-align: left;
+    }
+    .tier-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .tier-card.active {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #f3f7f5 100%);
+      box-shadow: var(--shadow-md);
+    }
+    .tier-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .tier-name {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 4px 0 6px;
+    }
+    .tier-range {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+    .tier-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .tier-live-total {
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .tier-live-total strong {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--primary);
+    }
+    .tier-card.active .tier-live-total strong {
+      color: var(--accent-dark);
+    }
+
+    /* Unit Price Fine-tune Bar */
+    .price-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .price-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .price-bar label {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 13px;
+    }
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input[type="range"] {
+      accent-color: var(--primary);
+      width: 180px;
+      cursor: pointer;
+    }
+    .num-input {
+      width: 82px;
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--surface-soft);
+      text-align: right;
+    }
+    .num-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    /* Cabinet Cards Grid */
+    .cab-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .cab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cab-card.disabled {
+      opacity: 0.56;
+      background: var(--surface-soft);
+    }
+    .cab-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cab-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cab-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cab-name {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+    .cab-room {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .cab-area-pill {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-tint);
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .cab-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .dim-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .dim-field input {
+      width: 66px;
+      padding: 4px 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-align: right;
+      background: #fff;
+    }
+    .cab-cost {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .seg-toggle {
+      display: inline-flex;
+      background: #eceae1;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      align-self: flex-start;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: #f5f5ef;
+    }
+    .cab-note {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .cab-alert {
+      font-size: 12px;
+      background: var(--warn-tint);
+      color: var(--warn);
+      border-left: 3px solid var(--accent);
+      padding: 7px 10px;
+      border-radius: 4px;
+      line-height: 1.5;
+    }
+
+    /* Tables */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      background: var(--primary);
+      color: #f5f5ef;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: var(--surface-soft); }
+    .mono { font-family: var(--font-mono); }
+
+    /* Add-ons & Pitfalls */
+    .addon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .addon-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .addon-item.checked {
+      border-color: var(--accent);
+      background: #fffdf9;
+    }
+    .addon-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .addon-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .addon-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+    }
+    .addon-qty {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .addon-qty input {
+      width: 58px;
+      padding: 3px 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      text-align: right;
+    }
+    .addon-price {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-dark);
+      font-size: 13px;
+    }
+    .addon-desc {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Callout box */
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .callout strong { color: var(--primary); }
+
+    /* Footer */
+    .footer-note {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tier-grid { grid-template-columns: 1fr; }
+      .cab-list { grid-template-columns: 1fr; }
+      .addon-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 18px 14px 48px; }
+      .hero { padding: 22px 20px; }
+      .hero h1 { font-size: 22px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .topbar-actions, .seg-toggle, input[type="range"] { display: none !important; }
+      body { background: #fff; font-size: 12px; }
+      .container { max-width: 100%; padding: 0; }
+      .hero { background: #123d38 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .cab-card, .kpi-card, .table-card, .addon-item { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">琴</span>
+        <span>
+          <span class="brand-text">全屋定制柜规划</span>
+          <span class="brand-sub">厦门湖里 · 国贸天琴海 28F · 套内约 70㎡</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="页面目录">
+        <a class="nav-link" href="#tier-sec">档位与单价</a>
+        <a class="nav-link" href="#calc-sec">分空间试算</a>
+        <a class="nav-link" href="#mat-sec">板材与门板</a>
+        <a class="nav-link" href="#addon-sec">增项与避坑</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn" id="btnReset" type="button">↺ 重置默认</button>
+        <button class="btn btn-primary" id="btnPrint" type="button">🖨 打印方案</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-kicker">CABINETRY &amp; MILLWORK ESTIMATOR · XIAMEN</div>
+      <h1>全屋定制柜规划与造价估算</h1>
+      <p class="hero-lead">
+        基于国贸天琴海 28F 套内约 70㎡ 实况编制。核心原则：<strong>保留既有固定玄关柜与厨房橱柜（0 元，不重复计算）</strong>，仅针对新增定制柜做分空间投影面积与造价试算；兼顾当前两人居住与未来三大一小收纳冗余，并重点针对厦门海边高湿气候做防潮选材提示。
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">套内面积 <strong>约 70 ㎡</strong></span>
+        <span class="hero-pill">合理新增投影 <strong>22–26 ㎡</strong></span>
+        <span class="hero-pill">玄关柜 / 橱柜 <strong>保留 · ¥0</strong></span>
+        <span class="hero-pill">阶段声明 <strong>估算口径，以现场复尺为准</strong></span>
+      </div>
+    </section>
+
+    <!-- Retained Fixed Cabinetry -->
+    <div class="retained-bar">
+      <div>
+        <div class="retained-title">
+          <span>已保留固定柜体（不计入新增造价）</span>
+          <span class="badge badge-green">¥0 · 原硬装保留</span>
+        </div>
+        <div style="font-size:12.5px; color:var(--ink-secondary); margin-top:4px;">
+          ① <strong>玄关整排固定柜</strong>（朝厨房左侧整排保留）；② <strong>厨房既有橱柜</strong>（5.4㎡，保留右侧嵌入式双灶、烟机、尽端水槽、洗碗机与净水器）；③ <strong>两卫镜柜/浴室柜</strong>（主卫 3.4㎡、公卫 3.2㎡ 沿用）。
+        </div>
+      </div>
+      <span class="badge badge-ink">仅算新增 6 大区域</span>
+    </div>
+
+    <!-- Live KPI Summary -->
+    <section class="kpi-grid" aria-label="造价实时汇总">
+      <div class="kpi-card">
+        <span class="kpi-label">新增柜体总投影面积</span>
+        <div class="kpi-value" id="kpiArea">22.27 ㎡</div>
+        <span class="kpi-sub" id="kpiAreaHint">处于常规合理区间（22–26 ㎡）</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">柜体主材估算（投影计价）</span>
+        <div class="kpi-value" id="kpiBaseCost">¥30,065</div>
+        <span class="kpi-sub" id="kpiUnitHint">当前单价 ¥1,350 / ㎡</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">已勾选五金与工艺增项</span>
+        <div class="kpi-value" id="kpiAddonCost">¥3,800</div>
+        <span class="kpi-sub" id="kpiAddonCount">含抽屉/拉直器/见光板等</span>
+      </div>
+      <div class="kpi-card highlight">
+        <span class="kpi-label">全屋定制预估落地总价</span>
+        <div class="kpi-value" id="kpiGrandTotal">¥33,865</div>
+        <span class="kpi-sub" id="kpiTierName">国产一线品牌主流套餐</span>
+      </div>
+    </section>
+
+    <!-- Section 1: Brand Tier Switcher -->
+    <section class="section" id="tier-sec">
+      <div class="section-head">
+        <div>
+          <span class="section-num">01 / BRAND TIERS</span>
+          <h2>厦门市场品牌档位一键切换</h2>
+        </div>
+        <p class="section-desc">点击卡片即时切换全屋计价单价，下方可进一步微调每平米投影单价</p>
+      </div>
+
+      <div class="tier-grid" id="tierGrid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="price-bar">
+        <div class="price-bar-left">
+          <label for="unitPriceRange">当前投影单价微调：</label>
+          <div class="range-wrap">
+            <input type="range" id="unitPriceRange" min="650" max="2600" step="50" value="1350">
+            <input type="number" id="unitPriceInput" class="num-input" min="500" max="3500" step="10" value="1350">
+            <span style="font-size:12.5px; color:var(--ink-muted);">元 / ㎡（投影面积）</span>
+          </div>
+        </div>
+        <div style="font-size:12px; color:var(--ink-muted);">
+          提示：全屋定制常规按 <strong>柜体正面宽 × 高</strong> 计投影面积（深度 ≤ 600mm），异形与超深柜另计。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Room-by-Room Cabinet Calculator -->
+    <section class="section" id="calc-sec">
+      <div class="section-head">
+        <div>
+          <span class="section-num">02 / SPACE CONFIGURATOR</span>
+          <h2>全屋分空间定制柜交互试算器</h2>
+        </div>
+        <p class="section-desc">勾选启用/停用、修改宽×高米数，客厅支持地柜/满墙柜切换，书房支持无床/下翻床切换</p>
+      </div>
+
+      <div class="cab-list" id="cabList">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="callout">
+        <strong>合理总投影面积校对：</strong>
+        本户型套内 70㎡，扣除已保留的玄关柜与厨房橱柜后，常规新增定制柜投影面积约 <strong>22–26 ㎡</strong>（默认地柜+无床书房约 22.3㎡；若书房升级下翻柜床约 24.3㎡；若客厅再改满墙电视柜约 26.3–28.3㎡）。模型尺寸仅作预算摸底，正式下单前必须由定制设计师上门激光复尺，尤其复核<strong>右墙电视面板位置、主卧转角窗帘盒深度、卧室 B 低窗台右侧护栏净空、阳台门轨与上下水点位</strong>。
+      </div>
+    </section>
+
+    <!-- Section 3: Material & Door Panel Comparison -->
+    <section class="section" id="mat-sec">
+      <div class="section-head">
+        <div>
+          <span class="section-num">03 / MATERIALS &amp; DOORS</span>
+          <h2>厦门市场常见基材与门板材质对比</h2>
+        </div>
+        <p class="section-desc">以下均为厦门本地市场投影面积估算参考，最终以实测与商家报价单为准</p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>柜体基材</th>
+                <th>代表品牌 / 产地</th>
+                <th>厦门参考单价（投影）</th>
+                <th>防潮与结构表现（厦门气候重点）</th>
+                <th>推荐应用场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>国产 ENF 颗粒板</strong></td>
+                <td>万华禾香板、露水河、大亚、兔宝宝</td>
+                <td class="mono">¥750 – 1,250 / ㎡</td>
+                <td>平整度高、抗变形好、性价比突出；<strong>核心看封边（必须 PUR/激光封边）</strong>，封边不良遇水易膨胀。</td>
+                <td>主卧 A / 卧室 B 衣柜、书房 C 书柜、客厅电视柜。</td>
+              </tr>
+              <tr>
+                <td><strong>进口爱格板（Egger）</strong></td>
+                <td>奥地利爱格（W980/W1000 等花色）</td>
+                <td class="mono">¥1,500 – 2,200 / ㎡</td>
+                <td>木质纤维更细密、表面饰面耐刮耐磨、花色质感高级（自然原木与极简风极配），环保等级稳定。</td>
+                <td>客厅餐边柜可见面、主卧衣柜门板及高颜值外露柜体。</td>
+              </tr>
+              <tr>
+                <td><strong>多层实木板（胶合板）</strong></td>
+                <td>千年舟、兔宝宝、莫干山、本地大厂</td>
+                <td class="mono">¥950 – 1,550 / ㎡</td>
+                <td><strong>防潮耐湿与握钉力最强</strong>，厦门回南天与海边湿气下不易受潮发胀；但超过 2.2m 高门板略易变形，建议仅做柜体。</td>
+                <td><strong>强烈推荐：封闭阳台洗衣伴侣柜、餐边水吧台下柜</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>欧松板 / LSB 高能家居板</strong></td>
+                <td>克诺斯邦、万华 LSB、鲁丽</td>
+                <td class="mono">¥1,000 – 1,650 / ㎡</td>
+                <td>定向铺装结构，纵向抗弯强度高、防潮优于普通颗粒板，适合<strong>一门到顶高柜门</strong>减少变形风险。</td>
+                <td>2.4m 一门到顶衣柜门板、书房下翻柜床侧板。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>门板饰面工艺</th>
+                <th>视觉质感</th>
+                <th>耐刮 / 抗污 / 指纹</th>
+                <th>相对价差（投影）</th>
+                <th>适配风格与建议</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>双饰面（三聚氰胺 / MFC）</strong></td>
+                <td>木纹、布纹、纯色自然，接缝清晰</td>
+                <td>耐刮耐磨最好、不易留指纹、易打理</td>
+                <td class="mono">基准价（+¥0）</td>
+                <td><strong>性价比与耐用首选</strong>；适合自然原木、胡桃木中古风。</td>
+              </tr>
+              <tr>
+                <td><strong>PET 肤感 / 高光膜</strong></td>
+                <td>细腻柔和、高级哑光（肤感）或镜面</td>
+                <td>肤感深色易留手印油污，需选抗指纹准分子/EB 工艺</td>
+                <td class="mono">+¥150 – 350 / ㎡</td>
+                <td>适合柔和法式、意式极简浅色系（奶白/暖灰）。</td>
+              </tr>
+              <tr>
+                <td><strong>烤漆门板（哑光/高光）</strong></td>
+                <td>无封边一体感强，可做造型铣型</td>
+                <td>怕硬物磕碰（崩漆难补），工期较长</td>
+                <td class="mono">+¥350 – 700 / ㎡</td>
+                <td>法式线条门板、局部高颜值展示柜门，预算宽裕再选。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Add-ons & Pitfalls Checklist -->
+    <section class="section" id="addon-sec">
+      <div class="section-head">
+        <div>
+          <span class="section-num">04 / ADD-ONS &amp; PITFALLS</span>
+          <h2>必看增项预算与厦门避坑清单</h2>
+        </div>
+        <p class="section-desc">勾选预计会发生的增项并调整数量，自动计入上方「全屋定制预估落地总价」</p>
+      </div>
+
+      <div class="addon-grid" id="addonGrid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="callout">
+        <strong>厦门海边防潮工艺 4 条硬杠杠：</strong>
+        ① <strong>封边工艺</strong>：全屋柜体与门板务必书面约定 <strong>PUR 热熔胶封边</strong>（或激光封边），耐水防潮远超廉价 EVA 封边；
+        ② <strong>背板厚度</strong>：背板至少选 <strong>9mm</strong>（不要 5mm 薄背板），靠卫生间或外墙侧加贴防潮锡箔/刷防潮底漆；
+        ③ <strong>五金底线</strong>：铰链与导轨优先百隆（Blum）、海蒂诗（Hettich）或国产一线 DTC 东泰/悍高缓冲阻尼款，海边建议关注防锈等级；
+        ④ <strong>收口与留缝</strong>：定制柜进场前确认地面找平与墙面垂平，否则收口条宽窄不一影响美观。
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>厦门湖里国贸天琴海 28F · 全屋定制柜估算模型（数据自动保存于本机浏览器）</span>
+      <span>注：所有单价与尺寸均为前期规划估算，不替代设计师上门实测与正式报价合同。</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'tqh-cabinets-v1';
+
+      const TIERS = [
+        {
+          id: 'local',
+          tag: '高性价比 · 灵活定制',
+          name: '厦门本土口碑工厂 / 独立定制',
+          range: '¥700 – 1,050 / ㎡',
+          defaultPrice: 880,
+          meta: '国产 ENF 颗粒板/多层板 + PUR 封边 + 国产一线五金（DTC/悍高），适合追求实用与高配比。'
+        },
+        {
+          id: 'mainstream',
+          tag: '主流稳妥 · 售后完善',
+          name: '国产一线品牌主流套餐',
+          range: '¥1,100 – 1,600 / ㎡',
+          defaultPrice: 1350,
+          meta: '索菲亚、欧派、志邦、好莱客、兔宝宝等套餐价，品控与安装标准化高，注意核对套餐外增项。'
+        },
+        {
+          id: 'import',
+          tag: '质感升级 · 顶配五金',
+          name: '进口板材 / 高配五金升级',
+          range: '¥1,600 – 2,400 / ㎡',
+          defaultPrice: 1950,
+          meta: '奥地利爱格（Egger）/ 克诺斯邦 + 激光/PUR 封边 + 百隆/海蒂诗阻尼铰链与托底轨。'
+        }
+      ];
+
+      function getDefaultState() {
+        return {
+          tierId: 'mainstream',
+          unitPrice: 1350,
+          tvMode: 'low', // 'low' | 'full'
+          studyMode: 'desk', // 'desk' | 'murphy'
+          cabinets: [
+            {
+              id: 'sideboard',
+              enabled: true,
+              name: '餐边柜（含水吧台预留）',
+              room: '餐区 · 客餐共用 25.1㎡',
+              w: 2.0,
+              h: 2.4,
+              factor: 1.0,
+              note: '中空台面留 550–600mm 高度做水吧区（预留 3–4 组五孔/轨道插座）；旁侧独立留出冰箱位，复核机身深度、散热与开门角度。下柜建议用多层实木防潮。'
+            },
+            {
+              id: 'tv',
+              enabled: true,
+              name: '客厅电视柜',
+              room: '客厅 · 客餐共用 25.1㎡',
+              w: 2.6,
+              h: 0.45,
+              factor: 1.0,
+              note: '默认悬空/落地地柜，避开 85″ 电视（宽约 1.90m）与右墙高低面板；预留 50mm 穿线管隐藏影音线材与路由器/Apple TV。'
+            },
+            {
+              id: 'wardrobeA',
+              enabled: true,
+              name: '主卧 A 衣柜',
+              room: '卧室 A · 12.3㎡',
+              w: 2.2,
+              h: 2.4,
+              factor: 1.0,
+              note: '主卧试摆 1.8m 床靠西墙，衣柜优先一门到顶少积灰；现场复核转角窗窗帘盒位置与床头柜开门避让（可做转角切角或抽屉避让）。'
+            },
+            {
+              id: 'wardrobeB',
+              enabled: true,
+              name: '卧室 B 衣柜',
+              room: '卧室 B · 9.9㎡',
+              w: 1.8,
+              h: 2.4,
+              factor: 1.0,
+              note: '卧室 B 试摆 1.5m 床，室内看窗户左宽右窄（黑框低窗台、右侧横档与护栏），衣柜避开采光面，内部多做挂衣区适配未来家庭成员。'
+            },
+            {
+              id: 'studyC',
+              enabled: true,
+              name: '书房 C 定制组合',
+              room: '书房 C · 8.5㎡',
+              w: 1.88,
+              h: 2.4,
+              factor: 1.0,
+              note: '当前为「无床书房」模式：满墙/半墙书柜 + 1.2m 悬空/独立书桌，办公与储物兼顾，动线宽松。'
+            },
+            {
+              id: 'balcony',
+              enabled: true,
+              name: '封闭阳台洗衣伴侣柜 + 吊柜',
+              room: '封闭阳台 · 4.0㎡',
+              w: 1.2,
+              h: 2.4,
+              factor: 0.76,
+              note: '1.2m×2.4m 毛面积扣除洗烘叠放与扫地机薄嵌净空后折算约 2.2㎡。基材务必选多层实木板+PUR 封边防潮。'
+            }
+          ],
+          addons: [
+            {
+              id: 'panel',
+              checked: true,
+              name: '见光板（外露侧板同色升级）',
+              qty: 3,
+              unit: '㎡',
+              price: 420,
+              desc: '柜体侧面外露时换同门板花色板材，避免柜身白板露边影响颜值（参考 ¥300–600/㎡）。'
+            },
+            {
+              id: 'drawer',
+              checked: true,
+              name: '超出套餐抽屉（含缓冲轨）',
+              qty: 6,
+              unit: '个',
+              price: 260,
+              desc: '多数套餐仅送 2–3 个抽屉，衣柜与餐边柜实际常用 8–10 个，超出按 ¥200–380/个计费。'
+            },
+            {
+              id: 'straightener',
+              checked: true,
+              name: '一门到顶拉直器',
+              qty: 6,
+              unit: '根',
+              price: 180,
+              desc: '高度超过 2.1m 的高门板（尤其是颗粒板/多层板）建议每扇配 1–2 根防翘曲变形。'
+            },
+            {
+              id: 'glassLed',
+              checked: false,
+              name: '铝框玻璃门 + 嵌入式灯带',
+              qty: 1,
+              unit: '套',
+              price: 2200,
+              desc: '餐边柜或书柜局部点缀（长虹/茶玻 ¥500–900/㎡，铝槽灯带+变压器约 ¥180–280/m，需提前留电源线）。'
+            },
+            {
+              id: 'handle',
+              checked: true,
+              name: '拉手 / 反弹器 / 免拉手斜切',
+              qty: 1,
+              unit: '全屋',
+              price: 900,
+              desc: '极简长拉手、45° 斜切免拉手或百隆反弹器升级费用；避免廉价反弹器回弹失灵。'
+            },
+            {
+              id: 'murphyHw',
+              checked: false,
+              name: '下翻床液压五金与排骨架',
+              qty: 1,
+              unit: '套',
+              price: 3800,
+              desc: '仅当书房 C 选择「含下翻柜床组合」时需计入，务必选带缓降阻尼与安全锁止的品牌五金（参考 ¥3,200–5,500）。'
+            },
+            {
+              id: 'trimPur',
+              checked: true,
+              name: '收口条与 PUR 封边升级包',
+              qty: 1,
+              unit: '全屋',
+              price: 1200,
+              desc: '含顶/侧收口条及厦门防潮必备的 PUR 热熔胶/激光封边差价，签单前务必写入合同。'
+            }
+          ]
+        };
+      }
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = getDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            cabinets: def.cabinets.map(dc => {
+              const found = (parsed.cabinets || []).find(c => c.id === dc.id);
+              return found ? { ...dc, ...found } : dc;
+            }),
+            addons: def.addons.map(da => {
+              const found = (parsed.addons || []).find(a => a.id === da.id);
+              return found ? { ...da, ...found } : da;
+            })
+          };
+        } catch (e) {
+          return getDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function calcCabArea(cab) {
+        if (!cab.enabled) return 0;
+        const w = Math.max(0, Number(cab.w) || 0);
+        const h = Math.max(0, Number(cab.h) || 0);
+        const f = cab.factor || 1.0;
+        return +(w * h * f).toFixed(2);
+      }
+
+      function calcTotals(overrideUnitPrice) {
+        const unit = overrideUnitPrice !== undefined ? overrideUnitPrice : (Number(state.unitPrice) || 0);
+        const totalArea = state.cabinets.reduce((sum, c) => sum + calcCabArea(c), 0);
+        const baseCost = Math.round(totalArea * unit);
+        const addonCost = state.addons.reduce((sum, a) => {
+          if (!a.checked) return sum;
+          return sum + Math.round((Number(a.qty) || 0) * (Number(a.price) || 0));
+        }, 0);
+        return {
+          totalArea: +totalArea.toFixed(2),
+          baseCost,
+          addonCost,
+          grandTotal: baseCost + addonCost
+        };
+      }
+
+      function fmtMoney(n) {
+        return '¥' + Math.round(n).toLocaleString('zh-CN');
+      }
+
+      function renderTiers() {
+        const grid = document.getElementById('tierGrid');
+        grid.innerHTML = TIERS.map(t => {
+          const active = state.tierId === t.id;
+          const preview = calcTotals(active ? state.unitPrice : t.defaultPrice);
+          return `
+            <button type="button" class="tier-card ${active ? 'active' : ''}" data-tier="${t.id}">
+              <div class="tier-tag">${t.tag}</div>
+              <div class="tier-name">${t.name}</div>
+              <div class="tier-range">${t.range}（基准 ¥${t.defaultPrice}/㎡）</div>
+              <div class="tier-meta">${t.meta}</div>
+              <div class="tier-live-total">
+                <span>含当前增项预估</span>
+                <strong>${fmtMoney(preview.grandTotal)}</strong>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.tier-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tid = btn.dataset.tier;
+            const found = TIERS.find(x => x.id === tid);
+            if (!found) return;
+            state.tierId = found.id;
+            state.unitPrice = found.defaultPrice;
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderCabinets() {
+        const list = document.getElementById('cabList');
+        list.innerHTML = state.cabinets.map(c => {
+          const area = calcCabArea(c);
+          const cost = Math.round(area * state.unitPrice);
+          let extraToggle = '';
+          let alertHtml = '';
+
+          if (c.id === 'tv') {
+            extraToggle = `
+              <div class="seg-toggle" role="group" aria-label="客厅电视柜样式">
+                <button type="button" class="seg-btn ${state.tvMode === 'low' ? 'active' : ''}" data-tv-mode="low">悬空/落地地柜（推荐）</button>
+                <button type="button" class="seg-btn ${state.tvMode === 'full' ? 'active' : ''}" data-tv-mode="full">满墙电视柜（扣 85″ 留空）</button>
+              </div>
+            `;
+            if (state.tvMode === 'full') {
+              alertHtml = `<div class="cab-alert">满墙模式按 3.2m×2.4m 扣除 85″ 电视居中净空后折算（折算系数 0.68 ≈ 5.2㎡）。<strong>务必复核右墙高低面板位置与散热通风缝</strong>。</div>`;
+            }
+          }
+
+          if (c.id === 'studyC') {
+            extraToggle = `
+              <div class="seg-toggle" role="group" aria-label="书房 C 方案切换">
+                <button type="button" class="seg-btn ${state.studyMode === 'desk' ? 'active' : ''}" data-study-mode="desk">无床书房（书柜+1.2m书桌）</button>
+                <button type="button" class="seg-btn ${state.studyMode === 'murphy' ? 'active' : ''}" data-study-mode="murphy">含下翻柜床组合（+五金）</button>
+              </div>
+            `;
+            if (state.studyMode === 'murphy') {
+              alertHtml = `<div class="cab-alert"><strong>复尺重点：</strong>下翻床展开后，床尾至书桌边缘净距约 <strong>~140mm</strong>，现场必须复尺并确认办公椅退让与收纳路径；已自动联动勾选下方「下翻床液压五金」增项。</div>`;
+            }
+          }
+
+          if (c.id === 'balcony') {
+            alertHtml = `<div class="cab-alert"><strong>设备净空标注：</strong>为自动上下水扫地机预留 <strong>500 × 600 × 400mm（宽×深×高）薄嵌位</strong>；复核阳台门轨高度、给排水口、插座与洗烘叠放余量。</div>`;
+          }
+
+          const factorText = c.factor < 1 ? ` <span style="font-size:11px;color:var(--ink-muted);">(×${c.factor}折算净投影)</span>` : '';
+
+          return `
+            <article class="cab-card ${c.enabled ? '' : 'disabled'}" data-cab="${c.id}">
+              <div class="cab-head">
+                <div class="cab-title-wrap">
+                  <input type="checkbox" class="cab-check" ${c.enabled ? 'checked' : ''} aria-label="启用 ${c.name}">
+                  <div>
+                    <h3 class="cab-name">${c.name}</h3>
+                    <div class="cab-room">${c.room}</div>
+                  </div>
+                </div>
+                <div class="cab-area-pill">${area.toFixed(2)} ㎡</div>
+              </div>
+              ${extraToggle}
+              <div class="cab-controls">
+                <label class="dim-field">宽 <input type="number" class="dim-w" step="0.05" min="0" max="8" value="${c.w}" ${c.enabled ? '' : 'disabled'}> m</label>
+                <span style="color:var(--ink-muted);">×</span>
+                <label class="dim-field">高 <input type="number" class="dim-h" step="0.05" min="0" max="3.2" value="${c.h}" ${c.enabled ? '' : 'disabled'}> m</label>
+                ${factorText}
+                <span class="cab-cost">${fmtMoney(cost)}</span>
+              </div>
+              <p class="cab-note">${c.note}</p>
+              ${alertHtml}
+            </article>
+          `;
+        }).join('');
+
+        // Bind events
+        list.querySelectorAll('.cab-card').forEach(card => {
+          const id = card.dataset.cab;
+          const cab = state.cabinets.find(x => x.id === id);
+          if (!cab) return;
+
+          card.querySelector('.cab-check').addEventListener('change', e => {
+            cab.enabled = e.target.checked;
+            saveState();
+            renderAll();
+          });
+
+          card.querySelector('.dim-w').addEventListener('input', e => {
+            cab.w = Math.max(0, parseFloat(e.target.value) || 0);
+            saveState();
+            updateDerivedOnly();
+          });
+
+          card.querySelector('.dim-h').addEventListener('input', e => {
+            cab.h = Math.max(0, parseFloat(e.target.value) || 0);
+            saveState();
+            updateDerivedOnly();
+          });
+        });
+
+        list.querySelectorAll('[data-tv-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mode = btn.dataset.tvMode;
+            state.tvMode = mode;
+            const tv = state.cabinets.find(c => c.id === 'tv');
+            if (mode === 'low') {
+              tv.w = 2.6;
+              tv.h = 0.45;
+              tv.factor = 1.0;
+              tv.note = '默认悬空/落地地柜，避开 85″ 电视（宽约 1.90m）与右墙高低面板；预留 50mm 穿线管隐藏影音线材与路由器/Apple TV。';
+            } else {
+              tv.w = 3.2;
+              tv.h = 2.4;
+              tv.factor = 0.68;
+              tv.note = '满墙收纳电视柜（内嵌 85″ 电视居中留空），需提前确定电视壁挂伸缩支架厚度与右墙电路改造。';
+            }
+            saveState();
+            renderAll();
+          });
+        });
+
+        list.querySelectorAll('[data-study-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mode = btn.dataset.studyMode;
+            state.studyMode = mode;
+            const st = state.cabinets.find(c => c.id === 'studyC');
+            const hw = state.addons.find(a => a.id === 'murphyHw');
+            if (mode === 'desk') {
+              st.w = 1.88;
+              st.h = 2.4;
+              st.factor = 1.0;
+              st.note = '当前为「无床书房」模式：满墙/半墙书柜 + 1.2m 悬空/独立书桌，办公与储物兼顾，动线宽松。';
+              if (hw) hw.checked = false;
+            } else {
+              st.w = 2.7;
+              st.h = 2.4;
+              st.factor = 1.0;
+              st.note = '当前为「含下翻柜床组合」模式：墨菲床柜体 + 侧边收纳柜 + 联动书桌，平时作书房，客卧/未来三大一小可展开。';
+              if (hw) hw.checked = true;
+            }
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderAddons() {
+        const grid = document.getElementById('addonGrid');
+        grid.innerHTML = state.addons.map(a => {
+          const sub = a.checked ? Math.round((Number(a.qty) || 0) * (Number(a.price) || 0)) : 0;
+          return `
+            <div class="addon-item ${a.checked ? 'checked' : ''}" data-addon="${a.id}">
+              <div class="addon-top">
+                <label class="addon-label">
+                  <input type="checkbox" class="addon-chk" ${a.checked ? 'checked' : ''}>
+                  <span>${a.name}</span>
+                </label>
+                <span class="addon-price">${a.checked ? fmtMoney(sub) : '未计入'}</span>
+              </div>
+              <div class="addon-qty">
+                <span>数量：</span>
+                <input type="number" class="addon-q" min="0" max="50" step="1" value="${a.qty}" ${a.checked ? '' : 'disabled'}>
+                <span>${a.unit}</span>
+                <span style="margin-left:8px;">单价：¥</span>
+                <input type="number" class="addon-p" min="0" max="20000" step="50" value="${a.price}" ${a.checked ? '' : 'disabled'}>
+              </div>
+              <p class="addon-desc">${a.desc}</p>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.addon-item').forEach(el => {
+          const id = el.dataset.addon;
+          const addon = state.addons.find(x => x.id === id);
+          if (!addon) return;
+
+          el.querySelector('.addon-chk').addEventListener('change', e => {
+            addon.checked = e.target.checked;
+            saveState();
+            renderAll();
+          });
+          el.querySelector('.addon-q').addEventListener('input', e => {
+            addon.qty = Math.max(0, parseFloat(e.target.value) || 0);
+            saveState();
+            updateDerivedOnly();
+          });
+          el.querySelector('.addon-p').addEventListener('input', e => {
+            addon.price = Math.max(0, parseFloat(e.target.value) || 0);
+            saveState();
+            updateDerivedOnly();
+          });
+        });
+      }
+
+      function updateDerivedOnly() {
+        const totals = calcTotals();
+        document.getElementById('kpiArea').textContent = totals.totalArea.toFixed(2) + ' ㎡';
+        let areaHint = '处于常规合理区间（22–26 ㎡）';
+        if (totals.totalArea < 20) areaHint = '低于常规 22–26 ㎡（精简收纳配置）';
+        else if (totals.totalArea > 26.5) areaHint = '高于常规 22–26 ㎡（高密度/满墙配置）';
+        document.getElementById('kpiAreaHint').textContent = areaHint;
+
+        document.getElementById('kpiBaseCost').textContent = fmtMoney(totals.baseCost);
+        document.getElementById('kpiUnitHint').textContent = '当前单价 ' + fmtMoney(state.unitPrice) + ' / ㎡';
+
+        const checkedCount = state.addons.filter(a => a.checked).length;
+        document.getElementById('kpiAddonCost').textContent = fmtMoney(totals.addonCost);
+        document.getElementById('kpiAddonCount').textContent = `已勾选 ${checkedCount} / ${state.addons.length} 项工艺与五金`;
+
+        document.getElementById('kpiGrandTotal').textContent = fmtMoney(totals.grandTotal);
+        const curTier = TIERS.find(t => t.id === state.tierId);
+        document.getElementById('kpiTierName').textContent = curTier ? curTier.name : '自定义单价';
+
+        // Update individual cabinet card area & cost displays without losing input focus
+        state.cabinets.forEach(c => {
+          const card = document.querySelector(`.cab-card[data-cab="${c.id}"]`);
+          if (!card) return;
+          const area = calcCabArea(c);
+          card.querySelector('.cab-area-pill').textContent = area.toFixed(2) + ' ㎡';
+          card.querySelector('.cab-cost').textContent = fmtMoney(area * state.unitPrice);
+        });
+
+        // Update addon subtotals
+        state.addons.forEach(a => {
+          const el = document.querySelector(`.addon-item[data-addon="${a.id}"]`);
+          if (!el) return;
+          const sub = a.checked ? Math.round((Number(a.qty) || 0) * (Number(a.price) || 0)) : 0;
+          el.querySelector('.addon-price').textContent = a.checked ? fmtMoney(sub) : '未计入';
+        });
+
+        // Update tier preview totals
+        TIERS.forEach(t => {
+          const btn = document.querySelector(`.tier-card[data-tier="${t.id}"]`);
+          if (!btn) return;
+          const preview = calcTotals(state.tierId === t.id ? state.unitPrice : t.defaultPrice);
+          btn.querySelector('.tier-live-total strong').textContent = fmtMoney(preview.grandTotal);
+        });
+      }
+
+      function renderAll() {
+        document.getElementById('unitPriceRange').value = Math.min(2600, Math.max(650, state.unitPrice));
+        document.getElementById('unitPriceInput').value = state.unitPrice;
+        renderTiers();
+        renderCabinets();
+        renderAddons();
+        updateDerivedOnly();
+      }
+
+      // Bind price inputs & topbar actions
+      document.getElementById('unitPriceRange').addEventListener('input', e => {
+        state.unitPrice = Number(e.target.value) || 0;
+        document.getElementById('unitPriceInput').value = state.unitPrice;
+        saveState();
+        updateDerivedOnly();
+      });
+
+      document.getElementById('unitPriceInput').addEventListener('input', e => {
+        state.unitPrice = Math.max(0, Number(e.target.value) || 0);
+        document.getElementById('unitPriceRange').value = Math.min(2600, Math.max(650, state.unitPrice));
+        saveState();
+        updateDerivedOnly();
+      });
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        state = getDefaultState();
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        window.print();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

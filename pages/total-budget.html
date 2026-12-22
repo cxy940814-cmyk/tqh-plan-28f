@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全屋总预算与软装家具工作台 · 厦门国贸天琴海 28F</title>
+  <style>
+    :root {
+      --bg: #f5f5ef;
+      --surface: #ffffff;
+      --surface-soft: #faf9f4;
+      --primary: #123d38;
+      --primary-deep: #0b2925;
+      --primary-mid: #1a544d;
+      --primary-tint: rgba(18, 61, 56, 0.08);
+      --accent: #c48850;
+      --accent-soft: #e8c996;
+      --accent-dark: #9c6532;
+      --accent-tint: rgba(196, 136, 80, 0.14);
+      --ink: #1c2422;
+      --ink-secondary: #4d5b57;
+      --ink-muted: #768580;
+      --border: #e2dfd5;
+      --border-strong: #cbc6b8;
+      --success: #1d6b57;
+      --success-tint: rgba(29, 107, 87, 0.11);
+      --warn: #b45309;
+      --warn-tint: rgba(180, 83, 9, 0.12);
+      --danger: #b42318;
+      --danger-tint: rgba(180, 35, 24, 0.11);
+      --info: #2b6777;
+      --info-tint: rgba(43, 103, 119, 0.11);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 10px rgba(18, 61, 56, 0.05);
+      --shadow-md: 0 12px 32px rgba(18, 61, 56, 0.09);
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+
+      --cat-1: #123d38;
+      --cat-2: #c48850;
+      --cat-3: #a85d46;
+      --cat-4: #2b6777;
+      --cat-5: #3f5878;
+      --cat-6: #6c7559;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 245, 239, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 11px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #f5f5ef;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .brand-text {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: block;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      display: block;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #f5f5ef;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-mid);
+      border-color: var(--primary-mid);
+      color: #ffffff;
+    }
+
+    .btn-gold {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
+      color: #1c2e2a;
+    }
+
+    .btn-gold:hover {
+      background: #f0d7ac;
+      border-color: #f0d7ac;
+      color: #122420;
+    }
+
+    .btn-danger-ghost {
+      color: var(--danger);
+      border-color: rgba(180, 35, 24, 0.25);
+      background: rgba(180, 35, 24, 0.04);
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--danger-tint);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 12px;
+    }
+
+    /* Main container */
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 64px;
+    }
+
+    /* Hero Dashboard */
+    .hero-dashboard {
+      background: radial-gradient(circle at 86% 16%, rgba(232, 201, 150, 0.18), transparent 44%),
+                  linear-gradient(135deg, var(--primary) 0%, #174c45 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent-soft);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.24;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-desc {
+      margin: 0 0 16px;
+      color: rgba(235, 244, 240, 0.88);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tag {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #eef6f3;
+    }
+
+    /* Preset Switcher */
+    .preset-box {
+      background: rgba(11, 41, 37, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .preset-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: rgba(235, 244, 240, 0.82);
+    }
+
+    .preset-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(232, 201, 150, 0.22);
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .preset-btn {
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-radius: 11px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .preset-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .preset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
+      color: #162a26;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .preset-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .preset-sub {
+      display: block;
+      font-size: 11px;
+      opacity: 0.85;
+      line-height: 1.35;
+    }
+
+    /* Right Budget Panel */
+    .budget-panel {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .cap-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .cap-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .cap-hint {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .cap-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 5px 11px;
+      transition: border-color 0.15s;
+    }
+
+    .cap-input-wrap:focus-within {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .cap-currency {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-dark);
+      font-size: 15px;
+    }
+
+    .cap-input {
+      border: 0;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      width: 108px;
+      text-align: right;
+      outline: none;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .kpi-card.is-safe .kpi-value { color: var(--success); }
+    .kpi-card.is-warn .kpi-value { color: var(--warn); }
+    .kpi-card.is-over .kpi-value { color: var(--danger); }
+
+    /* Budget Progress Bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .status-pill.safe { background: var(--success-tint); color: var(--success); }
+    .status-pill.warn { background: var(--warn-tint); color: var(--warn); }
+    .status-pill.over { background: var(--danger-tint); color: var(--danger); }
+
+    .progress-track {
+      height: 10px;
+      background: #e9e6dc;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .progress-fill.safe { background: linear-gradient(90deg, #1d6b57, #2c8f75); }
+    .progress-fill.warn { background: linear-gradient(90deg, #c48850, #d97706); }
+    .progress-fill.over { background: linear-gradient(90deg, #dc2626, #b42318); }
+
+    /* Category Breakdown Bar & Cards */
+    .breakdown-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .stacked-bar {
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: #eae7dd;
+      margin-bottom: 16px;
+      gap: 2px;
+    }
+
+    .stacked-seg {
+      height: 100%;
+      transition: width 0.28s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .stacked-seg:hover {
+      filter: brightness(1.12);
+    }
+
+    .cat-cards {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .cat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .cat-card:hover {
+      border-color: var(--primary);
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cat-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .cat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .cat-pct {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .cat-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .cat-amt {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .cat-count {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: inherit;
+      font-size: 13px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      width: 220px;
+      outline: none;
+      transition: all 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      width: 260px;
+    }
+
+    /* Accordion Sections */
+    .cat-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .cat-head {
+      padding: 15px 20px;
+      background: linear-gradient(90deg, var(--surface-soft), #ffffff);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cat-block.collapsed .cat-head {
+      border-bottom: 0;
+    }
+
+    .cat-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .cat-bar-accent {
+      width: 5px;
+      height: 34px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .cat-head-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-head-desc {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .cat-head-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cat-subtotal {
+      text-align: right;
+    }
+
+    .cat-subtotal-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .cat-subtotal-meta {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-tint);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      transition: transform 0.2s ease;
+    }
+
+    .cat-block.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .cat-body {
+      overflow-x: auto;
+    }
+
+    .cat-block.collapsed .cat-body {
+      display: none;
+    }
+
+    /* Table */
+    .budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 880px;
+    }
+
+    .budget-table th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: #fbfaf6;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .budget-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #efede5;
+      vertical-align: top;
+    }
+
+    .budget-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .budget-table tr.row-disabled {
+      background: #fafaf7;
+      opacity: 0.62;
+    }
+
+    .budget-table tr.row-retained {
+      background: rgba(29, 107, 87, 0.03);
+    }
+
+    .col-check { width: 42px; text-align: center !important; }
+    .col-name { width: 27%; }
+    .col-status { width: 118px; }
+    .col-qty { width: 76px; }
+    .col-price { width: 118px; }
+    .col-sub { width: 110px; text-align: right !important; }
+    .col-note { width: auto; }
+
+    .row-checkbox {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .item-name-input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      font: inherit;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 3px 6px;
+      margin: -3px -6px 0;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .item-name-input:hover {
+      border-color: var(--border);
+      background: var(--surface-soft);
+    }
+
+    .item-name-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .item-tip {
+      margin-top: 5px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--accent-dark);
+      background: var(--accent-tint);
+      border-left: 2.5px solid var(--accent);
+      padding: 4px 8px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .item-actions-inline {
+      margin-top: 5px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--primary);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .mini-btn.del {
+      color: var(--danger);
+      border-color: rgba(180, 35, 24, 0.28);
+      background: transparent;
+    }
+
+    .mini-btn.del:hover {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .status-select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .status-select.st-retained { background: var(--success-tint); color: var(--success); border-color: rgba(29, 107, 87, 0.25); }
+    .status-select.st-must { background: rgba(18, 61, 56, 0.12); color: var(--primary); border-color: rgba(18, 61, 56, 0.28); }
+    .status-select.st-planned { background: var(--info-tint); color: var(--info); border-color: rgba(43, 103, 119, 0.25); }
+    .status-select.st-optional { background: var(--accent-tint); color: var(--accent-dark); border-color: rgba(196, 136, 80, 0.35); }
+    .status-select.st-bought { background: #e8f5e9; color: #1b5e20; border-color: #a5d6a7; }
+
+    .num-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-soft);
+      text-align: right;
+      outline: none;
+    }
+
+    .num-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .subtotal-cell {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: right;
+      padding-top: 14px !important;
+      white-space: nowrap;
+    }
+
+    .row-disabled .subtotal-cell {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .note-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font: inherit;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      background: var(--surface-soft);
+      outline: none;
+      resize: vertical;
+      min-height: 32px;
+      line-height: 1.45;
+    }
+
+    .note-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .cat-foot {
+      padding: 10px 20px;
+      background: #fbfaf6;
+      border-top: 1px solid #efede5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .empty-filter {
+      padding: 24px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    /* Soft Furnishing Pitfall Cheat Sheet */
+    .guide-section {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .guide-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      border-top: 3px solid var(--primary);
+    }
+
+    .guide-card.gold { border-top-color: var(--accent); }
+    .guide-card.terra { border-top-color: #a85d46; }
+    .guide-card.teal { border-top-color: #2b6777; }
+
+    .guide-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .guide-card li {
+      margin-bottom: 5px;
+    }
+
+    .guide-card strong {
+      color: var(--ink);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 99;
+      background: var(--primary-deep);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-dashboard {
+        grid-template-columns: 1fr;
+      }
+      .cat-cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .wrap {
+        padding: 16px 14px 48px;
+      }
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+      .preset-grid {
+        grid-template-columns: 1fr;
+      }
+      .cat-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 11.5px;
+      }
+      .topbar, .toolbar, .preset-box, .cat-foot, .item-actions-inline, .chevron, .toast {
+        display: none !important;
+      }
+      .wrap {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero-dashboard {
+        background: #ffffff !important;
+        color: #1c2422 !important;
+        border: 1.5px solid #123d38;
+        box-shadow: none;
+        padding: 16px;
+        grid-template-columns: 1.1fr 1fr;
+      }
+      .hero-desc, .hero-tag {
+        color: #333 !important;
+        border-color: #ccc !important;
+      }
+      .budget-panel {
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+      .cat-block {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+      .cat-block.collapsed .cat-body {
+        display: block !important;
+      }
+      .budget-table {
+        min-width: 0;
+      }
+      .num-input, .note-input, .status-select, .item-name-input {
+        border: 0 !important;
+        background: transparent !important;
+        padding: 0 !important;
+        appearance: none;
+      }
+      .guide-section {
+        break-before: page;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">琴</span>
+        <span>
+          <span class="brand-text">天琴海 28F · 全屋总预算工作台</span>
+          <span class="brand-sub">厦门湖里 · 产权 98㎡ / 套内 70㎡ · 预算与软装分部分项</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn btn-sm" href="overview.html">← 项目总览</a>
+        <a class="btn btn-sm" href="checklist.html">现场量房单</a>
+        <button class="btn btn-sm btn-primary" id="btnExportCsv" type="button">导出 CSV</button>
+        <button class="btn btn-sm" id="btnExportJson" type="button">导出 JSON</button>
+        <button class="btn btn-sm" id="btnImportJson" type="button">导入 JSON</button>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none">
+        <button class="btn btn-sm" id="btnPrint" type="button">打印总表</button>
+        <button class="btn btn-sm btn-danger-ghost" id="btnReset" type="button">恢复默认</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero Dashboard & Budget Redline -->
+    <section class="hero-dashboard" aria-label="全屋总预算总览">
+      <div class="hero-left">
+        <div class="hero-kicker">TIANQINHAI 28F · TOTAL BUDGET &amp; FURNISHING WORKBENCH</div>
+        <h1 class="hero-title">全屋分部分项总预算与软装家具清单</h1>
+        <p class="hero-desc">
+          以交付实景为基准：清掉租户家具家电，保留固定玄关柜、厨房橱柜、两卫硬装及现有烟灶、洗碗机、净水器、空调、热水器（¥0 留用）。支持按三档策略一键切换，并逐项实时微调、自动保存。
+        </p>
+        <div class="hero-tags">
+          <span class="hero-tag">当前 2 人居 · 预留三大一小</span>
+          <span class="hero-tag">A 主卧 1.8m / B 次卧 1.5m / C 书房</span>
+          <span class="hero-tag">封闭阳台薄嵌上下水扫地机</span>
+          <span class="hero-tag">米家 + Apple Home + HA</span>
+        </div>
+
+        <div class="preset-box">
+          <div class="preset-header">
+            <span>一键策略预设（切换后仍可自由增删改价）</span>
+            <span class="preset-badge" id="presetStatusLabel">当前：均衡推荐档</span>
+          </div>
+          <div class="preset-grid">
+            <button type="button" class="preset-btn" data-preset="lean">
+              <span class="preset-name">务实精简档</span>
+              <span class="preset-sub" id="presetSubLean">控制预算 · 高性价比必买</span>
+            </button>
+            <button type="button" class="preset-btn active" data-preset="balanced">
+              <span class="preset-name">均衡推荐档</span>
+              <span class="preset-sub" id="presetSubBalanced">默认 · 贴合各专项手册首选</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="upgrade">
+              <span class="preset-name">品质升级档</span>
+              <span class="preset-sub" id="presetSubUpgrade">进口板材 · 艺术漆 · 旗舰配置</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="budget-panel">
+        <div class="cap-row">
+          <div>
+            <span class="cap-label">全屋总预算上限（红线）</span>
+            <span class="cap-hint">随时修改，实时重算余量与预警状态</span>
+          </div>
+          <label class="cap-input-wrap" aria-label="全屋总预算上限">
+            <span class="cap-currency">¥</span>
+            <input type="number" id="budgetCapInput" class="cap-input" min="0" step="1000" value="120000">
+          </label>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">已勾选预计总支出</div>
+            <div class="kpi-value" id="totalPlannedVal">¥0</div>
+            <div class="kpi-sub" id="totalItemsMeta">已选 0 项 · 留用 0 项</div>
+          </div>
+          <div class="kpi-card" id="remainCard">
+            <div class="kpi-label" id="remainLabel">距预算上限余量</div>
+            <div class="kpi-value" id="remainVal">¥0</div>
+            <div class="kpi-sub" id="boughtMeta">已购支出 ¥0</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="budgetPctText">预算使用率 0%</span>
+            <span class="status-pill safe" id="budgetStatusPill">预算充裕</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill safe" id="budgetProgressFill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Six Categories Stacked Bar & Cards -->
+    <section class="breakdown-section" aria-label="六大分部占比">
+      <div class="section-head">
+        <h2 class="section-title">六大分部费用构成与占比</h2>
+        <span class="section-sub">点击下方任意分部卡片，快速定位并展开对应明细表</span>
+      </div>
+      <div class="stacked-bar" id="stackedBar"></div>
+      <div class="cat-cards" id="catCards"></div>
+    </section>
+
+    <!-- Filter & Search Toolbar -->
+    <section class="toolbar" aria-label="筛选与搜索">
+      <div class="filter-pills" id="filterPills">
+        <button type="button" class="pill-btn active" data-filter="all">全部条目</button>
+        <button type="button" class="pill-btn" data-filter="enabled">只看已勾选</button>
+        <button type="button" class="pill-btn" data-filter="必买">必买</button>
+        <button type="button" class="pill-btn" data-filter="计划中">计划中</button>
+        <button type="button" class="pill-btn" data-filter="可选">可选</button>
+        <button type="button" class="pill-btn" data-filter="已有留用">已有留用</button>
+        <button type="button" class="pill-btn" data-filter="已购">已购</button>
+      </div>
+      <div class="toolbar-right">
+        <input type="search" id="searchInput" class="search-input" placeholder="搜索品类、空间、型号或备注…">
+        <button type="button" class="btn btn-sm" id="btnExpandAll">全部展开</button>
+        <button type="button" class="btn btn-sm" id="btnCollapseAll">全部折叠</button>
+      </div>
+    </section>
+
+    <!-- Six Category Accordions -->
+    <div id="categoriesContainer"></div>
+
+    <!-- Soft Furnishing & Selection Pitfall Cheat Sheet -->
+    <section class="guide-section" aria-label="软装家具选型避坑速查卡">
+      <div class="section-head">
+        <h2 class="section-title">软装家具选型避坑速查卡（天琴海 28F 专属）</h2>
+        <span class="section-sub">结合本房交付实景格局与厦门气候条件整理</span>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3>1. 扫地机通行底高与避障红线</h3>
+          <ul>
+            <li><strong>家具底高二选一：</strong>米家 5 机身约 79mm，主卧床、次卧床、沙发与电视柜要么选 <strong>离地 ≥12–14cm 的高脚/悬空款</strong> 让机器人自由清扫，要么选 <strong>全落地密闭封底</strong>，严禁买 5–9cm 尴尬矮脚积灰死角。</li>
+            <li><strong>餐椅与茶几避卡困：</strong>餐椅四腿内侧净距需 ≥42cm 且无贴地横档；茶几避开 X 型斜撑与宽大矮底座，优先细腿或可移动组合几。</li>
+            <li><strong>软装防缠绕：</strong>窗帘下摆离地 1.5–2cm；书房桌下必配理线槽防排插线垂地；若铺地毯，禁选长毛与流苏边。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card gold">
+          <h3>2. 严禁按租户家具定尺寸（以交付实景为准）</h3>
+          <ul>
+            <li><strong>模型不代替量房：</strong>所有家具、定制柜及冰箱必须以收房后清空现场的实测净尺为准，租户遗留旧家具尺寸全部作废。</li>
+            <li><strong>卧室 B 窗台细节：</strong>从室内看左宽右窄、黑框低窗台、右侧带横档与护栏，1.5m 床优先选 <strong>齐边薄床头</strong>，床垫厚度控在 20–24cm 避免挡窗。</li>
+            <li><strong>关键点位复核：</strong>客厅右墙接线盒与 85″ 电视挂架承重、主卧转角窗窗帘盒弯轨余量、封闭阳台门轨高度与扫地机净空（建议宽 500×深 600×高 400mm）。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card terra">
+          <h3>3. 28 楼电梯搬运与入户尺寸核验</h3>
+          <ul>
+            <li><strong>四大超限高危项：</strong>85″ 电视（含外箱约 205×125cm）、1.8m 一体弹簧床垫、1.6m 岩板餐桌、2.4m+ 一门到顶衣柜门板/背板。</li>
+            <li><strong>下单前必量三尺：</strong>货梯门洞宽高、轿厢内部净高与对角线、自家入户门及转角通道净宽。</li>
+            <li><strong>防加价预案：</strong>电梯进不去时，床垫优先选 <strong>压缩卷包款</strong>，沙发选 <strong>模块化分体拼接</strong>，定制长板提前与工厂确认拆装或电梯直运方案，避免临时天价吊装费。</li>
+          </ul>
+        </article>
+
+        <article class="guide-card teal">
+          <h3>4. 厦门海风与回南天防潮选材建议</h3>
+          <ul>
+            <li><strong>板材与墙面：</strong>定制柜优先 ENF 级实木多层板（抗变形优于普通颗粒板），封闭阳台洗衣柜与扫地机柜建议 <strong>全铝/防潮多层</strong> 防晒防潮；全屋墙面标配 <strong>耐水腻子 + 防霉乳胶漆</strong>。</li>
+            <li><strong>实木与面料：</strong>实木家具优先北美白蜡木、樱桃木、黑胡桃等含水率稳定的全封闭漆工艺；沙发与床垫选透气可拆洗/防泼水科技布或头层皮，慎选易吸湿发霉的厚重纯麻。</li>
+            <li><strong>设备协同：</strong>保留既有空调先实测除湿效率，封闭阳台配置 <strong>独立热泵烘干机</strong>，彻底解决梅雨季晾晒返潮问题。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      数据自动保存于本机浏览器 · 视觉方案与采购预算独立维护 · 现场量房复尺后请同步更新报价
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'tqh-total-budget-v1';
+      const STATUS_LIST = ['已有留用', '必买', '计划中', '可选', '已购'];
+      const STATUS_CLASS_MAP = {
+        '已有留用': 'st-retained',
+        '必买': 'st-must',
+        '计划中': 'st-planned',
+        '可选': 'st-optional',
+        '已购': 'st-bought'
+      };
+
+      const CATEGORIES = [
+        {
+          id: 'custom',
+          title: '分部一 · 全屋定制柜',
+          shortTitle: '全屋定制柜',
+          color: '#123d38',
+          desc: '玄关固定柜与厨房橱柜原房留用 ¥0；其余柜体按套内 70㎡ 估算，收房量房后按实测投影核定。'
+        },
+        {
+          id: 'wall',
+          title: '分部二 · 墙面涂刷与局部改造',
+          shortTitle: '墙面与改造',
+          color: '#c48850',
+          desc: '厦门高湿环境标配耐水腻子与防霉乳胶漆，重点做好留用橱柜、玄关柜与地面成品保护。'
+        },
+        {
+          id: 'furniture',
+          title: '分部三 · 活动家具与软装',
+          shortTitle: '家具与软装',
+          color: '#a85d46',
+          desc: '主卧 1.8m 床、次卧 1.5m 床、书房 C、客餐厅家具及全屋窗帘灯具；逐项标注扫地机通行注意。'
+        },
+        {
+          id: 'appliances',
+          title: '分部四 · 全屋家电',
+          shortTitle: '全屋家电',
+          color: '#2b6777',
+          desc: '严格对齐《天琴海电器采购清单》：留用 6 项 ¥0 保留，新购覆盖扫地机、85″ 电视、冰箱、洗烘与小电。'
+        },
+        {
+          id: 'smartnet',
+          title: '分部五 · 智能家居与网络影音',
+          shortTitle: '智能与网络',
+          color: '#3f5878',
+          desc: '米家 + Apple Home + Home Assistant 三平台协同；4 条 Cat6A + 书房至客厅影音专线。'
+        },
+        {
+          id: 'misc',
+          title: '分部六 · 安装、搬运与杂项预备金',
+          shortTitle: '搬运与预备金',
+          color: '#6c7559',
+          desc: '28 楼大件上楼搬运、全屋开荒保洁、角阀上下水辅材及约 5% 不可预见应急预备金。'
+        }
+      ];
+
+      // 三档预设基准库（lean: 务实精简, balanced: 均衡推荐, upgrade: 品质升级）
+      const PRESET_CATALOG = [
+        // 分部一：全屋定制柜
+        {
+          id: 'c-entry-retained',
+          catId: 'custom',
+          name: '玄关固定柜（原房留用）',
+          tip: '原房保留固定硬装，交接时复核铰链阻尼与内部隔板。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房整排固定玄关柜保留，费用 ¥0' },
+            balanced: { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房整排固定玄关柜保留，费用 ¥0' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房整排固定玄关柜保留，可酌情更换阻尼铰链' }
+          }
+        },
+        {
+          id: 'c-kitchen-retained',
+          catId: 'custom',
+          name: '厨房橱柜（原房留用）',
+          tip: '从门口看右侧嵌入式双灶烟机、尽端水槽；严禁拆改橱柜主体。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房厨房橱柜保留，费用 ¥0' },
+            balanced: { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房厨房橱柜保留，费用 ¥0' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房厨房橱柜保留，深度清洁后继续使用' }
+          }
+        },
+        {
+          id: 'c-sideboard',
+          catId: 'custom',
+          name: '餐边柜（含水吧台与插座开孔）',
+          tip: '预留即热饮水机/咖啡机散热空间与轨道插座；注意勿挤占餐椅拉出通道。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 5200, status: '必买', note: '国产 ENF 颗粒/多层板，约 1.8m，含台面开孔' },
+            balanced: { enabled: true, qty: 1, unitPrice: 6200, status: '必买', note: 'ENF 实木多层板+耐磨水吧台面，预留小家电插座' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 10500, status: '必买', note: '爱格进口板材+铝框玻璃门+岩板台面+嵌入式灯带' }
+          }
+        },
+        {
+          id: 'c-tv-cabinet',
+          catId: 'custom',
+          name: '客厅电视柜（悬空或高脚，复核右墙接线）',
+          tip: '选悬空离地 ≥14cm 让扫地机自由扫底；预留 85″ 电视穿线管与游戏机/路由器散热位。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 2400, status: '必买', note: '2.4m 简洁地柜，预留右墙影音穿线孔' },
+            balanced: { enabled: true, qty: 1, unitPrice: 3000, status: '必买', note: '2.6m 悬空地柜，适配 85″ 电视比例与 PS5/机顶盒散热' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 5800, status: '必买', note: '实木贴皮格栅+悬空电视柜一体，隐蔽式理线槽' }
+          }
+        },
+        {
+          id: 'c-wardrobe-a',
+          catId: 'custom',
+          name: '主卧 A 定制衣柜（避让转角窗）',
+          tip: '复核 1.8m 床就位后与衣柜门开启净距；若过道偏窄，靠床头处做开放格或推拉/侧抽。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 7500, status: '必买', note: '约 2.4m 一门到顶，基础挂衣区+叠放层板' },
+            balanced: { enabled: true, qty: 1, unitPrice: 8800, status: '必买', note: 'ENF 级实木多层板，一门到顶+阻尼五金+感应灯预留' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 14800, status: '必买', note: '爱格板+百隆五金+裤架/首饰抽屉/衣通灯满配' }
+          }
+        },
+        {
+          id: 'c-wardrobe-b',
+          catId: 'custom',
+          name: '卧室 B 定制衣柜（适配左宽右窄低窗台）',
+          tip: '按现场实测格局复核 1.5m 床位与衣柜门开启干涉，严禁按租户旧柜定尺。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 5200, status: '必买', note: '约 1.8m 基础定制，避让黑框低窗台' },
+            balanced: { enabled: true, qty: 1, unitPrice: 6400, status: '必买', note: 'ENF 级多层板，兼顾 1.5m 床位与过道通行' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 10200, status: '必买', note: '进口板材+圆弧防磕碰端柜+内置阻尼抽屉' }
+          }
+        },
+        {
+          id: 'c-study-desk',
+          catId: 'custom',
+          name: '书房 C 书柜书桌一体（可选下翻柜床五金）',
+          tip: '精简档可关闭此项改买成品桌；预留 L-01 网口与直连客厅的 A-01 影音穿线孔。',
+          presets: {
+            lean:     { enabled: false, qty: 1, unitPrice: 6500, status: '可选', note: '精简档暂用成品书桌替代，按需再开启定制' },
+            balanced: { enabled: true, qty: 1, unitPrice: 7200, status: '计划中', note: '1.5m 定制书桌+满墙/半墙书柜，预留 Mac mini 与双屏走线' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 14500, status: '计划中', note: '含进口液压下翻隐形床五金+整墙书柜，兼顾未来三大一小' }
+          }
+        },
+        {
+          id: 'c-balcony-cabinet',
+          catId: 'custom',
+          name: '封闭阳台洗烘伴侣柜 + 扫地机薄嵌基站柜',
+          tip: '扫地机净空建议宽 500×深 600×高 400mm，预留独立冷水角阀检修口、插座与门轨通道。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 2800, status: '必买', note: '防潮多层板，预留洗烘机位与薄嵌扫地机净空' },
+            balanced: { enabled: true, qty: 1, unitPrice: 3600, status: '必买', note: '防潮防晒多层/全铝板+吊柜收纳+扫地机上下水检修口' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 6200, status: '必买', note: '全铝蜂窝防晒防潮定制+石英石台面+扫地机隐形门' }
+          }
+        },
+        {
+          id: 'c-hardware-extra',
+          catId: 'custom',
+          name: '定制增项预留（抽屉 / 见光板 / 拉直器 / 阻尼五金）',
+          tip: '定制行业高频增项区，签约前务必在合同中逐项写明单价与封边工艺（PUR/激光）。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 1800, status: '必买', note: '基础拉直器 2 根 + 4 个标准抽屉 + 必要见光板' },
+            balanced: { enabled: true, qty: 1, unitPrice: 2800, status: '必买', note: '拉直器、同色见光板、加装抽屉、东泰/海蒂诗阻尼升级' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 5500, status: '必买', note: '全屋百隆五金 + 嵌入式感应线性灯带 + 定制拉手' }
+          }
+        },
+
+        // 分部二：墙面涂刷与局部改造
+        {
+          id: 'w-putty',
+          catId: 'wall',
+          name: '全屋基层排查与耐水腻子修补',
+          tip: '厦门回南天空气湿度大，严禁使用普通非耐水腻子，避免后期起泡脱粉。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 2200, status: '必买', note: '铲除局部空鼓开裂、修补旧钉孔并批刮耐水腻子' },
+            balanced: { enabled: true, qty: 1, unitPrice: 2800, status: '必买', note: '耐水腻子找平+开裂处挂网防裂，打磨验收' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 4800, status: '必买', note: '全屋冲筋垂平+高标耐水腻子+阴阳角护角条' }
+          }
+        },
+        {
+          id: 'w-paint',
+          catId: 'wall',
+          name: '全屋防霉乳胶漆（1 底 2 面含人工辅材）',
+          tip: '客餐厅推荐低饱和暖米白/珍珠白，与浅木/暖灰家具百搭且显大。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 3800, status: '必买', note: '立邦/多乐士抗碱防霉净味系列，全屋统刷' },
+            balanced: { enabled: true, qty: 1, unitPrice: 4800, status: '必买', note: '立邦/多乐士中高端防霉抗污全效漆，客餐厅精调暖米白' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 8800, status: '必买', note: '芬琳/佐敦/都芳原装进口防霉耐擦洗漆' }
+          }
+        },
+        {
+          id: 'w-artpaint',
+          catId: 'wall',
+          name: '局部艺术漆背景墙（客厅或主卧床头）',
+          tip: '可选质感升级项，优先做在客厅电视墙或主卧床头单面墙，控制面积不过度堆砌。',
+          presets: {
+            lean:     { enabled: false, qty: 1, unitPrice: 2800, status: '可选', note: '精简档保持纯色乳胶漆，更省钱且后期好修补' },
+            balanced: { enabled: false, qty: 1, unitPrice: 3200, status: '可选', note: '均衡档默认留作可选，看墙面实景采光决定' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 4600, status: '计划中', note: '雅晶石/蛋壳光/微水泥质感局部背景墙（约 12–15㎡）' }
+          }
+        },
+        {
+          id: 'w-protect',
+          catId: 'wall',
+          name: '全屋成品保护与美纹纸辅材',
+          tip: '重点严密包裹留用的固定玄关柜、厨房橱柜、卫浴门框、地砖及既有空调内机。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 500, status: '必买', note: '地面保护膜+柜体遮蔽膜+美纹纸' },
+            balanced: { enabled: true, qty: 1, unitPrice: 700, status: '必买', note: '加厚地膜+珍珠棉护角，重点保护留用橱柜与玄关柜' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 1200, status: '必买', note: '双层防刮地膜+精密分色纸+定制进场前二次防护' }
+          }
+        },
+
+        // 分部三：活动家具与软装
+        {
+          id: 'f-bed-a',
+          catId: 'furniture',
+          name: '主卧 A · 1.8m 床架（实木/软包）',
+          tip: '扫地机注意：选高脚 ≥12cm（推荐 14cm+）让扫地机自由清扫床底，或选全落地封底；避开尴尬矮脚。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 2200, status: '必买', note: '北美白蜡木/橡胶木齐边实木床，高脚 ≥14cm' },
+            balanced: { enabled: true, qty: 1, unitPrice: 3200, status: '必买', note: '白蜡木/樱桃木全实木或高脚科技布床，防潮排骨架' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 6200, status: '必买', note: '北美黑胡桃实木/头层牛皮齐边床，适配转角窗动线' }
+          }
+        },
+        {
+          id: 'f-mattress-a',
+          catId: 'furniture',
+          name: '主卧 A · 1.8m 护脊床垫',
+          tip: '搬运与防潮注意：厦门高湿选透气/可拆洗防螨款；下单前核对 28F 电梯轿厢对角线，必要时选卷包床垫。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 2200, status: '必买', note: '独立袋装弹簧+透气海绵，卷包直入电梯' },
+            balanced: { enabled: true, qty: 1, unitPrice: 3400, status: '必买', note: '喜临门/雅兰/栖作可拆卸防潮护脊弹簧床垫' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 6800, status: '必买', note: '丝涟/金可儿/高端天然乳胶分区独立弹簧床垫' }
+          }
+        },
+        {
+          id: 'f-nightstand-a',
+          catId: 'furniture',
+          name: '主卧 A · 床头柜',
+          tip: '扫地机注意：优先壁挂悬空或高脚款；收房实测 1.8m 床就位后两侧净宽再定尺寸，防挡衣柜门。',
+          presets: {
+            lean:     { enabled: true, qty: 2, unitPrice: 350, status: '必买', note: '简约实木高脚款（宽 40–45cm），留足衣柜开门位' },
+            balanced: { enabled: true, qty: 2, unitPrice: 550, status: '必买', note: '同木色实木高脚/悬空床头柜，预留手机充电走线' },
+            upgrade:  { enabled: true, qty: 2, unitPrice: 1100, status: '必买', note: '黑胡桃/樱桃木全实木，圆润倒角+阻尼抽屉' }
+          }
+        },
+        {
+          id: 'f-bed-b',
+          catId: 'furniture',
+          name: '卧室 B · 1.5m 床架（适配黑框低窗台）',
+          tip: '扫地机与窗台注意：卧室 B 左宽右窄且低窗台带护栏，选齐边薄床头省出过道，床底净高 ≥12cm。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 1600, status: '必买', note: '窄边实木排骨架，高脚 ≥14cm，不占过道' },
+            balanced: { enabled: true, qty: 1, unitPrice: 2400, status: '必买', note: '樱桃木/白蜡木薄床头齐边床，兼顾采光与过道' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 4200, status: '必买', note: '原木定制窄边床架，圆弧防磕碰设计' }
+          }
+        },
+        {
+          id: 'f-mattress-b',
+          catId: 'furniture',
+          name: '卧室 B · 1.5m 床垫',
+          tip: '窗台注意：厚度建议控在 20–24cm，避免过高遮挡黑框低窗台采光与视野。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 1500, status: '必买', note: '偏硬护脊独立弹簧，厚约 20–22cm' },
+            balanced: { enabled: true, qty: 1, unitPrice: 2200, status: '必买', note: '适中偏硬护脊防螨床垫，兼顾未来长辈或儿童' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 3800, status: '必买', note: '环保可拆洗无胶工艺护脊床垫' }
+          }
+        },
+        {
+          id: 'f-nightstand-b',
+          catId: 'furniture',
+          name: '卧室 B · 床头柜',
+          tip: '扫地机注意：次卧空间紧凑，建议单侧放 35–40cm 窄款高脚柜，另一侧留给窗台与扫地机转弯。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 300, status: '计划中', note: '35–40cm 窄款高脚床头柜，单侧放置' },
+            balanced: { enabled: true, qty: 1, unitPrice: 500, status: '计划中', note: '实木窄边高脚款，避开衣柜开门轨迹' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 950, status: '计划中', note: '原木高脚抽屉柜，同系列配色' }
+          }
+        },
+        {
+          id: 'f-sofa',
+          catId: 'furniture',
+          name: '客厅 · 直排/贵妃沙发（2.8–3.2m 实测复核）',
+          tip: '扫地机硬性注意：必须选高脚 ≥12cm（建议 14cm）让扫地机自由进出，或选全落地封底；慎选 5–9cm 矮脚。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 3800, status: '必买', note: '防泼水易打理布艺直排三人位+可移动脚踏，高脚 ≥14cm' },
+            balanced: { enabled: true, qty: 1, unitPrice: 5800, status: '必买', note: '高回弹直排沙发+移动脚踏，实木/金属高腿，透气耐潮' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 12500, status: '必买', note: '头层牛皮/高端雪尼尔模块沙发，防潮抗污+高脚设计' }
+          }
+        },
+        {
+          id: 'f-coffee-table',
+          catId: 'furniture',
+          name: '客厅 · 茶几 / 可移动边几',
+          tip: '扫地机注意：选纤细直腿或带隐藏滑轮小圆几，避开宽大低矮底座横梁以免扫地机骑跨卡困。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 650, status: '计划中', note: '轻便双拼小圆几，客厅动线更显开阔' },
+            balanced: { enabled: true, qty: 1, unitPrice: 1200, status: '计划中', note: '哑光岩板/实木组合茶几 + 沙发边几' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 2600, status: '计划中', note: '黑胡桃实木/天然奢石轻奢组合茶几' }
+          }
+        },
+        {
+          id: 'f-rug',
+          catId: 'furniture',
+          name: '客厅 · 易打理短绒地毯',
+          tip: '扫地机注意：若购地毯，禁选长毛与流苏边，四角贴防卷胶贴，避免扫地机缠绕或漏扫。',
+          presets: {
+            lean:     { enabled: false, qty: 1, unitPrice: 500, status: '可选', note: '默认不铺地毯，厦门潮湿季更好打理' },
+            balanced: { enabled: false, qty: 1, unitPrice: 900, status: '可选', note: '可选软装氛围项，入住后按脚感再决定' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 1800, status: '可选', note: '防污短绒可机洗/耐湿擦无流苏地毯' }
+          }
+        },
+        {
+          id: 'f-dining-table',
+          catId: 'furniture',
+          name: '餐区 · 1.4–1.6m 岩板/实木餐桌',
+          tip: '扫地机注意：选四角直腿或简洁单柱中脚，避开「X 型大交叉底盘」方便机器人清扫桌底碎屑。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 1800, status: '必买', note: '1.4m 哑光岩板或白蜡木直腿餐桌，满足两人及未来三大一小' },
+            balanced: { enabled: true, qty: 1, unitPrice: 2800, status: '必买', note: '1.5–1.6m 实木底架+哑光岩板/全实木餐桌，防潮耐烫' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 5800, status: '必买', note: '1.6m 北美黑胡桃/进口岩板餐桌，核对 28F 电梯尺寸' }
+          }
+        },
+        {
+          id: 'f-dining-chair',
+          catId: 'furniture',
+          name: '餐区 · 餐椅',
+          tip: '扫地机注意：椅腿内侧净距需 ≥42cm 且无贴地横档，优先选扶手可完全推入餐桌底下的款式防卡困。',
+          presets: {
+            lean:     { enabled: true, qty: 4, unitPrice: 260, status: '必买', note: '简约实木/透气皮面餐椅，可深推入桌下' },
+            balanced: { enabled: true, qty: 4, unitPrice: 420, status: '必买', note: '人体工学靠背实木餐椅，椅腿净距宽裕不挡扫地机' },
+            upgrade:  { enabled: true, qty: 4, unitPrice: 850, status: '必买', note: '进口实木框架+头层牛皮坐垫餐椅' }
+          }
+        },
+        {
+          id: 'f-ergo-chair',
+          catId: 'furniture',
+          name: '书房 C · 人体工学椅',
+          tip: '扫地机与长发注意：五星脚滚轮易缠长发，优先选 PU 静音顺滑轮并定期清理轮轴。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 900, status: '必买', note: '全网布透气工学椅，适配厦门夏季久坐' },
+            balanced: { enabled: true, qty: 1, unitPrice: 1500, status: '必买', note: '保友/西昊/网易严选中高端双背网布工学椅' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 3200, status: '必买', note: '保友金豪旗舰/冈村/高端人体工学椅' }
+          }
+        },
+        {
+          id: 'f-ready-desk',
+          catId: 'furniture',
+          name: '书房 C · 成品书桌（1.2–1.6m，未做定制时启用）',
+          tip: '扫地机注意：桌下必配挂式理线槽，严禁排插与电源线垂落地面被扫地机卷入。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 1100, status: '必买', note: '1.4×0.6m 实木/电动升降成品桌（精简档替代定制书桌）' },
+            balanced: { enabled: false, qty: 1, unitPrice: 1800, status: '可选', note: '均衡档已在分部一选定制书桌，此项关闭避免重复计费' },
+            upgrade:  { enabled: false, qty: 1, unitPrice: 2800, status: '可选', note: '升级档已在分部一选定制书柜书桌，此项关闭' }
+          }
+        },
+        {
+          id: 'f-curtain',
+          catId: 'furniture',
+          name: '全屋窗帘（布 + 纱 + 轨道，适配智能窗帘电机）',
+          tip: '扫地机与主卧注意：窗帘下摆离地 1.5–2cm 防拖灰缠绕；主卧转角窗需定制 L 型静音弯轨。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 2600, status: '必买', note: '高精密遮光布+幻影纱，手动静音轨（预留后期改电动）' },
+            balanced: { enabled: true, qty: 1, unitPrice: 3800, status: '必买', note: '防霉高遮光面料+双轨，客厅及主卧配米家电动轨道' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 6800, status: '必买', note: '垂感雪尼尔遮光面料+全屋智能电动静音轨道+主卧弯轨' }
+          }
+        },
+        {
+          id: 'f-lighting',
+          catId: 'furniture',
+          name: '全屋灯具补充与调换（吸顶灯/餐吊灯/氛围灯）',
+          tip: '智能家居注意：优先全光谱高显指（Ra≥95）并原生支持米家/凌动开关，避免传统开关断电离线。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 1500, status: '计划中', note: '米家全光谱吸顶灯套装 + 简约餐吊灯' },
+            balanced: { enabled: true, qty: 1, unitPrice: 2500, status: '计划中', note: '全屋米家智能全光谱灯具 + 高显指餐吊灯 + 床头灯' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 5200, status: '计划中', note: '防眩深杯射灯 + 设计师餐吊灯 + 全屋色温联动调光' }
+          }
+        },
+        {
+          id: 'f-decor',
+          catId: 'furniture',
+          name: '全屋装饰画、耐阴绿植与基础软装陈设',
+          tip: '扫地机注意：落地绿植花盆必配防水托盘，避免浇水溢出让扫地机吸入泥水。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 600, status: '可选', note: '抱枕、基础挂画与小盆绿植，入住后逐步添置' },
+            balanced: { enabled: true, qty: 1, unitPrice: 1200, status: '可选', note: '定制肌理画 + 大型耐阴绿植 + 抱枕与首套床品' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 3200, status: '可选', note: '版画/手工挂画 + 质感花器绿植 + 高支长绒棉床品' }
+          }
+        },
+
+        // 分部四：全屋家电（对齐天琴海电器采购清单）
+        {
+          id: 'a-hood',
+          catId: 'appliances',
+          name: '抽油烟机（厨房右侧原位留用）',
+          tip: '交接验机清洗滤网，核对排烟止逆阀与吊柜门开合。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0，入场前深度清洗滤网' },
+            balanced: { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0，入场前深度清洗滤网' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0，入场前深度清洗滤网' }
+          }
+        },
+        {
+          id: 'a-stove',
+          catId: 'appliances',
+          name: '燃气灶具（厨房右侧嵌入式双灶留用）',
+          tip: '交接验机记录铭牌，核对点火与熄火保护装置。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房嵌入式双灶留用 ¥0' },
+            balanced: { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房嵌入式双灶留用 ¥0' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房嵌入式双灶留用 ¥0' }
+          }
+        },
+        {
+          id: 'a-dishwasher',
+          catId: 'appliances',
+          name: '洗碗机（厨房橱柜内留用）',
+          tip: '检查进排水管路、滤网与碗篮状态，避免破坏原橱柜。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0，试水检漏后留用' },
+            balanced: { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0，试水检漏后留用' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0，试水检漏后留用' }
+          }
+        },
+        {
+          id: 'a-purifier',
+          catId: 'appliances',
+          name: '净水器（厨房水槽下留用）',
+          tip: '核对滤芯到期日，保留水槽下换芯检修空间。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0（换芯耗材另计）' },
+            balanced: { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0（换芯耗材另计）' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0（换芯耗材另计）' }
+          }
+        },
+        {
+          id: 'a-ac',
+          catId: 'appliances',
+          name: '全屋空调（既有配置留用）',
+          tip: '交接验机记录台数，深度清洗内机并实测厦门潮湿季除湿表现。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0，清洗滤网与蒸发器' },
+            balanced: { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0，清洗滤网与蒸发器' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0，清洗滤网与蒸发器' }
+          }
+        },
+        {
+          id: 'a-heater',
+          catId: 'appliances',
+          name: '热水器（原位留用）',
+          tip: '核对两卫同时用水温稳定度，保留检修口。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0，交接试水验收' },
+            balanced: { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0，交接试水验收' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 0, status: '已有留用', note: '原房留用 ¥0，交接试水验收' }
+          }
+        },
+        {
+          id: 'a-robot',
+          catId: 'appliances',
+          name: '扫地机器人及薄嵌自动上下水基站',
+          tip: '必购核心项！无宠物有长发，仅选国行薄嵌自动上下水版；落位封闭阳台洗衣柜旁，核对越障与毛发防缠绕。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 2500, status: '必买', note: '米家 5 国行薄嵌上下水版（79mm 机身双圆盘），经济稳妥' },
+            balanced: { enabled: true, qty: 1, unitPrice: 3000, status: '必买', note: '米家 5 / 6 Max 国行薄嵌上下水版（含上下水安装预留）' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 4200, status: '必买', note: '米家 6 Max 活水滚筒旗舰薄嵌上下水版 + 耗材备件' }
+          }
+        },
+        {
+          id: 'a-tv',
+          catId: 'appliances',
+          name: '客厅 85″ 电视（含挂架与安装）',
+          tip: '重视系统流畅度与性价比；复核客厅右墙接线盒、挂架承重、85″ 进 28F 电梯尺寸及书房 HDMI 专线接入。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 4800, status: '必买', note: '高性价比 85″ MiniLED（含挂装），关注流畅度与无广告' },
+            balanced: { enabled: true, qty: 1, unitPrice: 5500, status: '必买', note: '小米 S Pro 2026 85″ 基准（裸机约 5000 + 挂装辅材 500）' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 7800, status: '必买', note: '高分区旗舰 85″ MiniLED + 超薄伸缩挂架 + eARC 音响预留' }
+          }
+        },
+        {
+          id: 'a-fridge',
+          catId: 'appliances',
+          name: '500L 级平嵌/零嵌冰箱',
+          tip: '兼顾两人日常与未来三大一小囤货；收房实测柜位净宽深高、开门角度与两侧散热余量后再锁型号。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 3000, status: '必买', note: '米家/美的 500L 级超薄风冷，高性价比实用款' },
+            balanced: { enabled: true, qty: 1, unitPrice: 3500, status: '必买', note: '美的/海尔/米家 500L 级双系统/低串味零嵌，量尺后下单' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 5200, status: '必买', note: '海尔/美的双系统独立制冷零嵌旗舰 500L+' }
+          }
+        },
+        {
+          id: 'a-laundry',
+          catId: 'appliances',
+          name: '封闭阳台洗烘套装（独立热泵烘干）',
+          tip: '应对厦门回南天并预留三大一小容量；核对叠放或并排宽度、进排水及扫地机并存余量。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 4600, status: '必买', note: '米家 10kg 洗衣+独立热泵烘干套装，支持米家联动' },
+            balanced: { enabled: true, qty: 1, unitPrice: 5500, status: '必买', note: '米家/小天鹅/海尔热泵洗烘套装（含叠放连接架）' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 7800, status: '必买', note: '小天鹅小乌梅/海尔双擎热泵洗烘旗舰套装' }
+          }
+        },
+        {
+          id: 'a-small-appliances',
+          catId: 'appliances',
+          name: '厨卫小家电与阳台补充（电饭煲/即热饮水/微蒸烤/电动晾衣架）',
+          tip: '先盘点可迁入的既有小家电，高频必需品优先购入，除湿机/空净等入住实测后再补。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 1200, status: '计划中', note: '电饭煲 + 烧水壶/基础微波炉，优先复用旧小电' },
+            balanced: { enabled: true, qty: 1, unitPrice: 2200, status: '计划中', note: 'IH 电饭煲 + 即热饮水/微蒸烤 + 米家超薄电动晾衣架' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 4800, status: '计划中', note: '台式微蒸烤一体 + 即热净饮 + 隐形电动晾衣架 + 除湿机' }
+          }
+        },
+
+        // 分部五：智能家居与网络影音
+        {
+          id: 's-smarthome',
+          catId: 'smartnet',
+          name: '智能家居三平台硬件（米家 + HA + Apple 家庭）',
+          tip: '既有硬件优先避免重复买网关；收房后实测全屋尤其是封闭阳台 2.4GHz Wi-Fi 覆盖再逐项落地。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 3500, status: '计划中', note: '智能门锁 + 客卧窗帘电机 + 关键开关 + 漏水/温湿度传感器 + 既有主机跑 HA' },
+            balanced: { enabled: true, qty: 1, unitPrice: 6500, status: '计划中', note: '米家窗帘电机/零火凌动开关/中枢网关/多类传感器 + HA Green / Apple 中枢' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 10500, status: '计划中', note: '全屋智能开关 + 全屋窗帘电机 + 毫米波存在传感器 + 旗舰门锁 + Apple TV/HomePod + HA 专用机' }
+          }
+        },
+        {
+          id: 's-network-av',
+          catId: 'smartnet',
+          name: '网络与影音布线改造（4×Cat6A + 书房至客厅影音专线 + 2.5G 交换机 + Wi-Fi 7 AP）',
+          tip: '4 条 Cat6A 汇聚核心弱电 + 1 条书房 C（A-01）直达客厅电视墙（A-02）光纤 HDMI/HDBaseT 专线。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 2200, status: '必买', note: '4 条 Cat6A 穿线端接 + 光纤 HDMI 专线 + 2.5G 交换机 + 主路由' },
+            balanced: { enabled: true, qty: 1, unitPrice: 3500, status: '必买', note: '4×Cat6A + 光纤 HDMI/HDBaseT 专线 + 2.5G 交换机 + Wi-Fi 7 AP' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 5800, status: '必买', note: '2.5G/万兆 PoE 交换机 + Wi-Fi 7 吸顶/面板 AP + 8K 光纤 HDMI 2.1 + 弱电理线' }
+          }
+        },
+
+        // 分部六：安装、搬运与杂项预备金
+        {
+          id: 'm-moving',
+          catId: 'misc',
+          name: '28 楼大件上楼、搬运、吊装及旧物清理费',
+          tip: '提前核对 85″ 电视、1.8m 床垫、1.6m 餐桌能否直入货梯，避免临时产生高额步梯/吊装费。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 1000, status: '必买', note: '电梯直运大件搬运补贴 + 零星旧物清理' },
+            balanced: { enabled: true, qty: 1, unitPrice: 1400, status: '必买', note: '含 28F 大件上楼搬运、包装清运及局部拆包人工' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 2500, status: '必买', note: '含大板岩板/超长柜板/85″ 电视专业搬运或吊装预留' }
+          }
+        },
+        {
+          id: 'm-cleaning',
+          catId: 'misc',
+          name: '全屋深度开荒保洁（含玻璃与留用厨卫除垢）',
+          tip: '安排在墙面涂刷与定制柜安装后、活动家具进场前；重点消毒留用的烟机、空调与卫浴。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 600, status: '必买', note: '套内 70㎡ 基础开荒 + 留用厨卫清洁' },
+            balanced: { enabled: true, qty: 1, unitPrice: 900, status: '必买', note: '全屋精细开荒 + 留用烟机/空调滤网/阳台深度除垢' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 1500, status: '必买', note: '两次精细保洁（定制完工后 + 软装进场后）' }
+          }
+        },
+        {
+          id: 'm-plumbing-elec',
+          catId: 'misc',
+          name: '五金角阀、上下水改造辅材与零星电工点位调整',
+          tip: '含封闭阳台扫地机独立冷水角阀/三通/防臭地漏接头，及客厅右墙插座/接线盒局部整理。',
+          presets: {
+            lean:     { enabled: true, qty: 1, unitPrice: 800, status: '必买', note: '扫地机角阀三通辅材 + 局部插座面板微调' },
+            balanced: { enabled: true, qty: 1, unitPrice: 1400, status: '必买', note: '阳台上下水三通阀件 + 客厅右墙接线整改 + 零星开关面板' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 2800, status: '必买', note: '潜水艇全套角阀软管 + 轨道插座/施耐德高阶面板升级' }
+          }
+        },
+        {
+          id: 'm-contingency',
+          catId: 'misc',
+          name: '不可预见应急预备金（默认约 5%，可选启用）',
+          tip: '用于覆盖现场量房后的零星增项、临时配件或运费波动；可点击下方按钮按前项 5% 一键校准。',
+          isContingency: true,
+          presets: {
+            lean:     { enabled: false, qty: 1, unitPrice: 3800, status: '可选', note: '精简档默认关闭，如需更稳妥可勾选启用' },
+            balanced: { enabled: true, qty: 1, unitPrice: 5500, status: '可选', note: '约占前项合计 5%，应对现场实测增项' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 9800, status: '可选', note: '约占前项合计 5%，覆盖工艺与定制弹性增项' }
+          }
+        }
+      ];
+
+      // Build state from preset
+      function buildStateFromPreset(presetKey, existingBudgetCap) {
+        const items = PRESET_CATALOG.map(entry => {
+          const p = entry.presets[presetKey] || entry.presets.balanced;
+          return {
+            id: entry.id,
+            catId: entry.catId,
+            name: entry.name,
+            tip: entry.tip || '',
+            isContingency: Boolean(entry.isContingency),
+            isCustom: false,
+            enabled: p.enabled,
+            qty: p.qty,
+            unitPrice: p.unitPrice,
+            status: p.status,
+            note: p.note
+          };
+        });
+        return {
+          version: 1,
+          budgetCap: typeof existingBudgetCap === 'number' && !isNaN(existingBudgetCap) ? existingBudgetCap : 120000,
+          activePreset: presetKey,
+          isCustomized: false,
+          collapsed: {},
+          items
+        };
+      }
+
+      // Compute preset totals for display on preset buttons
+      function calcPresetTotal(presetKey) {
+        return PRESET_CATALOG.reduce((sum, entry) => {
+          const p = entry.presets[presetKey];
+          return sum + (p.enabled ? p.qty * p.unitPrice : 0);
+        }, 0);
+      }
+
+      // Load or init state
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+              return {
+                version: 1,
+                budgetCap: Number(parsed.budgetCap) >= 0 ? Number(parsed.budgetCap) : 120000,
+                activePreset: parsed.activePreset || 'balanced',
+                isCustomized: Boolean(parsed.isCustomized),
+                collapsed: parsed.collapsed && typeof parsed.collapsed === 'object' ? parsed.collapsed : {},
+                items: parsed.items
+              };
+            }
+          }
+        } catch (e) {
+          console.warn('Failed to parse saved budget state:', e);
+        }
+        return buildStateFromPreset('balanced', 120000);
+      }
+
+      let state = loadState();
+      let currentFilter = 'all';
+      let currentSearch = '';
+      let toastTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn('localStorage save failed:', e);
+        }
+      }
+
+      function formatMoney(num) {
+        const n = Math.round(Number(num) || 0);
+        return '¥' + n.toLocaleString('zh-CN');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Summary calculations
+      function computeMetrics() {
+        let totalPlanned = 0;
+        let totalBought = 0;
+        let enabledCount = 0;
+        let retainedCount = 0;
+        let nonContingencyTotal = 0;
+        const catTotals = {};
+        const catCounts = {};
+
+        CATEGORIES.forEach(c => {
+          catTotals[c.id] = 0;
+          catCounts[c.id] = { enabled: 0, total: 0 };
+        });
+
+        state.items.forEach(item => {
+          const sub = (Number(item.qty) || 0) * (Number(item.unitPrice) || 0);
+          if (catCounts[item.catId]) {
+            catCounts[item.catId].total += 1;
+          }
+          if (item.status === '已有留用') {
+            retainedCount += 1;
+          }
+          if (item.enabled) {
+            enabledCount += 1;
+            totalPlanned += sub;
+            if (!item.isContingency) {
+              nonContingencyTotal += sub;
+            }
+            if (catTotals[item.catId] !== undefined) {
+              catTotals[item.catId] += sub;
+              catCounts[item.catId].enabled += 1;
+            }
+            if (item.status === '已购') {
+              totalBought += sub;
+            }
+          }
+        });
+
+        return {
+          totalPlanned,
+          totalBought,
+          enabledCount,
+          retainedCount,
+          nonContingencyTotal,
+          catTotals,
+          catCounts
+        };
+      }
+
+      // Render dashboard & breakdown (lightweight, called on every input)
+      function renderSummaryOnly() {
+        const m = computeMetrics();
+        const cap = Math.max(0, Number(state.budgetCap) || 0);
+        const remain = cap - m.totalPlanned;
+        const pct = cap > 0 ? (m.totalPlanned / cap) * 100 : (m.totalPlanned > 0 ? 100 : 0);
+
+        document.getElementById('totalPlannedVal').textContent = formatMoney(m.totalPlanned);
+        document.getElementById('totalItemsMeta').textContent =
+          `已勾选 ${m.enabledCount} / ${state.items.length} 项 · 留用 ${m.retainedCount} 项`;
+        document.getElementById('boughtMeta').textContent = `已购支出 ${formatMoney(m.totalBought)}`;
+
+        const remainCard = document.getElementById('remainCard');
+        const remainLabel = document.getElementById('remainLabel');
+        const remainVal = document.getElementById('remainVal');
+        const statusPill = document.getElementById('budgetStatusPill');
+        const fill = document.getElementById('budgetProgressFill');
+        const pctText = document.getElementById('budgetPctText');
+
+        remainCard.classList.remove('is-safe', 'is-warn', 'is-over');
+        statusPill.classList.remove('safe', 'warn', 'over');
+        fill.classList.remove('safe', 'warn', 'over');
+
+        let tone = 'safe';
+        if (remain < 0) {
+          tone = 'over';
+          remainLabel.textContent = '已超出预算上限';
+          remainVal.textContent = '-' + formatMoney(Math.abs(remain));
+          statusPill.textContent = `超支预警 (+${formatMoney(Math.abs(remain))})`;
+        } else if (pct >= 88) {
+          tone = 'warn';
+          remainLabel.textContent = '距预算上限余量';
+          remainVal.textContent = formatMoney(remain);
+          statusPill.textContent = '接近预算红线';
+        } else {
+          tone = 'safe';
+          remainLabel.textContent = '距预算上限余量';
+          remainVal.textContent = formatMoney(remain);
+          statusPill.textContent = '预算安全可控';
+        }
+
+        remainCard.classList.add('is-' + tone);
+        statusPill.classList.add(tone);
+        fill.classList.add(tone);
+        fill.style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + '%';
+        pctText.textContent = `预算占用 ${pct.toFixed(1)}%（上限 ${formatMoney(cap)}）`;
+
+        // Preset status label
+        const presetNames = {
+          lean: '务实精简档',
+          balanced: '均衡推荐档',
+          upgrade: '品质升级档'
+        };
+        document.getElementById('presetStatusLabel').textContent =
+          `当前：${presetNames[state.activePreset] || '均衡推荐档'}${state.isCustomized ? ' · 已微调' : ''}`;
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.preset === state.activePreset);
+        });
+
+        // Stacked bar & category cards
+        const stackedBar = document.getElementById('stackedBar');
+        const catCards = document.getElementById('catCards');
+
+        stackedBar.innerHTML = CATEGORIES.map(c => {
+          const val = m.catTotals[c.id] || 0;
+          const share = m.totalPlanned > 0 ? (val / m.totalPlanned) * 100 : 0;
+          if (share <= 0) return '';
+          return `<div class="stacked-seg" data-jump="${c.id}" style="width:${share.toFixed(2)}%;background:${c.color}" title="${c.shortTitle}：${formatMoney(val)}（${share.toFixed(1)}%）"></div>`;
+        }).join('');
+
+        catCards.innerHTML = CATEGORIES.map(c => {
+          const val = m.catTotals[c.id] || 0;
+          const share = m.totalPlanned > 0 ? (val / m.totalPlanned) * 100 : 0;
+          const cnt = m.catCounts[c.id];
+          return `
+            <button type="button" class="cat-card" data-jump="${c.id}">
+              <div class="cat-card-top">
+                <span class="cat-dot" style="background:${c.color}"></span>
+                <span class="cat-pct">${share.toFixed(1)}%</span>
+              </div>
+              <div class="cat-name">${c.shortTitle}</div>
+              <div class="cat-amt">${formatMoney(val)}</div>
+              <div class="cat-count">已选 ${cnt.enabled} / ${cnt.total} 项</div>
+            </button>
+          `;
+        }).join('');
+
+        // Update per-category headers in place
+        CATEGORIES.forEach(c => {
+          const val = m.catTotals[c.id] || 0;
+          const share = m.totalPlanned > 0 ? (val / m.totalPlanned) * 100 : 0;
+          const cnt = m.catCounts[c.id];
+          const valEl = document.getElementById('cat-sub-val-' + c.id);
+          const metaEl = document.getElementById('cat-sub-meta-' + c.id);
+          if (valEl) valEl.textContent = formatMoney(val);
+          if (metaEl) metaEl.textContent = `占 ${share.toFixed(1)}% · 已选 ${cnt.enabled}/${cnt.total} 项`;
+        });
+      }
+
+      // Filter helper
+      function itemMatchesFilter(item, catTitle) {
+        if (currentFilter === 'enabled' && !item.enabled) return false;
+        if (STATUS_LIST.includes(currentFilter) && item.status !== currentFilter) return false;
+        if (currentSearch.trim()) {
+          const q = currentSearch.trim().toLowerCase();
+          const hay = `${item.name} ${item.note} ${item.tip} ${item.status} ${catTitle}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }
+
+      // Full render of category accordions & rows
+      function renderCategories() {
+        const container = document.getElementById('categoriesContainer');
+        const html = CATEGORIES.map(cat => {
+          const catItems = state.items.filter(it => it.catId === cat.id);
+          const visibleItems = catItems.filter(it => itemMatchesFilter(it, cat.title));
+          const isCollapsed = Boolean(state.collapsed[cat.id]) && !currentSearch.trim();
+
+          const rowsHtml = visibleItems.length === 0
+            ? `<tr><td colspan="7" class="empty-filter">当前筛选条件下该分部无匹配条目</td></tr>`
+            : visibleItems.map(item => {
+                const sub = (Number(item.qty) || 0) * (Number(item.unitPrice) || 0);
+                const stClass = STATUS_CLASS_MAP[item.status] || 'st-planned';
+                const trClass = [
+                  item.enabled ? '' : 'row-disabled',
+                  item.status === '已有留用' ? 'row-retained' : ''
+                ].filter(Boolean).join(' ');
+
+                const statusOptions = STATUS_LIST.map(st =>
+                  `<option value="${st}" ${item.status === st ? 'selected' : ''}>${st}</option>`
+                ).join('');
+
+                const extraBtns = [];
+                if (item.isContingency) {
+                  extraBtns.push(`<button type="button" class="mini-btn" data-action="sync5" data-id="${item.id}">按前项 5% 校准</button>`);
+                }
+                if (item.isCustom) {
+                  extraBtns.push(`<button type="button" class="mini-btn del" data-action="delete" data-id="${item.id}">删除条目</button>`);
+                }
+
+                return `
+                  <tr class="${trClass}" data-row-id="${item.id}">
+                    <td class="col-check">
+                      <input type="checkbox" class="row-checkbox" data-field="enabled" data-id="${item.id}" ${item.enabled ? 'checked' : ''} aria-label="启用 ${escapeHtml(item.name)}">
+                    </td>
+                    <td class="col-name">
+                      <input type="text" class="item-name-input" data-field="name" data-id="${item.id}" value="${escapeHtml(item.name)}" placeholder="输入品类名称">
+                      ${item.tip ? `<div class="item-tip">${escapeHtml(item.tip)}</div>` : ''}
+                      ${extraBtns.length ? `<div class="item-actions-inline">${extraBtns.join('')}</div>` : ''}
+                    </td>
+                    <td class="col-status">
+                      <select class="status-select ${stClass}" data-field="status" data-id="${item.id}" aria-label="采购状态">
+                        ${statusOptions}
+                      </select>
+                    </td>
+                    <td class="col-qty">
+                      <input type="number" class="num-input" data-field="qty" data-id="${item.id}" min="0" step="1" value="${item.qty}">
+                    </td>
+                    <td class="col-price">
+                      <input type="number" class="num-input" data-field="unitPrice" data-id="${item.id}" min="0" step="50" value="${item.unitPrice}">
+                    </td>
+                    <td class="col-sub subtotal-cell" id="row-sub-${item.id}">${formatMoney(sub)}</td>
+                    <td class="col-note">
+                      <textarea class="note-input" rows="2" data-field="note" data-id="${item.id}" placeholder="填写品牌、型号、渠道、实测尺寸或报价备注…">${escapeHtml(item.note)}</textarea>
+                    </td>
+                  </tr>
+                `;
+              }).join('');
+
+          return `
+            <section class="cat-block ${isCollapsed ? 'collapsed' : ''}" id="section-${cat.id}" data-cat="${cat.id}">
+              <div class="cat-head" data-toggle-cat="${cat.id}">
+                <div class="cat-head-left">
+                  <span class="cat-bar-accent" style="background:${cat.color}"></span>
+                  <div>
+                    <h3 class="cat-head-title">${cat.title}</h3>
+                    <p class="cat-head-desc">${cat.desc}</p>
+                  </div>
+                </div>
+                <div class="cat-head-right">
+                  <div class="cat-subtotal">
+                    <span class="cat-subtotal-val" id="cat-sub-val-${cat.id}">¥0</span>
+                    <span class="cat-subtotal-meta" id="cat-sub-meta-${cat.id}"></span>
+                  </div>
+                  <span class="chevron" aria-hidden="true">▾</span>
+                </div>
+              </div>
+              <div class="cat-body">
+                <table class="budget-table">
+                  <thead>
+                    <tr>
+                      <th class="col-check">计入</th>
+                      <th class="col-name">品类 / 空间与避坑提示</th>
+                      <th class="col-status">状态</th>
+                      <th class="col-qty">数量</th>
+                      <th class="col-price">单价 (¥)</th>
+                      <th class="col-sub">小计 (¥)</th>
+                      <th class="col-note">品牌 / 型号 / 规格备注</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+                <div class="cat-foot">
+                  <span class="section-sub">支持直接改单价/数量，所有修改自动保存到本机</span>
+                  <button type="button" class="btn btn-sm" data-add-cat="${cat.id}">+ 在「${cat.shortTitle}」新增自定义条目</button>
+                </div>
+              </div>
+            </section>
+          `;
+        }).join('');
+
+        container.innerHTML = html;
+        renderSummaryOnly();
+      }
+
+      // Add custom item to category
+      function addCustomItem(catId) {
+        const newId = 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+        state.items.push({
+          id: newId,
+          catId,
+          name: '自定义新增项目',
+          tip: '',
+          isContingency: false,
+          isCustom: true,
+          enabled: true,
+          qty: 1,
+          unitPrice: 0,
+          status: '计划中',
+          note: ''
+        });
+        state.isCustomized = true;
+        state.collapsed[catId] = false;
+        saveState();
+        renderCategories();
+        const nameInput = document.querySelector(`input[data-field="name"][data-id="${newId}"]`);
+        if (nameInput) {
+          nameInput.focus();
+          nameInput.select();
+        }
+        showToast('已新增自定义条目，请填写名称与单价');
+      }
+
+      // Export CSV with UTF-8 BOM
+      function exportCsv() {
+        const catMap = {};
+        CATEGORIES.forEach(c => { catMap[c.id] = c.title; });
+        const m = computeMetrics();
+
+        const headers = ['分部', '品类与空间', '是否计入总预算', '状态', '数量', '单价(元)', '小计(元)', '品牌型号与备注', '扫地机/现场提示'];
+        const csvEscape = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+
+        const rows = [headers.map(csvEscape).join(',')];
+        state.items.forEach(it => {
+          const sub = (Number(it.qty) || 0) * (Number(it.unitPrice) || 0);
+          rows.push([
+            catMap[it.catId] || it.catId,
+            it.name,
+            it.enabled ? '是' : '否',
+            it.status,
+            it.qty,
+            it.unitPrice,
+            it.enabled ? sub : 0,
+            it.note,
+            it.tip || ''
+          ].map(csvEscape).join(','));
+        });
+
+        rows.push('');
+        rows.push(['汇总统计', '全屋总预算上限', '', '', '', '', state.budgetCap, '', ''].map(csvEscape).join(','));
+        rows.push(['汇总统计', '已勾选预计总支出', '', '', '', '', m.totalPlanned, `已选 ${m.enabledCount} 项`, ''].map(csvEscape).join(','));
+        rows.push(['汇总统计', '距预算上限余量', '', '', '', '', state.budgetCap - m.totalPlanned, m.totalPlanned > state.budgetCap ? '超支预警' : '在预算内', ''].map(csvEscape).join(','));
+        rows.push(['汇总统计', '已购实际支出', '', '', '', '', m.totalBought, '', ''].map(csvEscape).join(','));
+
+        const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `天琴海28F-全屋总预算清单-${dateStr}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已导出 UTF-8 BOM CSV（Excel 可直接打开）');
+      }
+
+      // Export JSON
+      function exportJson() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `天琴海28F-总预算备份-${dateStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已导出 JSON 备份文件');
+      }
+
+      // Import JSON
+      function handleImportJson(file) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.items)) {
+              throw new Error('JSON 结构缺少 items 数组');
+            }
+            state = {
+              version: 1,
+              budgetCap: Number(parsed.budgetCap) >= 0 ? Number(parsed.budgetCap) : 120000,
+              activePreset: parsed.activePreset || 'balanced',
+              isCustomized: true,
+              collapsed: parsed.collapsed || {},
+              items: parsed.items
+            };
+            document.getElementById('budgetCapInput').value = state.budgetCap;
+            saveState();
+            renderCategories();
+            showToast(`导入成功：共载入 ${state.items.length} 条预算明细`);
+          } catch (err) {
+            alert('导入失败：' + err.message);
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      // Event delegation & initialization
+      function bindEvents() {
+        // Fill preset preview sub-labels
+        document.getElementById('presetSubLean').textContent = `约 ${formatMoney(calcPresetTotal('lean'))} · 必买精简`;
+        document.getElementById('presetSubBalanced').textContent = `约 ${formatMoney(calcPresetTotal('balanced'))} · 默认首选`;
+        document.getElementById('presetSubUpgrade').textContent = `约 ${formatMoney(calcPresetTotal('upgrade'))} · 全面升级`;
+
+        // Budget cap input
+        const capInput = document.getElementById('budgetCapInput');
+        capInput.value = state.budgetCap;
+        capInput.addEventListener('input', () => {
+          const val = Number(capInput.value);
+          state.budgetCap = isNaN(val) || val < 0 ? 0 : val;
+          saveState();
+          renderSummaryOnly();
+        });
+
+        // Preset buttons
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.preset;
+            const customItems = state.items.filter(it => it.isCustom);
+            const next = buildStateFromPreset(key, state.budgetCap);
+            if (customItems.length > 0) {
+              next.items = next.items.concat(customItems);
+            }
+            next.collapsed = state.collapsed;
+            state = next;
+            saveState();
+            renderCategories();
+            const labelMap = { lean: '务实精简档', balanced: '均衡推荐档', upgrade: '品质升级档' };
+            showToast(`已切换至「${labelMap[key]}」，可继续自由微调`);
+          });
+        });
+
+        // Jump from stacked bar or category cards
+        document.querySelector('.breakdown-section').addEventListener('click', e => {
+          const target = e.target.closest('[data-jump]');
+          if (!target) return;
+          const catId = target.dataset.jump;
+          state.collapsed[catId] = false;
+          saveState();
+          const sec = document.getElementById('section-' + catId);
+          if (sec) {
+            sec.classList.remove('collapsed');
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+
+        // Filter pills
+        document.getElementById('filterPills').addEventListener('click', e => {
+          const btn = e.target.closest('.pill-btn');
+          if (!btn) return;
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('#filterPills .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderCategories();
+        });
+
+        // Search
+        document.getElementById('searchInput').addEventListener('input', e => {
+          currentSearch = e.target.value;
+          renderCategories();
+        });
+
+        // Expand / Collapse all
+        document.getElementById('btnExpandAll').addEventListener('click', () => {
+          CATEGORIES.forEach(c => { state.collapsed[c.id] = false; });
+          saveState();
+          renderCategories();
+        });
+
+        document.getElementById('btnCollapseAll').addEventListener('click', () => {
+          CATEGORIES.forEach(c => { state.collapsed[c.id] = true; });
+          saveState();
+          renderCategories();
+        });
+
+        // Delegated events inside categoriesContainer
+        const container = document.getElementById('categoriesContainer');
+
+        container.addEventListener('click', e => {
+          // Toggle category accordion
+          const toggleHead = e.target.closest('[data-toggle-cat]');
+          if (toggleHead) {
+            const catId = toggleHead.dataset.toggleCat;
+            state.collapsed[catId] = !state.collapsed[catId];
+            saveState();
+            const sec = document.getElementById('section-' + catId);
+            if (sec) sec.classList.toggle('collapsed', Boolean(state.collapsed[catId]));
+            return;
+          }
+
+          // Add custom item
+          const addBtn = e.target.closest('[data-add-cat]');
+          if (addBtn) {
+            addCustomItem(addBtn.dataset.addCat);
+            return;
+          }
+
+          // Inline actions (sync5 / delete)
+          const actBtn = e.target.closest('[data-action]');
+          if (actBtn) {
+            const action = actBtn.dataset.action;
+            const id = actBtn.dataset.id;
+            const item = state.items.find(it => it.id === id);
+            if (!item) return;
+
+            if (action === 'sync5') {
+              const m = computeMetrics();
+              const fivePct = Math.round((m.nonContingencyTotal * 0.05) / 100) * 100;
+              item.unitPrice = fivePct;
+              item.qty = 1;
+              item.enabled = true;
+              state.isCustomized = true;
+              saveState();
+              renderCategories();
+              showToast(`应急预备金已校准为前项 5%：${formatMoney(fivePct)}`);
+            } else if (action === 'delete') {
+              if (confirm(`确定删除自定义条目「${item.name}」吗？`)) {
+                state.items = state.items.filter(it => it.id !== id);
+                state.isCustomized = true;
+                saveState();
+                renderCategories();
+                showToast('已删除自定义条目');
+              }
+            }
+          }
+        });
+
+        // Input & change events for table fields
+        container.addEventListener('input', e => {
+          const el = e.target;
+          const field = el.dataset.field;
+          const id = el.dataset.id;
+          if (!field || !id || field === 'enabled' || field === 'status') return;
+
+          const item = state.items.find(it => it.id === id);
+          if (!item) return;
+
+          if (field === 'qty' || field === 'unitPrice') {
+            const v = Number(el.value);
+            item[field] = isNaN(v) || v < 0 ? 0 : v;
+            const subCell = document.getElementById('row-sub-' + id);
+            if (subCell) {
+              subCell.textContent = formatMoney(item.qty * item.unitPrice);
+            }
+          } else {
+            item[field] = el.value;
+          }
+
+          state.isCustomized = true;
+          saveState();
+          renderSummaryOnly();
+        });
+
+        container.addEventListener('change', e => {
+          const el = e.target;
+          const field = el.dataset.field;
+          const id = el.dataset.id;
+          if (!field || !id) return;
+
+          const item = state.items.find(it => it.id === id);
+          if (!item) return;
+
+          if (field === 'enabled') {
+            item.enabled = el.checked;
+            state.isCustomized = true;
+            saveState();
+            const tr = el.closest('tr');
+            if (tr) tr.classList.toggle('row-disabled', !item.enabled);
+            renderSummaryOnly();
+          } else if (field === 'status') {
+            item.status = el.value;
+            el.className = 'status-select ' + (STATUS_CLASS_MAP[item.status] || 'st-planned');
+            const tr = el.closest('tr');
+            if (tr) tr.classList.toggle('row-retained', item.status === '已有留用');
+            state.isCustomized = true;
+            saveState();
+            renderSummaryOnly();
+          }
+        });
+
+        // Topbar actions
+        document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+        document.getElementById('btnExportJson').addEventListener('click', exportJson);
+        document.getElementById('btnImportJson').addEventListener('click', () => {
+          document.getElementById('jsonFileInput').click();
+        });
+        document.getElementById('jsonFileInput').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleImportJson(file);
+          e.target.value = '';
+        });
+        document.getElementById('btnPrint').addEventListener('click', () => window.print());
+        document.getElementById('btnReset').addEventListener('click', () => {
+          if (confirm('确定恢复默认设置吗？将重置为「均衡推荐档」且预算上限恢复 ¥120,000，自定义新增条目也会清空。')) {
+            state = buildStateFromPreset('balanced', 120000);
+            document.getElementById('budgetCapInput').value = 120000;
+            currentFilter = 'all';
+            currentSearch = '';
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('#filterPills .pill-btn').forEach(b => {
+              b.classList.toggle('active', b.dataset.filter === 'all');
+            });
+            saveState();
+            renderCategories();
+            showToast('已恢复默认「均衡推荐档」配置');
+          }
+        });
+      }
+
+      bindEvents();
+      renderCategories();
+    })();
+  </script>
+</body>
+</html>

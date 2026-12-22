@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>现场量房复尺与家电预留移交单 · 厦门国贸天琴海 28F</title>
+  <style>
+    :root {
+      --bg: #f5f5ef;
+      --surface: #ffffff;
+      --surface-soft: #faf9f4;
+      --primary: #123d38;
+      --primary-deep: #0b2925;
+      --primary-tint: rgba(18, 61, 56, 0.08);
+      --accent: #c48850;
+      --accent-dark: #9c6532;
+      --accent-tint: rgba(196, 136, 80, 0.14);
+      --ink: #1c2422;
+      --ink-secondary: #4d5b57;
+      --ink-muted: #768580;
+      --border: #e2dfd5;
+      --border-strong: #cbc6b8;
+      --success: #1d6b57;
+      --success-tint: rgba(29, 107, 87, 0.1);
+      --warn: #b45309;
+      --warn-tint: rgba(180, 83, 9, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 2px 10px rgba(18, 61, 56, 0.05);
+      --shadow-md: 0 10px 28px rgba(18, 61, 56, 0.08);
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Nav */
+    .topbar {
+      background: rgba(245, 245, 239, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #f5f5ef;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .brand-text {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      background: var(--primary-tint);
+    }
+
+    .nav-link.active {
+      background: var(--primary);
+      color: #f5f5ef;
+    }
+
+    /* Sticky Summary & Toolbar */
+    .summary-bar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-strong);
+      box-shadow: 0 4px 16px rgba(18, 61, 56, 0.06);
+    }
+
+    .summary-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .summary-metrics {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-num.gold {
+      color: var(--accent-dark);
+    }
+
+    .mini-bar {
+      width: 72px;
+      height: 6px;
+      background: #e9e6dc;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .mini-bar-fill.gold {
+      background: var(--accent);
+    }
+
+    .save-badge {
+      font-size: 12px;
+      color: var(--success);
+      background: var(--success-tint);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--primary);
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #f5f5ef;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-danger {
+      color: #9f2d2d;
+      border-color: #e4c3c3;
+    }
+
+    .btn-danger:hover {
+      background: #9f2d2d;
+      border-color: #9f2d2d;
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #123d38 0%, #0d2e2a 68%, #194f48 100%);
+      color: #f5f5ef;
+      border-radius: var(--radius-lg);
+      padding: 34px 38px 30px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196, 136, 80, 0.28) 0%, rgba(196, 136, 80, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: #e4ba90;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 20px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.4vw, 35px);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: rgba(245, 245, 239, 0.8);
+      margin-bottom: 18px;
+    }
+
+    .hero-notice {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 13px 18px;
+      font-size: 13.5px;
+      color: rgba(245, 245, 239, 0.94);
+    }
+
+    .hero-notice strong {
+      color: #f0c9a2;
+    }
+
+    /* Section Header */
+    .section {
+      margin-bottom: 38px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Rule Pills Banner */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .rule-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .rule-box.gold {
+      border-top-color: var(--accent);
+      background: #fdfbf7;
+    }
+
+    .rule-box strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .rule-box.gold strong {
+      color: var(--accent-dark);
+    }
+
+    /* Measurement Table Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    thead th {
+      background: #f0efe7;
+      color: var(--primary);
+      font-weight: 600;
+      text-align: left;
+      padding: 13px 16px;
+      font-size: 12.5px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .point-code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .point-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .status-select {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Field Grid inside Table / Cards */
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 10px 12px;
+    }
+
+    .field-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-item label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(18, 61, 56, 0.1);
+    }
+
+    .input-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 7px 8px;
+      font-size: 13.5px;
+      font-family: var(--font-mono);
+      color: var(--ink);
+      outline: none;
+      min-width: 0;
+    }
+
+    .input-wrap input.text-input {
+      font-family: var(--font-sans);
+    }
+
+    .input-unit {
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 0 8px 0 2px;
+      font-family: var(--font-mono);
+      user-select: none;
+    }
+
+    .pass-cond {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+    }
+
+    .footnote-bar {
+      background: #f8f6ee;
+      border-top: 1px solid var(--border);
+      padding: 13px 18px;
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+    }
+
+    .footnote-bar a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Checklist + Measurement Cards (Section 2 & 3) */
+    .check-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .check-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease;
+    }
+
+    .check-card.checked {
+      border-color: rgba(29, 107, 87, 0.45);
+      background: #fbfdfb;
+    }
+
+    .check-card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .check-card-head input[type="checkbox"],
+    .photo-check input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin-top: 2px;
+      border: 2px solid var(--border-strong);
+      border-radius: 5px;
+      background: #fff;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .check-card-head input[type="checkbox"]:checked,
+    .photo-check input[type="checkbox"]:checked {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .check-card-head input[type="checkbox"]:checked::after,
+    .photo-check input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 6px;
+      height: 11px;
+      border: solid #f5f5ef;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .check-card-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 4px;
+      cursor: pointer;
+    }
+
+    .check-card-desc {
+      font-size: 13.2px;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .check-card-body {
+      padding-left: 32px;
+    }
+
+    .compare-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-tint);
+      color: var(--accent-dark);
+      margin-top: 10px;
+    }
+
+    .compare-badge.ok {
+      background: var(--success-tint);
+      color: var(--success);
+    }
+
+    .compare-badge.tight {
+      background: var(--warn-tint);
+      color: var(--warn);
+    }
+
+    /* Photo Checklist Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .photo-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .photo-check.done {
+      background: var(--success-tint);
+      border-color: rgba(29, 107, 87, 0.35);
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    /* Notes Area */
+    .notes-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 86px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+
+    .notes-textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .doc-footer {
+      margin-top: 28px;
+      padding: 16px 20px;
+      background: #eeede4;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      background: var(--primary);
+      color: #f5f5ef;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .rule-grid,
+      .photo-grid,
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 24px 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 18px 12px 48px;
+      }
+      .topbar-inner,
+      .summary-inner {
+        padding: 10px 14px;
+      }
+      .check-card-body {
+        padding-left: 0;
+      }
+      .fields-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff;
+        color: #111;
+        font-size: 10pt;
+        line-height: 1.45;
+      }
+      .topbar,
+      .summary-bar,
+      .no-print,
+      .toast {
+        display: none !important;
+      }
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+      .hero {
+        background: #123d38 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+        box-shadow: none;
+      }
+      .rule-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .rule-box,
+      .card,
+      .check-card,
+      .notes-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      tbody tr {
+        break-inside: avoid;
+      }
+      .section {
+        margin-bottom: 16px;
+      }
+      .input-wrap {
+        border: none;
+        border-bottom: 1px solid #555;
+        border-radius: 0;
+        background: transparent;
+      }
+      .input-wrap input {
+        padding: 3px 4px;
+        font-size: 10pt;
+      }
+      .status-select {
+        border: 1px solid #999;
+        background: transparent;
+      }
+      .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .notes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .notes-textarea {
+        border: 1px solid #999;
+        background: transparent;
+        min-height: 54px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">琴</span>
+        <span>
+          <span class="brand-text">天琴海 28F · 家装门户</span>
+          <span class="brand-sub">TIANQINHAI RESIDENCE · ON-SITE CHECKLIST</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a class="nav-link" href="../index.html">平面图首页</a>
+        <a class="nav-link" href="network.html">网络与影音布线</a>
+        <a class="nav-link active" href="checklist.html">现场复尺与家电预留</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sticky Summary & Actions -->
+  <div class="summary-bar">
+    <div class="summary-inner">
+      <div class="summary-metrics">
+        <div class="stat-pill">
+          <span class="stat-label">已填尺寸项</span>
+          <span class="stat-num" id="dimCount">0 / 0</span>
+          <div class="mini-bar"><div class="mini-bar-fill" id="dimBar"></div></div>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">已勾选核对项</span>
+          <span class="stat-num gold" id="chkCount">0 / 0</span>
+          <div class="mini-bar"><div class="mini-bar-fill gold" id="chkBar"></div></div>
+        </div>
+        <span class="save-badge" id="saveBadge">已自动保存</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="btn" type="button" id="exportBtn">导出复尺数据 (JSON)</button>
+        <button class="btn" type="button" id="importBtn">导入数据</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none;">
+        <button class="btn btn-accent" type="button" onclick="window.print()">打印纸质复尺单</button>
+        <button class="btn btn-danger" type="button" id="resetBtn">清空重置</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">现场量房与家电预留移交单 · HANDOVER 02</div>
+      <h1>天琴海 28 楼｜现场复尺与家电预留移交单</h1>
+      <div class="hero-meta">
+        <span>日期：2026-12-21</span>
+        <span>单位口径：全部尺寸默认毫米（mm）</span>
+        <span>本机浏览器自动存档</span>
+      </div>
+      <div class="hero-notice">
+        <strong>边界与基准声明：</strong>供家装主会话标图及现场复尺使用。保留厨房橱柜、玄关固定柜、卫生间及现有烟灶、洗碗机、净水器、空调、热水器。<strong>仅扫地机器人确认必购</strong>，以下候选点不代表开孔、接管或新增采购授权。模型不能代替现场量房，不要依据租户家具定尺寸。
+      </div>
+    </section>
+
+    <!-- Section 1: Robot Vacuum Base Station -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 01 · ROBOT VACUUM BASE STATION</span>
+          <h2>板块一：扫地机器人基站全天回家判定</h2>
+        </div>
+        <span class="section-sub">现场填数单位 mm · 逐项对照通过条件</span>
+      </div>
+
+      <div class="rule-grid">
+        <div class="rule-box gold">
+          <strong>硬性选型：仅选自动上下水</strong>
+          优先找靠近给排水的室内干区。阳台按开放式考虑，确认是否露天及与客厅之间有无门轨；若有风雨、暴晒、积水或厂家不支持则直接排除。
+        </div>
+        <div class="rule-box">
+          <strong>家庭特征：无宠物，有长发</strong>
+          基站周边必须预留人工拆洗滚刷、清理毛发和轮轴的操作空间，以及整机拉出与换尘袋的检修余量。
+        </div>
+        <div class="rule-box">
+          <strong>平面初筛：前方 800 mm 无障碍区</strong>
+          初筛先在基站前画 800 mm 无障碍区（单款示例参考）。最终按所选版本安装图核对两侧、背管、开盖及前方空间，<strong>不据此定柜</strong>。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 170px;">图上标记与结论</th>
+                <th style="width: 47%;">现场填数（单位 mm / 实测描述）</th>
+                <th>通过条件参考</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- R1 -->
+              <tr>
+                <td>
+                  <span class="point-code">R1</span>
+                  <span class="point-name">阳台洗衣区</span>
+                  <select class="status-select" data-field="r1_status" aria-label="R1 结论">
+                    <option value="">判定：待实测</option>
+                    <option value="pass">判定：通过</option>
+                    <option value="backup">判定：备选观察</option>
+                    <option value="fail">判定：排除</option>
+                  </select>
+                </td>
+                <td>
+                  <div style="font-size:12px;color:var(--ink-muted);margin-bottom:8px;">洗烘设备就位后净尺寸：</div>
+                  <div class="fields-grid">
+                    <div class="field-item">
+                      <label for="r1_w">净宽</label>
+                      <div class="input-wrap"><input id="r1_w" type="number" inputmode="decimal" placeholder="—" data-dim="r1_w"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="r1_d">净深</label>
+                      <div class="input-wrap"><input id="r1_d" type="number" inputmode="decimal" placeholder="—" data-dim="r1_d"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="r1_h">净高</label>
+                      <div class="input-wrap"><input id="r1_h" type="number" inputmode="decimal" placeholder="—" data-dim="r1_h"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="r1_front">前方无障碍</label>
+                      <div class="input-wrap"><input id="r1_front" type="number" inputmode="decimal" placeholder="≥800" data-dim="r1_front"><span class="input-unit">mm</span></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="pass-cond">
+                  不受雨淋暴晒，地面干燥平整，门扇与晾晒不挡路，符合厂家使用环境。
+                </td>
+              </tr>
+
+              <!-- R2 -->
+              <tr>
+                <td>
+                  <span class="point-code">R2</span>
+                  <span class="point-name">客餐厅靠墙</span>
+                  <select class="status-select" data-field="r2_status" aria-label="R2 结论">
+                    <option value="">判定：待实测</option>
+                    <option value="pass">判定：通过</option>
+                    <option value="backup">判定：保留备选</option>
+                    <option value="fail">判定：排除</option>
+                  </select>
+                </td>
+                <td>
+                  <div class="fields-grid">
+                    <div class="field-item">
+                      <label for="r2_w">净宽</label>
+                      <div class="input-wrap"><input id="r2_w" type="number" inputmode="decimal" placeholder="—" data-dim="r2_w"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="r2_d">净深</label>
+                      <div class="input-wrap"><input id="r2_d" type="number" inputmode="decimal" placeholder="—" data-dim="r2_d"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="r2_h">净高</label>
+                      <div class="input-wrap"><input id="r2_h" type="number" inputmode="decimal" placeholder="—" data-dim="r2_h"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="r2_front">前方无障碍</label>
+                      <div class="input-wrap"><input id="r2_front" type="number" inputmode="decimal" placeholder="≥800" data-dim="r2_front"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="r2_socket">插座距</label>
+                      <div class="input-wrap"><input id="r2_socket" type="number" inputmode="decimal" placeholder="—" data-dim="r2_socket"><span class="input-unit">mm</span></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="pass-cond">
+                  不挡玄关和卧室通道，可接进排水管、抽底盘、换尘袋和整机拉出。
+                </td>
+              </tr>
+
+              <!-- T1 -->
+              <tr>
+                <td>
+                  <span class="point-code">T1</span>
+                  <span class="point-name">门轨（如有）</span>
+                  <select class="status-select" data-field="t1_status" aria-label="T1 结论">
+                    <option value="">判定：待实测</option>
+                    <option value="pass">判定：通过（3/3）</option>
+                    <option value="fail">判定：卡困·留 R2</option>
+                    <option value="none">判定：无门轨</option>
+                  </select>
+                </td>
+                <td>
+                  <div class="fields-grid">
+                    <div class="field-item">
+                      <label for="t1_in_h">室内侧高</label>
+                      <div class="input-wrap"><input id="t1_in_h" type="number" inputmode="decimal" placeholder="—" data-dim="t1_in_h"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="t1_out_h">阳台侧高</label>
+                      <div class="input-wrap"><input id="t1_out_h" type="number" inputmode="decimal" placeholder="—" data-dim="t1_out_h"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="t1_rail_w">轨宽</label>
+                      <div class="input-wrap"><input id="t1_rail_w" type="number" inputmode="decimal" placeholder="—" data-dim="t1_rail_w"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="t1_slot_w">槽宽</label>
+                      <div class="input-wrap"><input id="t1_slot_w" type="number" inputmode="decimal" placeholder="—" data-dim="t1_slot_w"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="t1_gap">轨间距</label>
+                      <div class="input-wrap"><input id="t1_gap" type="number" inputmode="decimal" placeholder="—" data-dim="t1_gap"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="t1_open_w">开口净宽</label>
+                      <div class="input-wrap"><input id="t1_open_w" type="number" inputmode="decimal" placeholder="—" data-dim="t1_open_w"><span class="input-unit">mm</span></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="pass-cond">
+                  拍带尺侧照，记录单阶或多轨，带湿拖布从两侧各试 3 次并自主回洗。<strong>任一次卡困先保留 R2。</strong>
+                </td>
+              </tr>
+
+              <!-- W1 -->
+              <tr>
+                <td>
+                  <span class="point-code">W1</span>
+                  <span class="point-name">水路条件</span>
+                  <select class="status-select" data-field="w1_status" aria-label="W1 结论">
+                    <option value="">判定：待核对</option>
+                    <option value="pass">判定：具备条件</option>
+                    <option value="quote">判定：待品牌报价</option>
+                    <option value="fail">判定：不可行</option>
+                  </select>
+                </td>
+                <td>
+                  <div class="fields-grid">
+                    <div class="field-item">
+                      <label for="w1_inlet">进水接口</label>
+                      <div class="input-wrap"><input id="w1_inlet" class="text-input" type="text" placeholder="规格/位置" data-dim="w1_inlet"></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="w1_drain_h">排水口离地</label>
+                      <div class="input-wrap"><input id="w1_drain_h" type="number" inputmode="decimal" placeholder="—" data-dim="w1_drain_h"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="w1_len">实际管长</label>
+                      <div class="input-wrap"><input id="w1_len" type="number" inputmode="decimal" placeholder="—" data-dim="w1_len"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="w1_turns">转弯</label>
+                      <div class="input-wrap"><input id="w1_turns" type="number" inputmode="numeric" placeholder="0" data-dim="w1_turns"><span class="input-unit">处</span></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="pass-cond">
+                  请品牌安装方核对阀门、水压、排水扬程、防回流、防漏、与洗衣机同时排水及维修通道，<strong>先报价再决定</strong>。
+                </td>
+              </tr>
+
+              <!-- P1 -->
+              <tr>
+                <td>
+                  <span class="point-code">P1</span>
+                  <span class="point-name">电源与联网</span>
+                  <select class="status-select" data-field="p1_status" aria-label="P1 结论">
+                    <option value="">判定：待实测</option>
+                    <option value="pass">判定：通过</option>
+                    <option value="adjust">判定：需调插座</option>
+                  </select>
+                </td>
+                <td>
+                  <div class="fields-grid">
+                    <div class="field-item">
+                      <label for="p1_socket">插座位置</label>
+                      <div class="input-wrap"><input id="p1_socket" class="text-input" type="text" placeholder="墙面/高度" data-dim="p1_socket"></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="p1_cord">线长</label>
+                      <div class="input-wrap"><input id="p1_cord" type="number" inputmode="decimal" placeholder="—" data-dim="p1_cord"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="p1_signal">Wi-Fi 信号</label>
+                      <div class="input-wrap"><input id="p1_signal" class="text-input" type="text" placeholder="格数/dBm" data-dim="p1_signal"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="pass-cond">
+                  插头可取，线管不跨门轨，实测基站联网、出站和回充。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="footnote-bar">
+          初筛依据：<a href="https://static.ecovacs.cn/upload/oms/2024/06/12/20240612153443206.pdf#page=11" target="_blank" rel="noopener">科沃斯安装说明第 11 页</a>的单款示例（前方 800 mm 无障碍区）。最终按选定机型官方安装图核对两侧、背管、开盖及前方空间，不据此定柜。
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Before Ordering Furniture -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 02 · FURNITURE CLEARANCE</span>
+          <h2>板块二：订家具前底部净高与关键间距实测</h2>
+        </div>
+        <span class="section-sub">量最低横梁、中心支脚与软包下垂处</span>
+      </div>
+
+      <div class="check-cards">
+        <!-- Furniture Bottom Clearance -->
+        <article class="check-card" data-check-card="f1">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_f1" data-chk="f1">
+            <div>
+              <label class="check-card-title" for="chk_f1">A / B 床底、沙发、电视柜净高与餐椅腿最小间距</label>
+              <p class="check-card-desc">量最低横梁、中心支脚和软包下垂处。净高须高于扫地机工作时最高点并留余量，入口与内部都要能转出。无法打扫的窄缝可选落地封底。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="f_bed_a">A 房床底净高</label>
+                <div class="input-wrap"><input id="f_bed_a" type="number" inputmode="decimal" placeholder="—" data-dim="f_bed_a"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="f_bed_b">B 房床底净高</label>
+                <div class="input-wrap"><input id="f_bed_b" type="number" inputmode="decimal" placeholder="—" data-dim="f_bed_b"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="f_sofa">沙发底部净高</label>
+                <div class="input-wrap"><input id="f_sofa" type="number" inputmode="decimal" placeholder="—" data-dim="f_sofa"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="f_tv">电视柜底部净高</label>
+                <div class="input-wrap"><input id="f_tv" type="number" inputmode="decimal" placeholder="—" data-dim="f_tv"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="f_chair">餐椅腿最小间距</label>
+                <div class="input-wrap"><input id="f_chair" type="number" inputmode="decimal" placeholder="—" data-dim="f_chair"><span class="input-unit">mm</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Room C Murphy Bed -->
+        <article class="check-card" data-check-card="f2">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_f2" data-chk="f2">
+            <div>
+              <label class="check-card-title" for="chk_f2">C 房下翻床展开床尾至桌边实测（对比模拟 140 mm）</label>
+              <p class="check-card-desc">C 房下翻床展开后床尾至桌边试摆约 140 mm。收床后再清扫，展开时设禁区或跳过。桌下固定线缆，避免夹入床架。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid" style="max-width:440px;">
+              <div class="field-item">
+                <label for="f_roomc_gap">实测床尾至桌边</label>
+                <div class="input-wrap"><input id="f_roomc_gap" type="number" inputmode="decimal" placeholder="模拟 140" data-dim="f_roomc_gap"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="f_roomc_note">座椅与线缆备注</label>
+                <div class="input-wrap"><input id="f_roomc_note" class="text-input" type="text" placeholder="无床/下翻床" data-dim="f_roomc_note"></div>
+              </div>
+            </div>
+            <div class="compare-badge" id="roomCCompare">模拟参考值：140 mm（填入实测值后自动计算差值）</div>
+          </div>
+        </article>
+
+        <!-- Rug & Bathroom Thresholds -->
+        <article class="check-card" data-check-card="f3">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_f3" data-chk="f3">
+            <div>
+              <label class="check-card-title" for="chk_f3">地毯厚度、流苏、两卫高差及湿区禁入边界</label>
+              <p class="check-card-desc">标注地毯厚度、流苏、两卫高差及湿区禁入边界。关门状态下复核清扫范围。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="f_rug">地毯厚度</label>
+                <div class="input-wrap"><input id="f_rug" type="number" inputmode="decimal" placeholder="—" data-dim="f_rug"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="f_bath1">主卫门槛高差</label>
+                <div class="input-wrap"><input id="f_bath1" type="number" inputmode="decimal" placeholder="—" data-dim="f_bath1"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="f_bath2">客卫门槛高差</label>
+                <div class="input-wrap"><input id="f_bath2" type="number" inputmode="decimal" placeholder="—" data-dim="f_bath2"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="f_wet_note">流苏 / 湿区边界</label>
+                <div class="input-wrap"><input id="f_wet_note" class="text-input" type="text" placeholder="关门习惯/禁区" data-dim="f_wet_note"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Other Appliances & Photo Return -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 03 · APPLIANCES &amp; PHOTO AUDIT</span>
+          <h2>板块三：其他设备条件复核与现场拍照回传清单</h2>
+        </div>
+        <span class="section-sub">仅做条件记录与基线核实，不代表新增采购授权</span>
+      </div>
+
+      <div class="check-cards">
+        <!-- Fridge & Laundry -->
+        <article class="check-card" data-check-card="o1">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_o1" data-chk="o1">
+            <div>
+              <label class="check-card-title" for="chk_o1">冰箱柜位与电梯搬运最窄处 · 洗烘叠放/并排与 R1 同图复核</label>
+              <p class="check-card-desc">冰箱位量净宽深高、铰链侧余量、抽屉拉出及电梯至厨房最窄处。洗烘分别画叠放与并排占位，和 R1 扫地机基站同图复核。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="o_fridge_w">冰箱位净宽</label>
+                <div class="input-wrap"><input id="o_fridge_w" type="number" inputmode="decimal" placeholder="—" data-dim="o_fridge_w"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_fridge_d">冰箱位净深</label>
+                <div class="input-wrap"><input id="o_fridge_d" type="number" inputmode="decimal" placeholder="—" data-dim="o_fridge_d"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_fridge_h">冰箱位净高</label>
+                <div class="input-wrap"><input id="o_fridge_h" type="number" inputmode="decimal" placeholder="—" data-dim="o_fridge_h"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_elev_min">电梯至厨房最窄</label>
+                <div class="input-wrap"><input id="o_elev_min" type="number" inputmode="decimal" placeholder="—" data-dim="o_elev_min"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_laundry_mode">洗烘布局判定</label>
+                <div class="input-wrap"><input id="o_laundry_mode" class="text-input" type="text" placeholder="叠放/并排" data-dim="o_laundry_mode"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TV Wall & Network Points -->
+        <article class="check-card" data-check-card="o2">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_o2" data-chk="o2">
+            <div>
+              <label class="check-card-title" for="chk_o2">电视右墙宽度与接线 · 弱电点位（L-01~L-04 / A-01↔A-02）复核</label>
+              <p class="check-card-desc">书房 L-01、电视 L-02、无线候选 L-03/04 回核心。A-01 至 A-02 单独直连，不接交换机。核对 85 英寸电视支架、右墙接线、影音接口、供电、散热及换线空间（详见 <a href="network.html" style="color:var(--primary);font-weight:600;">网络与影音移交单</a>）。设备数量待网络专项确认。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="o_tv_wall_w">电视右墙净宽</label>
+                <div class="input-wrap"><input id="o_tv_wall_w" type="number" inputmode="decimal" placeholder="—" data-dim="o_tv_wall_w"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_tv_wire">右墙接线与插座</label>
+                <div class="input-wrap"><input id="o_tv_wire" class="text-input" type="text" placeholder="既有底盒实况" data-dim="o_tv_wire"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Hard Decoration Baseline (Room B Window & Kitchen) -->
+        <article class="check-card" data-check-card="o3">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_o3" data-chk="o3">
+            <div>
+              <label class="check-card-title" for="chk_o3">交付实景硬装基线核实（卧室 B 窗 / 厨房灶台 / 主卧转角窗）</label>
+              <p class="check-card-desc">现场复核关键硬装实况：卧室 B 从室内看左宽右窄、黑框低窗台、右侧有横档与护栏；厨房从门口看右侧为嵌入式双灶和烟机、水槽在尽端；主卧为转角窗。保留现有烟灶、洗碗机、净水器、空调、热水器。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid" style="max-width:560px;">
+              <div class="field-item">
+                <label for="o_roomb_sill">卧室 B 窗台高</label>
+                <div class="input-wrap"><input id="o_roomb_sill" type="number" inputmode="decimal" placeholder="—" data-dim="o_roomb_sill"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_kitchen_note">厨房既有设备实况</label>
+                <div class="input-wrap"><input id="o_kitchen_note" class="text-input" type="text" placeholder="烟灶/水槽/净水" data-dim="o_kitchen_note"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Curtain Motor & Existing Sockets -->
+        <article class="check-card" data-check-card="o4">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_o4" data-chk="o4">
+            <div>
+              <label class="check-card-title" for="chk_o4">窗帘电机侧与既有插座条件复核</label>
+              <p class="check-card-desc">订轨前确认窗帘电机侧。复核晾衣架、厨房台面、清洁工具充电及卫浴干区既有插座。未确定设备先记录条件。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="o_curtain_side">窗帘电机侧</label>
+                <div class="input-wrap"><input id="o_curtain_side" class="text-input" type="text" placeholder="左/右及插座" data-dim="o_curtain_side"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_sockets_note">晾衣架/台面/卫浴插座</label>
+                <div class="input-wrap"><input id="o_sockets_note" class="text-input" type="text" placeholder="数量与位置" data-dim="o_sockets_note"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Photo Return Checklist -->
+        <article class="check-card">
+          <div style="margin-bottom: 10px;">
+            <h3 class="check-card-title" style="cursor:default;">现场带尺拍照回传清单（由采购会话核对候选机型后再定点）</h3>
+            <p class="check-card-desc">请确保每张关键尺寸照均将卷尺刻度清晰拍入画面，方便后续平面标图与采购核对。</p>
+          </div>
+          <div class="photo-grid">
+            <label class="photo-check">
+              <input type="checkbox" data-chk="p_rail">
+              <span>带尺门轨侧照（标注单阶/多轨及室内外高差）</span>
+            </label>
+            <label class="photo-check">
+              <input type="checkbox" data-chk="p_laundry">
+              <span>阳台洗衣区全景照 + 给排水/插座近照</span>
+            </label>
+            <label class="photo-check">
+              <input type="checkbox" data-chk="p_r2">
+              <span>R2 客餐厅靠墙正面照（含玄关与卧室通道关系）</span>
+            </label>
+            <label class="photo-check">
+              <input type="checkbox" data-chk="p_furniture">
+              <span>家具底部尺寸记录 &amp; 日常关门习惯记录</span>
+            </label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Site Meta & Notes -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 04 · FIELD LOG</span>
+          <h2>现场复尺记录与补充备注</h2>
+        </div>
+        <span class="section-sub">随表单一并导出为 JSON 或打印归档</span>
+      </div>
+      <div class="notes-card">
+        <div class="notes-grid">
+          <div class="field-item">
+            <label for="meta_date">实测日期</label>
+            <div class="input-wrap"><input id="meta_date" class="text-input" type="date" data-field="meta_date"></div>
+          </div>
+          <div class="field-item">
+            <label for="meta_person">量房 / 复尺人</label>
+            <div class="input-wrap"><input id="meta_person" class="text-input" type="text" placeholder="姓名或同行角色" data-field="meta_person"></div>
+          </div>
+          <div class="field-item">
+            <label for="meta_door_habit">日常关门习惯</label>
+            <div class="input-wrap"><input id="meta_door_habit" class="text-input" type="text" placeholder="如：两卫常关、书房常开" data-field="meta_door_habit"></div>
+          </div>
+        </div>
+        <div class="field-item">
+          <label for="meta_notes">其他现场异常、物业要求或水电师傅口头建议</label>
+          <textarea id="meta_notes" class="notes-textarea" placeholder="记录现场发现的墙体偏差、管道走向、开关位置或物业施工限制..." data-field="meta_notes"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <div>厦门湖里国贸天琴海 28 层 · 预算与视觉分开，所有实测数据仅保存在本机浏览器并支持随时导出 JSON 备份。</div>
+      <div><a href="network.html" style="color:var(--primary);font-weight:600;text-decoration:none;">← 返回：网络拓扑与影音布线移交单</a></div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'tqh-checklist-v1';
+      const dimInputs = Array.from(document.querySelectorAll('[data-dim]'));
+      const chkInputs = Array.from(document.querySelectorAll('[data-chk]'));
+      const extraFields = Array.from(document.querySelectorAll('[data-field]'));
+
+      const dimCountEl = document.getElementById('dimCount');
+      const dimBarEl = document.getElementById('dimBar');
+      const chkCountEl = document.getElementById('chkCount');
+      const chkBarEl = document.getElementById('chkBar');
+      const saveBadge = document.getElementById('saveBadge');
+      const roomCCompare = document.getElementById('roomCCompare');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      function readAllData() {
+        const data = { version: 1, updatedAt: new Date().toISOString(), dims: {}, checks: {}, fields: {} };
+        dimInputs.forEach(el => { data.dims[el.dataset.dim] = el.value.trim(); });
+        chkInputs.forEach(el => { data.checks[el.dataset.chk] = el.checked; });
+        extraFields.forEach(el => { data.fields[el.dataset.field] = el.value; });
+        return data;
+      }
+
+      function applyData(data) {
+        if (!data || typeof data !== 'object') return;
+        const dims = data.dims || {};
+        const checks = data.checks || {};
+        const fields = data.fields || {};
+        dimInputs.forEach(el => {
+          el.value = dims[el.dataset.dim] !== undefined ? dims[el.dataset.dim] : '';
+        });
+        chkInputs.forEach(el => {
+          el.checked = Boolean(checks[el.dataset.chk]);
+        });
+        extraFields.forEach(el => {
+          el.value = fields[el.dataset.field] !== undefined ? fields[el.dataset.field] : '';
+        });
+        updateSummary();
+      }
+
+      function saveToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(readAllData()));
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          const ss = String(now.getSeconds()).padStart(2, '0');
+          saveBadge.textContent = '已自动保存 ' + hh + ':' + mm + ':' + ss;
+        } catch (e) {
+          saveBadge.textContent = '本地存储受限';
+        }
+      }
+
+      function updateRoomCCompare() {
+        const val = document.getElementById('f_roomc_gap').value.trim();
+        roomCCompare.classList.remove('ok', 'tight');
+        if (!val || isNaN(Number(val))) {
+          roomCCompare.textContent = '模拟参考值：140 mm（填入实测值后自动计算差值）';
+          return;
+        }
+        const num = Number(val);
+        const diff = num - 140;
+        const sign = diff > 0 ? '+' : '';
+        if (num >= 140) {
+          roomCCompare.classList.add('ok');
+          roomCCompare.textContent = '实测 ' + num + ' mm（较模拟 140 mm ' + sign + diff + ' mm，满足或优于试摆预期）';
+        } else {
+          roomCCompare.classList.add('tight');
+          roomCCompare.textContent = '实测 ' + num + ' mm（较模拟 140 mm ' + diff + ' mm，空间偏紧，建议复核座椅或无床方案）';
+        }
+      }
+
+      function updateSummary() {
+        const dimTotal = dimInputs.length;
+        const dimFilled = dimInputs.filter(el => el.value.trim() !== '').length;
+        dimCountEl.textContent = dimFilled + ' / ' + dimTotal;
+        dimBarEl.style.width = (dimTotal ? Math.round((dimFilled / dimTotal) * 100) : 0) + '%';
+
+        const chkTotal = chkInputs.length;
+        const chkDone = chkInputs.filter(el => el.checked).length;
+        chkCountEl.textContent = chkDone + ' / ' + chkTotal;
+        chkBarEl.style.width = (chkTotal ? Math.round((chkDone / chkTotal) * 100) : 0) + '%';
+
+        chkInputs.forEach(el => {
+          const card = el.closest('.check-card[data-check-card]');
+          if (card) card.classList.toggle('checked', el.checked);
+          const photo = el.closest('.photo-check');
+          if (photo) photo.classList.toggle('done', el.checked);
+        });
+
+        updateRoomCCompare();
+      }
+
+      // Bind listeners
+      dimInputs.forEach(el => {
+        el.addEventListener('input', () => {
+          updateSummary();
+          saveToStorage();
+        });
+      });
+
+      chkInputs.forEach(el => {
+        el.addEventListener('change', () => {
+          updateSummary();
+          saveToStorage();
+        });
+      });
+
+      extraFields.forEach(el => {
+        el.addEventListener('input', saveToStorage);
+        el.addEventListener('change', saveToStorage);
+      });
+
+      // Initial load
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          applyData(JSON.parse(saved));
+        } else {
+          updateSummary();
+        }
+      } catch (e) {
+        updateSummary();
+      }
+
+      // Export JSON
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const data = readAllData();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const d = new Date();
+        const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+        a.href = url;
+        a.download = '天琴海28F-现场复尺数据-' + stamp + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('复尺数据已导出为 JSON 文件');
+      });
+
+      // Import JSON
+      const importFile = document.getElementById('importFile');
+      document.getElementById('importBtn').addEventListener('click', () => importFile.click());
+      importFile.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || (!parsed.dims && !parsed.checks && !parsed.fields)) {
+              throw new Error('格式不匹配');
+            }
+            applyData(parsed);
+            saveToStorage();
+            showToast('复尺数据导入成功');
+          } catch (err) {
+            alert('导入失败：请选择本页面导出的有效 JSON 文件。');
+          }
+          importFile.value = '';
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      // Reset
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        if (!confirm('确定清空本页所有已填尺寸、勾选状态与备注吗？此操作无法撤销（建议先导出 JSON 备份）。')) return;
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        dimInputs.forEach(el => { el.value = ''; });
+        chkInputs.forEach(el => { el.checked = false; });
+        extraFields.forEach(el => { el.value = ''; });
+        updateSummary();
+        saveBadge.textContent = '已清空重置';
+        showToast('表单已重置');
+      });
+    })();
+  </script>
+</body>
+</html>

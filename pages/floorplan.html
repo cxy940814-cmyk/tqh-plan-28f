@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>天琴海 · 户型平面与效果图</title>
+  <style>
+    :root {
+      --bg: #f5f5ef;
+      --surface: #ffffff;
+      --primary: #123d38;
+      --primary-hover: #1a4f48;
+      --accent: #c48850;
+      --ink: #17332f;
+      --muted: #586f6a;
+      --line: #dce2da;
+      --soft-green: #e7efe9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      margin: 0;
+      font: 15px/1.55 system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    header, .row, .controls, .bar, figcaption, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header {
+      padding: 14px 3%;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    b {
+      font-size: 19px;
+      letter-spacing: 1px;
+      font-weight: 650;
+    }
+
+    small, footer {
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+    }
+
+    a, button, select {
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    button:hover, a:hover { opacity: 0.88; }
+
+    a:focus-visible, button:focus-visible, select:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    #go3, .back, select, .arrows button {
+      border-radius: 9px;
+      padding: 8px 15px;
+      border: 1px solid #c9d4cc;
+      background: var(--surface);
+      font-size: 14px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back:hover, select:hover, .arrows button:hover {
+      background: #edf3ef;
+      border-color: #aebfb6;
+      opacity: 1;
+    }
+
+    #go3 {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    #go3:hover {
+      background: var(--primary-hover);
+      opacity: 1;
+    }
+
+    main {
+      margin: auto;
+      width: min(95%, 1480px);
+    }
+
+    [hidden] { display: none !important; }
+
+    h1 {
+      font-size: 22px;
+      letter-spacing: 0.5px;
+      font-weight: 650;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    #home {
+      max-width: 1080px;
+      margin: auto;
+    }
+
+    .row {
+      padding: 20px 0 12px;
+    }
+
+    #map {
+      display: block;
+      width: 100%;
+      height: min(72dvh, 740px);
+      min-height: 350px;
+      filter: drop-shadow(0 8px 14px rgba(18, 61, 56, 0.08));
+    }
+
+    #map text {
+      font: 550 21px system-ui, -apple-system, "PingFang SC", sans-serif;
+      fill: #17332f;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    #map .area {
+      font: 16px Georgia, serif;
+      fill: #5d7069;
+    }
+
+    #map .zone {
+      transition: fill 0.16s ease;
+    }
+
+    #map a:hover, #map a:focus {
+      opacity: 1;
+      outline: none;
+    }
+
+    #map a:hover .zone, #map a:focus .zone {
+      fill: #bdd7cb;
+    }
+
+    #map .pin {
+      fill: #123d38;
+      transition: fill 0.16s ease;
+    }
+
+    #map a:hover .pin, #map a:focus .pin {
+      fill: var(--accent);
+    }
+
+    #map .walls {
+      pointer-events: none;
+    }
+
+    footer {
+      justify-content: center;
+      line-height: 1.65;
+      text-align: center;
+      padding: 14px 0 22px;
+    }
+
+    .bar {
+      padding: 16px 0 12px;
+    }
+
+    .arrows {
+      display: flex;
+      gap: 6px;
+    }
+
+    .arrows button {
+      padding: 6px 14px;
+      font-size: 17px;
+    }
+
+    #cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px 18px;
+    }
+
+    figure {
+      margin: 0;
+      background: var(--surface);
+      padding: 10px 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(18, 61, 56, 0.04);
+    }
+
+    figcaption {
+      margin: 10px 2px 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    figcaption span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    em {
+      font: italic 600 15px Georgia, serif;
+      color: var(--accent);
+    }
+
+    .shot {
+      position: relative;
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .shot img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .shot:after {
+      content: '⤢';
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      color: #ffffff;
+      background: rgba(18, 61, 56, 0.72);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 17px;
+      transition: background 0.15s ease;
+    }
+
+    .shot:hover { opacity: 1; }
+    .shot:hover:after { background: var(--primary); }
+
+    figure:nth-child(-n+2) em {
+      color: var(--primary);
+    }
+
+    .sw {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      margin-left: 4px;
+    }
+
+    .shot.real {
+      display: grid;
+      grid-template-columns: 31.6% 1fr;
+      grid-template-rows: minmax(0, 1fr);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 8px;
+      gap: 2px;
+      background: var(--bg);
+    }
+
+    .shot.real img {
+      aspect-ratio: auto;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      min-width: 0;
+      object-fit: contain;
+      border-radius: 0;
+    }
+
+    .shot.real img.crop {
+      object-fit: cover;
+    }
+
+    .ref {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 14px;
+      padding: 10px 16px;
+      background: var(--soft-green);
+      border: 1px solid #d2e0d7;
+      border-radius: 11px;
+      margin: 0 0 16px;
+      color: var(--primary);
+      line-height: 1.55;
+      width: 100%;
+      transition: background 0.15s ease;
+    }
+
+    .ref:hover {
+      background: #dce8e0;
+      opacity: 1;
+    }
+
+    .ref img {
+      width: 40px;
+      height: 58px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .ref span { flex: 1; }
+
+    .ref b {
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+
+    .ref small {
+      display: block;
+      font-size: 13px;
+      margin-top: 2px;
+      color: #3f5c55;
+    }
+
+    .ref strong {
+      font-size: 13px;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    dialog {
+      padding: 0;
+      background: #111917;
+      color: #ffffff;
+      width: 100vw;
+      height: 100dvh;
+      border: none;
+      max-width: none;
+      max-height: none;
+    }
+
+    dialog::backdrop { background: rgba(10, 18, 16, 0.92); }
+
+    dialog .bar {
+      padding: 0 3%;
+      height: 60px;
+    }
+
+    dialog button {
+      padding: 8px 12px;
+      font-size: 20px;
+      color: #ffffff;
+      border-radius: 8px;
+    }
+
+    dialog button:hover {
+      background: rgba(255, 255, 255, 0.12);
+      opacity: 1;
+    }
+
+    dialog img {
+      display: block;
+      object-fit: contain;
+      height: calc(100dvh - 60px);
+      width: 100%;
+    }
+
+    #film video {
+      display: block;
+      margin: auto;
+      max-width: 100%;
+      height: calc(100dvh - 134px);
+    }
+
+    #film nav {
+      display: flex;
+      overflow: auto;
+      max-width: 100%;
+      padding: 10px 14px;
+      justify-content: safe center;
+      gap: 6px;
+    }
+
+    #film nav button {
+      font-size: 13.5px;
+      padding: 7px 12px;
+      white-space: nowrap;
+      background: #233834;
+      color: #e4eeea;
+    }
+
+    #film nav .on {
+      background: #e8c996;
+      color: #123d38;
+      font-weight: 650;
+    }
+
+    #film .bar { font-size: 14px; }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: calc(100dvh - 64px);
+      border: none;
+    }
+
+    #links { display: none; }
+
+    @media (max-width: 930px) {
+      #cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #map { height: auto; min-height: 0; }
+      #links {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        margin: 14px 0 16px;
+      }
+      #links a {
+        text-align: center;
+        font-size: 13px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        padding: 9px 0;
+        border-radius: 8px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      header { padding: 11px 2.5%; }
+      header b { font-size: 16px; letter-spacing: 0; }
+      header small, figcaption small, .bar small { display: none; }
+      h1 { font-size: 18px; }
+      .row { display: block; padding: 16px 0 10px; }
+      .row small { display: block; margin-top: 4px; }
+      body { font-size: 13px; }
+      .back, #go3, select { padding: 7px 10px; font-size: 13px; }
+      .controls { gap: 6px; }
+      #cards { gap: 12px 10px; }
+      figure { padding: 7px 7px 9px; }
+      figcaption { font-size: 13px; margin-top: 6px; }
+      em { font-size: 13px; }
+      .sw { width: 9px; height: 9px; margin-left: 2px; }
+      .shot:after { font-size: 13px; padding: 1px 5px; bottom: 4px; right: 4px; }
+      footer { font-size: 11.5px; }
+      #map text { font-size: 24px; }
+      #map .area { font-size: 19px; }
+      iframe { height: calc(100dvh - 56px); }
+      dialog button { padding: 6px 9px; }
+      .ref { gap: 9px; padding: 9px 11px; }
+      .ref small { font-size: 12px; }
+      .ref strong { font-size: 11.5px; padding: 5px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="controls">
+      <b id="brand">天琴海</b>
+      <a id="back" href="#home" class="back" hidden>← 平面图</a>
+      <small>厦门 · 湖里 · 28F</small>
+    </div>
+    <a id="go3" href="#3d">进入 3D 漫游 ↗</a>
+    <b id="tourName" hidden>3D 漫游</b>
+  </header>
+
+  <main id="home">
+    <div class="row">
+      <h1>户型平面图</h1>
+      <small>点击任意空间查看自家实拍、同户型空房与四套风格效果</small>
+    </div>
+
+    <svg id="map" viewBox="265 223 910 626" aria-label="户型图，北向上，可选择十个空间">
+      <defs>
+        <pattern id="wood" width="24" height="120" patternUnits="userSpaceOnUse">
+          <rect width="24" height="120" fill="#f0e1cc"/>
+          <path d="M0 0V120M12 0V120M0 20H12M12 85H24" stroke="#e6d6c2" stroke-width=".8"/>
+        </pattern>
+        <pattern id="tile" width="44" height="44" patternUnits="userSpaceOnUse">
+          <rect width="44" height="44" fill="#e2ebe7"/>
+          <path d="M0 44V0H44" stroke="#ccdcd7" fill="none"/>
+        </pattern>
+      </defs>
+      <g id="zones"></g>
+      <g class="walls" fill="none" stroke="#344740" stroke-width="15" stroke-linejoin="round">
+        <path d="M622 259H291V416H314M354 416H362V434M362 481V762M400 821H627M769 821H879M1002 821H1049V569M1049 509V448H1059M1127 448H1149V259H679"/>
+        <g stroke-width="9">
+          <path d="M502 259V323M502 379V493M502 549V557H362M362 412H586V427M586 483V821M827 446V821M827 522H842M898 522H911M911 511V586H1049M911 455V430M911 444H1049M911 375V365H853V259M586 718H618M772 718H827"/>
+        </g>
+        <g stroke="#5e837b" stroke-width="3">
+          <path d="M314 412H354M314 420H354M358 434V481M366 434V481M358 762V782Q358 825 400 825M366 762V782Q366 817 400 817M627 817H769M627 825H769M879 817H1002M879 825H1002M1045 509V569M1053 509V569M1059 440H1127M1059 448H1127M618 715H698M693 721H772"/>
+        </g>
+        <g stroke="#8c998c" stroke-width="1.6">
+          <path d="M622 259V316A57 57 0 0 0 679 259M502 379H446A56 56 0 0 1 502 323M586 427H530A56 56 0 0 0 586 483M502 549H446A56 56 0 0 1 502 493M911 430H966A55 55 0 0 0 911 375M911 455H967A56 56 0 0 1 911 511M842 522V578A56 56 0 0 0 898 522"/>
+        </g>
+        <path d="M506 393H581" stroke-width="26" stroke="#c3ae8e"/>
+        <path d="M495 284H318V389H495" stroke-width="29" stroke="#c3cfc8"/>
+        <path d="M926 815V827" stroke="#243c36" stroke-width="5"/>
+        <g fill="#203b37" stroke="none">
+          <rect x="390" y="271" width="59" height="30" rx="3"/>
+          <g stroke="#f4ecdc" fill="none" stroke-width="2">
+            <circle cx="405" cy="286" r="9"/>
+            <circle cx="434" cy="286" r="9"/>
+            <rect x="303" y="315" width="28" height="33" rx="4"/>
+          </g>
+        </g>
+        <path d="M303 772L314 727L325 772L314 765Z" fill="#385b51" stroke="none"/>
+        <text stroke="none" x="314" y="717">N</text>
+      </g>
+    </svg>
+
+    <div id="links"></div>
+
+    <button class="ref" type="button" onclick="reel(0)">
+      <img src="../site/ref00.jpg" alt="同户型空房实拍封面">
+      <span>
+        <b>同户型空房实拍</b>
+        <small>38 秒全屋走访实录 · 支持按房间快速跳转查看</small>
+      </span>
+      <strong>▶ 播放实拍</strong>
+    </button>
+
+    <footer>按原始户型图绘制 · 客厅与餐区共用 25.1 ㎡ · 房间面积为图面标注</footer>
+  </main>
+
+  <main id="compare" hidden>
+    <div class="bar">
+      <div class="controls">
+        <select id="pick" aria-label="切换房间"></select>
+        <small>六图方案对比</small>
+      </div>
+      <div class="arrows">
+        <button id="prev" type="button" aria-label="上一房间">←</button>
+        <button id="next" type="button" aria-label="下一房间">→</button>
+      </div>
+    </div>
+
+    <button id="clip" class="ref" type="button" onclick="reel(r)"></button>
+    <div id="cards"></div>
+
+    <footer>01 为自家实拍原景，02 为同户型空房实拍与局部放大，A–D 为四套软装风格效果；具体定制与安装尺寸以现场复尺为准。</footer>
+  </main>
+
+  <iframe hidden id="tour" title="全屋 3D 漫游"></iframe>
+
+  <dialog id="zoom">
+    <div class="bar">
+      <button id="closePic" type="button" aria-label="关闭">×</button>
+      <span id="caption"></span>
+      <div>
+        <button id="left" type="button" aria-label="上一张">←</button>
+        <button id="right" type="button" aria-label="下一张">→</button>
+      </div>
+    </div>
+    <img id="large" alt="">
+  </dialog>
+
+  <dialog id="film">
+    <div class="bar">
+      <span>同户型空房实拍 · 全屋走访</span>
+      <button type="button" onclick="$('film').close()" aria-label="关闭视频">×</button>
+    </div>
+    <video id="movie" controls playsinline preload="none" src="../site/empty.mp4"></video>
+    <nav id="chap"></nav>
+  </dialog>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    const rooms = [
+      ['客厅', 704, 561, '', 'M586 412H827V718H586Z'],
+      ['餐区', 777, 353, '', 'M688 259H853V365H911V522H827V412H688Z'],
+      ['卧室 A', 474, 684, '12.3', 'M362 557H502V412H586V821H400Q362 821 362 782Z', 'wood'],
+      ['厨房', 397, 351, '5.4', 'M291 259H502V412H291Z', 'tile'],
+      ['卧室 B', 935, 680, '9.9', 'M827 522H911V586H1049V821H827Z', 'wood'],
+      ['书房 C', 1015, 353, '8.5', 'M853 259H1149V448H911V365H853Z', 'wood'],
+      ['卫生间 A', 428, 488, '3.4', 'M362 412H502V557H362Z', 'tile'],
+      ['卫生间 B', 980, 516, '3.2', 'M911 444H1049V586H911Z', 'tile'],
+      ['阳台', 705, 771, '4.0', 'M586 718H827V821H586Z', 'tile'],
+      ['玄关', 577, 341, '', 'M502 259H688V412H502Z']
+    ];
+
+    const RENDER_SLUGS = {
+      0: 'living',
+      1: 'dining',
+      2: 'bedroom_a',
+      3: 'kitchen',
+      4: 'bedroom_b',
+      5: 'study_c',
+      8: 'balcony'
+    };
+
+    const names = ['自家实拍', '同户型空房', '自然原木', '胡桃木中古', '柔和法式', '意式极简'];
+    const sw = ['', '', 'e9e2cd cba477 a1ac8d', '805039 777145 bd652e', 'f5eadb d6a797 b29660', 'c5c0b6 85817d 333331'];
+    const times = ['00:15', '00:50', '00:24', '00:10', '01:04', '00:56', '00:20', '01:00', '00:42', '00:07'];
+
+    const refs = [
+      ['00', '右墙壁挂 85 英寸电视与悬空薄柜，左墙配直排高脚沙发，保留宽敞南北采光与流畅动线。'],
+      ['23', '独立餐区衔接玄关与客厅，预留零嵌大容量冰箱位，适配日常两人及家庭聚餐场景。'],
+      ['17', '主卧保留低窗台与弧形转角大窗，靠西墙摆放 1.8 米齐边高脚床，留足窗帘盒与通道余量。'],
+      ['06', '保留原 U 型橱柜、右侧嵌入式双灶、烟机与洗碗机，尽端水槽及净水器延续使用，动线顺手。'],
+      ['36', '保留左宽右窄黑框低窗台与右侧护栏结构，配 1.5 米齐边高脚床与收纳衣柜，空间通透。'],
+      ['29', '独立书房优先满足双人办公与整墙收纳，靠窗布置长书桌，可选配下翻隐形柜床兼顾客房。'],
+      ['15', '主卧套内独立卫浴，保留原装镜柜、洗漱台与弧形玻璃淋浴房，干湿分区实用整洁。'],
+      ['32', '过道公卫服务客厅与次卧，保留原装精装洁具与靠窗采光淋浴区，通风良好。'],
+      ['10', '封闭景观阳台，一侧规划洗烘叠放区，另一侧预留自动上下水扫地机基站，兼顾家务与采光。'],
+      ['03', '入户保留整排固定玄关柜，底部留空收纳常穿鞋履，转角直通厨房与餐区。']
+    ];
+
+    const cropPos = [48, 48, 50, 58, 45, 47, 52, 55, 46, 47];
+
+    function src(n, i) {
+      if (i === 0) return '../site/r' + n + '.jpg';
+      if (i === 1) return '../site/ref' + refs[n][0] + '.jpg';
+      const styleIdx = i - 2;
+      if (RENDER_SLUGS[n]) {
+        return '../assets/renders_v2/' + RENDER_SLUGS[n] + '_s' + styleIdx + '.jpg';
+      }
+      return '../site/v' + n + '-' + styleIdx + '.jpg';
+    }
+
+    function loadTour() {
+      const t = $('tour');
+      const url = '../site/tour.html' + (location.hash.length > 3 ? '#' + location.hash.slice(4) : '');
+      if (t.getAttribute('src') !== url) t.src = url;
+    }
+
+    $('zones').innerHTML = rooms.map(([name, x, y, a, d, p], i) =>
+      `<a href="#room-${i}" aria-label="${name}六图对比">` +
+      `<path class="zone" d="${d}" fill="${p ? 'url(#' + p + ')' : '#f3eddc'}"/>` +
+      `<g transform="translate(${x} ${y})">` +
+      `<circle class="pin" cy="-32" r="12"/>` +
+      `<path d="M-5 -32H5M0 -37L5 -32L0 -27" stroke="white" stroke-width="2" fill="none"/>` +
+      `<text y="5">${name}</text>` +
+      `<text class="area" y="27">${a ? a + ' ㎡' : ''}</text>` +
+      `</g></a>`
+    ).join('');
+
+    $('links').innerHTML = rooms.map(([n], i) => `<a href="#room-${i}">${n}</a>`).join('');
+    $('pick').innerHTML = rooms.map(([n], i) => `<option value="${i}">${n}</option>`).join('');
+    $('chap').innerHTML = [0, 9, 3, 8, 6, 2, 1, 5, 7, 4]
+      .map(i => `<button id="ch${i}" type="button" onclick="reel(${i})">${rooms[i][0]} · ${refs[i][0]}s</button>`)
+      .join('');
+
+    function reel(i) {
+      const a = $('movie');
+      if (!$('film').open) $('film').showModal();
+      for (const b of $('chap').children) b.classList.toggle('on', b.id === 'ch' + i);
+      $('ch' + i).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      a.currentTime = Number(refs[i][0]) + 0.35;
+      a.play().catch(() => {});
+    }
+
+    $('film').onclose = () => $('movie').pause();
+
+    let r = 0;
+    let z = 0;
+
+    function gotoRoom(n) {
+      location.hash = 'room-' + ((n + 10) % 10);
+    }
+
+    function show() {
+      $('zoom').close();
+      $('film').close();
+      const m = location.hash.match(/^#room-([0-9])$/);
+      const tour = /^#3d(-[0-9])?$/.test(location.hash);
+      const home = !m && !tour;
+
+      $('home').hidden = !home;
+      $('compare').hidden = !m;
+      $('tour').hidden = !tour;
+      $('back').hidden = home;
+      $('go3').hidden = tour;
+      $('tourName').hidden = !tour;
+
+      $('go3').href = m ? '#3d-' + m[1] : '#3d';
+      $('go3').textContent = m ? '查看此处 3D ↗' : '进入 3D 漫游 ↗';
+
+      if (tour) {
+        if (location.hash.length > 3) $('tour').removeAttribute('src');
+        loadTour();
+      }
+
+      if (m) {
+        r = Number(m[1]);
+        $('pick').value = r;
+        $('clip').innerHTML =
+          `<span><b>${rooms[r][0]} · 方案亮点</b><small>${refs[r][1]}</small></span>` +
+          `<strong>▶ 空房实拍 00:${refs[r][0]}</strong>`;
+
+        $('cards').innerHTML = names.map((name, i) =>
+          `<figure>` +
+          `<button class="shot ${i === 1 ? 'real' : ''}" type="button" onclick="openPic(${i})">` +
+          `<img src="${src(r, i)}" alt="${rooms[r][0]} · ${name}">` +
+          `${i === 1 ? '<img class="crop" alt="" src="' + src(r, 1) + '" style="object-position:50% ' + cropPos[r] + '%">' : ''}` +
+          `</button>` +
+          `<figcaption>` +
+          `<span><em>${['01', '02', 'A', 'B', 'C', 'D'][i]}</em>${name}</span>` +
+          `${i < 2
+            ? '<small>' + (i ? '实拍 · 00:' + refs[r][0] : times[r]) + '</small>'
+            : '<div>' + sw[i].split(' ').map(c => '<i class="sw" style="background:#' + c + '"></i>').join('') + '</div>'}` +
+          `</figcaption>` +
+          `</figure>`
+        ).join('');
+      }
+
+      document.title = '天琴海 · ' + (home ? '户型平面图' : tour ? '3D 漫游' : rooms[r][0] + '六图对比');
+      window.scrollTo(0, 0);
+    }
+
+    $('pick').onchange = e => gotoRoom(Number(e.target.value));
+    $('prev').onclick = () => gotoRoom(r - 1);
+    $('next').onclick = () => gotoRoom(r + 1);
+
+    function openPic(i) {
+      z = (i + 6) % 6;
+      $('large').src = src(r, z);
+      $('large').alt = $('caption').textContent = rooms[r][0] + ' · ' + names[z] + '　' + (z + 1) + ' / 6';
+      if (!$('zoom').open) $('zoom').showModal();
+    }
+
+    $('left').onclick = () => openPic(z - 1);
+    $('right').onclick = () => openPic(z + 1);
+    $('closePic').onclick = $('large').onclick = () => $('zoom').close();
+
+    window.addEventListener('keydown', e => {
+      if ($('zoom').open && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        openPic(z + (e.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+
+    window.addEventListener('hashchange', show);
+    show();
+  </script>
+</body>
+</html>
