@@ -1,0 +1,384 @@
+{
+  "project": {
+    "name": "厦门湖里国贸天琴海 28F",
+    "unit_type": "A户型 (98)",
+    "gross_area_sqm": 98,
+    "usable_area_sqm": 70,
+    "unit": "mm",
+    "calibrated_at": "2026-12-22",
+    "source_drawings": [
+      "08_portal/assets/field_20261222/01_designer_floorplan_upright.jpg",
+      "08_portal/assets/field_20261222/01_designer_floorplan_raw.jpg"
+    ],
+    "disclaimer": "本档案依据设计师平面标注图纸精确录入，仅作方案推演与预算校准基准；定制下单与设备采购前仍须以现场激光复尺为准。"
+  },
+  "overall_axis": {
+    "south_segment_mm": 3600,
+    "north_segment_mm": 3700,
+    "local_extension_mm": 600,
+    "total_axis_mm": 7900,
+    "axis_labels": ["3-A", "3-C", "3-G"]
+  },
+  "rooms": {
+    "living_room": {
+      "label": "客厅",
+      "span_breakdown_mm": {
+        "tv_cabinet_depth": 300,
+        "front_passage": 1050,
+        "coffee_table_depth": 700,
+        "table_to_sofa_gap": 225,
+        "sofa_depth": 900,
+        "total_net_span": 3175
+      },
+      "tv_wall_net_width_mm": 2640,
+      "sofa_zone": {
+        "sofa_length_mm": 2350,
+        "balcony_side_clearance_mm": 660,
+        "combined_wall_length_mm": 3010
+      },
+      "balcony_door_code": "TM2225",
+      "viewing_analysis": {
+        "estimated_viewing_distance_m": "2.70–2.75",
+        "tv_75_inch": {
+          "approx_width_mm": 1670,
+          "wall_width_ratio_pct": 63,
+          "assessment": "占电视墙净宽约 63%，比例极和谐，与 2.70–2.75 m 视距匹配度高"
+        },
+        "tv_85_inch": {
+          "approx_width_mm": 1900,
+          "wall_width_ratio_pct": 72,
+          "assessment": "占电视墙净宽约 72%，观影偏震撼；需重点复核右墙高低面板避让与观影舒适度"
+        }
+      }
+    },
+    "balcony": {
+      "label": "封闭阳台",
+      "window_code": "C2122b",
+      "depth_breakdown_mm": {
+        "sink_and_work_side": 640,
+        "washer_alcove_side": 600,
+        "total_net_depth": 1240
+      },
+      "critical_alert": "封闭阳台净深仅 1240 mm（640+600 mm）。若同时安排 10kg 洗烘叠放 + 自动上下水扫地机基站 + 新增内衣鞋袜二合一小洗衣机，必须现场精算叠放总高、三通给排水、插座位置及门轨净空。"
+    },
+    "kitchen": {
+      "label": "厨房",
+      "door_code": "M07a24",
+      "layout": "U 型（门口看右侧嵌入式双灶与烟机，尽端水槽；既有橱柜与厨电保留）",
+      "dimensions_mm": {
+        "right_stove_counter_depth": 600,
+        "right_stove_counter_length": 2140,
+        "end_sink_counter_depth": 600,
+        "center_aisle_net_width": 890,
+        "left_counter_depth": 450,
+        "total_net_width": 1940
+      }
+    },
+    "entry_and_dining": {
+      "label": "玄关与餐区",
+      "entry_door_code": "FDM1124乙",
+      "entry_breakdown_mm": {
+        "north_cabinet_or_partition": 400,
+        "aisle_width": 860,
+        "entry_cabinet_zone": 650,
+        "depth_zone": 1200
+      },
+      "dining_dimensions_mm": {
+        "table_length": 1400,
+        "living_room_passage": 1070,
+        "wall_side_clearances": [600, 1100],
+        "table_chair_side_notes": [675, 1175]
+      },
+      "study_north_tall_cabinet_mm": {
+        "depth": 600,
+        "width": 1270
+      },
+      "fridge_placement_alert": "计划配置 600L / 净深 ≤600 mm 零嵌冰箱，需现场重点核对餐区/玄关净宽落位、铰链侧 90°/115° 开门余量及散热缝。"
+    },
+    "master_bedroom_a": {
+      "label": "主卧 A",
+      "door_code": "M0925",
+      "window_feature": "转角窗",
+      "width_breakdown_mm": {
+        "window_side_clearance": 635,
+        "bed_width": 1800,
+        "bedside_clearance": 450,
+        "wardrobe_depth": 600,
+        "total_net_width": 3485
+      },
+      "wardrobe_mm": {
+        "width": 1900,
+        "depth": 600
+      },
+      "length_breakdown_mm": {
+        "bed_length": 2100,
+        "foot_of_bed_clearance": 770,
+        "front_of_wardrobe_clearance": 970
+      }
+    },
+    "bedroom_b": {
+      "label": "卧室 B（卧室 1）",
+      "door_code": "M0925",
+      "window_code": "C1822b反",
+      "window_feature": "室内看左宽右窄，黑框低窗台，右侧有横档与护栏",
+      "width_breakdown_mm": {
+        "window_side_clearance": 520,
+        "bed_width": 1500,
+        "bedside_clearance": 450,
+        "wardrobe_depth": 600,
+        "total_net_width": 3070
+      },
+      "wardrobe_mm": {
+        "width": 1850,
+        "depth": 600
+      },
+      "length_breakdown_mm": {
+        "bed_length": 2100,
+        "foot_of_bed_clearance": 770,
+        "front_of_wardrobe_clearance": 1020
+      }
+    },
+    "study_c": {
+      "label": "书房 C（卧室 2）",
+      "door_code": "M0925",
+      "window_code": "C1015",
+      "dimensions_mm": {
+        "window_side_zone": 1150,
+        "east_bed_width": 1200,
+        "east_bed_length": 2100,
+        "north_passage": 1220,
+        "wardrobe_depth": 600,
+        "wardrobe_width": 1270
+      }
+    },
+    "master_bathroom": {
+      "label": "主卫（安全间）",
+      "door_code": "FM0824乙",
+      "window_codes": ["C0715反", "C0615反"],
+      "dimensions_mm": {
+        "vanity_depth": 550,
+        "vanity_width": 880,
+        "shower_width": 900,
+        "shower_depth": 900,
+        "toilet_zone_width": 750
+      }
+    },
+    "guest_bathroom": {
+      "label": "公卫",
+      "door_code": "M0824",
+      "window_code": "NC0715",
+      "dimensions_mm": {
+        "vanity_depth": 550,
+        "vanity_width": 800,
+        "shower_width": 850,
+        "shower_depth": 850,
+        "toilet_zone_width": 750
+      }
+    }
+  },
+  "cabinetry_calibration": {
+    "master_wardrobe_a_width_m": 1.9,
+    "master_wardrobe_a_depth_mm": 600,
+    "bedroom_b_wardrobe_width_m": 1.85,
+    "bedroom_b_wardrobe_depth_mm": 600,
+    "study_c_wardrobe_width_m": 1.27,
+    "study_c_wardrobe_depth_mm": 600,
+    "tv_wall_net_width_mm": 2640,
+    "balcony_net_depth_mm": 1240
+  },
+  "cadConstructionSpecs": {
+    "sourceDrawing": "3#28F98㎡户型_t3.dwg",
+    "referenceBlock": "98户型-标准层-平面_M（A反） + eryruu 剪力墙结构层",
+    "extractedIndex": "08_portal/assets/cad/cad_98sqm_exact.json",
+    "unitOrientation": {
+      "unitPosition": "东户（98户型-标准层-平面_M，A反）",
+      "roomOrientations": {
+        "kitchen": "西北",
+        "master_bedroom_a": "西南（R550 弧角）",
+        "balcony": "正南",
+        "bedroom_b": "东南（R400 转角）",
+        "study_c": "东北"
+      },
+      "outerWallFootprintMm": {
+        "x_west_to_east": 12100,
+        "y_south_to_north": 8000,
+        "story_height": 2750,
+        "slab_thickness": 150
+      },
+      "structuralProjectionSqm": 83.82,
+      "summary": "东户（厨房西北、主卧 R550 弧角西南、封闭阳台正南、卧室 B R400 转角东南、书房 C 东北），外墙轴皮 12100×8000 mm，结构投影约 83.82 ㎡。"
+    },
+    "structuralWalls": {
+      "livingWestTvWall": {
+        "location": "客厅西墙（电视墙 / 背靠主卧 A，含结构块 H101）",
+        "material": "钢筋混凝土剪力墙",
+        "thickness_mm": 200,
+        "loadBearing": "承重极佳；若表面含石膏隔音板饰面层，挂装 75″/85″ 大电视时须确认膨胀螺丝穿透饰面打入混凝土结构层",
+        "wifi5ghzAttenuationDb": "15–25 dB"
+      },
+      "livingEastSofaWall": {
+        "location": "客厅东墙（沙发墙 / 背靠卧室 B）",
+        "material": "轻质隔墙",
+        "thickness_mm": 100,
+        "wifi5ghzAttenuationDb": "3–6 dB"
+      },
+      "interiorShearWalls": [
+        "H115（200 mm，厨卫/主卧北向剪力墙）",
+        "H101（200 mm，客厅西墙/电视墙）",
+        "H94（200 mm，阳台东侧剪力墙）",
+        "H78（200 mm，公卫与书房之间剪力墙）"
+      ],
+      "pipeShafts": {
+        "count": 3,
+        "wall_thickness_mm": 50,
+        "locations": [
+          "厨房排烟井",
+          "主卫管井",
+          "公卫管井"
+        ]
+      }
+    },
+    "windowsExact": [
+      {
+        "code": "R550弧角窗",
+        "location": "主卧 A 西南转角",
+        "sill_mm": 220,
+        "top_mm": 2450,
+        "opening_height_mm": 2230,
+        "outer_radius_mm": 550,
+        "inner_radius_mm": 350,
+        "mullion_and_layout": "西翼 + R550 弧形玻璃 + 南向固定宽幅 + 东侧开启扇带横档（650–705 mm）与 JT-09 护栏（顶高 1332 mm）"
+      },
+      {
+        "code": "C2122b",
+        "location": "封闭阳台（正南）",
+        "width_mm": 2100,
+        "opening_height_mm": 2200,
+        "sill_mm": 220,
+        "top_mm": 2420,
+        "mullion_and_layout": "西宽 1400 mm 固定扇 + 东窄 700 mm 开启扇，带横档（650–705 mm）与 JT-09 护栏（顶高 1332 mm）"
+      },
+      {
+        "code": "C1822b",
+        "location": "卧室 B（南向）",
+        "width_mm": 1800,
+        "opening_height_mm": 2200,
+        "sill_mm": 220,
+        "top_mm": 2420,
+        "mullion_and_layout": "室内看左宽 1100 mm 固定扇 + 右窄 700 mm 开启扇，带横档（650–705 mm）与 1332 mm（JT-09）护栏"
+      },
+      {
+        "code": "C1015",
+        "location": "书房 C（凹槽外窗）",
+        "width_mm": 1000,
+        "opening_height_mm": 1500,
+        "sill_mm": 900,
+        "top_mm": 2400,
+        "mullion_and_layout": "居中单中梃等分（500 + 500 mm）"
+      },
+      {
+        "code": "C0615",
+        "location": "厨房（南折角外窗）",
+        "width_mm": 600,
+        "opening_height_mm": 1500,
+        "sill_mm": 1000,
+        "top_mm": 2500,
+        "mullion_and_layout": "单幅无中梃"
+      },
+      {
+        "code": "C0715",
+        "location": "主卫（西向外窗）",
+        "width_mm": 700,
+        "opening_height_mm": 1500,
+        "sill_mm": 1050,
+        "top_mm": 2550,
+        "mullion_and_layout": "单幅无中梃"
+      },
+      {
+        "code": "NC0715",
+        "location": "公卫（东向采光窗）",
+        "width_mm": 700,
+        "opening_height_mm": 1500,
+        "sill_mm": 1050,
+        "top_mm": 2550,
+        "mullion_and_layout": "单幅无中梃"
+      }
+    ],
+    "drainsExact": [
+      {
+        "id": "Drain_MasterBath_Shower",
+        "room": "主卫",
+        "zone": "淋浴区",
+        "code": "D-143",
+        "x_mm": 1680,
+        "y_mm": 5520
+      },
+      {
+        "id": "Drain_MasterBath_Dry",
+        "room": "主卫",
+        "zone": "干区",
+        "code": "D-143",
+        "x_mm": 2320,
+        "y_mm": 5270
+      },
+      {
+        "id": "Drain_PublicBath_Dry",
+        "room": "公卫",
+        "zone": "干区",
+        "code": "D-143",
+        "x_mm": 9430,
+        "y_mm": 3730
+      },
+      {
+        "id": "Drain_PublicBath_Shower",
+        "room": "公卫",
+        "zone": "淋浴区",
+        "code": "D-143",
+        "x_mm": 10040,
+        "y_mm": 3480
+      }
+    ],
+    "entryAndLogistics": {
+      "elevators": [
+        "DT1（客梯兼消防电梯）",
+        "DT2（客梯兼消防电梯、担架电梯、无障碍电梯）"
+      ],
+      "sharedLobbyAreaSqm": 21.79,
+      "entryDoorCode": "FDM1124乙",
+      "entryDoorOpeningMm": {
+        "width": 1100,
+        "height": 2400
+      },
+      "largeApplianceAccess": "公区配担架电梯/消防电梯/无障碍电梯（DT1/DT2，合用前室 21.79㎡），入户门 FDM1124乙（洞口 1100×2400 mm），85″ 电视、600L 冰箱及海尔一机四筒等大件搬运通道充裕；进场前仍须复核户内玄关转弯净宽。"
+    },
+    "doorsAndWindows": [
+      { "code": "FDM1124乙", "width_mm": 1100, "height_mm": 2400, "category": "入户门", "location": "入户玄关" },
+      { "code": "TM2225", "width_mm": 2200, "height_mm": 2500, "category": "推拉门", "location": "客厅与封闭阳台之间" },
+      { "code": "C2122b", "width_mm": 2100, "height_mm": 2200, "category": "外窗", "location": "封闭阳台" },
+      { "code": "C1822b", "width_mm": 1800, "height_mm": 2200, "category": "外窗", "location": "卧室 B（室内看左宽 1100 + 右窄 700 mm 低窗台）" },
+      { "code": "C1015", "width_mm": 1000, "height_mm": 1500, "category": "外窗", "location": "书房 C" },
+      { "code": "C0615", "width_mm": 600, "height_mm": 1500, "category": "外窗", "location": "厨房南折角外窗" },
+      { "code": "C0715", "width_mm": 700, "height_mm": 1500, "category": "外窗", "location": "主卫西向外窗" },
+      { "code": "NC0715", "width_mm": 700, "height_mm": 1500, "category": "采光窗", "location": "公卫东向采光通风窗" },
+      { "code": "M0925", "width_mm": 900, "height_mm": 2500, "category": "室内门", "location": "主卧 A / 卧室 B / 书房 C" },
+      { "code": "FM0824乙/M0824", "width_mm": 800, "height_mm": 2400, "category": "室内门/防火门", "location": "主卫（安全间 FM0824乙）/ 公卫与厨房（M0824）" }
+    ],
+    "masterBedroomCurve": {
+      "location": "主卧 A 西南角弧形转角落地窗",
+      "cadAnnotation": "R550",
+      "radius_mm": 550,
+      "sill_mm": 220,
+      "top_mm": 2450,
+      "note": "原始施工图标注主卧西南角弧形转角落地窗精确外皮半径 R550（550 mm）、窗台 220 mm、窗顶 2450 mm，可供定制弧形电动窗帘轨直接引用，下单前须现场复核窗框完成面半径。"
+    },
+    "balconyDrainage": {
+      "drainHoleAnnotation": "Φ100 过水洞，贴建筑完成面敷设",
+      "acZoneAnnotation": "南侧集中空调位",
+      "note": "原始施工图标注 Φ100 过水洞（贴建筑完成面敷设）及南侧集中空调位，现场须核对实际过水洞/地漏位置及与自动上下水扫地机、洗烘设备的排水衔接。"
+    },
+    "acousticPartitionWall": {
+      "cadAnnotation": "石膏隔音板（详建筑设计总说明）",
+      "tvMountingAlert": "施工图显示客厅西墙（电视墙，含 H101）为 200 mm 钢筋混凝土剪力墙（承重无忧）；若表面有石膏隔音板饰面层，挂装 75″/85″ 大电视时须确认膨胀螺丝穿透饰面打入混凝土结构层。"
+    }
+  }
+}

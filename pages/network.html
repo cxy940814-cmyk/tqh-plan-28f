@@ -1029,13 +1029,13 @@
                 <td><span class="code-id">L-03、L-04</span></td>
                 <td><span class="badge badge-lan"><span class="dot dot-lan"></span>局域网回核心</span></td>
                 <td>两台 Wi-Fi 7 AP 各一条 Cat6A，独立 2.5G 有线回程</td>
-                <td>先比较客餐厅与卧室区的无线覆盖，结合墙体和吊顶确定具体位置及安装方式（面板或吸顶）。</td>
+                <td><code>L-03</code> 建议落位客厅中南段（视距覆盖封闭阳台扫地机 + 轻穿东侧 100 mm 轻质隔墙覆盖卧室 B/公卫）；<code>L-04</code> 覆盖主卧 A 与主卫，避开客厅西墙 200 mm 剪力墙高衰减。具体安装方式（面板或吸顶）结合吊顶定稿。</td>
               </tr>
               <tr>
                 <td><span class="code-id av">A-01 ↔ A-02</span></td>
                 <td><span class="badge badge-av"><span class="dot dot-av"></span>独立直连 · 不经交换机</span></td>
                 <td>C 房 Mac mini 输出画面至客厅电视，两端共用一条直连专线</td>
-                <td>单独预留可换线管，核对实际长度、转弯半径和接头通行空间。<strong>HDBaseT 专用 Cat6A 或光纤 HDMI 二选一</strong>，均不接交换机。</td>
+                <td>按 CAD 实算走地 <strong>11.5–14.7 m</strong> / 走顶 <strong>14.0–17.2 m</strong>（淘汰 10m 线），直接按路径选 <strong>15m 或 20m 认证光纤 HDMI 2.1 AOC</strong>，预埋 <strong>Φ32–40mm 顺水管</strong>并多穿 1 根 Cat6A 备份，均不接交换机。</td>
               </tr>
             </tbody>
           </table>
@@ -1051,6 +1051,13 @@
           <h3 class="callout-title">留给网络专项（端口与选型边界）</h3>
           核心交换机当前规划占用 <strong>7 口</strong>，含路由上联 1、NAS 双 2.5G 短跳 2、房间与 AP 线路 4。按 <strong>2.5G 接入、10G 扩展预留</strong>复核设备。宽带速率、具体品牌型号及漫游转发配置无需写进装修施工图。
         </div>
+      </div>
+
+      <div class="callout-box" style="margin-top: 16px;">
+        <h3 class="callout-title">施工图 CAD 墙体与布线精准指引</h3>
+        依据原始施工图（东户 <code>98户型-标准层-平面_M（A反）</code> + <code>eryruu</code> 剪力墙结构层）：<strong>客厅西墙（电视墙/背靠主卧 A，含 H101）为 200 mm 钢筋混凝土剪力墙（5GHz 穿墙衰减 15–25 dB）</strong>，而<strong>客厅东墙（沙发墙/背靠卧室 B）为 100 mm 轻质隔墙（衰减仅 3–6 dB）</strong>。据此明确双 AP 与影音专线落位：<br>
+        ① <strong>AP 覆盖策略：</strong><code>L-03</code> 放客厅中南段，视距直盖封闭阳台（外窗 C2122b 扫地机与洗烘区），并轻穿东侧 100 mm 隔墙覆盖卧室 B 与公卫；<code>L-04</code> 专责覆盖主卧 A 与主卫，彻底避开西侧 200 mm 剪力墙信号盲区。<br>
+        ② <strong>影音直连 <code>A-01 ↔ A-02</code> 线长与穿管：</strong>书房 C 北桌至客厅西电视墙走管实算为<strong>走地 11.5–14.7 m / 走顶 14.0–17.2 m</strong>，直接淘汰 10m 线，按实际走向选 <strong>15m 或 20m 认证光纤 HDMI 2.1 AOC</strong>；务必预埋 <strong>Φ32–40mm 大口径顺水管</strong>（缓弯不死折）并同管多穿 <strong>1 根 Cat6A 备份</strong>。
       </div>
     </section>
 

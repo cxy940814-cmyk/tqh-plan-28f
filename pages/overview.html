@@ -466,6 +466,120 @@
       gap: 10px;
     }
 
+    /* CAD Lightbox Dialog */
+    dialog.cad-dialog {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      max-width: min(1240px, 94vw);
+      max-height: 92vh;
+      width: 100%;
+      overflow: visible;
+    }
+
+    dialog.cad-dialog::backdrop {
+      background: rgba(12, 34, 31, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    .cad-modal {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      box-shadow: 0 24px 64px rgba(8, 24, 22, 0.45);
+      display: flex;
+      flex-direction: column;
+      max-height: 92vh;
+      overflow: hidden;
+    }
+
+    .cad-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 22px;
+      background: linear-gradient(135deg, var(--deep) 0%, var(--deep-2) 100%);
+      color: #ffffff;
+    }
+
+    .cad-modal-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 750;
+      line-height: 1.3;
+    }
+
+    .cad-modal-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: #cde3dc;
+    }
+
+    .cad-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cad-modal-link,
+    .cad-modal-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.14s ease;
+    }
+
+    .cad-modal-link {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .cad-modal-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .cad-modal-close {
+      background: var(--accent-soft);
+      color: #1c322d;
+      border: 0;
+    }
+
+    .cad-modal-close:hover {
+      background: #f0d7ac;
+    }
+
+    .cad-modal-body {
+      padding: 18px;
+      background: #f6f8f5;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cad-modal-body img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(92vh - 116px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(18, 61, 56, 0.1);
+      background: #ffffff;
+    }
+
     @media (max-width: 980px) {
       .hero {
         grid-template-columns: 1fr;
@@ -516,6 +630,24 @@
 
     <footer class="footer-note" id="footerNote"></footer>
   </div>
+
+  <dialog class="cad-dialog" id="cadViewsDialog" aria-labelledby="cadViewsTitle">
+    <div class="cad-modal">
+      <div class="cad-modal-head">
+        <div>
+          <h3 class="cad-modal-title" id="cadViewsTitle">📐 CAD 精确四视图</h3>
+          <p class="cad-modal-sub">基于原始施工图东户精确重建 · 外墙 12100×8000mm · 7 扇精确门窗与剪力墙分色</p>
+        </div>
+        <div class="cad-modal-actions">
+          <a class="cad-modal-link" href="../assets/cad/cad_views.png" target="_blank" rel="noopener">新窗口看原图</a>
+          <button class="cad-modal-close" type="button" id="cadViewsClose" aria-label="关闭弹窗">✕ 关闭</button>
+        </div>
+      </div>
+      <div class="cad-modal-body">
+        <img src="../assets/cad/cad_views.png" alt="天琴海 98㎡ 精确 CAD 3D 模型四视图" loading="lazy">
+      </div>
+    </div>
+  </dialog>
 
   <script src="../data/summary.js"></script>
   <script>
@@ -569,6 +701,7 @@
           '<p class="hero-desc">产权 ' + esc(p.grossArea) + '（套内 ' + esc(p.usableArea) + '），' + esc(p.occupancy) + '，' + esc(p.capacityReserve) + '。全屋提供 ' + esc(p.styleCount) + ' 视觉方案，效果图与采购预算分区管理，优先打通 ' + esc(p.smartEcosystem.join(' · ')) + '。</p>' +
           '<div class="hero-actions">' +
             '<button class="btn btn-gold" type="button" data-nav="floorplan">📐 户型平面与效果图</button>' +
+            '<button class="btn btn-ghost" type="button" id="openCadViewsBtn">📐 CAD 精确四视图</button>' +
             '<button class="btn btn-ghost" type="button" data-nav="tour3d">🌐 3D 模拟看房</button>' +
             '<button class="btn btn-ghost" type="button" data-nav="totalBudget">📊 全屋装修总预算</button>' +
           '</div>' +
@@ -603,7 +736,7 @@
 
       document.getElementById('layoutRetainedGrid').innerHTML =
         '<article class="card">' +
-          '<h3 class="card-title"><span>核心空间规划定位</span><span class="badge badge-gold">4 大重点区域</span></h3>' +
+          '<h3 class="card-title"><span>核心空间规划定位</span><span class="badge badge-gold">' + p.roomLayout.length + ' 大核心区域</span></h3>' +
           '<ul class="space-list">' + spaceHtml + '</ul>' +
         '</article>' +
         '<article class="card">' +
@@ -647,6 +780,30 @@
       document.getElementById('footerNote').innerHTML =
         '<span><b>规划原则：</b>' + esc(p.principles.join('；')) + '。</span>' +
         '<span>' + esc(p.name) + ' · 家装规划交付版</span>';
+
+      // Bind CAD views lightbox dialog
+      var cadDialog = document.getElementById('cadViewsDialog');
+      var openCadBtn = document.getElementById('openCadViewsBtn');
+      var closeCadBtn = document.getElementById('cadViewsClose');
+      if (cadDialog && openCadBtn) {
+        openCadBtn.addEventListener('click', function () {
+          if (typeof cadDialog.showModal === 'function') {
+            cadDialog.showModal();
+          } else {
+            cadDialog.setAttribute('open', 'open');
+          }
+        });
+        if (closeCadBtn) {
+          closeCadBtn.addEventListener('click', function () {
+            cadDialog.close();
+          });
+        }
+        cadDialog.addEventListener('click', function (e) {
+          if (e.target === cadDialog) {
+            cadDialog.close();
+          }
+        });
+      }
 
       // Bind navigation
       document.querySelectorAll('[data-nav]').forEach(function (el) {
