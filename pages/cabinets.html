@@ -708,6 +708,84 @@
     }
     .callout strong { color: var(--primary); }
 
+    /* Full-Length Mirror Comparison Block */
+    .mirror-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-top: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mirror-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .mirror-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .mirror-constraint {
+      font-size: 12.5px;
+      background: var(--primary-tint);
+      color: var(--ink);
+      border-left: 3px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .mirror-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .mirror-plan {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mirror-plan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mirror-plan-name {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+    .mirror-plan p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+    .mirror-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 12.5px;
+      color: var(--warn);
+      font-weight: 600;
+    }
+
     /* Footer */
     .footer-note {
       margin-top: 36px;
@@ -725,6 +803,7 @@
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tier-grid { grid-template-columns: 1fr; }
       .cab-list { grid-template-columns: 1fr; }
+      .mirror-grid { grid-template-columns: 1fr; }
       .addon-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
@@ -861,6 +940,37 @@
       <div class="cab-list" id="cabList">
         <!-- Rendered by JS -->
       </div>
+
+      <section class="mirror-box" aria-label="全身镜收纳方案对比">
+        <div class="mirror-head">
+          <h3 class="mirror-title">全身镜收纳方案（两案择一，勿重复计价）</h3>
+          <span class="badge badge-gold">玄关 / 主卧 A · 位置未定 · 复尺后二选一</span>
+        </div>
+        <div class="mirror-constraint">
+          <strong>硬约束：</strong>明确需要一面全身镜；要求收纳后<strong>不占地、不挡通道</strong>，且<strong>避开正对入户门和床</strong>。
+        </div>
+        <div class="mirror-grid">
+          <div class="mirror-plan">
+            <div class="mirror-plan-head">
+              <h4 class="mirror-plan-name">方案 A：保留玄关柜门内侧</h4>
+              <span class="badge badge-green">原固定柜改造</span>
+            </div>
+            <p>利用原房保留的固定玄关柜门内侧安装超薄防爆全身镜，关门即隐藏，出门整理仪容顺手且完全不占用玄关通行净宽。</p>
+            <p><strong>复尺必核：</strong>先核对玄关柜<strong>中间开放格</strong>是否打断整门高度、单扇<strong>整门高度</strong>、原门<strong>铰链承重</strong>余量，以及开门角度与入户门/过道的<strong>开门碰撞冲突</strong>。</p>
+          </div>
+          <div class="mirror-plan">
+            <div class="mirror-plan-head">
+              <h4 class="mirror-plan-name">方案 B：主卧 A 衣柜抽拉旋转镜</h4>
+              <span class="badge badge-ink">定制衣柜内置五金</span>
+            </div>
+            <p>内嵌于主卧 A 新增定制衣柜侧板，使用时拉出旋转、不用时推回隐藏，规避镜面正对主卧床头与床尾。</p>
+            <p><strong>复尺必核：</strong>核对主卧 A 衣柜<strong>净深（600mm）</strong>是否满足导轨安装深度，并核验侧向<strong>展开空间</strong>（衣柜前净距约 970mm），避免与床头、床头柜或过道打架。</p>
+          </div>
+        </div>
+        <div class="mirror-foot">
+          决策与计价提醒：以上两案当前位置均未定，待收房现场复尺确认后二选一落地；总预算表仅按单面全身镜计价，玄关与主卧切勿重复计价。
+        </div>
+      </section>
 
       <div class="callout">
         <strong>合理总投影面积校对与施工图门窗收口提示：</strong>

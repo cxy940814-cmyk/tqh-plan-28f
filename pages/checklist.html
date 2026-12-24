@@ -926,7 +926,7 @@
         <span>已对齐东户 CAD · 本机浏览器自动存档</span>
       </div>
       <div class="hero-notice">
-        <strong>边界与基准声明：</strong>供家装总控、定制柜与现场复尺标图使用。保留厨房橱柜、玄关固定柜、卫浴硬装及原房 6 项既有家电（烟、灶、洗碗机、净水器、空调、热水器 ¥0 留用）。以下候选点位与预留尺寸须以收房实测为准，不代表未经确认的开孔或采购下单授权。模型不能代替现场量房，严禁依据租户家具定尺寸。
+        <strong>边界与基准声明：</strong>供家装总控、定制柜与现场复尺标图使用。保留厨房橱柜、玄关固定柜、卫浴硬装及原房 6 项既有家电（烟、灶、洗碗机、净水器、空调、热水器 ¥0 留用）。以下候选点位与预留尺寸须以收房实测为准，不代表未经确认的开孔或采购下单授权。<strong>重要缺图提醒：原 CAD 缺失室内给排水管线与强弱电点位图，现场须拍实景并查阅交房管线图，严禁按家具图猜走线。</strong>模型不能代替现场量房，严禁依据租户家具定尺寸。
       </div>
     </section>
 
@@ -979,11 +979,15 @@
                   </select>
                 </td>
                 <td>
-                  <div style="font-size:12px;color:var(--ink-muted);margin-bottom:8px;">区分<strong>封闭阳台端墙总净深（CAD 1240 mm = 600+640）</strong>与<strong>洗烘就位后 R1 基站净空（建议 500×600×400 mm）</strong>：</div>
+                  <div style="font-size:12px;color:var(--ink-muted);margin-bottom:8px;">核对口径差异：阳台净深 <strong>1240 vs 1600 mm</strong>（区分端墙净深与外轮廓口径，并另量端墙净长），以及洗烘就位后 R1 基站净空（建议 <strong>500×600×400 mm</strong>）；<strong>TM2225 门洞 2200 mm 不等于实际通行净宽</strong>：</div>
                   <div class="fields-grid">
                     <div class="field-item">
                       <label for="r1_wall_d">端墙总净深</label>
-                      <div class="input-wrap"><input id="r1_wall_d" type="number" inputmode="decimal" placeholder="CAD 1240" data-dim="r1_wall_d"><span class="input-unit">mm</span></div>
+                      <div class="input-wrap"><input id="r1_wall_d" type="number" inputmode="decimal" placeholder="1240 vs 1600" data-dim="r1_wall_d"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="r1_end_len">端墙净长（另量）</label>
+                      <div class="input-wrap"><input id="r1_end_len" type="number" inputmode="decimal" placeholder="现场实测" data-dim="r1_end_len"><span class="input-unit">mm</span></div>
                     </div>
                     <div class="field-item">
                       <label for="r1_eff_w">扣挑边/门套净宽</label>
@@ -1048,7 +1052,7 @@
                   </div>
                 </td>
                 <td class="pass-cond">
-                  CAD 明确 <code>C2122b</code>（2100×2200，窗台 220/顶 2420）为<strong>西 1400mm 固定扇 + 东 700mm 开启扇</strong>（紧邻东端墙 <code>H94</code>，带 650–705mm 横档与 1332mm <code>JT-09</code> 护栏）；必核东扇是否带内开金刚网纱窗、执手伸手余量、挑边深度及北侧 <code>TM2225</code>（2200×2500）门套收口余量；主洗烘优先放北侧（推拉门侧）避正南直射暴晒。
+                  CAD 明确 <code>C2122b</code>（2100×2200，窗台 220/顶 2420）为<strong>西 1400mm 固定扇 + 东 700mm 开启扇</strong>（紧邻东端墙 <code>H94</code>，带 650–705mm 横档与 1332mm <code>JT-09</code> 护栏）；必核东扇是否带内开金刚网纱窗、执手伸手余量、挑边深度及北侧 <code>TM2225</code>（门洞 2200×2500，<strong>门洞 2200 mm 不等于实际通行净宽</strong>，须实测门扇开启后通行净宽）门套收口余量；主洗烘优先放北侧（推拉门侧）避正南直射暴晒。
                 </td>
               </tr>
 
@@ -1171,6 +1175,7 @@
                   </div>
                 </td>
                 <td class="pass-cond">
+                  <strong>缺图提醒：原 CAD 缺失室内给排水管线与强弱电点位图</strong>，水路须现场拍实景并对照交房管线图核实，严禁按家具图猜走线。<br>
                   <strong>冷水上水</strong>：路线一配一进二出独立球阀分水器（四筒+R1）；路线二配一进三出独立球阀分水器（主洗+迷你洗+R1），全置伴侣柜检修舱（检修口 ≥200×200 mm）。<br>
                   <strong>Φ100 过水洞与防反水</strong>：核对施工图 <strong>Φ100 过水洞（贴建筑完成面敷设）</strong>管顶/管底标高、坡度与地漏存水弯深度；DN50 废水管装密封多口单向止回三通/四通防倒灌，烘干冷凝水直排，下排迷你洗严禁抬管；另留 1 个防臭应急地漏 + 独立水浸传感器。
                 </td>
@@ -1374,19 +1379,23 @@
           <div class="check-card-head">
             <input type="checkbox" id="chk_o2" data-chk="o2">
             <div>
-              <label class="check-card-title" for="chk_o2">客厅西墙（电视墙）净宽、200mm 剪力墙挂装与接线 · 弱电点位（L-01~L-04 / A-01↔A-02）复核</label>
-              <p class="check-card-desc"><strong>施工图参考：</strong>西墙（电视墙）净宽 <strong>2640 mm</strong>、客厅开间净距 <strong>3175 mm</strong>（推演观影视距约 2.70–2.75 m；75″ 占墙宽 63%，85″ 占墙宽 72%）；<strong>施工图显示客厅西墙（电视墙，含 H101）为 200 mm 钢筋混凝土剪力墙（承重无忧，严禁开深横槽），若表面有石膏隔音板饰面层，挂装 75″/85″ 大电视时需确认膨胀螺丝穿透饰面打入混凝土结构层</strong>。书房 L-01、电视 L-02、无线候选 L-03/04 回核心，A-01 至 A-02 单独直连（走地 11.5–14.7 m / 走顶 14.0–17.2 m，按 15m/20m 光纤 HDMI 2.1 AOC 预埋 Φ32–40mm 顺水管 + 1 根 Cat6A 备份）。现场复核电视支架、西墙（电视墙）接线、影音接口、供电、散热及换线空间（详见 <a href="network.html" style="color:var(--primary);font-weight:600;">网络与影音移交单</a>）。</p>
+              <label class="check-card-title" for="chk_o2">客厅开间（3175 vs 3200 mm）与西墙（电视墙）200mm 剪力墙挂装、接线 · 弱电点位（L-01~L-04 / A-01↔A-02）复核</label>
+              <p class="check-card-desc"><strong>口径与缺图核对：</strong>西墙（电视墙）净宽参考 <strong>2640 mm</strong>，客厅开间存在 <strong>3175 vs 3200 mm</strong> 两种口径，现场须沿<strong>两侧完成面多点复尺</strong>以锁定真实观影视距（75″ 占墙宽 63%，85″ 占墙宽 72%）；<strong>原 CAD 缺失室内给排水管线与强弱电点位图，现场须拍实景与查交房管线图，绝不按家具图猜走线</strong>。<strong>施工图显示客厅西墙（电视墙，含 H101）为 200 mm 钢筋混凝土剪力墙（承重无忧，严禁开深横槽），若表面有石膏隔音板饰面层，挂装 75″/85″ 大电视时需确认膨胀螺丝穿透饰面打入混凝土结构层</strong>。书房 L-01、电视 L-02、无线候选 L-03/04 回核心，A-01 至 A-02 单独直连（走地 11.5–14.7 m / 走顶 14.0–17.2 m，按 15m/20m 光纤 HDMI 2.1 AOC 预埋 Φ32–40mm 顺水管 + 1 根 Cat6A 备份）。现场复核电视支架、西墙（电视墙）接线、影音接口、供电、散热及换线空间（详见 <a href="network.html" style="color:var(--primary);font-weight:600;">网络与影音移交单</a>）。</p>
             </div>
           </div>
           <div class="check-card-body">
             <div class="fields-grid">
+              <div class="field-item">
+                <label for="o_living_span">客厅开间完成面多点复尺</label>
+                <div class="input-wrap"><input id="o_living_span" type="number" inputmode="decimal" placeholder="3175 vs 3200" data-dim="o_living_span"><span class="input-unit">mm</span></div>
+              </div>
               <div class="field-item">
                 <label for="o_tv_wall_w">西墙（电视墙）净宽</label>
                 <div class="input-wrap"><input id="o_tv_wall_w" type="number" inputmode="decimal" placeholder="图纸 2640" data-dim="o_tv_wall_w"><span class="input-unit">mm</span></div>
               </div>
               <div class="field-item">
                 <label for="o_tv_wire">西墙（电视墙）接线与插座</label>
-                <div class="input-wrap"><input id="o_tv_wire" class="text-input" type="text" placeholder="既有底盒实况" data-dim="o_tv_wire"></div>
+                <div class="input-wrap"><input id="o_tv_wire" class="text-input" type="text" placeholder="实拍+查交房管线图" data-dim="o_tv_wire"></div>
               </div>
             </div>
           </div>
@@ -1397,15 +1406,23 @@
           <div class="check-card-head">
             <input type="checkbox" id="chk_o3" data-chk="o3">
             <div>
-              <label class="check-card-title" for="chk_o3">交付实景硬装基线核实（卧室 B 窗 / 厨房灶台 / 主卧转角窗）</label>
-              <p class="check-card-desc">现场复核关键硬装实况：卧室 B（施工图窗洞 <strong>C1822b，1800×2200 mm</strong>，窗台 220 mm，室内看<strong>左宽 1100 + 右窄 700 mm</strong> 开启扇带横档与 <strong>1332 mm 护栏</strong>）；厨房从门口看右侧为嵌入式双灶和烟机、水槽在尽端；主卧为西南 <strong>R550 弧形转角落地窗</strong>（窗台 220 mm、窗顶 2450 mm）。保留现有烟灶、洗碗机、净水器、空调、热水器。</p>
+              <label class="check-card-title" for="chk_o3">交付实景硬装基线核实（卧室 B 窗洞约 1800 mm / 净高约 2700–2750 mm / 厨房灶台 / 主卧转角窗）</label>
+              <p class="check-card-desc">现场复核关键硬装实况：卧室 B 窗洞宽约 <strong>1800 mm</strong>（施工图 <strong>C1822b，1800×2200 mm</strong>，窗台 220 mm，室内看<strong>左宽 1100 + 右窄 700 mm</strong> 开启扇带横档与 <strong>1332 mm 护栏</strong>）及全屋室内<strong>净高约 2700–2750 mm</strong> 均须现场复测；厨房从门口看右侧为嵌入式双灶和烟机、水槽在尽端；主卧为西南 <strong>R550 弧形转角落地窗</strong>（窗台 220 mm、窗顶 2450 mm）。保留现有烟灶、洗碗机、净水器、空调、热水器。</p>
             </div>
           </div>
           <div class="check-card-body">
-            <div class="fields-grid" style="max-width:560px;">
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="o_roomb_win_w">卧室 B 窗洞宽实测</label>
+                <div class="input-wrap"><input id="o_roomb_win_w" type="number" inputmode="decimal" placeholder="约 1800" data-dim="o_roomb_win_w"><span class="input-unit">mm</span></div>
+              </div>
               <div class="field-item">
                 <label for="o_roomb_sill">卧室 B 窗台高</label>
                 <div class="input-wrap"><input id="o_roomb_sill" type="number" inputmode="decimal" placeholder="图纸 220" data-dim="o_roomb_sill"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_ceil_clear_h">室内净高复测</label>
+                <div class="input-wrap"><input id="o_ceil_clear_h" type="number" inputmode="decimal" placeholder="2700–2750" data-dim="o_ceil_clear_h"><span class="input-unit">mm</span></div>
               </div>
               <div class="field-item">
                 <label for="o_kitchen_note">厨房既有设备实况</label>
@@ -1561,6 +1578,64 @@
               <div class="field-item">
                 <label for="o_wifi_balcony">封闭阳台 2.4GHz 实测</label>
                 <div class="input-wrap"><input id="o_wifi_balcony" class="text-input" type="text" placeholder="达标 ≥ -65 dBm" data-dim="o_wifi_balcony"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- o9: Full-Length Mirror Position & Hardware Verification -->
+        <article class="check-card" data-check-card="o9">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_o9" data-chk="o9">
+            <div>
+              <label class="check-card-title" for="chk_o9">全身镜位置与五金复尺核验（两案择一 · 避开正对入户门和床）</label>
+              <p class="check-card-desc">明确需要一面全身镜，要求收纳后<strong>不占地、不挡通道</strong>，且避开正对入户门和床；现场复尺后<strong>两案择一，不重复计价</strong>：① <strong>方案 A（保留玄关柜门内侧）</strong>：重点核对玄关柜<strong>中间开放格</strong>是否打断门扇、<strong>整门高度</strong>、原门<strong>铰链承重</strong>余量及与入户门/过道的<strong>开门冲突</strong>；② <strong>方案 B（主卧 A 衣柜抽拉旋转镜）</strong>：核对衣柜<strong>净深（600 mm）</strong>与侧向<strong>展开空间</strong>，确保不与床头/床头柜/过道打架。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="o_mirror_plan">两案择一结论</label>
+                <div class="input-wrap"><input id="o_mirror_plan" class="text-input" type="text" placeholder="玄关门内侧 / 主卧抽拉" data-dim="o_mirror_plan"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_mirror_entry">玄关开放格/门高/铰链</label>
+                <div class="input-wrap"><input id="o_mirror_entry" class="text-input" type="text" placeholder="整门高/承重/碰撞" data-dim="o_mirror_entry"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_mirror_wardrobe">主卧衣柜深与展开空间</label>
+                <div class="input-wrap"><input id="o_mirror_wardrobe" class="text-input" type="text" placeholder="深 600mm / 避床头" data-dim="o_mirror_wardrobe"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- o10: Whole-House Lighting Color Temp & Glare Verification -->
+        <article class="check-card" data-check-card="o10">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_o10" data-chk="o10">
+            <div>
+              <label class="check-card-title" for="chk_o10">全屋灯光试灯色温与反光复核（拒绝冷白光 · 查窗帘/屏幕/亮面灰砖反光）</label>
+              <p class="check-card-desc">全屋明确<strong>拒绝冷白光</strong>，现场试灯建议按以下色温起点逐区观感确认：<strong>客厅 3000–3500K</strong>、<strong>书房先试 3500K</strong>、<strong>卧室 2700–3000K</strong>；开灯状态同步检查<strong>窗帘材质显色</strong>、<strong>电视与书房屏幕眩光</strong>，以及既有<strong>亮面灰砖地面反光</strong>，确认主灯/筒射灯布点与防眩深杯参数。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="o_light_living">客厅试灯色温</label>
+                <div class="input-wrap"><input id="o_light_living" class="text-input" type="text" placeholder="起点 3000–3500K" data-dim="o_light_living"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_light_study">书房试灯色温</label>
+                <div class="input-wrap"><input id="o_light_study" class="text-input" type="text" placeholder="先试 3500K" data-dim="o_light_study"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_light_bed">卧室试灯色温</label>
+                <div class="input-wrap"><input id="o_light_bed" class="text-input" type="text" placeholder="起点 2700–3000K" data-dim="o_light_bed"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_light_glare">窗帘/屏幕/亮面灰砖反光</label>
+                <div class="input-wrap"><input id="o_light_glare" class="text-input" type="text" placeholder="无刺眼反光/需调位" data-dim="o_light_glare"></div>
               </div>
             </div>
           </div>
