@@ -656,7 +656,7 @@
 
       var FALLBACK_URLS = {
         floorplan: 'floorplan.html',
-        tour3d: '../site/tour.html',
+        tour3d: 'tour-cad.html',
         totalBudget: 'total-budget.html',
         cabinets: 'cabinets.html',
         paint: 'paint.html',
@@ -707,8 +707,8 @@
           '</div>' +
         '</div>' +
         '<div class="hero-stats">' +
-          '<div class="stat-box"><div class="stat-label">产权面积</div><div class="stat-val">98 ㎡</div><div class="stat-sub">' + esc(p.floor) + ' · ' + esc(p.location) + '</div></div>' +
-          '<div class="stat-box"><div class="stat-label">套内面积</div><div class="stat-val">70 ㎡</div><div class="stat-sub">三房两卫 · 封闭阳台</div></div>' +
+          '<div class="stat-box"><div class="stat-label">产权 / 套内</div><div class="stat-val">98 / 70 ㎡</div><div class="stat-sub">' + esc(p.floor) + ' · 三房两卫 · 封闭阳台</div></div>' +
+          '<div class="stat-box"><div class="stat-label">CAD 外墙轴皮</div><div class="stat-val">' + esc(p.cadFootprint || '12100×8000 mm') + '</div><div class="stat-sub">结构投影 ' + esc(p.structuralProjection || '83.82 ㎡') + ' · 层高 ' + esc(p.storyHeight || '2.75 m') + '</div></div>' +
           '<div class="stat-box"><div class="stat-label">居住规划</div><div class="stat-val">2 人居</div><div class="stat-sub">预留未来三大一小</div></div>' +
           '<div class="stat-box"><div class="stat-label">视觉方案</div><div class="stat-val">' + esc(p.styleCount) + '</div><div class="stat-sub">' + esc(p.smartEcosystem.join(' / ')) + '</div></div>' +
         '</div>';

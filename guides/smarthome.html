@@ -22,7 +22,7 @@
 <section class=tab><h2>采购清单与预算</h2><div class=compact id=presets></div><p class=muted>下表在手机上可左右滑动。实用起步以米家、手动纱轨为主，暂缓电动晾衣架。推荐档增加双电机、晾衣架、感知设备和双平台主机。升级档再加次卧与书房电动化、调光和摄像头等。切换方案会重置勾选，保留改过的数量和单价。「推荐」含基础窗饰、晾衣架及三平台所需的预算位。已配设备默认按零元复用。金额均为人民币，未扣国补，非商家实时报价。</p>
 <div class=row id=totals><b id=sub></b><div class=compact><select id=group aria-label="分类"></select><label><input type=checkbox id=only> 只看勾选</label><button onclick="csv()">导出全部 CSV</button></div></div><div id=warnings></div><div id=costSummary class=muted></div><div class=table><table><thead><tr><th>计入</th><th>项目 / 位置</th><th>选购或复用条件</th><th>数量</th><th>单价 ¥</th><th>小计 ¥</th></tr></thead><tbody id=items></tbody></table></div><p class=muted>数量按套、台、块或整项计算。电机套装含轨道，布纱另计。已含安装的套餐可将对应人工改为 0。预算浮动按所选金额 ±20% 演算，仅用于留余量。勾选大件会增加总额，请与家电预算表去重。</p></section>
 <section class=tab><h2>米家做设备入口，Apple 家庭做日常控制</h2><p>先让灯、窗帘、晾衣架在米家和实体按键上独立可用。再由 Home Assistant（HA）编排跨品牌场景，只把常用功能交给 Apple 家庭。</p><div id=ecos class=grid></div><article style="margin-top:18px"><h3>同一台设备只走一条展示路径</h3><div id=routes></div></article><div id=handoff class=cols></div><article style="margin-top:18px" id=references></article></section>
-<footer>天琴海　 /　 规划版 1.1（2026-12-23 东户 CAD + 采风对齐）　 ·　 示意不代替现场复尺。离线可用，浏览器本地保存有差异，带走修改请点「保存当前 HTML」。清单与场景不会连接真实设备。</footer></main>
+<footer>天琴海　 /　 2026-12 东户 CAD 与采风对齐版　 ·　 示意不代替现场复尺。离线可用，浏览器本地保存有差异，带走修改请点「保存当前 HTML」。清单与场景不会连接真实设备。</footer></main>
 <script>
 const $=id=>document.getElementById(id),money=n=>'¥'+Math.round(n).toLocaleString('zh-CN'),names=['全屋概览','场景演示','硬件与预算','生态与施工'],cats=['窗饰与晾晒','照明与感知','平台与控制','安全与环境','网络与影音','家电与家具','施工与辅材'],colors=['#e4ba79','#87cdb1','#b8c3eb','#ed9f80','#9dcad9','#ded79d','#b0b5ae'];
 function go(i){document.querySelectorAll('.tab').forEach((e,j)=>e.classList.toggle('on',i===j));[...$('nav').children].forEach((e,j)=>e.classList.toggle('active',i===j));window.scrollTo(0,0)}
@@ -53,7 +53,7 @@ apple|2|2|Apple 家庭中枢（兼 Thread 路由）|1|749|HomePod mini / Apple T
 voice|2|3|小爱音箱|1|199|需要中文语音或播报再加，避免重复购入
 panel|2|0|米家中控屏|1|699|餐厅墙面，核供电与可控设备，先试手机
 haapp|2|1|米家 / 海尔智家 / HA / HomeKit Bridge|1|0|软件预留。米家走官方集成，海尔/卡萨帝洗烘评估 HACS 海尔智家集成入 HA，统一桥接 Apple 家庭
-leak|3|1|漏水传感器|3|69|正南阳台洗衣及扫地机基站、厨房水槽下、备用易漏点，确保客厅南侧中继穿 TM2225 稳定上报
+leak|3|1|漏水传感器|3|69|正南阳台 Φ100 贴完成面过水洞/洗衣及扫地机基站伴侣柜底、厨房水槽下、备用易漏点，确保客厅南侧中继穿 TM2225 稳定上报
 th|3|2|温湿度计|2|59|西南主卧 A、正南封闭阳台，选可上报网关型号，核 200mm 剪力墙/TM2225 信号余量
 door|3|2|门窗传感器|2|59|入户门 FDM1124乙 及外窗，留足防火门金属框磁体间隙
 lock|3|0|智能锁换新（米家 / HomeKey）|1|1500|入户门 FDM1124乙（1100×2400mm 乙级防火防盗门）：先交接原锁权限，收房必查门厚、锁体规格、天地钩、开门方向与防火门合规后再换
@@ -79,7 +79,7 @@ bot|5|0|薄嵌自动上下水扫地机器人|1|3000|已明确必购，另表计�
 wash|5|0|海尔/卡萨帝洗烘套装|1|8200|转向海尔/卡萨帝生态（1240mm 净深统筹 R1），评估海尔智家 HA 集成实现完成提醒与联动
 fridge|5|0|600L 级超薄零嵌冰箱|1|6800|净深 ≤600mm（594mm 零嵌，海尔/卡萨帝等候选），按新平面图复尺散热与开门
 existing|5|1|精装已有六项|1|0|烟机、灶具、洗碗机、净水器、空调、热水器，联网逐台确认
-toilet|5|0|智能马桶盖|2|1100|保留卫浴，先核尺寸与水电
+toilet|5|0|无水压限制智能马桶整机|2|3000|两卫全换（主卫 FM0824乙 / 公卫 M0824），选自带水箱无水压限制整机，收房核坑距、角阀与防溅插座
 heat|5|0|浴霸|2|800|盘点既有吊顶和排风
 desk|5|0|升降书桌|1|1300|C 房，留活动线长，避开下翻床
 sbed|5|0|电动床|1|4500|主卧意向备选，核床下净高
@@ -87,17 +87,17 @@ seat|5|0|电动沙发|1|5500|核伸展范围、地插及扫地通行
 fit|6|1|窗饰安装和辅材|1|500|套餐含安装则扣减，异形、加长另报
 wire|6|1|点位调整与安装|1|800|现场核零线、窗侧电源、传感器与晾衣架固定，改造另报
 cable|6|0|网络布线及面板|1|900|客厅、书房、AP 回程分别编号，避免与装修重复
-water|6|0|上下水及阀件施工|1|500|洗衣机与基站分别核水路、检修空间，按勘测报价
+water|6|0|上下水及阀件施工|1|500|正南阳台核 Φ100 贴完成面过水洞标高，配独立球阀分水器与 DN50 单向止回密封三通/四通防倒灌；东端墙 H94 为 200mm 剪力墙禁暴力横槽
 `.trim().split('\n').map(l=>{let [id,c,t,n,q,p,d]=l.split('|');return{id,c:+c,t:+t,n,q:+q,p:+p,d,on:false}});
 const by=id=>data.find(x=>x.id===id),has=id=>!!by(id)?.on,selected=()=>data.filter(x=>x.on),total=a=>a.reduce((v,x)=>v+x.p*x.q,0);
-const demos=[['日间','客厅',100,1,0,'保留自然光，让对楼和晾衣区的轮廓柔和一些。'],['观影','客厅',25,1,.22,'先收窄侧光，坐到沙发上看 85 英寸屏幕是否仍反光。'],['入夜','客厅',0,1,.32,'合拢布帘。夜里室内更亮，单靠纱帘难以保证隐私。'],['晨起','主卧',40,1,.06,'工作日可逐步开启，另一人还在睡时改用床头键。'],['午睡','主卧',0,1,.44,'关闭遮光帘，检查两侧、顶部和交叠处漏光。']];
+const demos=[['日间','客厅',100,1,0,'保留自然光，让对楼和晾衣区的轮廓柔和一些。'],['观影','客厅',25,1,.22,'先收窄侧光，坐到沙发上看 75″/85″ 低反镜面屏是否仍反光。'],['入夜','客厅',0,1,.32,'合拢布帘。夜里室内更亮，单靠纱帘难以保证隐私。'],['晨起','主卧',40,1,.06,'工作日可逐步开启，另一人还在睡时改用床头键。'],['午睡','主卧',0,1,.44,'关闭遮光帘，检查两侧、顶部和交叠处漏光。']];
 let mode=0;
 function draw(){let x=+$('opening').value,w=269-x*2.26;$('pct').textContent=x+'%';$('left').setAttribute('width',w);$('right').setAttribute('width',w);$('right').setAttribute('x',629-w);$('veil').setAttribute('opacity',$('sheer').checked?.8:0);$('shade').setAttribute('opacity',Math.min(.65,demos[mode][4]+(100-x)*.001));$('caption').textContent=demos[mode][5]+' '+(x===0?'布帘已合拢，纱帘开合不影响当前视图。':!$('sheer').checked?'纱帘已打开，对楼视线更直接。':'');}
 function demo(i){mode=i;let a=demos[i];$('opening').value=a[2];$('sheer').checked=!!a[3];$('title').textContent=a[1]+' · '+a[0];for(let id of ['sofa','laundry','bed'])$(id).style.display=(id==='bed')===(i>=3)?'':'none';[...$('modes').children].forEach((e,j)=>e.classList.toggle('active',i===j));draw()}
 $('modes').innerHTML=demos.map((x,i)=>'<button onclick="demo('+i+')">'+x[0]+'</button>').join('');$('opening').oninput=$('sheer').onchange=draw;
 function cards(id,arr){$(id).innerHTML=arr.map(([t,d],i)=>'<div class=box><span class=eyebrow>0'+(i+1)+'</span><h3>'+t+'</h3>'+d+'</div>').join('')}
 cards('decisions',[['主卧 A R550 弧形弯轨与各房轨型','西南主卧 A 为 R550 弧形转角窗，须选支持 R550 弯曲半径电动弯轨 + 足扭矩电机；客厅/阳台交界 TM2225（宽 2200mm）双轨，第二台纱帘电机可省；东南卧室 B（R400 转角 + C1822b反 宽 1800mm）与东北书房 C（C1015 宽 1000mm）先留电保手动。'],['绕开 200mm 剪力墙布无线中继','客厅西墙（电视墙）为 200mm 剪力墙强衰减，东墙（沙发墙）为 100mm 轻质隔墙易穿透，阳台隔 TM2225 金属框门。在客厅南侧近阳台处与西南主卧 A 入口布零火开关（蓝牙 Mesh 中继）/ 中枢或 Thread 路由，配合双 AP 消除死角。'],['门锁核验与海尔/卡萨帝 HA 评估','入户门为 FDM1124乙（1100×2400mm 乙级防火防盗门），换米家/HomeKey 锁前必查门厚、锁体、天地钩与开门方向；正南阳台薄嵌扫地机走米家，转向海尔/卡萨帝的洗烘评估经 HA 集成接入状态提醒。']]);
-cards('rooms',[['玄关与走廊','入户门 FDM1124乙 先做原锁权限交接并核门厚/锁体/天地钩/开门方向。玄关弱电箱+玄关柜安置主路由、2.5G 交换机与绿联 NAS（评估跑 HA）。'],['客餐厅（东轻西剪）','西墙电视墙 200mm 剪力墙、东墙沙发墙 100mm 轻质墙。双轨靠 TM2225（2200×2500mm）门洞；客厅南侧近阳台处布零火 Mesh 中继与主 AP（L-03）。'],['西南主卧 A（R550 弯轨）','R550 弧形转角窗配足扭矩电动弯轨 + 手动纱轨；入口处布零火 Mesh 中继/Thread 节点与副 AP（L-04），绕开 200mm 剪力墙确保满格在线。'],['东南卧室 B & 东北书房 C','卧室 B 为 R400 转角 + C1822b反（宽 1800mm），书房 C 为 C1015（宽 1000mm），均先留电保手动；东墙 100mm 轻质墙利于客厅中继穿透。'],['正南封闭阳台（1240mm 深）','外窗 C2122b（宽 2100mm），隔 TM2225 金属框门。统筹米家薄嵌扫地机、海尔/卡萨帝洗烘、漏水/温湿度传感与超薄晾衣架，依赖客厅南侧中继直视覆盖。'],['厨房与两卫','厨房水槽下与阳台洗衣/基站优先布漏水传感。两卫全换无水压限制智能马桶整机，存在传感器先测静止与隔断并保留手动常亮。']]);
+cards('rooms',[['玄关与走廊','入户门 FDM1124乙 先做原锁权限交接并核门厚/锁体/天地钩/开门方向。玄关弱电箱+玄关柜安置主路由、2.5G 交换机与绿联 NAS（评估跑 HA）。'],['客餐厅（东轻西剪）','西墙电视墙 200mm 剪力墙、东墙沙发墙 100mm 轻质墙。双轨靠 TM2225（2200×2500mm）门洞；客厅南侧近阳台处布零火 Mesh 中继与主 AP（L-03）。'],['西南主卧 A（R550 弯轨）','R550 弧形转角窗配足扭矩电动弯轨 + 手动纱轨；入口处布零火 Mesh 中继/Thread 节点与副 AP（L-04），绕开 200mm 剪力墙确保满格在线。'],['东南卧室 B & 东北书房 C','卧室 B 为 R400 转角 + C1822b反（宽 1800mm），书房 C 为 C1015（宽 1000mm），均先留电保手动；东墙 100mm 轻质墙利于客厅中继穿透。'],['正南封闭阳台（1240mm 深）','外窗 C2122b（宽 2100mm），隔 TM2225 金属框门，东端墙 H94 为 200mm 剪力墙（禁暴力横槽）且带 Φ100 贴完成面过水洞。统筹米家薄嵌扫地机、海尔/卡萨帝洗烘、独立球阀+止回三通、漏水/温湿度传感与超薄晾衣架，依赖客厅南侧中继直视覆盖。'],['厨房与两卫','厨房水槽下与阳台洗衣/基站优先布漏水传感。两卫全换无水压限制智能马桶整机，存在传感器先测静止与隔断并保留手动常亮。']]);
 const rules=[
 ['卧室','07:10　自然光唤醒','两人都起床的工作日，布帘按 10% → 40% → 100% 分三次打开，保留纱帘。','核百分比控制与电机声。周末停用，作息不同改手动。','bm bedset'],
 ['卧室','午休与晚安','床头单击合帘、关闭指定灯。双击仅开夜灯，长按执行全屋晚安。','联动前确认按键事件。不切断网络、冰箱和医疗设备。','key sw bm night'],
@@ -123,8 +123,8 @@ function showRules(){$('scenes').innerHTML=rules.filter(r=>!$('filterScene').sel
 cards('ecos',[['米家 · 先跑通单机','大陆区账号配对，先测墙上开关、窗帘遥控及米家场景。网关按蓝牙 Mesh、蓝牙或其他子设备的实际要求选择。'],['HA · 跨品牌规则','常开主机安装官方 Xiaomi Home 集成，OAuth 选择正确地区。默认依赖云服务，本地控制须满足中枢和固件条件。单独保护配置与备份。'],['Apple 家庭 · 常用入口','HA 开启 HomeKit Bridge，筛选灯光、窗帘等实体，同一局域网扫码添加。远程控制和家庭自动化配兼容的 HomePod 或 Apple TV。']]);
 $('routes').innerHTML=[['原生 HomeKit / Matter & Thread','型号明确兼容时直接进 Apple 家庭，不再从 HA 重复发布。HomePod mini / Apple TV 兼作 Thread 边界路由器，布于客厅南侧或主卧入口。'],['米家设备（含薄嵌扫地机/窗帘/开关）','米家 → 官方 Xiaomi Home 集成 → HA 实体 → HomeKit Bridge → Apple 家庭。客厅南侧与西南主卧入口用零火开关做蓝牙 Mesh 中继，绕开 200mm 剪力墙并穿透 TM2225 门。'],['海尔 / 卡萨帝洗烘（跨生态评估）','海尔智家 App → HACS 海尔智家集成 → HA（状态监控/完成播报/联动阳台灯或晾衣架）→ 按需暴露通知/状态给 Apple 家庭；洗涤程序与维护保留原厂 App。'],['网关与传感器','小米官方集成有蓝牙、红外、虚拟设备等限制。网关可见不保证子设备事件可见，按键与阳台漏水/温湿度基础告警先留在米家本地中枢。'],['门锁、摄像头与故障回退','FDM1124乙 门锁解锁与摄像头视频默认不跨平台桥接（选支持 Apple HomeKey 款可原生进 Apple 钱包）。断外网、停 HA 时墙键、手拉帘、独立报警仍可用。']].map(([a,b])=>'<div class=line><b>'+a+'</b><br>'+b+'</div>').join('');
 cards('handoff',[['订轨与窗型复尺（东户 CAD）','主卧 A（西南）R550 弧形窗须核 R550 电动弯轨半径、电机扭矩与加工费；卧室 B（东南）核 R400 转角 + C1822b反（1800mm）；正南阳台核 TM2225（2200×2500mm）门洞与外窗 C2122b（2100mm）；书房 C（东北）核 C1015（1000mm）开扇方向。电机侧留电并核插头检修。'],['墙体中继与电工交底','客厅西墙（电视墙）200mm 剪力墙禁暴力横槽且强衰减无线；客厅南侧近阳台与西南主卧入口优先配零火开关（蓝牙 Mesh 中继）并协同双 AP（L-03/L-04）及 Thread 节点。逐盒核零线、双控与底盒深度，绿联 NAS 放玄关柜透气格跑 HA。'],['入户门锁与收房必查','入户门 FDM1124乙（1100×2400mm 乙级防火防盗门）：交接先清原授权，选米家/HomeKey 锁前必测门厚、锁体规格（国标 6068/霸王/防火专用）、天地钩（及物业防火门合规要求）与开门方向。'],['入住首周与联调','先买一套开关、弯轨样机与传感器试接；实测正南阳台 TM2225 关门状态下 2.4GHz（≥-65dBm）与蓝牙 Mesh 上报、米家薄嵌扫地机过轨，以及海尔/卡萨帝洗烘接入 HA 的状态回传稳定性。']]);
-const sources=[['小米官方集成与限制','https://github.com/XiaoMi/ha_xiaomi_home'],['HomeKit Bridge 文档','https://www.home-assistant.io/integrations/homekit/'],['Apple 家居中枢','https://support.apple.com/zh-cn/102557'],...[[20088,'米家智能窗帘 2'],[24780,'米家智能晾衣机 2 Pro'],[15756,'小米智能开关'],[15755,'小米中枢网关']].map(([i,n])=>[n,'https://www.mi.com/shop/buy/detail?product_id='+i]),...['天琴海电器采购清单.md','天琴海家电预留移交单.md','新房网络与影音移交单.md','天琴海家电预算表.html'].map((n,i)=>[n,'https://chatgpt.com/library?file_id=libfile_'+['237ca609e1208191af8ef58b033fd7e8','2d177b9521988191a009d05d1f6d205b','cd7cf833d608819187e9cd901d999f94','c4a6ee9941788191bf79bac861326395'][i]+'&account_id=personal'])];
-$('references').innerHTML='<h3>核对依据与原项目</h3><p>已于 2026-12-23 对齐可信东户 CAD 结构/门窗参数（R550、R400+C1822b反、C2122b、C1015、TM2225、FDM1124乙、200mm 剪力墙/100mm 轻质墙）及 2026-12-22 采风家电方向（薄嵌扫地机、海尔/卡萨帝洗烘）。报价仍为规划占位数，一切以收房现场复尺为准。配套点位核对表见本地 <code>05_guides/天琴海智能家居点位与设备核对单.md</code>。</p>'+sources.map(([n,u])=>'<a target=_blank rel=noopener href="'+u+'">'+n+'</a>').join('　 /　 ');
+const sources=[['小米官方集成与限制','https://github.com/XiaoMi/ha_xiaomi_home'],['HomeKit Bridge 文档','https://www.home-assistant.io/integrations/homekit/'],['Apple 家居中枢','https://support.apple.com/zh-cn/102557'],...[[20088,'米家智能窗帘 2'],[24780,'米家智能晾衣机 2 Pro'],[15756,'小米智能开关'],[15755,'小米中枢网关']].map(([i,n])=>[n,'https://www.mi.com/shop/buy/detail?product_id='+i])];
+$('references').innerHTML='<h3>核对依据与本地项目文档</h3><p>已对齐东户 CAD 结构/门窗参数（R550、R400+C1822b反、C2122b、C1015、TM2225、FDM1124乙、200mm 剪力墙 H101/H94、100mm 轻质墙、Φ100 贴完成面过水洞）及苏宁采风家电方向（薄嵌扫地机、海尔/卡萨帝洗烘、600L 零嵌冰箱、低反镜面电视）。报价仍为规划占位数，一切以收房现场复尺为准。</p><p class="muted">本地配套文档：<code>05_guides/天琴海智能家居点位与设备核对单.md</code> · <code>05_guides/天琴海洗烘选购手册.html</code> · <code>05_guides/天琴海扫地机器人选购指南.html</code> · <code>05_guides/天琴海冰箱选购指南.html</code> · <code>08_portal/pages/tv.html</code> · <code>08_portal/data/dimensions_calibrated.json</code></p>'+sources.map(([n,u])=>'<a target=_blank rel=noopener href="'+u+'">'+n+'</a>').join('　 /　 ');
 $('group').innerHTML=opts(['全部分类',...cats]);$('group').onchange=$('only').onchange=render;
 const labels=['实用起步','推荐三平台','升级体验'];$('presets').innerHTML=labels.map((n,i)=>'<button onclick="preset('+(i+1)+')">'+n+'</button>').join('');
 function preset(k){data.forEach(x=>x.on=x.id==='rail'?k===1:x.t>0&&x.t<=k);$('group').selectedIndex=0;$('only').checked=false;render()}

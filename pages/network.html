@@ -958,8 +958,8 @@
       <div class="hero-eyebrow">弱电与影音专项移交单 · HANDOVER 01</div>
       <h1>新房网络拓扑与影音布线移交单</h1>
       <div class="hero-meta">
-        <span>日期：2026-12-20</span>
-        <span>项目：厦门湖里国贸天琴海 28 层（产证约 98 ㎡ / 套内约 70 ㎡）</span>
+        <span>日期：2026-12-23</span>
+        <span>项目：厦门湖里国贸天琴海 28 层（产证约 98 ㎡ / 套内约 70 ㎡ · 东户 CAD 校准）</span>
         <span>用途：供布局与水电图协调，现场复尺后再定施工点位</span>
       </div>
       <div class="hero-brief">
@@ -1054,10 +1054,11 @@
       </div>
 
       <div class="callout-box" style="margin-top: 16px;">
-        <h3 class="callout-title">施工图 CAD 墙体与布线精准指引</h3>
-        依据原始施工图（东户 <code>98户型-标准层-平面_M（A反）</code> + <code>eryruu</code> 剪力墙结构层）：<strong>客厅西墙（电视墙/背靠主卧 A，含 H101）为 200 mm 钢筋混凝土剪力墙（5GHz 穿墙衰减 15–25 dB）</strong>，而<strong>客厅东墙（沙发墙/背靠卧室 B）为 100 mm 轻质隔墙（衰减仅 3–6 dB）</strong>。据此明确双 AP 与影音专线落位：<br>
-        ① <strong>AP 覆盖策略：</strong><code>L-03</code> 放客厅中南段，视距直盖封闭阳台（外窗 C2122b 扫地机与洗烘区），并轻穿东侧 100 mm 隔墙覆盖卧室 B 与公卫；<code>L-04</code> 专责覆盖主卧 A 与主卫，彻底避开西侧 200 mm 剪力墙信号盲区。<br>
-        ② <strong>影音直连 <code>A-01 ↔ A-02</code> 线长与穿管：</strong>书房 C 北桌至客厅西电视墙走管实算为<strong>走地 11.5–14.7 m / 走顶 14.0–17.2 m</strong>，直接淘汰 10m 线，按实际走向选 <strong>15m 或 20m 认证光纤 HDMI 2.1 AOC</strong>；务必预埋 <strong>Φ32–40mm 大口径顺水管</strong>（缓弯不死折）并同管多穿 <strong>1 根 Cat6A 备份</strong>。
+        <h3 class="callout-title">施工图 CAD 墙体、西北电井与布线精准指引</h3>
+        依据原始施工图（东户 <code>98户型-标准层-平面_M（A反）</code> + <code>eryruu</code> 剪力墙结构层）：<strong>客厅西墙（电视墙/背靠主卧 A，含 H101）为 200 mm 钢筋混凝土剪力墙（5GHz 穿墙衰减 15–25 dB，严禁开深横槽）</strong>，而<strong>客厅东墙（沙发墙/背靠卧室 B）为 100 mm 轻质隔墙（衰减仅 3–6 dB）</strong>。据此明确三大核心落位：<br>
+        ① <strong>西北电井与弱电箱散热：</strong><code>电井</code> 位于合用前室西北角（距入户门直线约 <strong>6.7 m</strong>），光纤经合用前室入玄关弱电箱；建议弱电箱内<strong>仅留光猫桥接</strong>，将有线主路由、2.5G 交换机与绿联 NAS 外置至玄关透气格，或在玄关柜内预留静音散热孔防积热。<br>
+        ② <strong>AP 覆盖与封闭阳台实测：</strong><code>L-03</code> 放客厅中南段，视距直盖正南封闭阳台（外窗 C2122b 扫地机与洗烘区，实测基站舱 <strong>2.4GHz ≥ -65 dBm</strong>），并轻穿东侧 100 mm 轻质隔墙覆盖卧室 B 与公卫；<code>L-04</code> 专责覆盖主卧 A 与主卫，彻底避开西侧 200 mm 剪力墙信号盲区。<br>
+        ③ <strong>影音直连 <code>A-01 ↔ A-02</code> 线长与穿管：</strong>书房 C 北桌至客厅西电视墙走管实算为<strong>走地 11.5–14.7 m / 走顶 14.0–17.2 m</strong>，直接淘汰 10m 线，按实际走向选 <strong>15m 或 20m 认证光纤 HDMI 2.1 AOC</strong>；务必预埋 <strong>Φ32–40mm 独立顺水管</strong>（缓弯不死折）并同管多穿 <strong>1 根 Cat6A 备份</strong>。
       </div>
     </section>
 
@@ -1120,15 +1121,15 @@
         </article>
 
         <article class="coord-card">
-          <span class="coord-tag">核心汇聚区 · 散热与噪声</span>
-          <h3>光猫、主路由、交换机与绿联 NAS</h3>
-          <p>先查光纤入户位置、原弱电箱与可用管路。核心设备区按<strong>光猫、有线主路由、交换机、绿联 NAS</strong> 预留充足电源、通风散热、检修与跳线空间，并重点复核 <strong>NAS 运行噪声</strong>。AP 若用兼容 PoE 交换机端口或独立 2.5G 供电器，需计入相应供电需求。</p>
+          <span class="coord-tag">核心汇聚区 · 西北电井与散热</span>
+          <h3>西北电井入户、光猫桥接与 NAS 外置散热</h3>
+          <p>东户 CAD 明确<code>电井</code>位于<strong>合用前室西北角（距入户门直线约 6.7 m）</strong>，光纤经前室入玄关弱电箱。建议<strong>弱电箱仅留光猫桥接</strong>，将有线主路由、2.5G 交换机与绿联 NAS 外置至透气格，或在玄关柜预留静音散热孔防积热，并复核 <strong>NAS 运行噪声</strong>、电源与检修跳线空间。AP 若用兼容 PoE 交换机端口或独立 2.5G 供电器，计入相应供电需求。</p>
         </article>
 
         <article class="coord-card">
           <span class="coord-tag">客厅影音与安防 · 终端供电</span>
           <h3>收发器、PS5 / Switch 与摄像头</h3>
-          <p>书桌端与电视墙端分别核对影音收发器供电。客厅电视暂定 85 英寸（复核右墙接线），电视旁 <strong>PS5、Switch</strong> 采用短 HDMI 线直连与 Wi-Fi 接入，预留足够插座和电视 HDMI 输入口。无线摄像头本地录像至 NAS，具体位置、数量和供电方式待确认。</p>
+          <p>书桌端与电视墙端分别核对影音端供电。客厅电视 <strong>75″/85″ 待定（西墙 200mm 剪力墙，禁开深横槽）</strong>，电视旁 <strong>PS5、Switch</strong> 采用短 HDMI 线直连与 Wi-Fi 接入，预留足够插座和电视 HDMI 输入口。无线摄像头本地录像至 NAS，具体位置、数量和供电方式待确认。</p>
         </article>
       </div>
     </section>
@@ -1178,7 +1179,7 @@
           <h3 class="check-group-title">二、影音专线、供电与柜体干涉核对（出图前）</h3>
           <label class="check-item">
             <input type="checkbox" data-id="n4">
-            <span class="check-text">确认 A-01 ↔ A-02 影音传输方式（HDBaseT 专用 Cat6A 或光纤 HDMI 二选一）及两端收发器供电位置。</span>
+            <span class="check-text">确认 15m/20m 认证光纤 HDMI 2.1 AOC 路径、Φ32–40mm 独立顺水管及备份 Cat6A（均不接交换机）。</span>
           </label>
           <label class="check-item">
             <input type="checkbox" data-id="n5">

@@ -1,53 +1,381 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>天琴海 · 冰箱选购指南</title><style>
-*{box-sizing:border-box;min-width:0}nav a,nav b{flex:none}html{scroll-behavior:smooth}body{margin:0;background:#f5f5ef;color:#183832;font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif}main,nav>div{max-width:1170px;margin:auto;padding:0 24px}nav{background:#fcfcf9;border-bottom:1px solid #d9dfd9;position:sticky;top:0;z-index:4}nav>div{display:flex;align-items:center;gap:24px;overflow:auto;white-space:nowrap;height:60px}nav b{margin-right:auto}a{color:#126b60;text-underline-offset:4px}nav a{text-decoration:none;font-size:14px}section,header{scroll-margin-top:74px;margin:24px 0 40px}header{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;background:#123d38;color:white;border-radius:22px;padding:36px 4%;gap:22px}header p{color:#d8e8de}h1{font-size:clamp(30px,4vw,48px);line-height:1.25;letter-spacing:-1px;margin:20px 0}h2{font-size:25px;line-height:1.4;margin:8px 0 15px}h3{margin:0 0 8px;font-size:18px}p{margin:7px 0 12px}small,.sub{color:#597168;font-size:13px}.k{color:#207762;font-size:12px;font-weight:bold;letter-spacing:2px}header .k,header strong{color:#d2eb9b}header strong{font-size:21px}.box,details{background:white;padding:22px;border:1px solid #dbe2da;border-radius:16px}.two,.three,.fields{display:grid;gap:14px;grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.fields{grid-template-columns:repeat(4,1fr)}input,select,button{font:inherit;color:inherit;padding:7px 10px;background:white;border:1px solid #b8cbc2;border-radius:8px;width:100%}input[type=checkbox]{width:auto;accent-color:#167362}label{font-size:14px}button{cursor:pointer;width:auto}button:hover{background:#e4efe5}.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;text-align:left;font-size:14px}th,td{padding:12px 10px;border-bottom:1px solid #e3e8e2}th{font-size:13px;color:#4c695f;background:#f4f7f2}td:first-child{font-weight:bold}td input{width:94px}td small{display:block;font-weight:400}.note{padding:13px 16px;margin:15px 0 0;border-radius:9px;background:#eaf2df}.warn{color:#9e4c20}.big{font-size:30px;color:#126859;font-weight:700;font-variant-numeric:tabular-nums}.bar{display:flex;height:12px;border-radius:5px;overflow:hidden;background:#f0f1ed;margin:5px 0 12px}.bar i{background:#288677}.bar i+i{background:#82b1d4}.bar i+i+i{background:#e1ad54}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}summary{cursor:pointer;font-size:17px;font-weight:650}details{margin:10px 0}details a{margin-right:16px;font-size:14px}details p{font-size:14px}.checks label{display:block;padding:9px 0;border-bottom:1px solid #eee}.foot{padding:18px 0 48px;color:#62776e;font-size:13px}svg{width:100%;display:block}.chip{border-radius:7px;padding:4px 9px;background:#e5f0e8;color:#206b5e;font-size:13px;font-weight:500}
-@media(max-width:790px){header,.two,.three{grid-template-columns:1fr}header{padding:25px 21px;gap:6px}.fields{grid-template-columns:1fr 1fr}main,nav>div{padding:0 13px}.box,details{padding:15px}nav>div{gap:16px;height:50px}h2{font-size:22px}td:first-child,th:first-child{position:sticky;left:0;background:#f8faf6}td:first-child small{white-space:normal;max-width:106px;overflow-wrap:anywhere}header svg{max-height:225px}.big{font-size:25px}}@media print{nav,button{display:none}body{background:white;font-size:12px}header{margin:0;print-color-adjust:exact}.scroll{overflow:visible}table,td,th,td small{font-size:10px;padding:4px}td input{width:62px}details,.box{break-inside:avoid}*{print-color-adjust:exact}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天琴海 · 600L 级超薄零嵌冰箱选购指南</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+nav a,nav b{flex:none}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f5ef;color:#183832;font:15px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main,nav>div{max-width:1170px;margin:auto;padding:0 24px}
+nav{background:#fcfcf9;border-bottom:1px solid #d9dfd9;position:sticky;top:0;z-index:4}
+nav>div{display:flex;align-items:center;gap:24px;overflow:auto;white-space:nowrap;height:60px}
+nav b{margin-right:auto}
+a{color:#126b60;text-underline-offset:4px}
+nav a{text-decoration:none;font-size:14px;font-weight:500}
+section,header{scroll-margin-top:74px;margin:24px 0 40px}
+header{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;background:#123d38;color:white;border-radius:22px;padding:34px 4%;gap:22px}
+header p{color:#d8e8de}
+h1{font-size:clamp(28px,3.8vw,44px);line-height:1.25;letter-spacing:-1px;margin:16px 0}
+h2{font-size:25px;line-height:1.4;margin:8px 0 15px}
+h3{margin:0 0 8px;font-size:18px}
+p{margin:7px 0 12px}
+small,.sub{color:#597168;font-size:13px}
+code{background:#e7efe9;color:#134b42;padding:1px 6px;border-radius:5px;font-size:13px}
+.k{color:#207762;font-size:12px;font-weight:bold;letter-spacing:2px}
+header .k,header strong{color:#d2eb9b}
+header strong{font-size:20px}
+.box,details{background:white;padding:22px;border:1px solid #dbe2da;border-radius:16px}
+.two,.three,.fields{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr)}
+.fields{grid-template-columns:repeat(4,1fr)}
+input,select,button{font:inherit;color:inherit;padding:7px 10px;background:white;border:1px solid #b8cbc2;border-radius:8px;width:100%}
+input[type=checkbox]{width:auto;accent-color:#167362}
+label{font-size:14px}
+button{cursor:pointer;width:auto}
+button:hover{background:#e4efe5}
+.scroll{overflow:auto}
+table{border-collapse:collapse;white-space:nowrap;width:100%;text-align:left;font-size:14px}
+th,td{padding:11px 10px;border-bottom:1px solid #e3e8e2;vertical-align:top}
+th{font-size:13px;color:#4c695f;background:#f4f7f2}
+td:first-child{font-weight:bold}
+td input{width:96px}
+td small{display:block;font-weight:400}
+.note{padding:13px 16px;margin:15px 0 0;border-radius:9px;background:#eaf2df;border-left:4px solid #207762}
+.note.alert{background:#fcf0df;color:#7a4014;border-left-color:#c96e28}
+.warn{color:#9e4c20;font-weight:600}
+.big{font-size:28px;color:#126859;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:12px;border-radius:5px;overflow:hidden;background:#f0f1ed;margin:5px 0 12px}
+.bar i{background:#288677}
+.bar i+i{background:#82b1d4}
+.bar i+i+i{background:#e1ad54}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+summary{cursor:pointer;font-size:16.5px;font-weight:650}
+details{margin:10px 0}
+details a{margin-right:16px;font-size:14px}
+details p{font-size:14px}
+.checks label{display:block;padding:9px 0;border-bottom:1px solid #eee;cursor:pointer}
+.checks label:has(:checked){color:#5f7d73;text-decoration:line-through}
+.foot{padding:18px 0 48px;color:#62776e;font-size:13px}
+svg{width:100%;display:block}
+.chip{display:inline-block;border-radius:7px;padding:3px 9px;background:#e5f0e8;color:#206b5e;font-size:12.5px;font-weight:600;margin-right:6px}
+ul{padding-left:20px;margin:8px 0}
+li{margin-bottom:5px;font-size:14px}
+@media(max-width:790px){
+  header,.two,.three{grid-template-columns:1fr}
+  header{padding:25px 21px;gap:10px}
+  .fields{grid-template-columns:1fr 1fr}
+  main,nav>div{padding:0 13px}
+  .box,details{padding:15px}
+  nav>div{gap:16px;height:50px}
+  h2{font-size:22px}
+  td:first-child,th:first-child{position:sticky;left:0;background:#f8faf6}
+  td:first-child small{white-space:normal;max-width:118px;overflow-wrap:anywhere}
+  header svg{max-height:225px}
+  .big{font-size:24px}
+}
+@media print{
+  nav,button{display:none}
+  body{background:white;font-size:12px}
+  header{margin:0;print-color-adjust:exact}
+  .scroll{overflow:visible}
+  table,td,th,td small{font-size:10px;padding:4px}
+  td input{width:64px}
+  details,.box{break-inside:avoid}
+  *{print-color-adjust:exact}
+}
 </style>
-<nav><div><b>天琴海　/　厨房</b><a href="#fit">柜位试算</a><a href="#spec">硬件对照</a><a href="#money">预算与溢价</a><a href="#voice">口碑与出处</a><a href="#check">验收</a></div></nav>
-<main><header><div><div class="k">厦门 · 98 ㎡ 建面　/　约 70 ㎡ 套内</div><h1>冰箱选多大？<br>先看 500 升，再量柜位。</h1><p>现在两人，未来三大一小。按每周采购、适量冷冻来规划，优先看宽 79–86 cm、深约 60 cm 的四门机型。</p><strong>¥3,500</strong> 实用预算　 /　 <strong>¥4,500</strong> 升级预算</div><div id="drawing"></div></header>
-<div class="three"><div class="box"><div class="k">空间优先</div><h3>美的 503 L</h3>机身宽 792 mm，比米家少占 62 mm，容量只少 5 L。窄柜先确认散热和开门尺寸。</div><div class="box"><div class="k">综合优先</div><h3>海尔 501 L</h3>高 1,850 mm，吊柜下更好安排。厂商明确标注冷藏、冷冻独立制冷，作为比价基准。</div><div class="box"><div class="k">联动优先</div><h3>米家 Pro 508 L</h3>确认柜净宽至少 862 mm，再考虑米家联动。若只需要查看状态，建议把联网溢价控制在 300 元左右。</div></div>
-<section id="fit"><div class="k">01　/　空间</div><h2>柜位能否容下这五款？</h2><div class="box"><div class="row"><h3>输入装修完成后的净尺寸</h3><button onclick="resetFit()">恢复示例</button></div><p class="sub">初始值是规划示例，现场尚未复尺。宽高深取最窄处，扣掉凸出的管线、插座和踢脚。余量为柜体减机身，宽度余量是左右合计。</p>
-<div class="fields"><label>净宽 / mm<input id="w" type="number" min="1" value="870"></label><label>净高 / mm<input id="h" type="number" min="1" value="1950"></label><label>可用深度 / mm<input id="d" type="number" min="1" value="600"></label><label>一侧有凸墙或门套<select id="wall"><option>还不清楚</option><option>有</option><option>没有</option></select></label></div>
-<div class="scroll"><table><thead><tr><th>候选</th><th>宽 × 深 × 高 mm</th><th>余宽</th><th>余深</th><th>余高</th><th>初筛结果</th></tr></thead><tbody id="fitRows"></tbody></table></div><div class="note" id="fitNote"></div>
-<p class="sub">可调整柜体时可先按净宽 870–900、净高 1,950、净深 600–620 mm 推演，正前方通道争取约 1,000 mm。柜深不足会突出，柜深过大也要校准门轴位置。厂家安装图和现场复尺决定最终开孔。</p></div>
-<div class="two" style="margin-top:14px"><div class="box"><h3>两人用到四人，容量怎么留？</h3><p>300–350 L 适合少囤货的两人家庭。400–450 L 可应对高频买菜，柜位不足时优先保留通道。</p><p><b>480–520 L</b> 适合兼顾一周食材、熟食和孩子辅食。经常大批采购肉类再考虑 550–600 L，日常没必要为 600 L 以上牺牲台面。</p></div><div class="box"><h3>法式抽屉和十字门怎么选？</h3><p><b>法式</b>　下层宽抽屉适合整鱼和大包装，量清抽屉全拉出后还能否站人。</p><p><b>十字门</b>　下层分区便于生熟、肉类分类。靠墙要测试门上瓶架会不会挡住抽屉，尤其注意能否拆出清洗。</p></div></div></section>
-<section id="spec"><div class="k">02　/　使用效果</div><h2>总容量接近，区别在分区和制冷</h2><div class="two"><div class="box"><h3>储存空间分配 · L</h3><p class="sub"><b style="color:#288677">■</b> 冷藏　<b style="color:#82b1d4">■</b> 冷冻　<b style="color:#d19532">■</b> 单列变温</p><div id="volume"></div><small>同一比例尺，最大 518 L。未单列变温容积的抽屉已计入所属温区。</small></div><div class="box"><h3>选一个常用场景</h3><select id="scene"><option>每周集中买菜</option><option>整鱼、牛排和大包装冻品</option><option>老人带娃，辅食分开存</option><option>米家与苹果家庭联动</option><option>在意安静和整洁</option></select><div class="note" id="advice"></div><p><b>看清双系统</b>　双循环字样不足以证明双蒸发器。要求商家提供该型号结构图，核对冷藏、冷冻是否各有蒸发器和独立风路。</p><p><b>看清冷冻能力</b>　kg/12h 衡量规定条件下冻结新食材的能力，冷冻室升数决定能存多少。经常一次买很多肉，两个都要看。</p></div></div>
-<div class="box scroll" style="margin-top:14px"><table><thead><tr><th>品牌 / 精确型号</th><th>门型</th><th>制冷与保鲜</th><th>kg/12h</th><th>dB(A)</th><th>重点核实</th></tr></thead><tbody id="hardware"></tbody></table><p class="sub">五款均为一级能效、风冷变频。噪声为标称值，容声有不同记录。米家说明书综合耗电量 0.93 kWh/日，美的参数页额定 0.95 kWh/日，口径不同，不据此排名。横向滑动可查看完整数据。</p></div></section><section id="money"><div class="k">03　/　采购决策</div><h2>同样宽 830 mm，卡萨帝值多少？</h2><div class="box"><div class="row"><label>整机预算 ¥ <input style="width:112px" type="number" id="budget" value="4500"></label><button onclick="resetMoney()">恢复历史报价</button></div><p class="sub">默认值是不同日期的公开优惠样本，部分含国补、换新或返现，并非厦门今日可买价。可在表中输入同一天、同补贴资格、含配送安装的最终报价。我的入手线是议价建议。</p><div class="scroll"><table><thead><tr><th>机型</th><th>比较价 ¥ · 可改</th><th>对预算</th><th>历史记录 ¥</th><th>我的入手线</th><th>十年月均</th></tr></thead><tbody id="prices"></tbody></table></div>
-<div class="two" style="margin:20px 0"><label>基准机型<select id="base"></select></label><label>比较机型<select id="other"></select></label></div><div id="result" class="note"></div><small>按使用 10 年、120 个月均摊，仅算购机差价。无利息、电费、维修及残值假设。价格对比不等于品牌本身的溢价。</small></div>
-<div class="two" style="margin-top:14px"><div class="box"><h3>原石 518 L 多花的钱买到什么？</h3>相较海尔 501 L，占地相同，高 75 mm，多 12 L 冷藏和 5 L 冷冻，冷冻能力提升约 23%。原石有 MRA Plus 低氧养鲜、−30℃ 深冷、移动制冰盒和管家服务。两款均有母婴相关模式，原石面板为钣金，标称噪声还高 1 dB。<p>集中囤果蔬更值得试低氧保鲜。厂家宣称的天数不能换算为自家能少扔多少菜。未找到同条件对照试验或长期故障率，不能据此推断更长寿命。</p></div><div class="box"><h3>给这套房子的升级上限</h3>以实用款 ¥3,000 为例，贵 30%–50% 对应 ¥3,900–4,500，有明确保鲜、嵌入或操作改善时再付。超过 80% 通常放弃，特别合适可放宽至 ¥5,000。<p>真双系统、超薄平嵌各可考虑多付 ¥500–800；保鲜 ¥300–600；抽屉照明 ¥200–400；外观 ¥300–500；联网 ¥200–300。功能重叠，金额不累加。</p>即使每天省 0.2 度电，按假设电价 ¥0.60/度，十年也仅省 ¥438。</div></div></section>
-<section id="voice"><div class="k">04　/　证据与口碑</div><div class="row"><h2>逐款查看反馈和出处</h2><button onclick="toggleAll()">展开 / 收起全部</button></div><p>以下是公开样本，平台汇总可能混合版本，品牌故事有筛选，个别留言无法推算故障率。下单前按完整型号筛选追评，优先看数月后的温控、异响、结霜与售后。</p><div id="voices"></div></section>
-<section id="check"><div class="k">05　/　交付</div><h2>从量房到验收 <small id="progress"></small></h2><div class="box checks" id="checks"></div><div class="row" style="margin-top:14px"><small>数据整理于 2026.12.21 · 表单仅在当前页面生效，刷新恢复默认。请打印留存报价。</small><button onclick="window.print()">打印 / 存为 PDF</button></div></section></main>
+</head>
+<body>
+<nav>
+  <div>
+    <b>天琴海 28F　/　600L 级零嵌冰箱</b>
+    <a href="#fit">柜位与 CAD 复尺</a>
+    <a href="#spec">五款硬件对照</a>
+    <a href="#money">国补与 10 年差价</a>
+    <a href="#voice">口碑与现场核验</a>
+    <a href="#check">7 项验收</a>
+  </div>
+</nav>
+
+<main>
+  <header>
+    <div>
+      <div class="k">厦门 28F 东户 · 98 ㎡ 建面 / 套内约 70 ㎡ · 2026.12 采风 + CAD 升级</div>
+      <h1>一步到位 600L 级，<br>锁死 594–600mm 零嵌。</h1>
+      <p>推翻早期 500L 旧榜：面向当前两人、未来三大一小的高频囤货与母婴分储，全面升级为 <strong>600L 级 + 净深 ≤600 mm（594mm 专业超薄零嵌）</strong>，与 600mm 餐边高柜严丝合缝。</p>
+      <strong>¥5,200–7,500</strong> 主流国补落地　/　<strong>¥15,290</strong> 卡萨帝 625L 旗舰对照
+    </div>
+    <div id="drawing"></div>
+  </header>
+
+  <div class="three">
+    <div class="box">
+      <div class="k">主流实用升级主力</div>
+      <h3>海尔 Seeker 和悦 600L 级</h3>
+      <p><strong>594 mm 专业超薄零嵌</strong>，法式/十字可选，底部前置散热 + 双轴变轨铰链，与海尔/卡萨帝洗烘同品牌套购谈价更顺手。</p>
+    </div>
+    <div class="box">
+      <div class="k">高性价比双系统</div>
+      <h3>容声 605/606 双净零嵌</h3>
+      <p><strong>双系统双循环 + IDP 主动除菌净味</strong>，598–600mm 超薄平嵌，国补后约 ¥4,800–5,800，是 600L 级性价比守门员。</p>
+    </div>
+    <div class="box">
+      <div class="k">高端旗舰对照</div>
+      <h3>卡萨帝 致境 625L（MSA）</h3>
+      <p>苏宁挂牌 <strong>¥16,790</strong>，按 2026 1 级国补 15% 单件封顶 ¥1,500 核算约 <strong>¥15,290</strong>；氮氧智控养鲜 + 594mm 纯平零嵌。</p>
+    </div>
+  </div>
+
+  <section id="fit">
+    <div class="k">01　/　空间与 CAD 约束</div>
+    <h2>餐区/玄关净尺寸与 830–910mm 柜位试算</h2>
+
+    <div class="box" style="margin-bottom:14px">
+      <h3>东户 CAD 餐玄区关键尺寸与 28F 搬运实证</h3>
+      <div class="two">
+        <ul>
+          <li><strong>餐区与过道基准</strong>：餐桌长 <code>1400 mm</code> + 客厅主通道 <code>1070 mm</code>（墙侧余量 600 / 1100 mm）；书房北侧高柜参考 <code>深 600 × 宽 1270 mm</code>。采用 <strong>594–600 mm 超薄零嵌</strong> 可与 600mm 定制柜齐平不凸出，保住餐桌拉椅动线。</li>
+          <li><strong>柜位净宽与开门红线</strong>：600L 级零嵌机身宽多在 <strong>830–910 mm</strong> 区间（窄身 830mm 或宽身 908–910mm），收房务必实测预留位净宽，并核对 <strong>90°/115° 变轨铰链开门余量</strong>（靠墙/靠柜一侧开至 90° 时抽屉能否全拉出清洗）。</li>
+        </ul>
+        <ul>
+          <li><strong>28F 大件入户利好</strong>：CAD 确认公区配 <strong><code>DT2</code> 担架梯（前室 <code>21.79㎡</code>）+ 入户门 <code>FDM1124乙</code>（洞口 <code>1100×2400 mm</code>）</strong>，600L 级整机上楼入户无结构性瓶颈。</li>
+          <li><strong>户内玄关转弯提醒</strong>：入户玄关净过道宽 <strong><code>860 mm</code></strong>（北侧柜/隔断 400 + 过道 860 + 玄关柜区 650）。908mm 宽机身可竖向按 594mm 窄边通过 860mm 通道，但下单前仍须与售后确认<strong>玄关转弯半径及是否免费拆门搬运</strong>。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="row"><h3>输入收房复尺后的柜位净尺寸</h3><button onclick="resetFit()">恢复 600L 示例</button></div>
+      <p class="sub">初始值为 600L 级宽身零嵌规划推演（净宽 920 × 净高 1950 × 净深 600 mm）；若现场仅能留出 840–860 mm 净宽，请改为筛选 830mm 窄身 600L 变体。余宽为左右合计，零嵌机通常需左右各留 4–5 mm、顶留 8–10 mm。</p>
+      <div class="fields">
+        <label>柜位净宽 / mm<input id="w" type="number" min="1" value="920"></label>
+        <label>柜位净高 / mm<input id="h" type="number" min="1" value="1950"></label>
+        <label>可用深度 / mm<input id="d" type="number" min="1" value="600"></label>
+        <label>铰链侧有凸墙或门套<select id="wall"><option>还不清楚</option><option>有（须核 90°/115° 变轨铰链）</option><option>没有（开阔）</option></select></label>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>候选机型（代表宽×深×高）</th><th>宽 × 深 × 高 mm</th><th>余宽</th><th>余深</th><th>余高</th><th>初筛结果</th></tr></thead>
+          <tbody id="fitRows"></tbody>
+        </table>
+      </div>
+      <div class="note" id="fitNote"></div>
+      <p class="sub">注：同系列 600L 级常分 830mm（偏高）与 908–910mm（常规高 1900mm）两种机身宽；表格按主流 908–910mm 宽身 594–600mm 深推演，定制餐边柜前必须以精确型号的官方纸质安装图为准。</p>
+    </div>
+
+    <div class="two" style="margin-top:14px">
+      <div class="box">
+        <h3>为什么从 500L 升到 600L 级？</h3>
+        <p>厦门气候湿热，果蔬、海鲜、冷饮、熟食与未来宝宝辅食均需低温分储。相比 500L，<strong>600L 级在同样 ≤600 mm 机身深度下，通过拉宽 70–80 mm 换来约 100 L 净容积增长</strong>，冷冻室普遍突破 200 L，周末一次采买加春节囤海鲜均不捉襟见肘。</p>
+      </div>
+      <div class="box">
+        <h3>法式多门 vs 十字对开门怎么选？</h3>
+        <p><strong>法式多门</strong>：下层宽幅直开大抽屉，整条大鱼、大盒牛排、羊排与整锅汤随便放；重点核查抽屉全拉出后前方通道（参考餐区 1070 mm 通道）是否够站人。</p>
+        <p><strong>十字对开门</strong>：冷冻区细分成 4–6 个独立抽屉/托盘，生熟、海鲜、母婴分舱极清晰；靠墙安装须实测门体开至 90° 时瓶架是否挡住抽屉抽出。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="spec">
+    <div class="k">02　/　核心参数与制冷</div>
+    <h2>五款 600L 级超薄零嵌硬件对照</h2>
+    <div class="two">
+      <div class="box">
+        <h3>储鲜空间分配 · L（参考口径）</h3>
+        <p class="sub"><b style="color:#288677">■</b> 冷藏　<b style="color:#82b1d4">■</b> 冷冻　<b style="color:#d19532">■</b> 变温/宽幅区</p>
+        <div id="volume"></div>
+        <small>同一比例尺（最大 625 L）。不同子型号具体分仓升数以铭牌为准。</small>
+      </div>
+      <div class="box">
+        <h3>按家庭场景选配置</h3>
+        <select id="scene">
+          <option>主流均衡 + 洗烘同品牌套购</option>
+          <option>海鲜/大件肉类 + 法式宽抽屉</option>
+          <option>极致防串味 + 性价比双系统</option>
+          <option>高端果蔬养鲜（卡萨帝 MSA 值不值）</option>
+          <option>餐区开放环境在意静音与嵌入平整</option>
+        </select>
+        <div class="note" id="advice"></div>
+        <p><strong>辨别真双系统</strong>：“双循环”不等于“双蒸发器”。下单前向门店确认冷藏、冷冻是否各配独立蒸发器与风机，防海鲜串味到果蔬/母婴区。</p>
+        <p><strong>插座不占机背深度</strong>：零嵌机背几乎贴墙，电源插座务必留在<strong>相邻餐边柜内或顶柜</strong>，严禁留在机背正中把 594mm 机身顶出 40 mm！</p>
+      </div>
+    </div>
+
+    <div class="box scroll" style="margin-top:14px">
+      <table>
+        <thead><tr><th>品牌 / 系列定位</th><th>门型与零嵌深</th><th>核心保鲜与净味</th><th>制冷系统</th><th>标称噪声</th><th>下单重点核实</th></tr></thead>
+        <tbody id="hardware"></tbody>
+      </table>
+      <p class="sub">五款均为 1 级能效风冷变频，符合 2026 国家以旧换新 15% 补贴条件（单件封顶 ¥1,500）。横向滑动查看完整列。</p>
+    </div>
+  </section>
+
+  <section id="money">
+    <div class="k">03　/　2026 国补与 10 年差价</div>
+    <h2>主流 600L 级 vs 卡萨帝 625L，十年差价怎么算？</h2>
+    <div class="note alert" style="margin-bottom:14px">
+      <strong>2026 1 级能效国补口径提醒：</strong>1 级能效按实付价立减 <strong>15%</strong>，但<strong>单件封顶 ¥1,500</strong>（价格 ≥ ¥10,000 即触顶）。例如 <strong>卡萨帝 致境 625L 苏宁挂牌 ¥16,790</strong>，国补上限为 ¥1,500，国补后参考约 <strong>¥15,290</strong>（若有额外店补/厂补/海尔系套购优惠可再手动改低报价栏）。
+    </div>
+    <div class="box">
+      <div class="row">
+        <label>整机预算 ¥ <input style="width:118px" type="number" id="budget" value="7500"></label>
+        <button onclick="resetMoney()">恢复参考国补价</button>
+      </div>
+      <p class="sub">表中默认为 2026 1 级国补后的参考落地价（可直接在输入框改写厦门门店同日实谈价），自动核算预算余缺与 10 年（120 个月）月均差价。</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>机型</th><th>国补后实谈价 ¥ · 可改</th><th>对预算</th><th>挂牌 / 补贴口径</th><th>建议入手线</th><th>十年月均</th></tr></thead>
+          <tbody id="prices"></tbody>
+        </table>
+      </div>
+      <div class="two" style="margin:20px 0">
+        <label>基准机型<select id="base"></select></label>
+        <label>对比机型<select id="other"></select></label>
+      </div>
+      <div id="result" class="note"></div>
+      <small>按使用 10 年、120 个月均摊，仅算购机差价，不含电费、利息与残值。</small>
+    </div>
+
+    <div class="two" style="margin-top:14px">
+      <div class="box">
+        <h3>卡萨帝 致境 625L 多付 ~¥9,300 买了什么？</h3>
+        <p>相比海尔 Seeker 和悦 600L 级（~¥5,999），卡萨帝 致境 625L（国补后 ~¥15,290）多出约 25 L 容积，核心溢价在于 <strong>MSA 控氧/氮氧智控养鲜</strong>（延缓昂贵果蔬氧化失水）、更细腻的面板质感与卡萨帝管家安装服务。</p>
+        <p>十年均摊每月多付约 <strong>¥77.5</strong>：若全屋总预算宽裕、看重餐区门面质感与高端鲜果储鲜体验可上旗舰；若希望把近万元结余投向洗烘或全屋定制，<strong>海尔 Seeker 和悦 / 山茶花 600L 级</strong>是体验最接近的务实选择。</p>
+      </div>
+      <div class="box">
+        <h3>600L 级理性预算分层</h3>
+        <ul>
+          <li><strong>¥4,800–5,800（性价比档）</strong>：容声 605/606 双净零嵌，双系统 + 主动净味齐备；</li>
+          <li><strong>¥5,800–7,500（主力升级档）</strong>：海尔 Seeker 和悦 / 山茶花 / 博观 594mm 零嵌、美的 600L 微晶全嵌，594mm 深度与全空间保鲜均衡；</li>
+          <li><strong>¥14,000–15,300（旗舰标杆档）</strong>：卡萨帝 致境 625L（优先谈海尔/卡萨帝洗烘套购折上折）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="voice">
+    <div class="k">04　/　口碑与现场核验</div>
+    <div class="row"><h2>逐款查看特点与卖场必测项</h2><button onclick="toggleAll()">展开 / 收起全部</button></div>
+    <p>线下看样务必按精确型号核验铭牌与官方安装图，重点试拉满载抽屉滑轨、90° 开门拆抽屉及门封吸力。</p>
+    <div id="voices"></div>
+  </section>
+
+  <section id="check">
+    <div class="k">05　/　交付验收</div>
+    <h2>从量房到验收 <small id="progress"></small></h2>
+    <div class="box checks" id="checks"></div>
+    <div class="row" style="margin-top:14px">
+      <small>2026.12 东户 CAD + 600L 级零嵌升级版 · 表单仅在当前页面生效，请打印留存报价。</small>
+      <button onclick="window.print()">打印 / 存为 PDF</button>
+    </div>
+  </section>
+</main>
+
 <script>
-const $=id=>document.getElementById(id)
+const $=id=>document.getElementById(id);
 const m=[
-['美的 可爱多','MR-508WUFPZE',792,600,1910,290,182,31,'法式','底部散热 · 变温区',8,34,'双蒸发器待证',2999,'2,999 券后','3,000','京东导购汇总提到外观、送装和安静。值得买有用户称换货后仍退货，未说明具体故障，长期样本有限。','窄柜首选。模拟满载抽屉拉出，索取该型号安装图，核实实际循环结构。',[['参数','https://detail.zol.com.cn/2167/2166224/param.shtml'],['活动价','https://jd.zol.com.cn/1262/12626412.html'],['平台导购','https://dir.jd.com/guide/jd-geo-guide-mei-de-bing-xiang-v1'],['用户讨论','https://www.smzdm.com/p/173522430/']]],
-['海尔 小红花','BCD-501WGHTDCDXMU1',830,594,1850,317,184,0,'十字','独立双系统 · 黑金净化',6.5,35,'三档变温抽屉',2754,'2,754 含补贴 / 官网 4,399','3,500','平台汇总肯定分格、容量和隔味，安静环境仍可能听到运行声。海尔用户故事为品牌刊载，不能当作独立测试。','优先核对净高、门侧余量。熟食、母婴、蛋类三档可调，先确认抽屉能否放下常用保鲜盒。',[['官网参数','https://www.haier.com/cooling/20251117_282912.shtml'],['券补记录','https://m.smzdm.com/p/180933345/'],['品牌故事','https://www.haier.com/newmarketing/story/20260417_289425.shtml'],['平台导购','https://dir.jd.com/guide/jd-geo-guide-hai-er-bing-xiang-gao-190cm-hou-60cm-kuan-83-5cm-v1']]],
-['容声','BCD-503WD1FPQ',835,600,1920,308,175,20,'十字','双循环资料 · IDP 净味','待核','36–37','蒸发器数及噪声',2599,'2,599 渠道 / 商城 3,099','2,800','中关村在线和社区评论提到嵌入效果、容量与价格，个别留言提及新机气味或门封附近发热。仅为个人描述，不能判定故障。','冷冻室在五款中最小。核实不同资料的噪声差异，要求演示靠墙 90° 开门后拆抽屉。',[['海信商城','https://mall.hisense.com/items/5073'],['渠道价','https://wap.zol.com.cn/1936/1935761/index.html'],['评价','https://detail.zol.com.cn/icebox/index1935761.shtml'],['社区','https://www.smzdm.com/p/91565967/'],['配置','https://jd.zol.com.cn/934/9341107.html']]],
-['米家 Pro','BCD-508WFTGBI',854,600,1912,296,183,29,'法式','双系统 · 米家 App',8,35,'862 mm 平嵌净宽',4499,'4,499 活动 / 原 4,699','4,000','中关村在线点评提及分区、静音、无霜和互联。未取得可信的长期差评统计。部分报道写 36 dB，本页取说明书的 35 dB。','门体开启宽度是主要限制。核对法式版本，避免与同容量十字门混购，现场测试联网提醒。',[['小米说明书','https://cdn.cnbj1.fds.api.mi-img.com/iotweb-product-center/aa69de5d4f70345de9d3dcd8710b3107_1747223539887.pdf?Expires=9223372036854775807&GalaxyAccessKeyId=AKVGLQWBOVIRQ3XLEW&Signature=VMfQIWJj2xXNS3arosZd6lDHKYI%3D#page=9'],['历史报价','https://jd.zol.com.cn/1197/11973188.html'],['点评','https://detail.zol.com.cn/icebox/index2128647.shtml'],['家电网','https://icebox.cheaa.com/2025/0924/649754.shtml']]],
-['卡萨帝 原石','BCD-518WGCTDM4GUU1',830,594,1925,329,189,0,'十字','低氧养鲜 · −30℃ 深冷',8,36,'低氧区实际大小',6999,'6,999 换新叠补','同档基准 × 1.5','京东榜单买家摘录肯定贴柜、外观和送装。样本少，未核实共性故障。价格及大量囤货时的空间取舍属于选购判断。','比较满载滑轨、照明、面板和售后条款。移动制冰盒需手动操作，先试低氧区能否放下常买食材。',[['官网参数','https://www.casarte.com/cooling/20250911_270768.shtml'],['活动条件','https://www.smzdm.com/p/188028558/'],['评价摘录','https://www.jd.com/phb/key_7376a6bf3767fe7a4c4.html'],['平台导购','https://dir.jd.com/guide/jd-geo-guide-ka-sa-di-shi-zi-men-bing-xiang-v1']]]]
-const cap=a=>a[5]+a[6]+a[7],nameOf=a=>a[0]+' '+cap(a)+' L',tr=x=>'<tr>'+x.map(t=>'<td>'+t+'</td>').join('')+'</tr>',yen=n=>'¥'+Math.round(n).toLocaleString('zh-CN')
-$('drawing').innerHTML='<svg viewBox="0 0 490 266" role="img" aria-label="五款冰箱正面尺寸等比例示意">'+m.map((a,i)=>{let w=a[2]/10,h=a[4]/10;return '<g transform="translate('+(49+98*i-w/2)+' '+(208-h)+')"><rect width="'+w+'" height="'+h+'" rx="4" fill="'+['#e7e7dc','#b6cdca','#f6f3e7','#cecec4','#9caca8'][i]+'"/><path stroke="#203f3c" stroke-width="1.8" d="M0 111H'+w+' M'+w/2+' 0V'+(a[8]=='法式'?111:h)+(a[8]=='法式'?' M0 150H'+w:'')+'"/><text x="'+w/2+'" y="'+(h+20)+'" text-anchor="middle" font-size="14" fill="white">'+a[0].split(' ')[0]+'</text><text x="'+w/2+'" y="'+(h+39)+'" text-anchor="middle" font-size="13" fill="#c4dfce">'+a[2]+' mm</text></g>'}).join('')+'</svg><center style="font-size:12px;color:#c4dfce">正面外廓等比例 · 门缝和颜色仅作示意</center>'
+  [
+    '海尔 Seeker 和悦','600L 级 594mm 超薄零嵌（法式/十字可选）',908,594,1900,365,205,30,
+    '法式 / 十字 · 594mm','全空间保鲜 · EPP 超净 · 底部前置散热','双系统（核子型号）','35–36 dB(A)','核精确型号宽（830/908）与法式/十字版',
+    5999,'标价约 7,000–7,500 / 国补 15% 后','¥5,500–6,500',
+    '苏宁采风主流升级主力，594mm 专业超薄零嵌与 600mm 餐边柜严丝合缝，适合与海尔/卡萨帝洗烘做套购议价。',
+    '向门店确认法式与十字子型号精确机身宽（830mm vs 908mm），现场测试 90° 开门全拉抽屉与底部踢脚散热进风口。'
+  ],
+  [
+    '海尔 山茶花/博观系','605L 级 594mm 全空间保鲜零嵌',908,594,1900,370,205,30,
+    '法式 / 十字 · 594mm','阻氧干湿分储 · 冷冻智能恒温 · EPP 超净','独立双系统','35 dB(A)','核具体后缀（山茶花/博观/麦浪）与抽屉灯',
+    6999,'标价约 8,200–8,800 / 国补 15% 后','¥6,200–7,200',
+    '海尔中高端零嵌主力，阻氧干湿分储与冷冻智能恒温口碑稳健，白色/浅暖面板与天琴海暖米白家居风格高度契合。',
+    '对比与 Seeker 和悦的面板材质、内部背板照明与冷冻恒温差价，实测宽幅变温抽屉滑轨阻尼。'
+  ],
+  [
+    '容声 双净零嵌','605/606 级超薄平嵌（高性价比）',910,598,1900,374,200,31,
+    '十字 / 法式 · 598mm','IDP 主动除菌净味 · 蓝光 SPA 养鲜','真双系统双循环','36 dB(A)','核 598–600mm 深度与靠墙 90° 拆抽屉',
+    5199,'标价约 6,100–6,800 / 国补 15% 后','¥4,800–5,500',
+    '600L 级公认高性价比标杆，真双系统双循环防串味扎实，预算友好，可将差价补贴给洗烘或全屋定制。',
+    '现场核对 exact 型号（如 605/606 系列）机身实测深度是否 ≤600mm、门封贴合度与压缩机运行声。'
+  ],
+  [
+    '美的 微晶/纯平全嵌','600L 级 598–600mm 超薄零嵌',908,600,1912,368,202,30,
+    '法式 / 十字 · 600mm','微晶一周鲜 · PST+ 智能净化 · 底部散热','双系统（核微晶款）','35 dB(A)','核微晶舱有效内宽与 1912mm 净高留缝',
+    6299,'标价约 7,400–8,000 / 国补 15% 后','¥5,500–6,500',
+    '主打鲜肉/海鲜原鲜不冻微晶舱，适合厦门常买鲜鱼虾肉的家庭；纯平全嵌铰链控制成熟，注意核实高 1912mm 顶缝。',
+    '带常用保鲜盒试摆微晶舱高度，索取精确型号安装图核实左右各留 4mm 与顶部散热间隙要求。'
+  ],
+  [
+    '卡萨帝 致境 MSA','625L 氮氧智控超薄零嵌（苏宁挂牌旗舰）',908,594,1900,385,210,30,
+    '十字 / 法式 · 594mm','MSA 氮氧智控养鲜 · 智慧动态除菌 · 零嵌','独立双系统','35 dB(A)','核国补封顶 ¥1,500 后的套购/厂补底价',
+    15290,'苏宁挂牌 ¥16,790 − 封顶国补 ¥1,500','¥13,500–15,000（套购谈）',
+    '苏宁采风高端旗舰对照，594mm 极致零嵌与 MSA 氮氧智控保鲜质感拉满，与卡萨帝揽光洗烘同系搭配统一感强。',
+    '确认 2026 单件国补封顶 ¥1,500 之外的苏宁套购/厂补力度，核实 625L 精确机身宽深高及免费拆门入户条款。'
+  ]
+];
+
+const cap=a=>a[5]+a[6]+a[7],nameOf=a=>a[0]+' '+cap(a)+' L',tr=x=>'<tr>'+x.map(t=>'<td>'+t+'</td>').join('')+'</tr>',yen=n=>'¥'+Math.round(n).toLocaleString('zh-CN');
+
+$('drawing').innerHTML='<svg viewBox="0 0 490 266" role="img" aria-label="五款 600L 级零嵌冰箱正面尺寸等比例示意">'+m.map((a,i)=>{
+  let w=a[2]/11.2,h=a[4]/10.3;
+  return '<g transform="translate('+(49+98*i-w/2)+' '+(208-h)+')"><rect width="'+w+'" height="'+h+'" rx="4" fill="'+['#e7e7dc','#c2d6d0','#f3eee2','#d1d7cf','#9fb1ac'][i]+'"/><path stroke="#203f3c" stroke-width="1.6" d="M0 '+Math.round(h*0.56)+'H'+w+' M'+w/2+' 0V'+h+'"/><text x="'+w/2+'" y="'+(h+19)+'" text-anchor="middle" font-size="13" fill="white">'+a[0].split(' ')[0]+'</text><text x="'+w/2+'" y="'+(h+36)+'" text-anchor="middle" font-size="11.5" fill="#c4dfce">'+cap(a)+'L · '+a[3]+'深</text></g>';
+}).join('')+'</svg><center style="font-size:12px;color:#c4dfce">五款 600L 级（594–600mm 零嵌深）正面比例示意 · 最终尺寸以官方安装图为准</center>';
+
 m.forEach((a,i)=>{
-$('volume').innerHTML+='<div class="row"><b>'+nameOf(a)+'</b><small>'+a.slice(5,8).filter(Boolean).join(' / ')+'</small></div><div class="bar">'+a.slice(5,8).map(x=>'<i style="width:'+x/518*100+'%"></i>').join('')+'</div>'
-$('hardware').innerHTML+=tr([a[0]+'<small>'+a[1]+'</small>',...a.slice(8,13)])
-$('prices').innerHTML+=tr([nameOf(a),'<input type="number" min="1" aria-label="'+a[0]+'报价" id="p'+i+'" value="'+a[13]+'">','<span id="gap'+i+'"></span>',a[14],a[15],'<span id="avg'+i+'"></span>'])
-$('voices').innerHTML+='<details '+(i==1?'open':'')+'><summary>'+nameOf(a)+'　<small>'+a[1]+'</small></summary><p><b>网络反馈　</b>'+a[16]+'</p><p><b>现场验证　</b>'+a[17]+'</p>'+a[18].map(([n,u])=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+' ↗</a>').join('')+'</details>'
-for(let id of ['base','other'])$(id).add(new Option(nameOf(a),i))
-})
-$('base').value=1;$('other').value=4
-function resetFit(){['w','h','d'].forEach((k,i)=>$(k).value=[870,1950,600][i]);$('wall').selectedIndex=0;update()}
-function resetMoney(){m.forEach((a,i)=>$('p'+i).value=a[13]);$('budget').value=4500;update()}
+  $('volume').innerHTML+='<div class="row"><b>'+nameOf(a)+'</b><small>'+a.slice(5,8).filter(Boolean).join(' / ')+'</small></div><div class="bar">'+a.slice(5,8).map(x=>'<i style="width:'+(x/625*100)+'%"></i>').join('')+'</div>';
+  $('hardware').innerHTML+=tr([a[0]+'<small>'+a[1]+'</small>',...a.slice(8,13)]);
+  $('prices').innerHTML+=tr([nameOf(a),'<input type="number" min="1" aria-label="'+a[0]+'报价" id="p'+i+'" value="'+a[13]+'">','<span id="gap'+i+'"></span>',a[14],a[15],'<span id="avg'+i+'"></span>']);
+  $('voices').innerHTML+='<details '+(i===0||i===4?'open':'')+'><summary>'+nameOf(a)+'　<small>'+a[1]+'</small></summary><p><b>定位与口碑　</b>'+a[16]+'</p><p><b>现场验证重点　</b>'+a[17]+'</p></details>';
+  for(let id of ['base','other'])$(id).add(new Option(nameOf(a),i));
+});
+$('base').value=0;$('other').value=4;
+
+function resetFit(){['w','h','d'].forEach((k,i)=>$(k).value=[920,1950,600][i]);$('wall').selectedIndex=0;update()}
+function resetMoney(){m.forEach((a,i)=>$('p'+i).value=a[13]);$('budget').value=7500;update()}
+
 function update(){
-let [w,h,d]=['w','h','d'].map(k=>+$(k).value)
-$('fitRows').innerHTML=m.map((a,i)=>{let x=w-a[2],y=d-a[3],z=h-a[4],s=Math.min(w,h,d)<=0?'请填正数':x<0||z<0?'机身放不下':i===3&&(w<862||h<1920)?'未达米家建议留量':y<0?'机身会突出':i===3?'达到建议宽高，核开门':'机身可容，核安装图';return tr([nameOf(a),a.slice(2,5).join(' × '),x,y,z,'<span class="'+(s.includes('核')?'':'warn')+'">'+s+'</span>'])}).join('')
-$('fitNote').innerHTML=($('wall').selectedIndex==2?'无凸墙也要避开柜门把手。':'<b>侧墙未排除干涉，先模拟转角。</b>')+' 米家左右各约 4 mm、上方约 8 mm。平嵌时 105° 全开占宽约 1,055 mm、深约 992 mm，门扇会越出柜体正面。全开宽度无需全部留在柜洞内。其他机型请单独索取图纸。'
-$('advice').textContent=['海尔冷藏 317 L，适合果蔬与熟食混合采购。卡萨帝多 12 L 冷藏，只有常存易损果蔬才优先试低氧区。','先看美的和米家法式宽抽屉。用常买的鱼或冷冻盒尺寸试摆，升数不能说明有效内宽。','海尔有母婴模式，卡萨帝有婴爱空间。先用带盖盒分区，确认抽屉温度可调，避免仅为模式名称加价。','米家说明书确认接入米家 App。门未关、温度告警能否触发自动化需实测。五款均未核实原生 HomeKit 或该型号 Home Assistant 实体，勿据此购买网关。','标称 34–36 dB 的差距不足以预测家中体感。听压缩机启动和风机声，检查地面调平、背部接触及门缝。'][$('scene').selectedIndex]
-let b=+$('budget').value,p=m.map((a,i)=>+$('p'+i).value)
-p.forEach((v,i)=>{$('gap'+i).textContent=v>0&&b>0?(v>b?'超出 ':'余 ')+yen(Math.abs(b-v)):'待填';$('avg'+i).textContent=v>0?yen(v/120):'—'})
-let i=+$('base').value,j=+$('other').value,t=p[j]-p[i],c=cap(m[j])-cap(m[i])
-$('result').innerHTML=i===j?'请选择两款不同冰箱。':Math.min(p[i],p[j])<=0?'请输入两个有效正数。':'<b>'+m[j][0]+' 相对 '+m[i][0]+'</b><div class="row"><span class="big">'+(t>0?'+':'')+(100*t/p[i]).toFixed(1)+'%</span><b>'+(t>=0?'多付':'少付')+yen(Math.abs(t))+'　·　每月差 '+(Math.abs(t)/120).toFixed(2)+' 元　·　容量 '+(c>0?'+':'')+c+' L</b></div>若只靠减少食材损耗抵消差价，较贵款每月需额外节省 '+(Math.abs(t)/120).toFixed(2)+' 元。'
-$('progress').textContent=document.querySelectorAll('input:checked').length+' / 7'}
-$('checks').innerHTML=['上中下测净宽，前后测净高，记录墙垛、插座和门套。','取得精确型号的尺寸图、散热方向、开门轨迹与抽屉拆卸要求。','复核电梯、入户门、厨房门、转角及包装尺寸，确认拆门运输费用。','让安装方确认插座可检修、线长足够、不挤占机背净深，柜侧收口可拆。','统一报价条件，确认国补、换新、配送日期、保价和退换规则。','书面核验整机、压缩机、关键部件保修年限及人工上门费用。','到货核对型号、外观和门封，按说明书静置通电，复核温度、异响、抽屉和 App。'].map(x=>'<label><input type="checkbox">　'+x+'</label>').join('')
+  let [w,h,d]=['w','h','d'].map(k=>+$(k).value);
+  $('fitRows').innerHTML=m.map(a=>{
+    let x=w-a[2],y=d-a[3],z=h-a[4];
+    let s=Math.min(w,h,d)<=0?'请填正数':x<0||z<0?'放不下（改看 830mm 窄身款）':x<8||z<10?'余量偏紧，核零嵌微缝':y<0?'机身会略凸出柜面':'可零嵌，核 90°/115° 开门';
+    return tr([nameOf(a),a.slice(2,5).join(' × '),x,y,z,'<span class="'+(s.startsWith('可零嵌')?'':'warn')+'">'+s+'</span>']);
+  }).join('');
+  $('fitNote').innerHTML=($('wall').selectedIndex===2?'铰链侧开阔，仍须复核餐桌 1400mm 与客厅通道 1070mm 拉椅余量。':'<b>侧墙/门套未排除干涉！</b>务必现场测试 90°/115° 变轨铰链开门，确认靠墙侧门体不撞门套且抽屉可完全拉出。')+' 594mm 专业零嵌搭配 600mm 餐边柜最平整；电源插座须移至侧柜或顶柜，严禁留机背正后方。';
+  $('advice').textContent=[
+    '海尔 Seeker 和悦 600L 级（594mm 零嵌）综合最均衡，还能与海尔/卡萨帝洗烘在苏宁一起谈套购折扣。',
+    '常买整鱼、大盒海鲜和牛排，优先海尔/美的法式宽抽屉款，并用常买冷冻盒实测下层有效内宽。',
+    '在意防串味与预算控制，优先容声 605/606 双净零嵌（真双系统 + IDP 除菌），国补后约 ¥5,000 出头。',
+    '卡萨帝 致境 625L 挂牌 ¥16,790、封顶国补后约 ¥15,290；仅在全屋预算充裕、看重 MSA 氮氧养鲜与高颜值面板时考虑。',
+    '餐区开放环境优先 594mm 底部前置散热零嵌，避免两侧留大黑缝；标称 35–36 dB(A) 差异极小，地面绝对找平更关键。'
+  ][$('scene').selectedIndex];
+
+  let b=+$('budget').value,p=m.map((a,i)=>+$('p'+i).value);
+  p.forEach((v,i)=>{
+    $('gap'+i).textContent=v>0&&b>0?(v>b?'超出 ':'余 ')+yen(Math.abs(b-v)):'待填';
+    $('avg'+i).textContent=v>0?yen(v/120):'—';
+  });
+  let i=+$('base').value,j=+$('other').value,t=p[j]-p[i],c=cap(m[j])-cap(m[i]);
+  $('result').innerHTML=i===j?'请选择两款不同冰箱。':Math.min(p[i],p[j])<=0?'请输入两个有效正数。':'<b>'+m[j][0]+' 相对 '+m[i][0]+'</b><div class="row"><span class="big">'+(t>0?'+':'')+(100*t/p[i]).toFixed(1)+'%</span><b>'+(t>=0?'多付':'少付')+yen(Math.abs(t))+'　·　每月差 '+(Math.abs(t)/120).toFixed(2)+' 元　·　容量 '+(c>0?'+':'')+c+' L</b></div>若仅靠减少果蔬食材损耗抵消差价，较贵款每月需额外节省 '+(Math.abs(t)/120).toFixed(2)+' 元。';
+  $('progress').textContent=document.querySelectorAll('#checks input:checked').length+' / 7';
+}
+
+$('checks').innerHTML=[
+  '收房激光复尺餐区/玄关柜位净宽（核 830–910 mm 档位）、净高与 600 mm 净深，同步核餐桌 1400 mm + 通道 1070 mm 余量。',
+  '向门店索取精确子型号的官方安装尺寸图，确认底部前置散热与 90°/115° 变轨铰链靠墙开门不挡抽屉全拉出。',
+  '复核 DT2 担架梯（前室 21.79㎡）+ 入户门 FDM1124乙（1100×2400 mm）及户内玄关 860 mm 过道转弯，书面确认是否免费拆门搬运。',
+  '插座务必留在相邻餐边柜内或顶柜，严禁占机背 594–600 mm 零嵌净深；确认独立回路与空开。',
+  '统一同日同口径报价，书面核对 2026 1 级国补 15%（单件封顶 ¥1,500）、海尔/卡萨帝套购折上折、保价与退换规则。',
+  '书面核验整机、压缩机核心部件保修年限及上门服务条款。',
+  '到货核对精确型号、外观与门封，按说明书静置后通电，复核温控、压缩机静音、地面找平与抽屉滑轨。'
+].map(x=>'<label><input type="checkbox">　'+x+'</label>').join('');
+
 function toggleAll(){let o=!!document.querySelector('details:not([open])');document.querySelectorAll('details').forEach(d=>d.open=o)}
-let prior;onbeforeprint=()=>{prior=[...document.querySelectorAll('details')].map(d=>d.open);document.querySelectorAll('details').forEach(d=>d.open=true)};onafterprint=()=>document.querySelectorAll('details').forEach((d,i)=>d.open=prior[i])
-document.addEventListener('input',update);update()
-</script></html>
+let prior;
+onbeforeprint=()=>{prior=[...document.querySelectorAll('details')].map(d=>d.open);document.querySelectorAll('details').forEach(d=>d.open=true)};
+onafterprint=()=>document.querySelectorAll('details').forEach((d,i)=>d.open=prior[i]);
+document.addEventListener('input',update);
+document.addEventListener('change',update);
+update();
+</script>
+</body>
+</html>

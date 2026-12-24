@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>国贸天琴海 28F · 精确 CAD 3D 看房</title>
+  <style>
+    :root {
+      --bg: #eef1ec;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --primary: #123d38;
+      --primary-hover: #1a4f48;
+      --accent: #c48850;
+      --accent-soft: #f5e6cf;
+      --shear-red: #c74535;
+      --ink: #17332f;
+      --muted: #586f6a;
+      --line: rgba(23, 51, 47, 0.14);
+      --shadow: 0 8px 24px rgba(15, 38, 34, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #f7f8f4 0%, #e4eae3 100%);
+      color: var(--ink);
+      font: 13.5px/1.45 system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #glCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #glCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* 3D projected labels layer */
+    #labelsLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .room-pin {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -50%);
+      background: rgba(18, 61, 56, 0.86);
+      color: #ffffff;
+      border: 1px solid rgba(232, 201, 150, 0.55);
+      border-radius: 8px;
+      padding: 4px 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(4px);
+      white-space: nowrap;
+      text-align: center;
+      transition: opacity 0.18s ease;
+    }
+
+    .room-pin .pin-name {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .room-pin .pin-dim {
+      font-size: 10.5px;
+      color: #f0d7ae;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .room-pin.is-compass {
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--primary);
+      border-color: rgba(18, 61, 56, 0.25);
+      border-radius: 99px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Top HUD */
+    .hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .hud-top > * {
+      pointer-events: auto;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(18, 61, 56, 0.22);
+      background: var(--surface);
+      color: var(--primary);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-back:hover {
+      background: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .title-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      background: rgba(18, 61, 56, 0.9);
+      color: #ffffff;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .title-pill .badge {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(232, 201, 150, 0.22);
+      color: #f3d5a5;
+      font-weight: 700;
+    }
+
+    /* Legend pill */
+    .legend-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    /* Floating control dock (Right on desktop, collapsible bottom-top on mobile) */
+    .dock {
+      position: absolute;
+      top: 60px;
+      right: 12px;
+      width: 224px;
+      max-height: calc(100% - 122px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding: 11px;
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      scrollbar-width: thin;
+    }
+
+    .dock-sec-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 6px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: 1px solid rgba(23, 51, 47, 0.14);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .ctrl-btn:hover {
+      background: #edf3ef;
+      border-color: rgba(18, 61, 56, 0.35);
+    }
+
+    .ctrl-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(18, 61, 56, 0.24);
+    }
+
+    .ctrl-btn.full {
+      grid-column: 1 / -1;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toggle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(23, 51, 47, 0.14);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      background: #edf3ef;
+    }
+
+    .toggle-btn .dot {
+      width: 30px;
+      height: 17px;
+      border-radius: 99px;
+      background: #cfd8d3;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.18s ease;
+    }
+
+    .toggle-btn .dot::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease;
+    }
+
+    .toggle-btn.on {
+      border-color: rgba(18, 61, 56, 0.38);
+      background: #eef5f2;
+      color: var(--primary);
+    }
+
+    .toggle-btn.on .dot {
+      background: var(--primary);
+    }
+
+    .toggle-btn.on .dot::after {
+      transform: translateX(13px);
+    }
+
+    .toggle-btn.on.is-shear {
+      border-color: rgba(199, 69, 53, 0.45);
+      background: #fdf0ee;
+      color: #9e2d20;
+    }
+
+    .toggle-btn.on.is-shear .dot {
+      background: var(--shear-red);
+    }
+
+    .mobile-dock-toggle {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(18, 61, 56, 0.22);
+      background: var(--surface);
+      color: var(--primary);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Bottom status bar */
+    .hud-bottom {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .status-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hint-pill {
+      pointer-events: auto;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(18, 61, 56, 0.82);
+      color: #e4f0ec;
+      font-size: 11.5px;
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Loading overlay */
+    .loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(244, 246, 241, 0.92);
+      z-index: 30;
+      transition: opacity 0.25s ease;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(18, 61, 56, 0.16);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-msg {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    @media (max-width: 860px) {
+      .legend-bar, .hint-pill, .title-pill .badge {
+        display: none;
+      }
+
+      .mobile-dock-toggle {
+        display: inline-flex;
+      }
+
+      .dock {
+        top: 56px;
+        right: 10px;
+        width: min(250px, calc(100vw - 20px));
+        transform: translateX(calc(100% + 20px));
+        transition: transform 0.22s ease;
+      }
+
+      .dock.open {
+        transform: translateX(0);
+      }
+
+      .status-pill {
+        font-size: 11px;
+        padding: 6px 10px;
+        line-height: 1.35;
+      }
+
+      .room-pin {
+        padding: 3px 6px;
+      }
+
+      .room-pin .pin-name {
+        font-size: 11px;
+      }
+
+      .room-pin .pin-dim {
+        font-size: 9.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <canvas id="glCanvas" aria-label="国贸天琴海 98㎡ 精确 CAD 3D 模型视口"></canvas>
+    <div id="labelsLayer" aria-hidden="true"></div>
+
+    <div class="hud-top">
+      <div class="hud-left">
+        <button class="btn-back" id="backBtn" type="button" title="返回户型平面与效果图">← 返回平面图</button>
+        <div class="title-pill">
+          <span>精确 CAD 3D 看房</span>
+          <span class="badge">WebGL 离线引擎</span>
+        </div>
+      </div>
+
+      <div class="legend-bar" id="legendBar">
+        <span class="legend-item"><i class="swatch" id="swShear" style="background:#8a9196"></i>200mm 剪力墙</span>
+        <span class="legend-item"><i class="swatch" style="background:#e0dcd4"></i>100mm 轻质隔墙</span>
+        <span class="legend-item"><i class="swatch" style="background:#3d4247"></i>黑框/护栏</span>
+        <span class="legend-item"><i class="swatch" style="background:#ade0f7"></i>中空玻璃</span>
+        <span class="legend-item"><i class="swatch" style="background:#e3c287"></i>地漏</span>
+      </div>
+
+      <button class="mobile-dock-toggle" id="mobileDockBtn" type="button">⚙ 视角与图层</button>
+    </div>
+
+    <aside class="dock" id="dock" aria-label="3D 视角与结构图层控制">
+      <div>
+        <div class="dock-sec-title">
+          <span>视角快捷键</span>
+          <span>6 组预设</span>
+        </div>
+        <div class="preset-grid" id="presetGrid">
+          <button class="ctrl-btn active" type="button" data-preset="iso">等轴测全景</button>
+          <button class="ctrl-btn" type="button" data-preset="top">正俯视平面</button>
+          <button class="ctrl-btn full" type="button" data-preset="south">南立面（5 扇南窗 · R550/R400 弧角）</button>
+          <button class="ctrl-btn" type="button" data-preset="living">客厅西墙视角</button>
+          <button class="ctrl-btn" type="button" data-preset="balcony">阳台家政视角</button>
+          <button class="ctrl-btn full" type="button" data-preset="reset">↺ 重置视角</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="dock-sec-title">
+          <span>结构图层开关</span>
+          <span>实时剖切</span>
+        </div>
+        <div class="toggle-list">
+          <button class="toggle-btn is-shear" id="btnShear" type="button" aria-pressed="false">
+            <span>高亮 200mm 剪力墙</span>
+            <span class="dot"></span>
+          </button>
+          <button class="toggle-btn" id="btnClip" type="button" aria-pressed="false">
+            <span>剖切半高墙（1.2m）</span>
+            <span class="dot"></span>
+          </button>
+          <button class="toggle-btn on" id="btnLabels" type="button" aria-pressed="true">
+            <span>显示房间标注</span>
+            <span class="dot"></span>
+          </button>
+          <button class="toggle-btn on" id="btnWindows" type="button" aria-pressed="true">
+            <span>显示门窗玻璃</span>
+            <span class="dot"></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="hud-bottom">
+      <div class="status-pill" id="statusPill">
+        基于原始施工图东户精确重建 · 外墙 12100×8000mm · 层高 2750mm · 33 建筑实体
+      </div>
+      <div class="hint-pill">左键/单指旋转 · 右键/双指平移 · 滚轮/双指缩放</div>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <div class="loader-msg" id="loaderMsg">正在加载精确 CAD 3D 建筑网格…</div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // -------------------------------------------------------------------------
+    // 1. Minimal 3D Linear Algebra (Column-major mat4, zero dependencies)
+    // -------------------------------------------------------------------------
+    function mat4Identity() {
+      return new Float32Array([
+        1, 0, 0, 0,
+        0, 1, 0, 0,
+        0, 0, 1, 0,
+        0, 0, 0, 1
+      ]);
+    }
+
+    function mat4Perspective(fovyRad, aspect, near, far) {
+      var f = 1.0 / Math.tan(fovyRad * 0.5);
+      var nf = 1.0 / (near - far);
+      var out = new Float32Array(16);
+      out[0] = f / aspect;
+      out[5] = f;
+      out[10] = (far + near) * nf;
+      out[11] = -1;
+      out[14] = (2 * far * near) * nf;
+      return out;
+    }
+
+    function mat4LookAt(eye, target, up) {
+      var zx = eye[0] - target[0];
+      var zy = eye[1] - target[1];
+      var zz = eye[2] - target[2];
+      var zl = Math.hypot(zx, zy, zz) || 1;
+      zx /= zl; zy /= zl; zz /= zl;
+
+      var xx = up[1] * zz - up[2] * zy;
+      var xy = up[2] * zx - up[0] * zz;
+      var xz = up[0] * zy - up[1] * zx;
+      var xl = Math.hypot(xx, xy, xz);
+      if (xl < 1e-6) {
+        // Fallback up vector when looking nearly straight down Z
+        xx = 1; xy = 0; xz = 0;
+      } else {
+        xx /= xl; xy /= xl; xz /= xl;
+      }
+
+      var yx = zy * xz - zz * xy;
+      var yy = zz * xx - zx * xz;
+      var yz = zx * xy - zy * xx;
+
+      var out = new Float32Array(16);
+      out[0] = xx; out[4] = xy; out[8]  = xz; out[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
+      out[1] = yx; out[5] = yy; out[9]  = yz; out[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
+      out[2] = zx; out[6] = zy; out[10] = zz; out[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]);
+      out[3] = 0;  out[7] = 0;  out[11] = 0;  out[15] = 1;
+      return out;
+    }
+
+    function mat4Mul(a, b) {
+      var out = new Float32Array(16);
+      for (var c = 0; c < 4; c++) {
+        var b0 = b[c * 4], b1 = b[c * 4 + 1], b2 = b[c * 4 + 2], b3 = b[c * 4 + 3];
+        out[c * 4]     = a[0] * b0 + a[4] * b1 + a[8]  * b2 + a[12] * b3;
+        out[c * 4 + 1] = a[1] * b0 + a[5] * b1 + a[9]  * b2 + a[13] * b3;
+        out[c * 4 + 2] = a[2] * b0 + a[6] * b1 + a[10] * b2 + a[14] * b3;
+        out[c * 4 + 3] = a[3] * b0 + a[7] * b1 + a[11] * b2 + a[15] * b3;
+      }
+      return out;
+    }
+
+    function projectPoint(mvp, x, y, z, width, height) {
+      var cx = mvp[0] * x + mvp[4] * y + mvp[8]  * z + mvp[12];
+      var cy = mvp[1] * x + mvp[5] * y + mvp[9]  * z + mvp[13];
+      var cz = mvp[2] * x + mvp[6] * y + mvp[10] * z + mvp[14];
+      var cw = mvp[3] * x + mvp[7] * y + mvp[11] * z + mvp[15];
+      if (cw <= 0.001) return null;
+      var nx = cx / cw;
+      var ny = cy / cw;
+      var nz = cz / cw;
+      if (nz < -1 || nz > 1) return null;
+      return {
+        x: (nx * 0.5 + 0.5) * width,
+        y: (0.5 - ny * 0.5) * height,
+        depth: nz
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. WebGL 1.0 Setup & Shaders (Lambert + Blinn-Phong + Section Clip)
+    // -------------------------------------------------------------------------
+    var canvas = document.getElementById('glCanvas');
+    var labelsLayer = document.getElementById('labelsLayer');
+    var loaderEl = document.getElementById('loader');
+    var loaderMsg = document.getElementById('loaderMsg');
+
+    var gl = canvas.getContext('webgl', {
+      antialias: true,
+      alpha: true,
+      depth: true,
+      powerPreference: 'high-performance'
+    }) || canvas.getContext('experimental-webgl', { antialias: true, alpha: true });
+
+    if (!gl) {
+      loaderMsg.textContent = '当前浏览器不支持 WebGL 1.0，无法渲染 3D CAD 模型。';
+      return;
+    }
+
+    var MESH_VS = [
+      'attribute vec3 aPos;',
+      'attribute vec3 aNorm;',
+      'uniform mat4 uMVP;',
+      'varying vec3 vWorldPos;',
+      'varying vec3 vNorm;',
+      'void main() {',
+      '  vWorldPos = aPos;',
+      '  vNorm = aNorm;',
+      '  gl_Position = uMVP * vec4(aPos, 1.0);',
+      '}'
+    ].join('\n');
+
+    var MESH_FS = [
+      'precision mediump float;',
+      'varying vec3 vWorldPos;',
+      'varying vec3 vNorm;',
+      'uniform vec3 uColor;',
+      'uniform float uAlpha;',
+      'uniform float uClipZ;',
+      'uniform vec3 uCamPos;',
+      'uniform float uSpecStrength;',
+      'void main() {',
+      '  if (vWorldPos.z > uClipZ) discard;',
+      '  vec3 N = normalize(vNorm);',
+      '  bool isBack = !gl_FrontFacing;',
+      '  if (isBack) N = -N;',
+      '  vec3 V = normalize(uCamPos - vWorldPos);',
+      '  // Key sunlight from South-West-Up + cool North-East fill + warm bounce',
+      '  vec3 L1 = normalize(vec3(-0.42, -0.58, 0.70));',
+      '  vec3 L2 = normalize(vec3(0.65, 0.45, 0.60));',
+      '  float diff1 = max(dot(N, L1), 0.0);',
+      '  float diff2 = max(dot(N, L2), 0.0);',
+      '  float hemi = 0.5 + 0.5 * N.z;',
+      '  vec3 amb = mix(vec3(0.36, 0.37, 0.39), vec3(0.56, 0.57, 0.55), hemi);',
+      '  vec3 lit = uColor * (amb + diff1 * vec3(0.64, 0.62, 0.58) + diff2 * vec3(0.24, 0.27, 0.31));',
+      '  // Subtle Blinn-Phong highlight (glass, metal frames, brass drains)',
+      '  vec3 H1 = normalize(L1 + V);',
+      '  float spec = pow(max(dot(N, H1), 0.0), 36.0) * uSpecStrength;',
+      '  lit += vec3(spec);',
+      '  // Architectural poché shading for interior backfaces exposed during 1.2m section cut',
+      '  if (isBack && uClipZ < 5000.0) {',
+      '    lit = mix(uColor * 0.48, vec3(0.18, 0.22, 0.23), 0.45);',
+      '  }',
+      '  // Slight Fresnel boost for transparent glass',
+      '  float alpha = uAlpha;',
+      '  if (uAlpha < 0.99) {',
+      '    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.5);',
+      '    lit += vec3(0.18, 0.26, 0.32) * fresnel;',
+      '    alpha = clamp(uAlpha + fresnel * 0.28, 0.25, 0.85);',
+      '  }',
+      '  gl_FragColor = vec4(clamp(lit, 0.0, 1.0), alpha);',
+      '}'
+    ].join('\n');
+
+    var LINE_VS = [
+      'attribute vec3 aPos;',
+      'uniform mat4 uMVP;',
+      'varying float vWorldZ;',
+      'void main() {',
+      '  vWorldZ = aPos.z;',
+      '  gl_Position = uMVP * vec4(aPos, 1.0);',
+      '}'
+    ].join('\n');
+
+    var LINE_FS = [
+      'precision mediump float;',
+      'varying float vWorldZ;',
+      'uniform vec4 uLineColor;',
+      'uniform float uClipZ;',
+      'void main() {',
+      '  if (vWorldZ > uClipZ) discard;',
+      '  gl_FragColor = uLineColor;',
+      '}'
+    ].join('\n');
+
+    function compileShader(type, src) {
+      var sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        throw new Error(gl.getShaderInfoLog(sh) || 'Shader compile error');
+      }
+      return sh;
+    }
+
+    function createProgram(vsSrc, fsSrc) {
+      var prog = gl.createProgram();
+      gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSrc));
+      gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSrc));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        throw new Error(gl.getProgramInfoLog(prog) || 'Program link error');
+      }
+      return prog;
+    }
+
+    var meshProg = createProgram(MESH_VS, MESH_FS);
+    var lineProg = createProgram(LINE_VS, LINE_FS);
+
+    var meshLoc = {
+      aPos: gl.getAttribLocation(meshProg, 'aPos'),
+      aNorm: gl.getAttribLocation(meshProg, 'aNorm'),
+      uMVP: gl.getUniformLocation(meshProg, 'uMVP'),
+      uColor: gl.getUniformLocation(meshProg, 'uColor'),
+      uAlpha: gl.getUniformLocation(meshProg, 'uAlpha'),
+      uClipZ: gl.getUniformLocation(meshProg, 'uClipZ'),
+      uCamPos: gl.getUniformLocation(meshProg, 'uCamPos'),
+      uSpecStrength: gl.getUniformLocation(meshProg, 'uSpecStrength')
+    };
+
+    var lineLoc = {
+      aPos: gl.getAttribLocation(lineProg, 'aPos'),
+      uMVP: gl.getUniformLocation(lineProg, 'uMVP'),
+      uLineColor: gl.getUniformLocation(lineProg, 'uLineColor'),
+      uClipZ: gl.getUniformLocation(lineProg, 'uClipZ')
+    };
+
+    // -------------------------------------------------------------------------
+    // 3. Crease-Aware Normal Builder (Crisp flats + Smooth R550/R400 arcs)
+    // -------------------------------------------------------------------------
+    function buildPartBuffers(part) {
+      var v = part.v;
+      var idx = part.i;
+      var edges = part.e || [];
+      var triCount = idx.length / 3;
+      var vertCount = v.length / 3;
+
+      var faceNormals = new Float32Array(triCount * 3);
+      var vertTris = new Array(vertCount);
+      for (var vi = 0; vi < vertCount; vi++) vertTris[vi] = [];
+
+      for (var t = 0; t < triCount; t++) {
+        var i0 = idx[t * 3];
+        var i1 = idx[t * 3 + 1];
+        var i2 = idx[t * 3 + 2];
+        var x0 = v[i0 * 3], y0 = v[i0 * 3 + 1], z0 = v[i0 * 3 + 2];
+        var x1 = v[i1 * 3], y1 = v[i1 * 3 + 1], z1 = v[i1 * 3 + 2];
+        var x2 = v[i2 * 3], y2 = v[i2 * 3 + 1], z2 = v[i2 * 3 + 2];
+
+        var ax = x1 - x0, ay = y1 - y0, az = z1 - z0;
+        var bx = x2 - x0, by = y2 - y0, bz = z2 - z0;
+        var nx = ay * bz - az * by;
+        var ny = az * bx - ax * bz;
+        var nz = ax * by - ay * bx;
+        var nl = Math.hypot(nx, ny, nz) || 1;
+        faceNormals[t * 3]     = nx / nl;
+        faceNormals[t * 3 + 1] = ny / nl;
+        faceNormals[t * 3 + 2] = nz / nl;
+
+        vertTris[i0].push(t);
+        vertTris[i1].push(t);
+        vertTris[i2].push(t);
+      }
+
+      var cosCrease = Math.cos(32 * Math.PI / 180);
+      var posArr = new Float32Array(triCount * 9);
+      var normArr = new Float32Array(triCount * 9);
+
+      for (var t2 = 0; t2 < triCount; t2++) {
+        var fnx = faceNormals[t2 * 3];
+        var fny = faceNormals[t2 * 3 + 1];
+        var fnz = faceNormals[t2 * 3 + 2];
+
+        for (var k = 0; k < 3; k++) {
+          var vIdx = idx[t2 * 3 + k];
+          var o = (t2 * 3 + k) * 3;
+          posArr[o]     = v[vIdx * 3];
+          posArr[o + 1] = v[vIdx * 3 + 1];
+          posArr[o + 2] = v[vIdx * 3 + 2];
+
+          var sx = fnx, sy = fny, sz = fnz;
+          var adj = vertTris[vIdx];
+          for (var a = 0; a < adj.length; a++) {
+            var nt = adj[a];
+            if (nt === t2) continue;
+            var nnx = faceNormals[nt * 3];
+            var nny = faceNormals[nt * 3 + 1];
+            var nnz = faceNormals[nt * 3 + 2];
+            if (fnx * nnx + fny * nny + fnz * nnz > cosCrease) {
+              sx += nnx; sy += nny; sz += nnz;
+            }
+          }
+          var sl = Math.hypot(sx, sy, sz) || 1;
+          normArr[o]     = sx / sl;
+          normArr[o + 1] = sy / sl;
+          normArr[o + 2] = sz / sl;
+        }
+      }
+
+      var posBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, posArr, gl.STATIC_DRAW);
+
+      var normBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, normArr, gl.STATIC_DRAW);
+
+      var edgeArr = new Float32Array(edges.length * 3);
+      for (var e = 0; e < edges.length; e++) {
+        var ev = edges[e];
+        edgeArr[e * 3]     = v[ev * 3];
+        edgeArr[e * 3 + 1] = v[ev * 3 + 1];
+        edgeArr[e * 3 + 2] = v[ev * 3 + 2];
+      }
+      var edgeBuf = null;
+      if (edgeArr.length > 0) {
+        edgeBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, edgeBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, edgeArr, gl.STATIC_DRAW);
+      }
+
+      return {
+        id: part.id,
+        cat: part.cat,
+        rgb: part.rgb,
+        alpha: part.alpha,
+        posBuf: posBuf,
+        normBuf: normBuf,
+        vertCount: triCount * 3,
+        edgeBuf: edgeBuf,
+        edgeVertCount: edges.length
+      };
+    }
+
+    // Build subtle 1m architectural ground grid around footprint (Z = -155mm)
+    function buildGridBuffer() {
+      var lines = [];
+      var z = -155;
+      var xMin = -1500, xMax = 13500, yMin = -1500, yMax = 9500;
+      for (var x = -1000; x <= 13000; x += 1000) {
+        lines.push(x, yMin, z, x, yMax, z);
+      }
+      for (var y = -1000; y <= 9000; y += 1000) {
+        lines.push(xMin, y, z, xMax, y, z);
+      }
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(lines), gl.STATIC_DRAW);
+      return { buf: buf, count: lines.length / 3 };
+    }
+
+    var gridMesh = buildGridBuffer();
+    var gpuParts = [];
+
+    // -------------------------------------------------------------------------
+    // 4. Room Annotations & Compass (Exact CAD coordinates in mm)
+    // -------------------------------------------------------------------------
+    var ROOM_LABELS = [
+      { name: '客厅', dim: '3175×2640', x: 5900, y: 3700, z: 1500 },
+      { name: '玄关 · 餐区', dim: 'FDM1124乙', x: 5400, y: 6650, z: 1500 },
+      { name: '封闭阳台', dim: '净深 1240 · C2122b', x: 5750, y: 1000, z: 1350 },
+      { name: '主卧 A', dim: 'R550 弧角窗 · 宽 3485', x: 2650, y: 1950, z: 1500 },
+      { name: '卧室 B', dim: 'R400 弧角 · C1822b', x: 9100, y: 1700, z: 1500 },
+      { name: '书房 C', dim: 'C1015 凹槽窗', x: 10350, y: 6600, z: 1500 },
+      { name: '厨房', dim: 'U型 · C0615', x: 1600, y: 6750, z: 1500 },
+      { name: '主卫', dim: 'C0715 · 2地漏', x: 2100, y: 4680, z: 1500 },
+      { name: '公卫', dim: 'NC0715 · 2地漏', x: 9650, y: 4320, z: 1500 }
+    ];
+
+    var COMPASS_LABELS = [
+      { text: '南 S · 5 扇采光窗', x: 6050, y: -950, z: 0 },
+      { text: '北 N · 入户侧', x: 6050, y: 8950, z: 0 },
+      { text: '西 W', x: -850, y: 4000, z: 0 },
+      { text: '东 E', x: 12950, y: 4000, z: 0 }
+    ];
+
+    var labelNodes = [];
+    ROOM_LABELS.forEach(function (item) {
+      var el = document.createElement('div');
+      el.className = 'room-pin';
+      el.innerHTML = '<div class="pin-name">' + item.name + '</div><div class="pin-dim">' + item.dim + '</div>';
+      labelsLayer.appendChild(el);
+      labelNodes.push({ el: el, item: item, isCompass: false });
+    });
+    COMPASS_LABELS.forEach(function (item) {
+      var el = document.createElement('div');
+      el.className = 'room-pin is-compass';
+      el.textContent = item.text;
+      labelsLayer.appendChild(el);
+      labelNodes.push({ el: el, item: item, isCompass: true });
+    });
+
+    // -------------------------------------------------------------------------
+    // 5. Camera State, Presets & Smooth Damping
+    // -------------------------------------------------------------------------
+    // az = 0 -> looking from South toward North (+Y). az > 0 -> South-East. az < 0 -> South-West.
+    var PRESETS = {
+      iso:     { az: -0.58, el: 0.62, dist: 14600, tx: 6050, ty: 4000, tz: 1050 },
+      top:     { az: 0.0,   el: 1.54, dist: 15200, tx: 6050, ty: 4000, tz: 200  },
+      south:   { az: 0.0,   el: 0.16, dist: 13600, tx: 6050, ty: 1800, tz: 1320 },
+      living:  { az: 0.92,  el: 0.40, dist: 6900,  tx: 5600, ty: 3650, tz: 1250 },
+      balcony: { az: 0.48,  el: 0.46, dist: 5100,  tx: 5800, ty: 1050, tz: 1120 }
+    };
+
+    var cam = {
+      az: PRESETS.iso.az, el: PRESETS.iso.el, dist: PRESETS.iso.dist,
+      tx: PRESETS.iso.tx, ty: PRESETS.iso.ty, tz: PRESETS.iso.tz
+    };
+    var goal = {
+      az: cam.az, el: cam.el, dist: cam.dist,
+      tx: cam.tx, ty: cam.ty, tz: cam.tz
+    };
+
+    var state = {
+      highlightShear: false,
+      clipHalfWall: false,
+      showLabels: true,
+      showWindows: true,
+      clipZCurrent: 9999.0,
+      clipZTarget: 9999.0
+    };
+
+    var dirty = true;
+
+    function setPreset(name) {
+      var p = PRESETS[name] || PRESETS.iso;
+      // Keep shortest angular path for azimuth
+      var diff = ((p.az - cam.az + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      goal.az = cam.az + diff;
+      goal.el = p.el;
+      goal.dist = p.dist;
+      goal.tx = p.tx;
+      goal.ty = p.ty;
+      goal.tz = p.tz;
+      dirty = true;
+    }
+
+    function getEyePosition(c) {
+      var cosEl = Math.cos(c.el);
+      var sinEl = Math.sin(c.el);
+      // az=0 => eye is at (tx, ty - dist, tz) looking +Y (North)
+      var ex = c.tx + c.dist * cosEl * Math.sin(c.az);
+      var ey = c.ty - c.dist * cosEl * Math.cos(c.az);
+      var ez = c.tz + c.dist * sinEl;
+      return [ex, ey, ez];
+    }
+
+    function panCamera(dxPx, dyPx) {
+      var h = Math.max(canvas.clientHeight, 1);
+      var worldPerPx = (2.0 * goal.dist * Math.tan(0.5 * 40 * Math.PI / 180)) / h;
+      // Screen right vector in world XY
+      var rx = Math.cos(goal.az);
+      var ry = Math.sin(goal.az);
+      // Screen up vector projected onto world XY / Z
+      var sinEl = Math.sin(goal.el);
+      var cosEl = Math.cos(goal.el);
+      var ux = -Math.sin(goal.az) * sinEl;
+      var uy =  Math.cos(goal.az) * sinEl;
+      var uz =  cosEl;
+
+      goal.tx -= (rx * dxPx - ux * dyPx) * worldPerPx;
+      goal.ty -= (ry * dxPx - uy * dyPx) * worldPerPx;
+      goal.tz -= (0         - uz * dyPx) * worldPerPx;
+
+      // Clamp target within reasonable architectural bounds
+      goal.tx = Math.max(-2000, Math.min(14000, goal.tx));
+      goal.ty = Math.max(-2000, Math.min(10000, goal.ty));
+      goal.tz = Math.max(-200,  Math.min(3200,  goal.tz));
+      dirty = true;
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. Desktop Mouse + Mobile Touch Controls
+    // -------------------------------------------------------------------------
+    var pointerMode = null; // 'orbit' | 'pan'
+    var lastX = 0, lastY = 0;
+
+    canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+    canvas.addEventListener('mousedown', function (e) {
+      e.preventDefault();
+      pointerMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    window.addEventListener('mousemove', function (e) {
+      if (!pointerMode) return;
+      var dx = e.clientX - lastX;
+      var dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (pointerMode === 'orbit') {
+        goal.az -= dx * 0.0072;
+        goal.el = Math.max(0.05, Math.min(1.55, goal.el + dy * 0.0072));
+        dirty = true;
+      } else {
+        panCamera(dx, dy);
+      }
+    });
+
+    window.addEventListener('mouseup', function () {
+      pointerMode = null;
+    });
+
+    canvas.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var factor = Math.exp(e.deltaY * 0.0011);
+      goal.dist = Math.max(2200, Math.min(28000, goal.dist * factor));
+      dirty = true;
+    }, { passive: false });
+
+    canvas.addEventListener('dblclick', function () {
+      setPreset('iso');
+      highlightPresetBtn('iso');
+    });
+
+    // Touch controls: 1-finger orbit, 2-finger pinch + pan
+    var touchState = { count: 0, x: 0, y: 0, dist: 0 };
+
+    canvas.addEventListener('touchstart', function (e) {
+      e.preventDefault();
+      if (e.touches.length === 1) {
+        touchState.count = 1;
+        touchState.x = e.touches[0].clientX;
+        touchState.y = e.touches[0].clientY;
+      } else if (e.touches.length >= 2) {
+        var t0 = e.touches[0], t1 = e.touches[1];
+        touchState.count = 2;
+        touchState.x = 0.5 * (t0.clientX + t1.clientX);
+        touchState.y = 0.5 * (t0.clientY + t1.clientY);
+        touchState.dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY) || 1;
+      }
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', function (e) {
+      e.preventDefault();
+      if (e.touches.length === 1 && touchState.count === 1) {
+        var nx = e.touches[0].clientX;
+        var ny = e.touches[0].clientY;
+        goal.az -= (nx - touchState.x) * 0.0085;
+        goal.el = Math.max(0.05, Math.min(1.55, goal.el + (ny - touchState.y) * 0.0085));
+        touchState.x = nx;
+        touchState.y = ny;
+        dirty = true;
+      } else if (e.touches.length >= 2) {
+        var t0 = e.touches[0], t1 = e.touches[1];
+        var mx = 0.5 * (t0.clientX + t1.clientX);
+        var my = 0.5 * (t0.clientY + t1.clientY);
+        var nd = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY) || 1;
+        if (touchState.count === 2) {
+          panCamera(mx - touchState.x, my - touchState.y);
+          var scale = touchState.dist / nd;
+          goal.dist = Math.max(2200, Math.min(28000, goal.dist * scale));
+          dirty = true;
+        }
+        touchState.count = 2;
+        touchState.x = mx;
+        touchState.y = my;
+        touchState.dist = nd;
+      }
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', function (e) {
+      if (e.touches.length === 0) {
+        touchState.count = 0;
+      } else if (e.touches.length === 1) {
+        touchState.count = 1;
+        touchState.x = e.touches[0].clientX;
+        touchState.y = e.touches[0].clientY;
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // 7. UI Controls Wiring
+    // -------------------------------------------------------------------------
+    var backBtn = document.getElementById('backBtn');
+    backBtn.addEventListener('click', function () {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'navigate', tab: 'floorplan' }, '*');
+      } else {
+        window.location.href = 'floorplan.html';
+      }
+    });
+
+    var dockEl = document.getElementById('dock');
+    var mobileDockBtn = document.getElementById('mobileDockBtn');
+    mobileDockBtn.addEventListener('click', function () {
+      dockEl.classList.toggle('open');
+    });
+
+    var presetBtns = Array.prototype.slice.call(document.querySelectorAll('#presetGrid [data-preset]'));
+    function highlightPresetBtn(name) {
+      presetBtns.forEach(function (b) {
+        var key = b.getAttribute('data-preset');
+        b.classList.toggle('active', key === name);
+      });
+    }
+
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-preset');
+        var targetKey = key === 'reset' ? 'iso' : key;
+        setPreset(targetKey);
+        highlightPresetBtn(targetKey);
+        if (window.innerWidth <= 860) dockEl.classList.remove('open');
+      });
+    });
+
+    var btnShear = document.getElementById('btnShear');
+    var swShear = document.getElementById('swShear');
+    btnShear.addEventListener('click', function () {
+      state.highlightShear = !state.highlightShear;
+      btnShear.classList.toggle('on', state.highlightShear);
+      btnShear.setAttribute('aria-pressed', String(state.highlightShear));
+      swShear.style.background = state.highlightShear ? '#c74535' : '#8a9196';
+      dirty = true;
+    });
+
+    var btnClip = document.getElementById('btnClip');
+    btnClip.addEventListener('click', function () {
+      state.clipHalfWall = !state.clipHalfWall;
+      btnClip.classList.toggle('on', state.clipHalfWall);
+      btnClip.setAttribute('aria-pressed', String(state.clipHalfWall));
+      // Jump start from ceiling height when animating down, or animate up from 1200mm
+      if (state.clipHalfWall) {
+        if (state.clipZCurrent > 3000) state.clipZCurrent = 2800;
+        state.clipZTarget = 1200.0;
+      } else {
+        state.clipZTarget = 2900.0;
+      }
+      dirty = true;
+    });
+
+    var btnLabels = document.getElementById('btnLabels');
+    btnLabels.addEventListener('click', function () {
+      state.showLabels = !state.showLabels;
+      btnLabels.classList.toggle('on', state.showLabels);
+      btnLabels.setAttribute('aria-pressed', String(state.showLabels));
+      labelsLayer.style.display = state.showLabels ? '' : 'none';
+      dirty = true;
+    });
+
+    var btnWindows = document.getElementById('btnWindows');
+    btnWindows.addEventListener('click', function () {
+      state.showWindows = !state.showWindows;
+      btnWindows.classList.toggle('on', state.showWindows);
+      btnWindows.setAttribute('aria-pressed', String(state.showWindows));
+      dirty = true;
+    });
+
+    // -------------------------------------------------------------------------
+    // 8. Render Loop (60fps when moving, idle-aware to save battery)
+    // -------------------------------------------------------------------------
+    function resizeCanvas() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+      var h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+        dirty = true;
+      }
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function stepAnimation() {
+      var k = 0.16;
+      var moving = false;
+
+      function approach(prop, eps) {
+        var diff = goal[prop] - cam[prop];
+        if (Math.abs(diff) > eps) {
+          cam[prop] += diff * k;
+          moving = true;
+        } else {
+          cam[prop] = goal[prop];
+        }
+      }
+
+      approach('az', 0.0004);
+      approach('el', 0.0004);
+      approach('dist', 2.0);
+      approach('tx', 1.0);
+      approach('ty', 1.0);
+      approach('tz', 1.0);
+
+      // Animate section cut smoothly
+      var clipDiff = state.clipZTarget - state.clipZCurrent;
+      if (Math.abs(clipDiff) > 4.0) {
+        state.clipZCurrent = lerp(state.clipZCurrent, state.clipZTarget, 0.22);
+        moving = true;
+      } else {
+        state.clipZCurrent = state.clipHalfWall ? 1200.0 : 9999.0;
+      }
+
+      return moving;
+    }
+
+    function drawPartTriangles(part, mvp, eye, clipZ) {
+      var rgb = part.rgb;
+      var spec = 0.08;
+      if (part.cat === 'shear_wall' && state.highlightShear) {
+        rgb = [0.78, 0.27, 0.21];
+      } else if (part.cat === 'window_glass') {
+        spec = 0.55;
+      } else if (part.cat === 'window_frame') {
+        spec = 0.22;
+      } else if (part.cat === 'drain') {
+        spec = 0.45;
+      }
+
+      gl.uniformMatrix4fv(meshLoc.uMVP, false, mvp);
+      gl.uniform3f(meshLoc.uColor, rgb[0], rgb[1], rgb[2]);
+      gl.uniform1f(meshLoc.uAlpha, part.alpha);
+      gl.uniform1f(meshLoc.uClipZ, clipZ);
+      gl.uniform3f(meshLoc.uCamPos, eye[0], eye[1], eye[2]);
+      gl.uniform1f(meshLoc.uSpecStrength, spec);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, part.posBuf);
+      gl.enableVertexAttribArray(meshLoc.aPos);
+      gl.vertexAttribPointer(meshLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, part.normBuf);
+      gl.enableVertexAttribArray(meshLoc.aNorm);
+      gl.vertexAttribPointer(meshLoc.aNorm, 3, gl.FLOAT, false, 0, 0);
+
+      gl.drawArrays(gl.TRIANGLES, 0, part.vertCount);
+    }
+
+    function renderFrame() {
+      resizeCanvas();
+      var animating = stepAnimation();
+      if (!dirty && !animating) {
+        requestAnimationFrame(renderFrame);
+        return;
+      }
+      dirty = animating;
+
+      var w = canvas.width;
+      var h = canvas.height;
+      var aspect = w / Math.max(h, 1);
+
+      var proj = mat4Perspective(40 * Math.PI / 180, aspect, 120.0, 65000.0);
+      var eye = getEyePosition(cam);
+      var view = mat4LookAt(eye, [cam.tx, cam.ty, cam.tz], [0, 0, 1]);
+      var mvp = mat4Mul(proj, view);
+
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.disable(gl.CULL_FACE);
+
+      // 1) Draw architectural ground reference grid
+      gl.useProgram(lineProg);
+      gl.uniformMatrix4fv(lineLoc.uMVP, false, mvp);
+      gl.uniform1f(lineLoc.uClipZ, 9999.0);
+      gl.uniform4f(lineLoc.uLineColor, 0.45, 0.52, 0.49, 0.28);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gridMesh.buf);
+      gl.enableVertexAttribArray(lineLoc.aPos);
+      gl.vertexAttribPointer(lineLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.LINES, 0, gridMesh.count);
+      gl.disable(gl.BLEND);
+
+      // 2) Draw opaque architectural solids with polygonOffset to avoid edge z-fighting
+      gl.useProgram(meshProg);
+      gl.enable(gl.POLYGON_OFFSET_FILL);
+      gl.polygonOffset(1.0, 1.0);
+      gl.depthMask(true);
+
+      for (var i = 0; i < gpuParts.length; i++) {
+        var p = gpuParts[i];
+        if (p.cat === 'window_glass') continue;
+        if (!state.showWindows && p.cat === 'window_frame') continue;
+        var partClip = (p.cat === 'slab' || p.cat === 'drain') ? 9999.0 : state.clipZCurrent;
+        drawPartTriangles(p, mvp, eye, partClip);
+      }
+      gl.disable(gl.POLYGON_OFFSET_FILL);
+
+      // 3) Draw crisp architectural crease edges overlay
+      gl.useProgram(lineProg);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniformMatrix4fv(lineLoc.uMVP, false, mvp);
+
+      for (var j = 0; j < gpuParts.length; j++) {
+        var ep = gpuParts[j];
+        if (!ep.edgeBuf) continue;
+        if (!state.showWindows && (ep.cat === 'window_frame' || ep.cat === 'window_glass')) continue;
+
+        var eClip = (ep.cat === 'slab' || ep.cat === 'drain') ? 9999.0 : state.clipZCurrent;
+        gl.uniform1f(lineLoc.uClipZ, eClip);
+
+        if (ep.cat === 'shear_wall' && state.highlightShear) {
+          gl.uniform4f(lineLoc.uLineColor, 0.42, 0.10, 0.08, 0.65);
+        } else if (ep.cat === 'window_glass') {
+          gl.uniform4f(lineLoc.uLineColor, 0.25, 0.50, 0.64, 0.42);
+        } else if (ep.cat === 'window_frame') {
+          gl.uniform4f(lineLoc.uLineColor, 0.08, 0.10, 0.12, 0.55);
+        } else {
+          gl.uniform4f(lineLoc.uLineColor, 0.18, 0.23, 0.22, 0.42);
+        }
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, ep.edgeBuf);
+        gl.enableVertexAttribArray(lineLoc.aPos);
+        gl.vertexAttribPointer(lineLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.LINES, 0, ep.edgeVertCount);
+      }
+
+      // 4) Draw semi-transparent window glass pass
+      if (state.showWindows) {
+        gl.useProgram(meshProg);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        for (var g = 0; g < gpuParts.length; g++) {
+          var gp = gpuParts[g];
+          if (gp.cat !== 'window_glass') continue;
+          drawPartTriangles(gp, mvp, eye, state.clipZCurrent);
+        }
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+      }
+
+      // 5) Project 3D room & compass labels to screen space
+      if (state.showLabels) {
+        var cw = canvas.clientWidth;
+        var ch = canvas.clientHeight;
+        var labelZScale = state.clipHalfWall ? 0.58 : 1.0;
+        for (var li = 0; li < labelNodes.length; li++) {
+          var node = labelNodes[li];
+          var lz = node.isCompass ? node.item.z : node.item.z * labelZScale;
+          var pt = projectPoint(mvp, node.item.x, node.item.y, lz, cw, ch);
+          if (!pt || pt.x < -80 || pt.x > cw + 80 || pt.y < -40 || pt.y > ch + 40) {
+            node.el.style.opacity = '0';
+          } else {
+            node.el.style.opacity = '1';
+            node.el.style.transform = 'translate(' + pt.x.toFixed(1) + 'px,' + pt.y.toFixed(1) + 'px) translate(-50%,-50%)';
+          }
+        }
+      }
+
+      requestAnimationFrame(renderFrame);
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. Load Exported CAD JSON Mesh
+    // -------------------------------------------------------------------------
+    fetch('../data/cad_3d_mesh.json')
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      })
+      .then(function (data) {
+        var parts = data.parts || [];
+        for (var i = 0; i < parts.length; i++) {
+          gpuParts.push(buildPartBuffers(parts[i]));
+        }
+        loaderEl.classList.add('hidden');
+        dirty = true;
+        requestAnimationFrame(renderFrame);
+      })
+      .catch(function (err) {
+        loaderMsg.textContent = '加载精确 CAD 3D 网格失败：' + (err && err.message ? err.message : String(err));
+      });
+  })();
+  </script>
+</body>
+</html>

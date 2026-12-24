@@ -1204,7 +1204,7 @@
         <div class="hero-kicker">TIANQINHAI 28F · TOTAL BUDGET &amp; FURNISHING WORKBENCH</div>
         <h1 class="hero-title">全屋分部分项总预算与软装家具清单</h1>
         <p class="hero-desc">
-          以交付实景为基准：清掉租户家具家电，保留固定玄关柜、厨房橱柜、两卫硬装及现有烟灶、洗碗机、净水器、空调、热水器（¥0 留用）。支持按三档策略一键切换，并逐项实时微调、自动保存。
+          以交付实景为基准：清掉租户家具家电，保留固定玄关柜、厨房橱柜、两卫硬装及现有烟灶、洗碗机、净水器、空调、热水器（¥0 留用）。支持按三档策略一键切换，并逐项实时微调、自动保存。<strong>与 <code>05_guides</code> 家电表口径完全对齐</strong>：全屋家电汇总于分部四（含两卫智能马桶整机，2026 1 级能效国补按 15% 且单件封顶 ¥1,500 核算），智能家居三平台硬件单列于分部五（不重复计入分部四）。
         </p>
         <div class="hero-tags">
           <span class="hero-tag">当前 2 人居 · 预留三大一小</span>
@@ -1396,14 +1396,14 @@
           title: '分部四 · 全屋家电',
           shortTitle: '全屋家电',
           color: '#2b6777',
-          desc: '对齐最新采风选型与采购清单：留用 6 项 ¥0 保留，新购覆盖扫地机、75″/85″ 电视、600L 零嵌冰箱、海尔/卡萨帝洗烘+迷你洗、50L 蒸烤箱与厨卫小电。'
+          desc: '与 05_guides 家电表口径对齐（智能家居单列于分部五）：留用 6 项 ¥0 保留，新购覆盖扫地机、75″/85″ 电视、600L 零嵌冰箱、海尔/卡萨帝洗烘+迷你洗、50L 蒸烤箱、两卫智能马桶整机与厨卫小电；2026 1 级国补按 15% 单件封顶 ¥1,500 核算。'
         },
         {
           id: 'smartnet',
           title: '分部五 · 智能家居与网络影音',
           shortTitle: '智能与网络',
           color: '#3f5878',
-          desc: '米家 + Apple Home + Home Assistant 三平台协同；4 条 Cat6A + 书房至客厅影音专线。'
+          desc: '智能家居三平台硬件（米家 + Apple Home + HA）单列于本分部；网络影音含 4 条 Cat6A + 书房至客厅 15–20m 光纤 HDMI 2.1 AOC 专线。'
         },
         {
           id: 'misc',
@@ -1823,7 +1823,7 @@
           id: 'a-tv',
           catId: 'appliances',
           name: '客厅电视 · 75″ / 85″ 待定（2.64m 墙宽 · 2.7m 视距 · 优选低反镜面屏）',
-          tip: '电视墙净宽 2.64m、客厅开间 3.175m、实际视距约 2.70–2.75m（75″ 占墙宽 63% 比例和谐，85″ 占 72% 沉浸震撼）；优选低反镜面屏（LR/AR 镀膜），避坑泛灰发雾纯磨砂雾面屏；复核右墙接线与书房 HDMI 专线。',
+          tip: '电视墙净宽 2.64m、客厅开间 3.175m、实际视距约 2.70–2.75m（75″ 占墙宽 63% 比例和谐，85″ 占 72% 沉浸震撼）；优选低反镜面屏（LR/AR 镀膜），避坑泛灰发雾纯磨砂雾面屏；复核西墙（200mm 剪力墙，禁开深横槽）接线与书房 HDMI 专线。',
           presets: {
             lean:     { enabled: true, qty: 1, unitPrice: 4800, status: '必买', note: '75″/85″ 高性价比 MiniLED 低反镜面屏（含挂装），关注流畅度与无广告' },
             balanced: { enabled: true, qty: 1, unitPrice: 6500, status: '必买', note: '75″/85″ 待定（2.64m 墙宽 · 2.7m 视距 · 优选低反镜面屏）；参考小米 S Pro / 海信 U6S Pro / 创维壁纸 Q7K 档位（含挂装）' },
@@ -1833,23 +1833,23 @@
         {
           id: 'a-fridge',
           catId: 'appliances',
-          name: '600L 超薄零嵌冰箱（净深 ≤600mm，海尔等，1 级国补 15%）',
-          tip: '容量升级至 600L 级、机身净深 ≤600mm（594mm 专业超薄零嵌），品牌开放；按新平面图餐区/玄关实测净宽核定，享 1 级能效国补 15%。',
+          name: '600L 超薄零嵌冰箱（净深 ≤600mm，海尔等，1 级国补 15% 封顶 ¥1,500）',
+          tip: '容量升级至 600L 级、机身净深 ≤600mm（594mm 专业超薄零嵌），品牌开放；按新平面图餐区/玄关实测净宽核定，享 2026 1 级能效国补 15%（单件封顶 ¥1,500）。',
           presets: {
             lean:     { enabled: true, qty: 1, unitPrice: 4800, status: '必买', note: '600L 级 594mm 超薄零嵌 1 级能效（国补 15% 后高性价比档）' },
-            balanced: { enabled: true, qty: 1, unitPrice: 6800, status: '必买', note: '海尔 Seeker 和悦 594mm 零嵌等 600L 级 1 级能效（国补 15%），按新平面图实测宽度核定' },
-            upgrade:  { enabled: true, qty: 1, unitPrice: 14500, status: '必买', note: '卡萨帝致境 MSA 氮氧智控（标价 ¥16,790，享 1 级国补 15% 后约 ¥14.3k–14.8k）' }
+            balanced: { enabled: true, qty: 1, unitPrice: 6800, status: '必买', note: '海尔 Seeker 和悦 594mm 零嵌等 600L 级 1 级能效（国补 15% 封顶 ¥1,500），按实测宽度核定' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 15290, status: '必买', note: '卡萨帝致境 MSA 625L 氮氧智控（标价 ¥16,790，按 2026 1 级国补 15% 单件封顶 ¥1,500 核算为 ¥15,290）' }
           }
         },
         {
           id: 'a-laundry',
           catId: 'appliances',
-          name: '封闭阳台洗烘套装（独立热泵烘干）',
-          tip: '转向海尔 / 卡萨帝为主；须在封闭阳台 1240mm 净深内与自动上下水扫地机及迷你洗统筹冷水上水、排水三通与机位。',
+          name: '封闭阳台洗烘套装（独立热泵烘干 · 1 级国补封顶 ¥1,500）',
+          tip: '转向海尔 / 卡萨帝为主（保留厦门回南天必需的独立热泵烘干）；须在正南封闭阳台 1240mm 净深（东端 H94 200mm 剪力墙、Φ100 过水洞）内与自动上下水扫地机及迷你洗统筹冷水上水、排水三通与侧柜防溅插座；2026 1 级国补 15% 单件封顶 ¥1,500。',
           presets: {
-            lean:     { enabled: true, qty: 1, unitPrice: 5800, status: '必买', note: '海尔 / 卡萨帝为主（可选常规 10kg 叠放洗烘，应对厦门回南天）' },
-            balanced: { enabled: true, qty: 1, unitPrice: 8200, status: '必买', note: '海尔 / 卡萨帝为主（可选常规叠放或升级海尔 Seeker 一机四筒 ¥23,998）' },
-            upgrade:  { enabled: true, qty: 1, unitPrice: 23998, status: '必买', note: '海尔 Seeker 融合洗护家一机四筒（10kg 烘 + 双 1kg 内衣/袜子小筒 + 10kg 洗，仅占 1 个 600mm 机位）' }
+            lean:     { enabled: true, qty: 1, unitPrice: 5800, status: '必买', note: '海尔 / 卡萨帝为主（路线二常规 10kg 叠放洗烘，应对厦门回南天）' },
+            balanced: { enabled: true, qty: 1, unitPrice: 8200, status: '必买', note: '海尔 / 卡萨帝为主（路线二常规叠放；若改选海尔 Seeker 一机四筒标价 ¥23,998，封顶国补后 ¥22,498 并取消独立迷你洗）' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 22498, status: '必买', note: '海尔 Seeker 融合洗护家一机四筒（标价 ¥23,998，按 2026 1 级国补单件封顶 ¥1,500 核算为 ¥22,498；10kg 烘 + 双 1kg 小筒 + 10kg 洗，仅占 1 个 600mm 机位）' }
           }
         },
         {
@@ -1872,6 +1872,17 @@
             lean:     { enabled: false, qty: 1, unitPrice: 4500, status: '可选', note: '精简档暂缓嵌入式或选基础 50L 蒸烤；待定四合一 vs 拆分独立小微波炉' },
             balanced: { enabled: true, qty: 1, unitPrice: 8500, status: '计划中', note: '参考老板 50L 营养烹饪机（¥8,399）/ 美的微蒸烤炸一体机 GN8（¥8,699）；待定四合一 vs 拆分独立小微波炉' },
             upgrade:  { enabled: true, qty: 1, unitPrice: 9500, status: '计划中', note: '参考老板 ZKQS-50-CQ903D（¥9,500）50L 嵌入式蒸烤箱；建议搭配独立小微波炉规避功能互斥' }
+          }
+        },
+        {
+          id: 'a-smart-toilet',
+          catId: 'appliances',
+          name: '主卫 + 公卫无水压限制智能马桶整机（2 台，内置水箱+增压泵）',
+          tip: '28F 次顶楼强推内置隐藏水箱 + 增压泵（无水压限制），主卫与公卫全换整机（共 2 台体验统一）；收房须实测两卫坑距（305 / 400 mm）、进水角阀及防溅三孔插座位置，并确认拆旧清运。',
+          presets: {
+            lean:     { enabled: true, qty: 2, unitPrice: 2500, status: '必买', note: '主卫+公卫无水压限制内置水箱+增压泵整机（2 台），主流实用款含拆旧安装' },
+            balanced: { enabled: true, qty: 2, unitPrice: 3000, status: '必买', note: '主卫+公卫无水压限制内置水箱+增压泵整机（2 台，均衡推荐档），含脚感翻盖/离座冲水/泡沫盾等' },
+            upgrade:  { enabled: true, qty: 2, unitPrice: 4500, status: '必买', note: '主卫+公卫旗舰内置水箱+增压泵智能马桶整机（2 台），全功能高配含拆旧安装' }
           }
         },
         {
@@ -1901,12 +1912,12 @@
         {
           id: 's-network-av',
           catId: 'smartnet',
-          name: '网络与影音布线改造（4×Cat6A + 书房至客厅影音专线 + 2.5G 交换机 + Wi-Fi 7 AP）',
-          tip: '4 条 Cat6A 汇聚核心弱电 + 1 条书房 C（A-01）直达客厅电视墙（A-02）光纤 HDMI/HDBaseT 专线。',
+          name: '网络与影音布线改造（4×Cat6A + 15–20m 光纤 HDMI 2.1 AOC + 2.5G 交换机 + Wi-Fi 7 AP）',
+          tip: '4 条 Cat6A 汇聚核心弱电（光纤经合用前室西北电井入玄关弱电箱，建议箱内仅留光猫桥接、路由/交换机/NAS 外置透气格防积热）+ 1 条书房 C（A-01）直达客厅西电视墙（A-02）15–20m 认证光纤 HDMI 2.1 AOC 专线（预埋 Φ32–40mm 独立顺水管 + 1 根 Cat6A 备份）。',
           presets: {
-            lean:     { enabled: true, qty: 1, unitPrice: 2200, status: '必买', note: '4 条 Cat6A 穿线端接 + 光纤 HDMI 专线 + 2.5G 交换机 + 主路由' },
-            balanced: { enabled: true, qty: 1, unitPrice: 3500, status: '必买', note: '4×Cat6A + 光纤 HDMI/HDBaseT 专线 + 2.5G 交换机 + Wi-Fi 7 AP' },
-            upgrade:  { enabled: true, qty: 1, unitPrice: 5800, status: '必买', note: '2.5G/万兆 PoE 交换机 + Wi-Fi 7 吸顶/面板 AP + 8K 光纤 HDMI 2.1 + 弱电理线' }
+            lean:     { enabled: true, qty: 1, unitPrice: 2200, status: '必买', note: '4 条 Cat6A 穿线端接 + 15–20m 光纤 HDMI 2.1 AOC（Φ32–40mm 顺水管 + Cat6A 备份）+ 2.5G 交换机 + 主路由' },
+            balanced: { enabled: true, qty: 1, unitPrice: 3500, status: '必买', note: '4×Cat6A + 15–20m 光纤 HDMI 2.1 AOC（Φ32–40mm 顺水管 + Cat6A 备份）+ 2.5G 交换机 + Wi-Fi 7 AP' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 5800, status: '必买', note: '2.5G/万兆 PoE 交换机 + Wi-Fi 7 吸顶/面板 AP + 15–20m 8K 光纤 HDMI 2.1 AOC（Φ32–40mm 顺水管 + Cat6A 备份）+ 弱电理线' }
           }
         },
 
@@ -1915,11 +1926,11 @@
           id: 'm-moving',
           catId: 'misc',
           name: '28 楼大件上楼、搬运、吊装及旧物清理费',
-          tip: '提前核对 85″ 电视、1.8m 床垫、1.6m 餐桌能否直入货梯，避免临时产生高额步梯/吊装费。',
+          tip: '东户 CAD 确认 28F 配 DT2 担架/消防/无障碍电梯（洞口 1100×2400mm）+ 21.79㎡ 合用前室 + 入户门 FDM1124乙（1100×2400mm），1.8m 整床垫、600L 零嵌冰箱及一机四筒进梯压力大幅缓解；仍须收房实测 DT2 轿厢净高/净深、85″ 电视外箱与户内玄关 860mm 转角净宽。',
           presets: {
-            lean:     { enabled: true, qty: 1, unitPrice: 1000, status: '必买', note: '电梯直运大件搬运补贴 + 零星旧物清理' },
-            balanced: { enabled: true, qty: 1, unitPrice: 1400, status: '必买', note: '含 28F 大件上楼搬运、包装清运及局部拆包人工' },
-            upgrade:  { enabled: true, qty: 1, unitPrice: 2500, status: '必买', note: '含大板岩板/超长柜板/85″ 电视专业搬运或吊装预留' }
+            lean:     { enabled: true, qty: 1, unitPrice: 1000, status: '必买', note: 'DT2 担架梯 + FDM1124乙 直运大件搬运补贴 + 零星旧物清理' },
+            balanced: { enabled: true, qty: 1, unitPrice: 1400, status: '必买', note: 'DT2 担架梯减压下含 28F 大件上楼搬运、包装清运及局部拆包人工' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 2500, status: '必买', note: '含大板岩板/超长柜板/85″ 电视专业搬运（DT2 担架梯实测兜底）与吊装预留' }
           }
         },
         {
@@ -1937,11 +1948,11 @@
           id: 'm-plumbing-elec',
           catId: 'misc',
           name: '五金角阀、上下水改造辅材与零星电工点位调整',
-          tip: '含封闭阳台扫地机独立冷水角阀/三通/防臭地漏接头，及客厅右墙插座/接线盒局部整理。',
+          tip: '含封闭阳台扫地机与洗烘一进多出独立冷水角阀/防反水密封三通/防臭地漏接头，及客厅西墙（200mm 剪力墙，严禁横槽）接线盒局部整理与侧柜防溅插座。',
           presets: {
-            lean:     { enabled: true, qty: 1, unitPrice: 800, status: '必买', note: '扫地机角阀三通辅材 + 局部插座面板微调' },
-            balanced: { enabled: true, qty: 1, unitPrice: 1400, status: '必买', note: '阳台上下水三通阀件 + 客厅右墙接线整改 + 零星开关面板' },
-            upgrade:  { enabled: true, qty: 1, unitPrice: 2800, status: '必买', note: '潜水艇全套角阀软管 + 轨道插座/施耐德高阶面板升级' }
+            lean:     { enabled: true, qty: 1, unitPrice: 800, status: '必买', note: '扫地机角阀三通辅材 + 客厅西墙（200mm 剪力墙，严禁横槽）插座面板微调' },
+            balanced: { enabled: true, qty: 1, unitPrice: 1400, status: '必买', note: '阳台上下水三通阀件 + 客厅西墙（200mm 剪力墙，严禁横槽）接线整改 + 零星开关面板' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 2800, status: '必买', note: '潜水艇全套角阀软管 + 客厅西墙（200mm 剪力墙，严禁横槽）接线整改 + 轨道插座/施耐德面板升级' }
           }
         },
         {

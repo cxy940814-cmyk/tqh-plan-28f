@@ -125,21 +125,42 @@
     #map {
       display: block;
       width: 100%;
-      height: min(72dvh, 740px);
-      min-height: 350px;
+      height: min(74dvh, 760px);
+      min-height: 360px;
       filter: drop-shadow(0 8px 14px rgba(18, 61, 56, 0.08));
     }
 
     #map text {
-      font: 550 21px system-ui, -apple-system, "PingFang SC", sans-serif;
+      font: 600 22px system-ui, -apple-system, "PingFang SC", sans-serif;
       fill: #17332f;
       text-anchor: middle;
       pointer-events: none;
     }
 
     #map .area {
-      font: 16px Georgia, serif;
-      fill: #5d7069;
+      font: 17px Georgia, serif;
+      fill: #586f6a;
+    }
+
+    #map .cad-tag {
+      font: 600 13px "Cascadia Code", "Consolas", ui-monospace, monospace;
+      fill: #35504a;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    #map .dim-label {
+      font: 600 14px "Cascadia Code", "Consolas", ui-monospace, monospace;
+      fill: #586f6a;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    #map .legend-txt {
+      font: 500 13.5px system-ui, -apple-system, "PingFang SC", sans-serif;
+      fill: #3e5550;
+      text-anchor: start;
+      pointer-events: none;
     }
 
     #map .zone {
@@ -481,10 +502,10 @@
   <main id="home">
     <div class="row">
       <h1>户型平面图</h1>
-      <small>点击任意空间查看自家实拍、同户型空房与四套风格效果</small>
+      <small>东户 CAD 精确比例（外墙 12100×8000 mm · 结构投影 83.82 ㎡）· 点击任意空间查看六图对比</small>
     </div>
 
-    <svg id="map" viewBox="265 223 910 626" aria-label="户型图，北向上，可选择十个空间">
+    <svg id="map" viewBox="0 0 1340 975" aria-label="东户精确 CAD 户型图，北向上，可选择十个空间">
       <defs>
         <pattern id="wood" width="24" height="120" patternUnits="userSpaceOnUse">
           <rect width="24" height="120" fill="#f0e1cc"/>
@@ -494,32 +515,180 @@
           <rect width="44" height="44" fill="#e2ebe7"/>
           <path d="M0 44V0H44" stroke="#ccdcd7" fill="none"/>
         </pattern>
+        <pattern id="shaft" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="10" height="10" fill="#d8deda"/>
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#7d8d87" stroke-width="2"/>
+        </pattern>
       </defs>
+
+      <!-- 外墙总尺寸标尺 -->
+      <g class="walls" fill="none" stroke="#8ea199" stroke-width="1.2">
+        <path d="M60 36H1270M60 28V44M1270 28V44"/>
+        <path d="M1302 60V860M1294 60H1310M1294 860H1310"/>
+      </g>
+      <text class="dim-label" x="665" y="28">12100 mm（外墙轴皮 · 东户）</text>
+      <text class="dim-label" x="1318" y="460" transform="rotate(90 1318 460)">8000 mm</text>
+
+      <!-- 10 个可点击空间色块 -->
       <g id="zones"></g>
-      <g class="walls" fill="none" stroke="#344740" stroke-width="15" stroke-linejoin="round">
-        <path d="M622 259H291V416H314M354 416H362V434M362 481V762M400 821H627M769 821H879M1002 821H1049V569M1049 509V448H1059M1127 448H1149V259H679"/>
-        <g stroke-width="9">
-          <path d="M502 259V323M502 379V493M502 549V557H362M362 412H586V427M586 483V821M827 446V821M827 522H842M898 522H911M911 511V586H1049M911 455V430M911 444H1049M911 375V365H853V259M586 718H618M772 718H827"/>
-        </g>
-        <g stroke="#5e837b" stroke-width="3">
-          <path d="M314 412H354M314 420H354M358 434V481M366 434V481M358 762V782Q358 825 400 825M366 762V782Q366 817 400 817M627 817H769M627 825H769M879 817H1002M879 825H1002M1045 509V569M1053 509V569M1059 440H1127M1059 448H1127M618 715H698M693 721H772"/>
-        </g>
-        <g stroke="#8c998c" stroke-width="1.6">
-          <path d="M622 259V316A57 57 0 0 0 679 259M502 379H446A56 56 0 0 1 502 323M586 427H530A56 56 0 0 0 586 483M502 549H446A56 56 0 0 1 502 493M911 430H966A55 55 0 0 0 911 375M911 455H967A56 56 0 0 1 911 511M842 522V578A56 56 0 0 0 898 522"/>
-        </g>
-        <path d="M506 393H581" stroke-width="26" stroke="#c3ae8e"/>
-        <path d="M495 284H318V389H495" stroke-width="29" stroke="#c3cfc8"/>
-        <path d="M926 815V827" stroke="#243c36" stroke-width="5"/>
-        <g fill="#203b37" stroke="none">
-          <rect x="390" y="271" width="59" height="30" rx="3"/>
-          <g stroke="#f4ecdc" fill="none" stroke-width="2">
-            <circle cx="405" cy="286" r="9"/>
-            <circle cx="434" cy="286" r="9"/>
-            <rect x="303" y="315" width="28" height="33" rx="4"/>
-          </g>
-        </g>
-        <path d="M303 772L314 727L325 772L314 765Z" fill="#385b51" stroke="none"/>
-        <text stroke="none" x="314" y="717">N</text>
+
+      <!-- 固定保留橱柜与玄关柜示意 -->
+      <g class="walls">
+        <!-- 保留玄关固定柜 -->
+        <rect x="372" y="248" width="116" height="30" rx="2" fill="#c9b496" stroke="#a69072" stroke-width="1"/>
+        <!-- 保留厨房 U 型橱柜 -->
+        <path d="M142 84H356V140H142V226H356V276H84V128H142Z" fill="#c7d3cc" stroke="#9fb1a8" stroke-width="1"/>
+        <!-- 嵌入式双灶与水槽示意 -->
+        <rect x="200" y="92" width="66" height="32" rx="4" fill="#1e3531"/>
+        <circle cx="218" cy="108" r="9" fill="none" stroke="#f2eadc" stroke-width="1.8"/>
+        <circle cx="248" cy="108" r="9" fill="none" stroke="#f2eadc" stroke-width="1.8"/>
+        <rect x="94" y="156" width="32" height="44" rx="4" fill="#eef4f1" stroke="#5c766e" stroke-width="1.5"/>
+      </g>
+
+      <!-- 3 处 50mm 厨卫管井 -->
+      <g class="walls" stroke="#5b6d67" stroke-width="1.4">
+        <rect x="80" y="80" width="60" height="45" fill="url(#shaft)"/>
+        <rect x="285" y="300" width="75" height="25" fill="url(#shaft)"/>
+        <rect x="935" y="495" width="75" height="25" fill="url(#shaft)"/>
+      </g>
+
+      <!-- 200mm 钢筋混凝土剪力墙与外围护墙（深墨灰） -->
+      <g class="walls" fill="#2e3f3a" stroke="none">
+        <!-- 外围 200mm 结构墙环（含西北厨房凸出、东北书房凸出、西南主卧 R550、东南卧室 B R400） -->
+        <path fill-rule="evenodd" d="M60 60V300H160V805A55 55 0 0 0 215 860H1090A40 40 0 0 0 1130 820V340H1270V60ZM80 80V280H180V805A35 35 0 0 0 215 840H1090A20 20 0 0 0 1110 820V320H1250V80Z"/>
+        <!-- 户内 4 道 200mm 剪力墙：H115 / H101(电视墙) / H94(阳台东端) / H78(公卫-书房) -->
+        <rect x="180" y="280" width="310" height="20"/>
+        <rect x="470" y="395" width="20" height="445"/>
+        <rect x="470" y="300" width="20" height="5"/>
+        <rect x="800" y="680" width="20" height="160"/>
+        <rect x="935" y="320" width="175" height="20"/>
+      </g>
+
+      <!-- 100mm 轻质隔墙（浅暖灰） -->
+      <g class="walls" fill="#a8b2ab" stroke="#85928a" stroke-width="0.8">
+        <!-- 厨房东隔墙（含 M0824） -->
+        <rect x="360" y="80" width="10" height="70"/>
+        <rect x="360" y="230" width="10" height="50"/>
+        <!-- 主卫东/南隔墙（含 FM0824乙） -->
+        <rect x="360" y="300" width="10" height="95"/>
+        <rect x="360" y="475" width="10" height="15"/>
+        <rect x="180" y="480" width="180" height="10"/>
+        <!-- 阳台推拉门隔墙（含 TM2225） -->
+        <rect x="490" y="670" width="30" height="10"/>
+        <rect x="740" y="670" width="80" height="10"/>
+        <!-- 客厅东侧沙发轻质墙 -->
+        <rect x="810" y="330" width="10" height="340"/>
+        <!-- 卧室 B 北墙（含 M0925） -->
+        <rect x="820" y="430" width="8" height="10"/>
+        <rect x="918" y="430" width="7" height="10"/>
+        <!-- 公卫/书房西墙（含 M0824 与 M0925） -->
+        <rect x="925" y="425" width="10" height="105"/>
+        <rect x="925" y="315" width="10" height="30"/>
+        <rect x="925" y="210" width="10" height="15"/>
+        <!-- 公卫南墙 -->
+        <rect x="935" y="520" width="175" height="10"/>
+        <!-- 书房北凹位与餐边柜隔墙 -->
+        <rect x="845" y="210" width="80" height="10"/>
+        <rect x="845" y="80" width="10" height="130"/>
+      </g>
+
+      <!-- 7 扇精确外窗 + 入户门 FDM1124乙 + 阳台推拉门 TM2225 -->
+      <g class="walls">
+        <!-- 入户门洞 FDM1124乙 (1100×2400) -->
+        <rect x="515" y="60" width="110" height="20" fill="#f5f5ef"/>
+        <path d="M515 70V170A100 100 0 0 0 615 70" fill="none" stroke="#85948c" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <line x1="515" y1="70" x2="515" y2="170" stroke="#123d38" stroke-width="2.6"/>
+
+        <!-- 窗 1：主卧西南角 R550 弧角落地窗（窗台 220，东侧开启扇带横档与 JT-09 护栏） -->
+        <path d="M160 765V805A55 55 0 0 0 215 860H470V840H215A35 35 0 0 1 180 805V765Z" fill="#cde6f0" stroke="#223632" stroke-width="1.6"/>
+        <path d="M170 765V805A45 45 0 0 0 215 850H470" fill="none" stroke="#2c6f8a" stroke-width="2.5"/>
+        <line x1="400" y1="840" x2="400" y2="860" stroke="#1c2b28" stroke-width="3.2"/>
+        <line x1="402" y1="846" x2="468" y2="846" stroke="#c48850" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+        <!-- 窗 2：封闭阳台 C2122b (2100×2200，西宽 1400 + 东窄 700 带护栏) -->
+        <rect x="530" y="840" width="210" height="20" fill="#cde6f0" stroke="#223632" stroke-width="1.6"/>
+        <line x1="530" y1="850" x2="740" y2="850" stroke="#2c6f8a" stroke-width="2.5"/>
+        <line x1="670" y1="840" x2="670" y2="860" stroke="#1c2b28" stroke-width="3.2"/>
+        <line x1="672" y1="846" x2="738" y2="846" stroke="#c48850" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+        <!-- 窗 3：卧室 B C1822b (1800×2200，室内看左宽 1100 + 右窄 700 带护栏) -->
+        <rect x="880" y="840" width="180" height="20" fill="#cde6f0" stroke="#223632" stroke-width="1.6"/>
+        <line x1="880" y1="850" x2="1060" y2="850" stroke="#2c6f8a" stroke-width="2.5"/>
+        <line x1="950" y1="840" x2="950" y2="860" stroke="#1c2b28" stroke-width="3.2"/>
+        <line x1="882" y1="846" x2="948" y2="846" stroke="#c48850" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+        <!-- 窗 4：书房 C1015 (1000×1500，500+500 等分) -->
+        <rect x="1130" y="320" width="100" height="20" fill="#cde6f0" stroke="#223632" stroke-width="1.6"/>
+        <line x1="1130" y1="330" x2="1230" y2="330" stroke="#2c6f8a" stroke-width="2.5"/>
+        <line x1="1180" y1="320" x2="1180" y2="340" stroke="#1c2b28" stroke-width="2.6"/>
+
+        <!-- 窗 5：公卫 NC0715 (700×1500) -->
+        <rect x="1110" y="440" width="20" height="70" fill="#cde6f0" stroke="#223632" stroke-width="1.6"/>
+        <line x1="1120" y1="440" x2="1120" y2="510" stroke="#2c6f8a" stroke-width="2.5"/>
+
+        <!-- 窗 6：主卫 C0715 (700×1500) -->
+        <rect x="160" y="320" width="20" height="70" fill="#cde6f0" stroke="#223632" stroke-width="1.6"/>
+        <line x1="170" y1="320" x2="170" y2="390" stroke="#2c6f8a" stroke-width="2.5"/>
+
+        <!-- 窗 7：厨房 C0615 (600×1500) -->
+        <rect x="100" y="280" width="60" height="20" fill="#cde6f0" stroke="#223632" stroke-width="1.6"/>
+        <line x1="100" y1="290" x2="160" y2="290" stroke="#2c6f8a" stroke-width="2.5"/>
+
+        <!-- 阳台推拉门 TM2225 (2200×2500) -->
+        <line x1="520" y1="673" x2="638" y2="673" stroke="#2f5e56" stroke-width="3"/>
+        <line x1="622" y1="678" x2="740" y2="678" stroke="#2f5e56" stroke-width="3"/>
+      </g>
+
+      <!-- 室内门开启弧线示意 -->
+      <g class="walls" fill="none" stroke="#85948c" stroke-width="1.4">
+        <!-- 厨房 M0824 -->
+        <path d="M365 230H285A80 80 0 0 1 365 150"/>
+        <!-- 主卫 FM0824乙 -->
+        <path d="M365 475H285A80 80 0 0 1 365 395"/>
+        <!-- 主卧 M0925 -->
+        <path d="M475 305H385A90 90 0 0 0 475 395"/>
+        <!-- 卧室 B M0925 -->
+        <path d="M828 435V525A90 90 0 0 0 918 435"/>
+        <!-- 公卫 M0824 -->
+        <path d="M930 345H1010A80 80 0 0 1 930 425"/>
+        <!-- 书房 C M0925 -->
+        <path d="M930 315H1020A90 90 0 0 0 930 225"/>
+      </g>
+
+      <!-- CAD 关键构造与门窗代号标注 -->
+      <g class="walls">
+        <text class="cad-tag" x="570" y="54">FDM1124乙 1100×2400</text>
+        <text class="cad-tag" x="130" y="316">C0615</text>
+        <text class="cad-tag" x="128" y="360">C0715</text>
+        <text class="cad-tag" x="1165" y="480">NC0715</text>
+        <text class="cad-tag" x="1180" y="358">C1015 (500+500)</text>
+        <text class="cad-tag" x="308" y="882">R550 弧角窗（窗台220）</text>
+        <text class="cad-tag" x="635" y="882">C2122b (1400+700 护栏)</text>
+        <text class="cad-tag" x="970" y="882">C1822b (左1100+右700 护栏)</text>
+        <text class="cad-tag" x="1142" y="852">R400</text>
+        <text class="cad-tag" x="630" y="662">TM2225 推拉门</text>
+        <text class="cad-tag" x="454" y="575" transform="rotate(-90 454 575)">H101 200mm剪力电视墙</text>
+        <text class="cad-tag" x="833" y="575" transform="rotate(-90 833 575)">100mm轻质沙发墙</text>
+      </g>
+
+      <!-- 指北针 -->
+      <g class="walls">
+        <path d="M72 792L84 744L96 792L84 784Z" fill="#123d38"/>
+        <text x="84" y="734" style="font-size:18px;font-weight:700;fill:#123d38;">N</text>
+      </g>
+
+      <!-- 底部建筑结构图例 -->
+      <g class="walls" transform="translate(60 912)">
+        <rect x="0" y="0" width="1210" height="48" rx="10" fill="#ffffff" stroke="#dce2da" stroke-width="1.2"/>
+        <rect x="20" y="16" width="24" height="14" rx="2" fill="#2e3f3a"/>
+        <text class="legend-txt" x="52" y="28">200mm 钢筋混凝土剪力墙/外墙（H101/H94/H115/H78）</text>
+        <rect x="415" y="18" width="24" height="10" rx="2" fill="#a8b2ab" stroke="#85928a"/>
+        <text class="legend-txt" x="447" y="28">100mm 轻质隔墙（沙发墙/户内隔断）</text>
+        <rect x="708" y="16" width="20" height="14" rx="2" fill="url(#shaft)" stroke="#5b6d67"/>
+        <text class="legend-txt" x="736" y="28">50mm 管井（3 处）</text>
+        <rect x="880" y="16" width="26" height="14" rx="2" fill="#cde6f0" stroke="#223632"/>
+        <line x1="882" y1="23" x2="904" y2="23" stroke="#c48850" stroke-width="2" stroke-dasharray="4 2"/>
+        <text class="legend-txt" x="914" y="28">7 扇外窗（虚金线=开启扇+JT-09护栏）</text>
       </g>
     </svg>
 
@@ -534,7 +703,7 @@
       <strong>▶ 播放实拍</strong>
     </button>
 
-    <footer>按原始户型图绘制 · 客厅与餐区共用 25.1 ㎡ · 房间面积为图面标注</footer>
+    <footer>基于东户施工图精确坐标绘制（外墙 12100×8000 mm · 结构投影 83.82 ㎡ · 层高 2.75 m）· 客厅与餐区共用 25.1 ㎡</footer>
   </main>
 
   <main id="compare" hidden>
@@ -582,16 +751,16 @@
     const $ = id => document.getElementById(id);
 
     const rooms = [
-      ['客厅', 704, 561, '', 'M586 412H827V718H586Z'],
-      ['餐区', 777, 353, '', 'M688 259H853V365H911V522H827V412H688Z'],
-      ['卧室 A', 474, 684, '12.3', 'M362 557H502V412H586V821H400Q362 821 362 782Z', 'wood'],
-      ['厨房', 397, 351, '5.4', 'M291 259H502V412H291Z', 'tile'],
-      ['卧室 B', 935, 680, '9.9', 'M827 522H911V586H1049V821H827Z', 'wood'],
-      ['书房 C', 1015, 353, '8.5', 'M853 259H1149V448H911V365H853Z', 'wood'],
-      ['卫生间 A', 428, 488, '3.4', 'M362 412H502V557H362Z', 'tile'],
-      ['卫生间 B', 980, 516, '3.2', 'M911 444H1049V586H911Z', 'tile'],
-      ['阳台', 705, 771, '4.0', 'M586 718H827V821H586Z', 'tile'],
-      ['玄关', 577, 341, '', 'M502 259H688V412H502Z']
+      ['客厅', 650, 485, '', 'M490 300H810V670H490Z'],
+      ['餐区', 745, 200, '', 'M625 80H845V210H925V430H820V330H810V300H625Z'],
+      ['卧室 A', 325, 665, '12.3', 'M180 490H360V300H470V840H215A35 35 0 0 1 180 805Z', 'wood'],
+      ['厨房', 225, 185, '5.4', 'M80 80H360V280H80Z', 'tile'],
+      ['卧室 B', 965, 685, '9.9', 'M820 440H925V530H1110V820A20 20 0 0 1 1090 840H820Z', 'wood'],
+      ['书房 C', 1085, 200, '8.5', 'M855 80H1250V320H935V210H855Z', 'wood'],
+      ['卫生间 A', 270, 395, '3.4', 'M180 300H360V480H180Z', 'tile'],
+      ['卫生间 B', 1022, 435, '3.2', 'M935 340H1110V520H935Z', 'tile'],
+      ['阳台', 645, 762, '4.0', 'M490 680H800V840H490Z', 'tile'],
+      ['玄关', 495, 185, '', 'M370 80H625V300H490V280H370Z']
     ];
 
     const RENDER_SLUGS = {
@@ -609,16 +778,16 @@
     const times = ['00:15', '00:50', '00:24', '00:10', '01:04', '00:56', '00:20', '01:00', '00:42', '00:07'];
 
     const refs = [
-      ['00', '右墙壁挂 85 英寸电视与悬空薄柜，左墙配直排高脚沙发，保留宽敞南北采光与流畅动线。'],
-      ['23', '独立餐区衔接玄关与客厅，预留零嵌大容量冰箱位，适配日常两人及家庭聚餐场景。'],
-      ['17', '主卧保留低窗台与弧形转角大窗，靠西墙摆放 1.8 米齐边高脚床，留足窗帘盒与通道余量。'],
-      ['06', '保留原 U 型橱柜、右侧嵌入式双灶、烟机与洗碗机，尽端水槽及净水器延续使用，动线顺手。'],
-      ['36', '保留左宽右窄黑框低窗台与右侧护栏结构，配 1.5 米齐边高脚床与收纳衣柜，空间通透。'],
-      ['29', '独立书房优先满足双人办公与整墙收纳，靠窗布置长书桌，可选配下翻隐形柜床兼顾客房。'],
-      ['15', '主卧套内独立卫浴，保留原装镜柜、洗漱台与弧形玻璃淋浴房，干湿分区实用整洁。'],
-      ['32', '过道公卫服务客厅与次卧，保留原装精装洁具与靠窗采光淋浴区，通风良好。'],
-      ['10', '封闭景观阳台，一侧规划洗烘叠放区，另一侧预留自动上下水扫地机基站，兼顾家务与采光。'],
-      ['03', '入户保留整排固定玄关柜，底部留空收纳常穿鞋履，转角直通厨房与餐区。']
+      ['00', '客厅开间净宽 3175mm、视距 2.70–2.75m；西侧电视墙（H101）为 200mm 钢筋混凝土剪力墙（净宽 2640mm），挂装 75″（占墙宽 63%）或 85″（占墙宽 72%）承重无忧，配深 300–350mm 悬空薄柜；东侧沙发墙为 100mm 轻质隔墙，直排高脚沙发配 TM2225（2200×2500mm）阳台推拉门动线通透。'],
+      ['23', '独立餐区衔接入户门 FDM1124乙（1100×2400mm）与客厅，配 1400×800mm 四人细腿餐桌；定制餐边柜深 600mm 与 600L 级 594mm 超薄零嵌冰箱齐平，兼顾 50L 嵌入式蒸烤箱或独立小微波炉预留。'],
+      ['17', '主卧净宽 3485mm，保留西南角精确 R550 弧形转角落地窗（窗台 220mm、窗顶 2450mm，弧形窗帘轨按 R550 定制），靠西墙摆 1.8m 齐边高脚床，背靠主卫配宽 1900mm×深 600mm 通顶衣柜（门前净距 970mm）。'],
+      ['06', '西北 U 型厨房净宽 1940mm（右灶台长 2140×深 600mm、左备餐台深 450mm、中间过道净宽 890mm），带南折角外窗 C0615（600×1500mm）与排烟井；100% 保留既有橱柜、右侧双灶/烟机/洗碗机及尽端水槽/净水器。'],
+      ['36', '东南卧室 B 净宽 3070mm、转角弧角 R400，保留南向 C1822b（1800×2200mm，窗台 220mm，室内看左宽 1100 固定扇 + 右窄 700 开启扇配横档与 JT-09 护栏）；摆 1.5m 齐边高脚床与北墙 1850mm×600mm 衣柜（门前净距 1020mm）。'],
+      ['29', '东北书房 C 净宽 2390mm，配 C1015 外窗（1000×1500mm，500+500 等分，窗台 900mm）与 M0925 门洞；北侧凹位宽 1270mm×深 600mm 柜位，东墙可配通顶书柜或可选下翻柜床，并预留直连客厅的 A-01↔A-02 光纤 HDMI 2.1 影音专线。'],
+      ['15', '主卧套内安全间主卫（门洞 FM0824乙 800×2400mm），西向 C0715 外窗（700×1500mm），配管井及淋浴区/干区 2 处 D-143 地漏；100% 保留精装悬空浴室柜、镜柜与黑色弧形淋浴房。'],
+      ['32', '过道公卫（门洞 M0824 800×2400mm），东向 NC0715 采光窗（700×1500mm），配管井及淋浴区/干区 2 处 D-143 地漏；100% 保留精装洁具与弧形玻璃淋浴房，通风采光良好。'],
+      ['10', '正南封闭景观阳台净深 1240mm（640+600mm），外窗 C2122b（2100×2200mm，西宽 1400 + 东窄 700 配横档与 JT-09 护栏），东端为 H94 200mm 剪力墙并设 Φ100 过水洞；统筹洗烘（可选一机四筒或叠放+双筒迷你洗）与薄嵌自动上下水扫地机。'],
+      ['03', '入户门 FDM1124乙（1100×2400mm）衔接 DT1/DT2 担架电梯，大件搬运充裕；扣除保留整排固定玄关柜后核心过道净宽 860mm，直通厨房 M0824 门洞与客餐厅。']
     ];
 
     const cropPos = [48, 48, 50, 58, 45, 47, 52, 55, 46, 47];
@@ -635,9 +804,18 @@
 
     function loadTour() {
       const t = $('tour');
-      const url = '../site/tour.html' + (location.hash.length > 3 ? '#' + location.hash.slice(4) : '');
+      const url = 'tour-cad.html';
       if (t.getAttribute('src') !== url) t.src = url;
     }
+
+    $('go3').addEventListener('click', e => {
+      e.preventDefault();
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'navigate', tab: 'tour3d' }, '*');
+      } else {
+        window.location.href = 'tour-cad.html';
+      }
+    });
 
     $('zones').innerHTML = rooms.map(([name, x, y, a, d, p], i) =>
       `<a href="#room-${i}" aria-label="${name}六图对比">` +

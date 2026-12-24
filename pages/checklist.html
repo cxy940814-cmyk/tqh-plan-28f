@@ -921,12 +921,12 @@
       <div class="hero-eyebrow">现场量房与家电预留移交单 · HANDOVER 02</div>
       <h1>天琴海 28 楼｜现场复尺与家电预留移交单</h1>
       <div class="hero-meta">
-        <span>日期：2026-12-21</span>
+        <span>日期：2026-12-23</span>
         <span>单位口径：全部尺寸默认毫米（mm）</span>
-        <span>本机浏览器自动存档</span>
+        <span>已对齐东户 CAD · 本机浏览器自动存档</span>
       </div>
       <div class="hero-notice">
-        <strong>边界与基准声明：</strong>供家装主会话标图及现场复尺使用。保留厨房橱柜、玄关固定柜、卫生间及现有烟灶、洗碗机、净水器、空调、热水器。<strong>仅扫地机器人确认必购</strong>，以下候选点不代表开孔、接管或新增采购授权。模型不能代替现场量房，不要依据租户家具定尺寸。
+        <strong>边界与基准声明：</strong>供家装总控、定制柜与现场复尺标图使用。保留厨房橱柜、玄关固定柜、卫浴硬装及原房 6 项既有家电（烟、灶、洗碗机、净水器、空调、热水器 ¥0 留用）。以下候选点位与预留尺寸须以收房实测为准，不代表未经确认的开孔或采购下单授权。模型不能代替现场量房，严禁依据租户家具定尺寸。
       </div>
     </section>
 
@@ -942,8 +942,8 @@
 
       <div class="rule-grid">
         <div class="rule-box gold">
-          <strong>硬性选型：仅选自动上下水</strong>
-          优先找靠近给排水的室内干区。阳台按开放式考虑，确认是否露天及与客厅之间有无门轨；若有风雨、暴晒、积水或厂家不支持则直接排除。
+          <strong>硬性选型：正南封闭阳台薄嵌自动上下水</strong>
+          扫地机仅选国行薄嵌自动上下水版（米家 5 / 6 Max）。东户 CAD 确认阳台位于正南、端墙为东侧 <strong>H94（200mm 剪力墙）</strong>、净深 <strong>1240 mm</strong>，优先落位洗衣柜旁（基站净空预留 <strong>500×600×400 mm</strong>），与海尔/卡萨帝洗烘及迷你洗同图统筹，避开雨淋暴晒与门轨卡困。
         </div>
         <div class="rule-box">
           <strong>家庭特征：无宠物，有长发</strong>
@@ -951,7 +951,7 @@
         </div>
         <div class="rule-box">
           <strong>平面初筛：前方 800 mm 无障碍区</strong>
-          初筛先在基站前画 800 mm 无障碍区（单款示例参考）。最终按所选版本安装图核对两侧、背管、开盖及前方空间，<strong>不据此定柜</strong>。
+          初筛先在基站前画 800 mm 无障碍区。最终按所选版本官方安装图核对两侧、背管、开盖及前方空间，<strong>不据此盲目定柜</strong>。
         </div>
       </div>
 
@@ -970,7 +970,7 @@
               <tr>
                 <td>
                   <span class="point-code">R1</span>
-                  <span class="point-name">阳台洗衣区</span>
+                  <span class="point-name">正南阳台洗衣区（东端 H94）</span>
                   <select class="status-select" data-field="r1_status" aria-label="R1 结论">
                     <option value="">判定：待实测</option>
                     <option value="pass">判定：通过</option>
@@ -979,28 +979,76 @@
                   </select>
                 </td>
                 <td>
-                  <div style="font-size:12px;color:var(--ink-muted);margin-bottom:8px;">洗烘设备就位后净尺寸（<strong>图纸参考：封闭阳台进深 1240 mm</strong>，640+600 mm）：</div>
+                  <div style="font-size:12px;color:var(--ink-muted);margin-bottom:8px;">区分<strong>封闭阳台端墙总净深（CAD 1240 mm = 600+640）</strong>与<strong>洗烘就位后 R1 基站净空（建议 500×600×400 mm）</strong>：</div>
                   <div class="fields-grid">
                     <div class="field-item">
-                      <label for="r1_w">净宽</label>
-                      <div class="input-wrap"><input id="r1_w" type="number" inputmode="decimal" placeholder="—" data-dim="r1_w"><span class="input-unit">mm</span></div>
+                      <label for="r1_wall_d">端墙总净深</label>
+                      <div class="input-wrap"><input id="r1_wall_d" type="number" inputmode="decimal" placeholder="CAD 1240" data-dim="r1_wall_d"><span class="input-unit">mm</span></div>
                     </div>
                     <div class="field-item">
-                      <label for="r1_d">净深</label>
-                      <div class="input-wrap"><input id="r1_d" type="number" inputmode="decimal" placeholder="图纸 1240" data-dim="r1_d"><span class="input-unit">mm</span></div>
+                      <label for="r1_eff_w">扣挑边/门套净宽</label>
+                      <div class="input-wrap"><input id="r1_eff_w" type="number" inputmode="decimal" placeholder="有效净宽" data-dim="r1_eff_w"><span class="input-unit">mm</span></div>
                     </div>
                     <div class="field-item">
-                      <label for="r1_h">净高</label>
-                      <div class="input-wrap"><input id="r1_h" type="number" inputmode="decimal" placeholder="—" data-dim="r1_h"><span class="input-unit">mm</span></div>
+                      <label for="r1_ceil_h">吊顶/梁下净高</label>
+                      <div class="input-wrap"><input id="r1_ceil_h" type="number" inputmode="decimal" placeholder="层高 2750" data-dim="r1_ceil_h"><span class="input-unit">mm</span></div>
                     </div>
                     <div class="field-item">
-                      <label for="r1_front">前方无障碍</label>
+                      <label for="r1_w">R1 基站净宽</label>
+                      <div class="input-wrap"><input id="r1_w" type="number" inputmode="decimal" placeholder="建议 500" data-dim="r1_w"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="r1_d">R1 基站净深</label>
+                      <div class="input-wrap"><input id="r1_d" type="number" inputmode="decimal" placeholder="建议 600" data-dim="r1_d"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="r1_h">R1 基站净高</label>
+                      <div class="input-wrap"><input id="r1_h" type="number" inputmode="decimal" placeholder="建议 400" data-dim="r1_h"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="r1_front">基站前方无障碍</label>
                       <div class="input-wrap"><input id="r1_front" type="number" inputmode="decimal" placeholder="≥800" data-dim="r1_front"><span class="input-unit">mm</span></div>
                     </div>
                   </div>
                 </td>
                 <td class="pass-cond">
-                  不受雨淋暴晒，地面干燥平整，门扇与晾晒不挡路，符合厂家使用环境。<strong>重点复核：图纸进深 1240 mm 下，10kg 洗烘叠放 + 内衣鞋袜二合一小机 + 自动上下水扫地机三方余量与三通水电。</strong>
+                  不受雨淋暴晒，地面干燥且绝对平整。<strong>搬运利好</strong>：<code>DT2</code> 担架梯 + <code>FDM1124乙</code>（1100×2400）已解除一机四筒上楼瓶颈，收房仅核户内玄关 860 mm 转弯。<strong>路线一</strong>（一机四筒 600×592×1800 / 172kg）：核吊顶净高 ≥1850 mm 及 172kg 落载地面找平（板厚 150 mm，禁悬空垫高）；<strong>路线二</strong>（常规叠放 + 独立迷你洗）：坐式迷你洗放 R1 上方台面须做<strong>独立方钢承重防震架</strong>，改壁挂直挂 <strong>H94 200mm 剪力墙</strong>（避暗管、穿透饰面入结构层）。
+                </td>
+              </tr>
+
+              <!-- C1 -->
+              <tr>
+                <td>
+                  <span class="point-code">C1</span>
+                  <span class="point-name">南窗 C2122b 与北门套干涉</span>
+                  <select class="status-select" data-field="c1_status" aria-label="C1 结论">
+                    <option value="">判定：待实测</option>
+                    <option value="pass">判定：无干涉</option>
+                    <option value="adjust">判定：需调柜体/机位</option>
+                  </select>
+                </td>
+                <td>
+                  <div class="fields-grid">
+                    <div class="field-item">
+                      <label for="c1_sill_lip">220mm 窗台挑边凸出</label>
+                      <div class="input-wrap"><input id="c1_sill_lip" type="number" inputmode="decimal" placeholder="—" data-dim="c1_sill_lip"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="c1_screen_dir">东 700mm 纱窗方向</label>
+                      <div class="input-wrap"><input id="c1_screen_dir" class="text-input" type="text" placeholder="内开/外开/执手" data-dim="c1_screen_dir"></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="c1_door_trim">北 TM2225 门套占宽</label>
+                      <div class="input-wrap"><input id="c1_door_trim" type="number" inputmode="decimal" placeholder="—" data-dim="c1_door_trim"><span class="input-unit">mm</span></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="c1_curtain_box">遮阳帘盒余量</label>
+                      <div class="input-wrap"><input id="c1_curtain_box" type="number" inputmode="decimal" placeholder="—" data-dim="c1_curtain_box"><span class="input-unit">mm</span></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="pass-cond">
+                  CAD 明确 <code>C2122b</code>（2100×2200，窗台 220/顶 2420）为<strong>西 1400mm 固定扇 + 东 700mm 开启扇</strong>（紧邻东端墙 <code>H94</code>，带 650–705mm 横档与 1332mm <code>JT-09</code> 护栏）；必核东扇是否带内开金刚网纱窗、执手伸手余量、挑边深度及北侧 <code>TM2225</code>（2200×2500）门套收口余量；主洗烘优先放北侧（推拉门侧）避正南直射暴晒。
                 </td>
               </tr>
 
@@ -1123,7 +1171,8 @@
                   </div>
                 </td>
                 <td class="pass-cond">
-                  核对施工图 <strong>Φ100 过水洞（贴建筑完成面敷设）</strong>及南侧集中空调位实际位置；请品牌安装方核对阀门、水压、排水扬程、防回流、防漏、与洗衣机同时排水及维修通道，<strong>先报价再决定</strong>。
+                  <strong>冷水上水</strong>：路线一配一进二出独立球阀分水器（四筒+R1）；路线二配一进三出独立球阀分水器（主洗+迷你洗+R1），全置伴侣柜检修舱（检修口 ≥200×200 mm）。<br>
+                  <strong>Φ100 过水洞与防反水</strong>：核对施工图 <strong>Φ100 过水洞（贴建筑完成面敷设）</strong>管顶/管底标高、坡度与地漏存水弯深度；DN50 废水管装密封多口单向止回三通/四通防倒灌，烘干冷凝水直排，下排迷你洗严禁抬管；另留 1 个防臭应急地漏 + 独立水浸传感器。
                 </td>
               </tr>
 
@@ -1131,7 +1180,7 @@
               <tr>
                 <td>
                   <span class="point-code">P1</span>
-                  <span class="point-name">电源与联网</span>
+                  <span class="point-name">电源回路与 2.4GHz 信号</span>
                   <select class="status-select" data-field="p1_status" aria-label="P1 结论">
                     <option value="">判定：待实测</option>
                     <option value="pass">判定：通过</option>
@@ -1141,28 +1190,32 @@
                 <td>
                   <div class="fields-grid">
                     <div class="field-item">
-                      <label for="p1_socket">插座位置</label>
-                      <div class="input-wrap"><input id="p1_socket" class="text-input" type="text" placeholder="墙面/高度" data-dim="p1_socket"></div>
+                      <label for="p1_breaker">阳台空开 / 线径</label>
+                      <div class="input-wrap"><input id="p1_breaker" class="text-input" type="text" placeholder="如 20A / 4mm²" data-dim="p1_breaker"></div>
+                    </div>
+                    <div class="field-item">
+                      <label for="p1_socket">侧柜插座点位</label>
+                      <div class="input-wrap"><input id="p1_socket" class="text-input" type="text" placeholder="防溅盒/离地 ≥400" data-dim="p1_socket"></div>
                     </div>
                     <div class="field-item">
                       <label for="p1_cord">线长</label>
                       <div class="input-wrap"><input id="p1_cord" type="number" inputmode="decimal" placeholder="—" data-dim="p1_cord"><span class="input-unit">mm</span></div>
                     </div>
                     <div class="field-item">
-                      <label for="p1_signal">Wi-Fi 信号</label>
-                      <div class="input-wrap"><input id="p1_signal" class="text-input" type="text" placeholder="格数/dBm" data-dim="p1_signal"></div>
+                      <label for="p1_signal">2.4GHz 信号</label>
+                      <div class="input-wrap"><input id="p1_signal" class="text-input" type="text" placeholder="≥ -65 dBm" data-dim="p1_signal"></div>
                     </div>
                   </div>
                 </td>
                 <td class="pass-cond">
-                  插头可取，线管不跨门轨，实测基站联网、出站和回充。
+                  <strong>插座严禁放 600mm 机位正后方墙面</strong>，且 <strong>H94 为 200mm 承重剪力墙严禁横槽伤主筋</strong>！插座统移相邻伴侣柜防溅盒（离地 ≥400 mm）：<strong>路线一留 2×10A</strong>（四筒+R1），<strong>路线二留 4×10A</strong>（主洗+烘+迷你洗+R1，禁共插线板）。电工核对并发加热功率与漏保；因隔 <code>TM2225</code> 金属框与 <code>H94</code> 墙垛，须实测基站舱 <strong>2.4GHz 信号 ≥ -65 dBm</strong>。
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="footnote-bar">
-          初筛依据：<a href="https://static.ecovacs.cn/upload/oms/2024/06/12/20240612153443206.pdf#page=11" target="_blank" rel="noopener">科沃斯安装说明第 11 页</a>的单款示例（前方 800 mm 无障碍区）。最终按选定机型官方安装图核对两侧、背管、开盖及前方空间，不据此定柜。
+          平面初筛可先在基站前画 800 mm 无障碍区，最终按所选版本官方安装图核对两侧、背管、开盖及前方空间，不据此盲目定柜。
         </div>
       </div>
     </section>
@@ -1183,31 +1236,31 @@
           <div class="check-card-head">
             <input type="checkbox" id="chk_f1" data-chk="f1">
             <div>
-              <label class="check-card-title" for="chk_f1">A / B 床底、沙发、电视柜净高与餐椅腿最小间距</label>
-              <p class="check-card-desc">量最低横梁、中心支脚和软包下垂处。净高须高于扫地机工作时最高点并留余量，入口与内部都要能转出。无法打扫的窄缝可选落地封底。</p>
+              <label class="check-card-title" for="chk_f1">A / B 床底、沙发、电视柜净高与餐椅腿最小间距（底高 ≥120–140 mm · 椅腿内距 ≥420 mm）</label>
+              <p class="check-card-desc">量最低横梁、中心支脚和软包下垂处。建议高脚 <strong>≥120–140 mm</strong>（或全落地密闭封底），<strong>餐椅腿内侧净距 ≥420 mm</strong> 且无贴地横档，确保入口与内部都能转出。</p>
             </div>
           </div>
           <div class="check-card-body">
             <div class="fields-grid">
               <div class="field-item">
                 <label for="f_bed_a">A 房床底净高</label>
-                <div class="input-wrap"><input id="f_bed_a" type="number" inputmode="decimal" placeholder="—" data-dim="f_bed_a"><span class="input-unit">mm</span></div>
+                <div class="input-wrap"><input id="f_bed_a" type="number" inputmode="decimal" placeholder="≥120–140" data-dim="f_bed_a"><span class="input-unit">mm</span></div>
               </div>
               <div class="field-item">
                 <label for="f_bed_b">B 房床底净高</label>
-                <div class="input-wrap"><input id="f_bed_b" type="number" inputmode="decimal" placeholder="—" data-dim="f_bed_b"><span class="input-unit">mm</span></div>
+                <div class="input-wrap"><input id="f_bed_b" type="number" inputmode="decimal" placeholder="≥120–140" data-dim="f_bed_b"><span class="input-unit">mm</span></div>
               </div>
               <div class="field-item">
                 <label for="f_sofa">沙发底部净高</label>
-                <div class="input-wrap"><input id="f_sofa" type="number" inputmode="decimal" placeholder="—" data-dim="f_sofa"><span class="input-unit">mm</span></div>
+                <div class="input-wrap"><input id="f_sofa" type="number" inputmode="decimal" placeholder="≥120–140" data-dim="f_sofa"><span class="input-unit">mm</span></div>
               </div>
               <div class="field-item">
                 <label for="f_tv">电视柜底部净高</label>
-                <div class="input-wrap"><input id="f_tv" type="number" inputmode="decimal" placeholder="—" data-dim="f_tv"><span class="input-unit">mm</span></div>
+                <div class="input-wrap"><input id="f_tv" type="number" inputmode="decimal" placeholder="≥120–140" data-dim="f_tv"><span class="input-unit">mm</span></div>
               </div>
               <div class="field-item">
-                <label for="f_chair">餐椅腿最小间距</label>
-                <div class="input-wrap"><input id="f_chair" type="number" inputmode="decimal" placeholder="—" data-dim="f_chair"><span class="input-unit">mm</span></div>
+                <label for="f_chair">餐椅腿内侧净距</label>
+                <div class="input-wrap"><input id="f_chair" type="number" inputmode="decimal" placeholder="≥420" data-dim="f_chair"><span class="input-unit">mm</span></div>
               </div>
             </div>
           </div>
@@ -1277,7 +1330,7 @@
           <span class="section-num">SECTION 03 · APPLIANCES &amp; PHOTO AUDIT</span>
           <h2>板块三：其他设备条件复核与现场拍照回传清单</h2>
         </div>
-        <span class="section-sub">仅做条件记录与基线核实，不代表新增采购授权</span>
+        <span class="section-sub">收房现场逐项实测记录，汇总确认后再定最终采购型号与开孔尺寸</span>
       </div>
 
       <div class="check-cards">
@@ -1321,18 +1374,18 @@
           <div class="check-card-head">
             <input type="checkbox" id="chk_o2" data-chk="o2">
             <div>
-              <label class="check-card-title" for="chk_o2">客厅电视西墙净宽、200mm 剪力墙挂装与接线 · 弱电点位（L-01~L-04 / A-01↔A-02）复核</label>
-              <p class="check-card-desc"><strong>施工图参考：</strong>电视墙净宽 <strong>2640 mm</strong>、客厅开间净距 <strong>3175 mm</strong>（推演观影视距约 2.70–2.75 m；75″ 占墙宽 63%，85″ 占墙宽 72%）；<strong>施工图显示客厅西墙为 200 mm 钢筋混凝土剪力墙（承重无忧），若表面有石膏隔音板饰面层，挂装 75″/85″ 大电视时需确认膨胀螺丝穿透饰面打入混凝土结构层</strong>。书房 L-01、电视 L-02、无线候选 L-03/04 回核心，A-01 至 A-02 单独直连（走地 11.5–14.7 m / 走顶 14.0–17.2 m，按 15m/20m 光纤 HDMI 2.1 AOC 预埋 Φ32–40mm 顺水管）。现场复核电视支架、右墙接线、影音接口、供电、散热及换线空间（详见 <a href="network.html" style="color:var(--primary);font-weight:600;">网络与影音移交单</a>）。</p>
+              <label class="check-card-title" for="chk_o2">客厅西墙（电视墙）净宽、200mm 剪力墙挂装与接线 · 弱电点位（L-01~L-04 / A-01↔A-02）复核</label>
+              <p class="check-card-desc"><strong>施工图参考：</strong>西墙（电视墙）净宽 <strong>2640 mm</strong>、客厅开间净距 <strong>3175 mm</strong>（推演观影视距约 2.70–2.75 m；75″ 占墙宽 63%，85″ 占墙宽 72%）；<strong>施工图显示客厅西墙（电视墙，含 H101）为 200 mm 钢筋混凝土剪力墙（承重无忧，严禁开深横槽），若表面有石膏隔音板饰面层，挂装 75″/85″ 大电视时需确认膨胀螺丝穿透饰面打入混凝土结构层</strong>。书房 L-01、电视 L-02、无线候选 L-03/04 回核心，A-01 至 A-02 单独直连（走地 11.5–14.7 m / 走顶 14.0–17.2 m，按 15m/20m 光纤 HDMI 2.1 AOC 预埋 Φ32–40mm 顺水管 + 1 根 Cat6A 备份）。现场复核电视支架、西墙（电视墙）接线、影音接口、供电、散热及换线空间（详见 <a href="network.html" style="color:var(--primary);font-weight:600;">网络与影音移交单</a>）。</p>
             </div>
           </div>
           <div class="check-card-body">
             <div class="fields-grid">
               <div class="field-item">
-                <label for="o_tv_wall_w">电视右墙净宽</label>
+                <label for="o_tv_wall_w">西墙（电视墙）净宽</label>
                 <div class="input-wrap"><input id="o_tv_wall_w" type="number" inputmode="decimal" placeholder="图纸 2640" data-dim="o_tv_wall_w"><span class="input-unit">mm</span></div>
               </div>
               <div class="field-item">
-                <label for="o_tv_wire">右墙接线与插座</label>
+                <label for="o_tv_wire">西墙（电视墙）接线与插座</label>
                 <div class="input-wrap"><input id="o_tv_wire" class="text-input" type="text" placeholder="既有底盒实况" data-dim="o_tv_wire"></div>
               </div>
             </div>
@@ -1385,28 +1438,102 @@
           </div>
         </article>
 
+        <!-- 50L Steam Oven / Standalone Microwave -->
+        <article class="check-card" data-check-card="o5">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_o5" data-chk="o5">
+            <div>
+              <label class="check-card-title" for="chk_o5">50L 嵌入式蒸烤箱 / 独立小微波炉拆分位（排除 70L）</label>
+              <p class="check-card-desc">确认嵌入位（餐边柜高柜 vs 厨房局部改造），按 50L 标准预留柜体开孔净尺寸约 <strong>宽 560 × 深 550–580 × 高 450 mm</strong>（面板约 595×455 mm）、<strong>前置散热通道</strong>与<strong>独立 16A 插座</strong>（侧置防顶背板）；若选「50L 纯蒸烤箱 + 独立小微波炉拆分」防互斥方案，同步在餐边柜开放格或厨房台面预留小微波炉位（约 <strong>宽 480 × 深 380 × 高 300 mm</strong>）与独立 <strong>10A 插座</strong>。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="o_oven_w">50L 开孔净宽</label>
+                <div class="input-wrap"><input id="o_oven_w" type="number" inputmode="decimal" placeholder="参考 560" data-dim="o_oven_w"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_oven_d">50L 开孔净深</label>
+                <div class="input-wrap"><input id="o_oven_d" type="number" inputmode="decimal" placeholder="550–580" data-dim="o_oven_d"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_oven_h">50L 开孔净高</label>
+                <div class="input-wrap"><input id="o_oven_h" type="number" inputmode="decimal" placeholder="参考 450" data-dim="o_oven_h"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_oven_power">散热与 16A 电源</label>
+                <div class="input-wrap"><input id="o_oven_power" class="text-input" type="text" placeholder="前置散热/侧置16A" data-dim="o_oven_power"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_micro_space">小微波炉位与 10A</label>
+                <div class="input-wrap"><input id="o_micro_space" class="text-input" type="text" placeholder="480×380×300/10A" data-dim="o_micro_space"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Master + Guest Smart Toilets -->
+        <article class="check-card" data-check-card="o6">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_o6" data-chk="o6">
+            <div>
+              <label class="check-card-title" for="chk_o6">主卫 + 公卫无水压限制智能马桶整机（2 台 · 坑距 / 角阀 / 防溅插座复核）</label>
+              <p class="check-card-desc">28F 次顶楼默认按<strong>内置隐藏水箱 + 增压泵（无水压限制）</strong>整机筛选，主卫与公卫全换（共 2 台体验统一）；现场量测两卫原有马桶<strong>坑距</strong>（确认 305 还是 400 mm）、进水角阀规格与位置、马桶旁<strong>防溅三孔插座</strong>位置，并确认拆旧清运与防臭法兰安装条件。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="o_toilet_m_pit">主卫马桶坑距</label>
+                <div class="input-wrap"><input id="o_toilet_m_pit" type="number" inputmode="decimal" placeholder="305 / 400" data-dim="o_toilet_m_pit"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_toilet_g_pit">公卫马桶坑距</label>
+                <div class="input-wrap"><input id="o_toilet_g_pit" type="number" inputmode="decimal" placeholder="305 / 400" data-dim="o_toilet_g_pit"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_toilet_valve">进水角阀位置</label>
+                <div class="input-wrap"><input id="o_toilet_valve" class="text-input" type="text" placeholder="主卫/公卫角阀" data-dim="o_toilet_valve"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_toilet_socket">防溅电源插座</label>
+                <div class="input-wrap"><input id="o_toilet_socket" class="text-input" type="text" placeholder="防溅三孔位置" data-dim="o_toilet_socket"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <!-- Photo Return Checklist -->
         <article class="check-card">
           <div style="margin-bottom: 10px;">
-            <h3 class="check-card-title" style="cursor:default;">现场带尺拍照回传清单（由采购会话核对候选机型后再定点）</h3>
+            <h3 class="check-card-title" style="cursor:default;">现场带尺拍照回传清单（全部 6 类 · 汇总后定最终下单型号）</h3>
             <p class="check-card-desc">请确保每张关键尺寸照均将卷尺刻度清晰拍入画面，方便后续平面标图与采购核对。</p>
           </div>
           <div class="photo-grid">
             <label class="photo-check">
               <input type="checkbox" data-chk="p_rail">
-              <span>带尺门轨侧照（标注单阶/多轨及室内外高差）</span>
+              <span>1. 带尺门轨侧照（标注 TM2225 单阶/多轨及室内外高差）</span>
             </label>
             <label class="photo-check">
               <input type="checkbox" data-chk="p_laundry">
-              <span>阳台洗衣区全景照 + 给排水/插座近照</span>
+              <span>2. 正南封闭阳台 1240 mm 全景照 + H94/Φ100 过水洞/水电插座近照</span>
             </label>
             <label class="photo-check">
-              <input type="checkbox" data-chk="p_r2">
-              <span>R2 客餐厅靠墙正面照（含玄关与卧室通道关系）</span>
+              <input type="checkbox" data-chk="p_fridge_tv">
+              <span>3. 餐区/玄关 600L 冰箱位 + 2.64 m 客厅西墙（电视墙）带尺全景照</span>
+            </label>
+            <label class="photo-check">
+              <input type="checkbox" data-chk="p_toilets">
+              <span>4. 主卫 + 公卫马桶坑距（305/400 mm）、角阀与防溅插座带尺照</span>
+            </label>
+            <label class="photo-check">
+              <input type="checkbox" data-chk="p_elevator">
+              <span>5. 28F DT2 担架梯轿厢实测照 + FDM1124乙 入户门与玄关 860 mm 转弯照</span>
             </label>
             <label class="photo-check">
               <input type="checkbox" data-chk="p_furniture">
-              <span>家具底部尺寸记录 &amp; 日常关门习惯记录</span>
+              <span>6. 家具底部尺寸记录、R2 备选墙面照 &amp; 日常关门习惯记录</span>
             </label>
           </div>
         </article>
