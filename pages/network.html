@@ -273,6 +273,113 @@
       color: #f0c9a2;
     }
 
+    /* RF Simulator Quick Launch Banner */
+    .rf-launch-card {
+      background: linear-gradient(135deg, #fdfbf7 0%, #f4f7f5 100%);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .rf-launch-info {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .rf-launch-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      background: var(--accent-tint);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .rf-launch-title {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--primary);
+    }
+
+    .rf-launch-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .rf-launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary) 0%, #17524b 100%);
+      color: #f5f5ef;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(18, 61, 56, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .rf-launch-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(18, 61, 56, 0.28);
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+    }
+
+    /* Hardware Topology Pre */
+    .topo-pre {
+      margin: 0 0 18px;
+      padding: 18px 20px;
+      background: #102a27;
+      color: #e6f0ec;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+      line-height: 1.7;
+      overflow-x: auto;
+      border: 1px solid #1e4742;
+    }
+
+    .topo-pre strong {
+      color: #f0c9a2;
+    }
+
+    .arch-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.75;
+    }
+
+    .arch-list li {
+      margin-bottom: 6px;
+    }
+
+    .arch-list li:last-child {
+      margin-bottom: 0;
+    }
+
     /* Metric Grid */
     .metrics-grid {
       display: grid;
@@ -967,6 +1074,21 @@
       </div>
     </section>
 
+    <!-- RF Simulator Quick Launch -->
+    <section class="rf-launch-card no-print" aria-label="Wi-Fi 7 交互式射频热力图模拟器">
+      <div class="rf-launch-info">
+        <span class="rf-launch-kicker">东户 CAD 精确墙体实时推演 · 零外链离线运行</span>
+        <h2 class="rf-launch-title">Wi-Fi 7 交互式射频热力图模拟器</h2>
+        <p class="rf-launch-desc">
+          基于 200mm 剪力墙与 100mm 轻质隔墙实测衰减模型，支持<strong>自由拖拽 AP</strong>、<strong>AI 贴墙寻优（双 AP 全屋王 98.3% / 极速王 82.3% 超 1G）</strong>，以及 <strong>5GHz dBm / 5GHz 速率 / 2.4GHz dBm</strong> 实时切换与开门/关门对比。
+        </p>
+      </div>
+      <button class="rf-launch-btn" type="button" id="openRfSimBtn">
+        <span>📶 打开 Wi-Fi 7 交互式射频热力图模拟器</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </section>
+
     <!-- Core Metrics -->
     <section class="metrics-grid" aria-label="核心指标">
       <article class="metric-card">
@@ -1073,6 +1195,28 @@
       </div>
 
       <div class="gallery-grid">
+        <figure class="figure-card" data-lightbox-src="../assets/network/wifi7-rssi.png" data-lightbox-title="东户 Wi-Fi 7 5GHz 信号强度预测热力图（2026-12-23）">
+          <div class="figure-img-wrap">
+            <img src="../assets/network/wifi7-rssi.png" alt="东户 Wi-Fi 7 5GHz 信号强度预测热力图">
+            <span class="zoom-pill">点击查看大图</span>
+          </div>
+          <figcaption class="figure-caption">
+            <h3>东户 Wi-Fi 7 5GHz 信号强度预测热力图</h3>
+            <p>基于东户 CAD 剪力墙（-20dB）与轻质隔墙（-4.5dB）建模，直观呈现客厅西墙遮挡与双 AP 补盲后的全屋 dBm 分布。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card" data-lightbox-src="../assets/network/wifi7-speed.png" data-lightbox-title="东户 Wi-Fi 7 无线速率预测热力图（2026-12-23）">
+          <div class="figure-img-wrap">
+            <img src="../assets/network/wifi7-speed.png" alt="东户 Wi-Fi 7 无线速率预测热力图">
+            <span class="zoom-pill">点击查看大图</span>
+          </div>
+          <figcaption class="figure-caption">
+            <h3>东户 Wi-Fi 7 无线速率预测热力图</h3>
+            <p>对应双 AP 全 2.5G 有线回程下的实测速率预期，校验 300M 宽带满速覆盖率与内网超千兆（≥1G）访问 NAS 区域。</p>
+          </figcaption>
+        </figure>
+
         <figure class="figure-card" data-lightbox-src="../assets/network/wifi.png" data-lightbox-title="天琴海无线点位建议 · Wi-Fi 7 AP 覆盖与弱电参考">
           <div class="figure-img-wrap">
             <img src="../assets/network/wifi.png" alt="天琴海无线点位建议">
@@ -1097,11 +1241,75 @@
       </div>
     </section>
 
-    <!-- Section 3: Furniture & Power Coordination -->
+    <!-- Section 3: Core Hardware, NAS Proxy/Monitoring & Thermal -->
     <section class="section">
       <div class="section-head">
         <div>
-          <span class="section-num">SECTION 03 · COORDINATION</span>
+          <span class="section-num">SECTION 03 · HARDWARE, PROXY &amp; THERMAL</span>
+          <h2>核心硬件架构（¥245 定案）、NAS 代理监控与厦门防潮散热</h2>
+        </div>
+        <span class="section-sub">低功耗弱电箱 + 全 2.5G 内网回程 + 双重防崩 + 厦门高湿散热降噪</span>
+      </div>
+
+      <pre class="topo-pre">楼层电井（合用前室西北角，距入户门 FDM1124乙 约 6.7m）
+  └─► 光猫（桥接模式，玄关弱电箱）
+        └─► <strong>中兴星云千兆版（主路由约 ¥125，5×千兆，纯有线塞弱电箱）</strong>
+              ├─ LAN 1 ──► <strong>5 口 2.5G 交换机（约 ¥120，内网互传直走二层不经主路由）</strong>
+              │              ├─ 绿联 NAS（2.5G，v2rayA 全局透明代理 + ntopng 分设备流量监控）
+              │              ├─ 书房 C Mac mini（L-01，2.5G 有线）
+              │              ├─ 客厅偏南主无线 AP（L-03，2.5G 有线回程）
+              │              └─ 西南主卧 A 副无线 AP（L-04，2.5G 有线回程）
+              ├─ LAN 2 ──► 客厅西墙电视（L-02，千兆；若 PS5/Switch 需有线，电视柜加 ¥40 五口千兆小交换机）
+              └─ LAN 3/4 ► 空余 2 个千兆口（智能中枢 / 备用，<strong>直接淘汰开发商交换机</strong>）</pre>
+
+      <div class="coord-grid">
+        <article class="coord-card">
+          <span class="coord-tag">核心架构 · 新增预算约 ¥245</span>
+          <h3>光猫桥接 + 中兴星云 + 5 口 2.5G 全回程</h3>
+          <ul class="arch-list">
+            <li><strong>主路由与交换机定案：</strong>光猫改桥接，由<strong>中兴星云千兆版（约 ¥125，纯有线塞弱电箱）</strong>负责拨号与 DHCP；下挂<strong>5 口 2.5G 交换机（约 ¥120）</strong>，直接淘汰开发商自带交换机。</li>
+            <li><strong>全 2.5G 内网回程：</strong>绿联 NAS、书房 C Mac mini（<code>L-01</code>）与双 Wi-Fi 7 AP（<code>L-03</code>、<code>L-04</code>）全部直连 2.5G 交换机，无线终端访问 NAS 突破千兆瓶颈。</li>
+            <li><strong>Cat6A 总长核算：</strong><code>L-01</code>~<code>L-04</code> 四条回核心永久链路总长仅约 <span class="highlight-num">35–45m</span>（单根均 ≤12m），短距衰减余量充足。</li>
+          </ul>
+        </article>
+
+        <article class="coord-card">
+          <span class="coord-tag">NAS 旁路服务 · 双重防崩兜底</span>
+          <h3>v2rayA 透明代理、ntopng 监控与冷备方案</h3>
+          <ul class="arch-list">
+            <li><strong>全局透明代理（<code>v2rayA</code>）：</strong>中兴主路由 DHCP 下发绿联 NAS 为默认网关与 DNS，绿联 NAS 跑 <code>v2rayA</code>（<code>host</code> 网络 + 宿主机 IP 转发，主力 VLESS+REALITY），<strong>米家与全屋 IoT 按规则直连</strong>。</li>
+            <li><strong>分设备流量监控（<code>ntopng</code>）：</strong>绿联 NAS 部署 <code>ntopng</code> 社区版监听网卡，按每台设备 IP/MAC 统计实时与历史详细流量。</li>
+            <li><strong>双重防崩与解耦备选：</strong>NAS 关机或代理异常时，中兴 App <strong>30 秒一键切回默认网关</strong>恢复直连；抽屉冷备已刷 OpenWrt 的 <strong>Redmi AC2100</strong>。若未来希望路由与 NAS 彻底解耦，备选闲鱼二手 <strong>磊科 N60 Pro（约 ¥280–310）</strong>放玄关柜。</li>
+          </ul>
+        </article>
+
+        <article class="coord-card">
+          <span class="coord-tag">厦门高湿气候 · 散热与降噪</span>
+          <h3>弱电箱百叶透气 + NAS 外置保留玄关柜</h3>
+          <ul class="arch-list">
+            <li><strong>弱电箱瘦身降热：</strong>箱内仅留低发热纯有线件（光猫 + 中兴星云千兆版 + 5 口 2.5G 交换机，总功耗 <strong>&lt;15W</strong>），箱门改换<strong>百叶/网孔透气门</strong>，避免小铁盒闷烧。</li>
+            <li><strong>NAS 外置与对流减震：</strong>绿联 NAS 不塞铁箱，外置至紧邻的<strong>保留玄关柜独立设备格</strong>（短 2.5G 跳线穿孔直连，与各卧室隔着客餐厅/过道天然降噪）；采用<strong>下进上出对流</strong>（百叶/透气孔，必要时配 5V USB 静音温控风扇）+ 底部<strong>硅胶减震垫</strong>消除共振。</li>
+            <li><strong>防尘与回南天防潮：</strong>入风口加<strong>磁吸防尘网</strong>便于清灰，避开厨卫湿墙；梅雨/回南天配合客厅空调除湿并保持 NAS 7×24 恒温运行防结露。</li>
+          </ul>
+        </article>
+
+        <article class="coord-card">
+          <span class="coord-tag">施工红线与收房实测 · 离线工具</span>
+          <h3>西墙贴墙电视内凹藏线盒 &amp; 离线测速指引</h3>
+          <ul class="arch-list">
+            <li><strong>超薄贴墙电视内凹藏线盒：</strong>客厅西墙（含 H101）为 <strong>200mm 剪力墙</strong>（避开主筋、严禁暴力横槽）；超薄电视机背贴墙仅约一指间隙，必须在电视后方预留<strong>嵌入式内凹藏线盒</strong>（避让挂架承重孔实现真贴墙），统一收纳电源插头、<code>L-02</code>、<code>A-02</code> 光纤 HDMI 弯头与备用 Cat6A。</li>
+            <li><strong>收房离线测速装备：</strong>携带 <strong>MacBook Air M4 + Type-C 2.5G 网卡 + iPhone 17 Pro Max</strong>，运行离线测速工具包（<code>天琴海_Mac离线测速交接包_2026-12-22.zip</code>），关闭双频合一关门跑完 5GHz/2.4GHz 多点热力图。</li>
+            <li><strong>现场达标核验：</strong>封闭阳台扫地机与洗烘位 <strong>2.4GHz ≥ -65 dBm</strong>；主卧 A 床头与主卫 <strong>5GHz ≥ -65 dBm、≥ 300 Mbps、0 丢包</strong>；同步核对既有墙线印字与 8 芯通断。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Furniture & Power Coordination -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-num">SECTION 04 · COORDINATION</span>
           <h2>家具布局与供电协调要点</h2>
         </div>
         <span class="section-sub">与家具平面、柜体立面、强电插座同步核对</span>
@@ -1134,11 +1342,11 @@
       </div>
     </section>
 
-    <!-- Section 4: Interactive Checklist -->
+    <!-- Section 5: Interactive Checklist -->
     <section class="section">
       <div class="section-head">
         <div>
-          <span class="section-num">SECTION 04 · PRE-CONSTRUCTION CHECKLIST</span>
+          <span class="section-num">SECTION 05 · PRE-CONSTRUCTION CHECKLIST</span>
           <h2>出图与封墙前核对清单</h2>
         </div>
         <div class="no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1292,6 +1500,18 @@
         saveStatus.textContent = '已重置';
         renderProgress();
       });
+
+      // RF Simulator quick launch
+      const openRfSimBtn = document.getElementById('openRfSimBtn');
+      if (openRfSimBtn) {
+        openRfSimBtn.addEventListener('click', () => {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'navigate', tab: 'rf_sim' }, '*');
+          } else {
+            window.location.href = 'rf-simulator.html';
+          }
+        });
+      }
 
       // Lightbox
       const lightbox = document.getElementById('lightbox');

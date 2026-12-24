@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天琴海 3#28F 东户 · Wi-Fi 7 交互式射频热力图模拟器</title>
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #64748b;
+    --border: #cbd5e1; --accent: #0284c7; --accent2: #7c3aed; --ok: #059669; --warn: #d97706; --bad: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: #141e2c; color: #fff; padding: 12px 20px; border-bottom: 3px solid #0ea5e9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  header h1 { margin: 0; font-size: 18px; }
+  header .sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .layout { display: grid; grid-template-columns: minmax(640px, 1fr) 390px; gap: 14px; padding: 14px; max-width: 1580px; margin: 0 auto; }
+  @media (max-width: 1120px) { .layout { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; box-shadow: 0 2px 6px rgba(15,23,42,.04); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .btn { border: 1px solid var(--border); background: #fff; color: var(--ink); padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all .12s; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary { background: #0f766e; color: #fff; border-color: #0f766e; }
+  .btn.primary:hover { opacity: .9; }
+  .btn.danger { color: var(--bad); border-color: #fecaca; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #f8fafc; }
+  .seg button { border: 0; background: transparent; padding: 6px 11px; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; }
+  .seg button.active { background: #0f172a; color: #fff; }
+  .canvas-wrap { position: relative; width: 100%; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; user-select: none; }
+  canvas { display: block; width: 100%; height: auto; cursor: grab; }
+  canvas.dragging { cursor: grabbing; }
+  canvas.adding { cursor: crosshair; }
+  .hover-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; gap: 6px; }
+  .hover-bar strong { color: var(--ink); }
+  .side { display: flex; flex-direction: column; gap: 12px; }
+  .sec-title { font-size: 13.5px; font-weight: 700; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+  .ap-list { display: flex; flex-direction: column; gap: 6px; }
+  .ap-item { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; font-size: 12.5px; }
+  .ap-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .ap-item input[type=text] { width: 118px; border: 1px solid #cbd5e1; border-radius: 5px; padding: 3px 6px; font-size: 12px; }
+  .ap-coords { font-size: 11px; color: var(--muted); flex: 1; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; text-align: center; }
+  .kpi b { display: block; font-size: 17px; color: var(--accent); }
+  .kpi span { font-size: 11px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 5px 4px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  .pill { display: inline-block; padding: 1px 6px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+  .pill.ok { background: #dcfce7; color: #166534; }
+  .pill.warn { background: #fef3c7; color: #92400e; }
+  .pill.bad { background: #fee2e2; color: #991b1b; }
+  .sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; color: var(--muted); }
+  .sliders label { display: flex; flex-direction: column; gap: 3px; }
+  .legend-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+  .colorbar { flex: 1; height: 12px; border-radius: 6px; }
+  .hint { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>国贸天琴海 3#28F 东户 · Wi-Fi 7 交互式射频热力图模拟器</h1>
+    <div class="sub">100% 精确东户 CAD 墙体（11.9m × 7.8m | 200mm 剪力墙 -20dB / 100mm 轻质墙 -4.5dB）· 自由增删拖拽 AP 实时模拟</div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <button class="btn" type="button" onclick="window.parent && window.parent !== window ? window.parent.postMessage({type:'navigate', tab:'network'}, '*') : (location.href='network.html')" style="background:rgba(255,255,255,.12);color:#e2e8f0;border-color:rgba(255,255,255,.28)">← 返回网络规划</button>
+    <button class="btn primary" id="opt1Btn" style="background:#7c3aed;border-color:#7c3aed">✨ AI寻优：单AP最优</button>
+    <button class="btn primary" id="opt2Btn" style="background:#0284c7;border-color:#0284c7">✨ AI寻优：双AP最优</button>
+    <button class="btn primary" id="addApBtn">+ 点击图面新增 AP</button>
+    <button class="btn" id="exportBtn">导出当前热力图 PNG</button>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- 左侧主图 -->
+  <div class="card">
+    <div class="toolbar">
+      <span style="font-size:12px;font-weight:700;color:#475569">预设方案：</span>
+      <button class="btn preset" data-p="p1">方案1：单AP(电视墙)</button>
+      <button class="btn preset" data-p="p2">方案2：单AP(弱电箱)</button>
+      <button class="btn preset" data-p="p3">方案3：双AP(电视墙+书房)</button>
+      <button class="btn preset" data-p="p4">方案4：双AP(弱电箱+沙发)</button>
+      <button class="btn preset" data-p="opt1">★ AI贴墙单AP最优(玄关西墙)</button>
+      <button class="btn preset" data-p="opt2">★ AI贴墙双AP全屋王(98.3%)</button>
+      <button class="btn preset" data-p="opt2s">★ AI贴墙双AP极速王(82.3%超1G)</button>
+    </div>
+    <div id="optResultsBar" class="toolbar" style="display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:6px 10px"></div>
+    <div class="toolbar">
+      <div class="seg" id="modeSeg">
+        <button data-m="rssi5" class="active">5GHz 信号 (dBm)</button>
+        <button data-m="speed5">5GHz 速率 (Mbps)</button>
+        <button data-m="rssi24">2.4GHz 信号 (dBm)</button>
+      </div>
+      <div class="seg" id="doorSeg">
+        <button data-d="closed" class="active">全屋关门(-3dB)</button>
+        <button data-d="open">全屋开门(0dB)</button>
+      </div>
+      <label style="font-size:12px;color:#475569;display:inline-flex;align-items:center;gap:4px;cursor:pointer">
+        <input type="checkbox" id="wallOnlyOpt" checked> AI寻优仅限贴墙放置(距墙≤45cm)
+      </label>
+      <label style="font-size:12px;color:#475569;display:inline-flex;align-items:center;gap:4px;cursor:pointer">
+        <input type="checkbox" id="showBubbles" checked> 显示点位气泡
+      </label>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="simCanvas" width="1280" height="860"></canvas>
+    </div>
+
+    <div class="legend-row">
+      <span id="legMin">-85 dBm (弱场)</span>
+      <div class="colorbar" id="colorbar"></div>
+      <span id="legMax">-32 dBm (极速)</span>
+    </div>
+
+    <div class="hover-bar">
+      <div id="hoverInfo">提示：<strong>按住任意 AP 圆点直接拖动</strong>即可实时重算热力图；鼠标悬停图面任意位置可查看精准数值。</div>
+      <div style="font-size:11px">上北下南 · 左西右东（单位：mm）</div>
+    </div>
+  </div>
+
+  <!-- 右侧控制台与数据 -->
+  <div class="side">
+    <div class="card">
+      <div class="sec-title">
+        <span>当前 AP 列表（拖拽图上圆点调整）</span>
+        <span style="font-size:11px;color:#64748b" id="apCountTxt"></span>
+      </div>
+      <div class="ap-list" id="apList"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title"><span>全屋覆盖指标（实测预期）</span></div>
+      <div class="kpis">
+        <div class="kpi"><b id="kpiCov65">--</b><span>日常流畅 ≥100M</span></div>
+        <div class="kpi"><b id="kpiSpd300">--</b><span>300M宽带满速</span></div>
+        <div class="kpi"><b id="kpiSpd1000">--</b><span>内网超千兆 ≥1G</span></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>核心点位</th><th>5G dBm</th><th>预测速率</th><th>2.4G dBm</th><th>接入</th></tr>
+        </thead>
+        <tbody id="statsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="sec-title"><span>物理衰减参数（可微调）</span></div>
+      <div class="sliders">
+        <label>200mm 剪力墙 5G 衰减：<b id="valShear">20.0</b> dB
+          <input type="range" id="slShear" min="15" max="26" step="0.5" value="20">
+        </label>
+        <label>100mm 轻质墙 5G 衰减：<b id="valPart">4.5</b> dB
+          <input type="range" id="slPart" min="2" max="8" step="0.5" value="4.5">
+        </label>
+      </div>
+      <p class="hint" style="margin:8px 0 0">
+        • 粗黑线 = 200mm 剪力墙（H101 客厅西墙电视墙等）<br>
+        • 灰蓝线 = 100mm 轻质隔墙（客厅东墙沙发墙等）<br>
+        • 蓝虚线 = TM2225 玻璃推拉门（5G -3dB / 2.4G -2dB）<br>
+        • 速率模型：iPhone 17 Pro Max 2×2 160MHz Wi-Fi 7 + 2.5G 回程
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. 精确东户 CAD 几何模型（100% 同步 predict_heatmap.py，单位 mm）
+// ============================================================================
+const UNIT_W = 12100, UNIT_H = 8000;
+const SW_CX = 1550, SW_CY = 550, SW_R = 550;
+const SE_CX = 10300, SE_CY = 400, SE_R = 400;
+
+function buildUnitPoly(inset = 0, steps = 20) {
+  const pts = [
+    [inset, 8000 - inset],
+    [inset, 5600 + inset],
+    [1000 + inset, 5600 + inset],
+    [1000 + inset, 550],
+  ];
+  const r1 = SW_R - inset;
+  for (let i = 1; i <= steps; i++) {
+    const a = (180 + 90 * i / steps) * Math.PI / 180;
+    pts.push([SW_CX + r1 * Math.cos(a), SW_CY + r1 * Math.sin(a)]);
+  }
+  pts.push([10300, inset]);
+  const r2 = SE_R - inset;
+  for (let i = 1; i <= steps; i++) {
+    const a = (-90 + 90 * i / steps) * Math.PI / 180;
+    pts.push([SE_CX + r2 * Math.cos(a), SE_CY + r2 * Math.sin(a)]);
+  }
+  pts.push([10700 - inset, 5200 + inset], [12100 - inset, 5200 + inset], [12100 - inset, 8000 - inset]);
+  return pts;
+}
+
+const UNIT_POLY_OUTER = buildUnitPoly(0);
+const UNIT_POLY_INNER = buildUnitPoly(200);
+
+// 墙体中心线（射频相交用）
+const WALL_SEGMENTS = [
+  // 200mm 剪力墙
+  [1100, 5700, 4200, 5700, 'shear'],
+  [4200, 100, 4200, 4650, 'shear'],
+  [4200, 4650, 4200, 5550, 'wood_door'],
+  [4200, 5550, 4200, 5700, 'shear'],
+  [7500, 100, 7500, 1850, 'shear'],
+  [8700, 5300, 10600, 5300, 'shear'],
+  [4200, 1850, 4600, 1850, 'shear'],
+  [4600, 1850, 6800, 1850, 'glass_door'],
+  [6800, 1850, 7500, 1850, 'shear'],
+  // 100mm 轻质隔墙 & 户内木门
+  [7550, 1850, 7550, 5300, 'partition'],
+  [7550, 4250, 7675, 4250, 'partition'],
+  [7675, 4250, 8575, 4250, 'wood_door'],
+  [8575, 4250, 8700, 4250, 'partition'],
+  [8700, 3350, 8700, 4350, 'partition'],
+  [8700, 4350, 8700, 5150, 'wood_door'],
+  [8700, 5150, 8700, 5450, 'partition'],
+  [8700, 5450, 8700, 6350, 'wood_door'],
+  [8700, 6350, 8700, 6450, 'partition'],
+  [8700, 3350, 10600, 3350, 'partition'],
+  [7900, 6450, 8700, 6450, 'partition'],
+  [7900, 6450, 7900, 7900, 'partition'],
+  [1100, 3750, 3050, 3750, 'partition'],
+  [3050, 3750, 3050, 3850, 'partition'],
+  [3050, 3850, 3050, 4650, 'wood_door'],
+  [3050, 4650, 3050, 5700, 'partition'],
+  [3050, 5700, 3050, 6300, 'partition'],
+  [3050, 6300, 3050, 7100, 'wood_door'],
+  [3050, 7100, 3050, 7900, 'partition'],
+];
+
+const CORE_POINTS = [
+  { name: '主卧A床头', x: 2450, y: 2050 },
+  { name: '主卫', x: 2050, y: 4700 },
+  { name: '厨房', x: 1600, y: 6800 },
+  { name: '客厅沙发', x: 6850, y: 3700 },
+  { name: '阳台洗烘/扫地机', x: 7050, y: 900, balcony: true },
+  { name: '卧室B床头', x: 9150, y: 1950 },
+  { name: '公卫', x: 9650, y: 4300 },
+  { name: '书房C桌面', x: 10450, y: 6750 },
+];
+
+const AP_COLORS = ['#2563eb', '#7c3aed', '#0d9488', '#ea580c', '#db2777'];
+
+const PRESETS = {
+  p1: [
+    { name: 'AP1 客厅电视墙', x: 4650, y: 3000, on: true },
+  ],
+  p2: [
+    { name: 'AP1 玄关弱电箱', x: 4100, y: 6050, on: true },
+  ],
+  p3: [
+    { name: 'AP1 客厅电视墙', x: 4650, y: 3000, on: true },
+    { name: 'AP2 书房C', x: 9600, y: 6500, on: true },
+  ],
+  p4: [
+    { name: 'AP1 玄关弱电箱', x: 4100, y: 6050, on: true },
+    { name: 'AP2 客厅沙发墙', x: 7150, y: 3100, on: true },
+  ],
+  opt1: [
+    { name: 'AI贴墙 玄关西侧墙', x: 4500, y: 5850, on: true },
+  ],
+  opt2: [
+    { name: 'AI贴墙 主卧北墙', x: 3750, y: 5350, on: true },
+    { name: 'AI贴墙 东侧过道墙', x: 7750, y: 5350, on: true },
+  ],
+  opt2s: [
+    { name: 'AI贴墙 主卧东墙', x: 3750, y: 1350, on: true },
+    { name: 'AI贴墙 东侧过道墙', x: 7750, y: 5350, on: true },
+  ],
+};
+
+// ============================================================================
+// 2. 状态与网格预计算
+// ============================================================================
+let aps = JSON.parse(JSON.stringify(PRESETS.p4));
+let activePreset = 'p4';
+let viewMode = 'rssi5'; // rssi5 | speed5 | rssi24
+let doorClosed = true;
+let shearLoss5 = 20.0, partLoss5 = 4.5;
+let addingMode = false;
+let draggingIdx = -1;
+
+const canvas = document.getElementById('simCanvas');
+const ctx = canvas.getContext('2d');
+const CW = canvas.width, CH = canvas.height;
+const PAD_L = 54, PAD_R = 44, PAD_T = 42, PAD_B = 46;
+const SCALE = Math.min((CW - PAD_L - PAD_R) / UNIT_W, (CH - PAD_T - PAD_B) / UNIT_H);
+const OX = PAD_L + ((CW - PAD_L - PAD_R) - UNIT_W * SCALE) / 2;
+const OY = PAD_T + ((CH - PAD_T - PAD_B) - UNIT_H * SCALE) / 2;
+
+const m2p = (x, y) => [OX + x * SCALE, OY + (UNIT_H - y) * SCALE];
+const p2m = (px, py) => [(px - OX) / SCALE, UNIT_H - (py - OY) / SCALE];
+
+// 仿真网格 (242 x 160 = 38720 点，JS 计算约 6~12ms，实时 60fps 拖拽丝滑)
+const GW = 242, GH = 160;
+const insideMask = new Uint8Array(GW * GH);
+
+function pointInPoly(x, y, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi + 1e-12) + xi)) inside = !inside;
+  }
+  return inside;
+}
+
+for (let gy = 0; gy < GH; gy++) {
+  const ym = (gy + 0.5) / GH * UNIT_H;
+  for (let gx = 0; gx < GW; gx++) {
+    const xm = (gx + 0.5) / GW * UNIT_W;
+    if (pointInPoly(xm, ym, UNIT_POLY_OUTER)) insideMask[gy * GW + gx] = 1;
+  }
+}
+
+// ============================================================================
+// 3. 物理射频计算 & 速率映射
+// ============================================================================
+function segLoss(kind, band) {
+  if (kind === 'shear') return band === '5g' ? shearLoss5 : shearLoss5 * 0.6;
+  if (kind === 'partition') return band === '5g' ? partLoss5 : partLoss5 * 0.55;
+  if (kind === 'glass_door') return band === '5g' ? 3.0 : 2.0;
+  if (kind === 'wood_door') return doorClosed ? (band === '5g' ? 3.0 : 1.5) : 0.0;
+  return 0;
+}
+
+function calcRssiPoint(px, py, ax, ay, band) {
+  const dx = px - ax, dy = py - ay;
+  const distM = Math.max(Math.hypot(dx, dy) / 1000, 0.5);
+  let rssi = (band === '5g' ? -34.0 : -30.0) - 10 * (band === '5g' ? 2.15 : 2.0) * Math.log10(distM);
+  for (let i = 0; i < WALL_SEGMENTS.length; i++) {
+    const s = WALL_SEGMENTS[i];
+    const sx = s[2] - s[0], sy = s[3] - s[1];
+    const denom = dx * sy - dy * sx;
+    if (Math.abs(denom) < 1e-9) continue;
+    const qpx = s[0] - ax, qpy = s[1] - ay;
+    const t = (qpx * sy - qpy * sx) / denom;
+    if (t <= 1e-5 || t >= 1 - 1e-5) continue;
+    const u = (qpx * dy - qpy * dx) / denom;
+    if (u >= -1e-6 && u <= 1 + 1e-6) rssi -= segLoss(s[4], band);
+  }
+  return rssi;
+}
+
+// 分段单调插值 5GHz RSSI -> Wi-Fi 7 2x2 160MHz 真实 TCP 速率 (Mbps)
+const SPD_X = [-92, -85, -80, -75, -70, -65, -60, -55, -50, -45, -35, -25];
+const SPD_Y = [0, 15, 50, 130, 280, 480, 700, 950, 1250, 1500, 1850, 1920];
+function rssiToSpeed(r) {
+  if (r <= SPD_X[0]) return 0;
+  if (r >= SPD_X[SPD_X.length - 1]) return 1920;
+  for (let i = 0; i < SPD_X.length - 1; i++) {
+    if (r >= SPD_X[i] && r <= SPD_X[i + 1]) {
+      const t = (r - SPD_X[i]) / (SPD_X[i + 1] - SPD_X[i]);
+      return SPD_Y[i] + t * (SPD_Y[i + 1] - SPD_Y[i]);
+    }
+  }
+  return 0;
+}
+
+// 生活场景分层色阶：
+// 红仅代表真卡顿/死角 (<50M / <-80dBm)；黄代表日常够用 (50~300M)；绿代表 300M 宽带满速达标；青/蓝代表千兆~2.5G 内网极速
+const RSSI_STOPS = [
+  [-86, [185, 28, 28]],   // 深红：真死角 (<30M)
+  [-80, [239, 68, 68]],   // 警示红：弱场 (~50M)
+  [-75, [249, 115, 22]],  // 橙色：基础可用 (~130M)
+  [-70, [163, 230, 53]],  // 嫩黄绿：300M宽带满速达标线 (~280-300M)
+  [-62, [34, 197, 94]],   // 健康翠绿：优质全屋区 (~600M+)
+  [-52, [20, 184, 166]],  // 青绿：内网千兆区 (~1100M+)
+  [-42, [14, 165, 233]],  // 晴空蓝：超千兆高速 (~1550M)
+  [-32, [29, 78, 216]],   // 深科技蓝：近场极速 (~1850M+)
+];
+const SPEED_STOPS = [
+  [0, [185, 28, 28]],     // 深红：真死角
+  [50, [239, 68, 68]],    // 警示红：卡顿边缘
+  [150, [251, 191, 36]],  // 暖琥珀：刷手机/看剧够用
+  [300, [34, 197, 94]],   // 健康翠绿：300M宽带满速达标！
+  [700, [20, 184, 166]],  // 青绿：高流畅4K/NAS
+  [1200, [14, 165, 233]], // 晴空蓝：超千兆高速
+  [1900, [29, 78, 216]],  // 深科技蓝：Wi-Fi 7 满血极速
+];
+
+function colorMap(val, stops) {
+  if (val <= stops[0][0]) return stops[0][1];
+  const last = stops[stops.length - 1];
+  if (val >= last[0]) return last[1];
+  for (let i = 0; i < stops.length - 1; i++) {
+    const [v0, c0] = stops[i], [v1, c1] = stops[i + 1];
+    if (val >= v0 && val <= v1) {
+      const t = (val - v0) / (v1 - v0);
+      return [(c0[0] + t * (c1[0] - c0[0])) | 0, (c0[1] + t * (c1[1] - c0[1])) | 0, (c0[2] + t * (c1[2] - c0[2])) | 0];
+    }
+  }
+  return last[1];
+}
+
+// ============================================================================
+// 4. 渲染主画布
+// ============================================================================
+const offCanvas = document.createElement('canvas');
+offCanvas.width = GW; offCanvas.height = GH;
+const offCtx = offCanvas.getContext('2d');
+const imgData = offCtx.createImageData(GW, GH);
+
+function drawWallRect(x0, y0, x1, y1, color) {
+  const [px0, py0] = m2p(x0, y1);
+  const [px1, py1] = m2p(x1, y0);
+  ctx.fillStyle = color;
+  ctx.fillRect(px0, py0, px1 - px0, py1 - py0);
+}
+
+function render() {
+  const activeAPs = aps.filter(a => a.on);
+  const d = imgData.data;
+  const band = viewMode === 'rssi24' ? '24g' : '5g';
+  const stops = viewMode === 'speed5' ? SPEED_STOPS : RSSI_STOPS;
+
+  let insideCnt = 0, cov65 = 0, spd300 = 0, spd1000 = 0;
+
+  for (let gy = 0; gy < GH; gy++) {
+    const ym = (gy + 0.5) / GH * UNIT_H;
+    const rowFlip = GH - 1 - gy;
+    for (let gx = 0; gx < GW; gx++) {
+      const idxMask = gy * GW + gx;
+      const idxPx = (rowFlip * GW + gx) * 4;
+      if (!insideMask[idxMask] || !activeAPs.length) {
+        d[idxPx + 3] = 0;
+        continue;
+      }
+      const xm = (gx + 0.5) / GW * UNIT_W;
+      let best5 = -120, best24 = -120;
+      for (let k = 0; k < activeAPs.length; k++) {
+        const a = activeAPs[k];
+        const r5 = calcRssiPoint(xm, ym, a.x, a.y, '5g');
+        if (r5 > best5) best5 = r5;
+        if (band === '24g') {
+          const r24 = calcRssiPoint(xm, ym, a.x, a.y, '24g');
+          if (r24 > best24) best24 = r24;
+        }
+      }
+      const s5 = rssiToSpeed(best5);
+      insideCnt++;
+      if (s5 >= 100) cov65++;
+      if (s5 >= 300) spd300++;
+      if (s5 >= 1000) spd1000++;
+
+      const v = viewMode === 'speed5' ? s5 : (viewMode === 'rssi24' ? best24 : best5);
+      const [r, g, b] = colorMap(v, stops);
+      d[idxPx] = r; d[idxPx + 1] = g; d[idxPx + 2] = b; d[idxPx + 3] = 225;
+    }
+  }
+  offCtx.putImageData(imgData, 0, 0);
+
+  // 清屏与户型底图
+  ctx.clearRect(0, 0, CW, CH);
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(0, 0, CW, CH);
+
+  // 绘制热力图
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(offCanvas, OX, OY, UNIT_W * SCALE, UNIT_H * SCALE);
+
+  // 绘制外墙 200mm 剪力墙环（evenodd 挖空内部）
+  ctx.save();
+  ctx.beginPath();
+  UNIT_POLY_OUTER.forEach((p, i) => { const [x, y] = m2p(p[0], p[1]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  ctx.closePath();
+  UNIT_POLY_INNER.forEach((p, i) => { const [x, y] = m2p(p[0], p[1]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  ctx.closePath();
+  ctx.fillStyle = '#182230';
+  ctx.fill('evenodd');
+  ctx.restore();
+
+  // 绘制外窗蓝线
+  const drawWin = (x1, y1, x2, y2) => {
+    const [px1, py1] = m2p(x1, y1), [px2, py2] = m2p(x2, y2);
+    ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(px1, py1); ctx.lineTo(px2, py2); ctx.stroke();
+  };
+  drawWin(4700, 100, 6800, 100);
+  drawWin(8200, 100, 10000, 100);
+  drawWin(10700, 5300, 11700, 5300);
+  drawWin(10600, 3500, 10600, 4200);
+  drawWin(1100, 4700, 1100, 5400);
+  drawWin(400, 5700, 1000, 5700);
+  drawWin(1550, 100, 4100, 100);
+  // 入户门
+  const [dm1x, dm1y] = m2p(4550, 7900), [dm2x, dm2y] = m2p(5650, 7900);
+  ctx.strokeStyle = '#92400e'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(dm1x, dm1y); ctx.lineTo(dm2x, dm2y); ctx.stroke();
+
+  // 户内 200mm 剪力墙
+  const CS = '#182230', CP = '#64748b';
+  drawWallRect(1200, 5600, 4300, 5800, CS);
+  drawWallRect(4100, 200, 4300, 4650, CS);
+  drawWallRect(4100, 5550, 4300, 5600, CS);
+  drawWallRect(7400, 200, 7600, 1800, CS);
+  drawWallRect(8750, 5200, 10500, 5400, CS);
+  drawWallRect(4300, 1780, 4600, 1920, CS);
+  drawWallRect(6800, 1780, 7600, 1920, CS);
+
+  // 户内 100mm 轻质隔墙
+  drawWallRect(7500, 1920, 7600, 5300, CP);
+  drawWallRect(7600, 4200, 7675, 4300, CP);
+  drawWallRect(8575, 4200, 8650, 4300, CP);
+  drawWallRect(8650, 3300, 8750, 4350, CP);
+  drawWallRect(8650, 5150, 8750, 5450, CP);
+  drawWallRect(8650, 6350, 8750, 6500, CP);
+  drawWallRect(8750, 3300, 10500, 3400, CP);
+  drawWallRect(7850, 6400, 8650, 6500, CP);
+  drawWallRect(7850, 6500, 7950, 7800, CP);
+  drawWallRect(1200, 3700, 3100, 3800, CP);
+  drawWallRect(3000, 3800, 3100, 3850, CP);
+  drawWallRect(3000, 4650, 3100, 5600, CP);
+  drawWallRect(3000, 5800, 3100, 6300, CP);
+  drawWallRect(3000, 7100, 3100, 7800, CP);
+
+  // TM2225 玻璃门虚线
+  ctx.save();
+  ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 4; ctx.setLineDash([10, 6]);
+  const [g1x, g1y] = m2p(4600, 1850), [g2x, g2y] = m2p(6800, 1850);
+  ctx.beginPath(); ctx.moveTo(g1x, g1y); ctx.lineTo(g2x, g2y); ctx.stroke();
+  ctx.restore();
+
+  // 户内木门
+  ctx.strokeStyle = doorClosed ? '#b45309' : 'rgba(180,83,9,0.25)';
+  ctx.lineWidth = 3;
+  [[4200,4650,4200,5550],[3050,3850,3050,4650],[3050,6300,3050,7100],[7675,4250,8575,4250],[8700,4350,8700,5150],[8700,5450,8700,6350]].forEach(d0 => {
+    const [x1, y1] = m2p(d0[0], d0[1]), [x2, y2] = m2p(d0[2], d0[3]);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  });
+
+  // 空间标签
+  ctx.fillStyle = 'rgba(15,23,42,0.72)'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+  [
+    ['玄关 / 餐厅', 5500, 6750], ['入户门 FDM1124乙', 5100, 8220],
+    ['客厅', 5850, 4550], ['封闭阳台 (正南)', 5400, 500],
+    ['H101 200mm剪力墙', 3500, 3100], ['100mm轻质墙', 6900, 4950],
+  ].forEach(([txt, xm, ym]) => {
+    const [px, py] = m2p(xm, ym);
+    ctx.fillText(txt, px, py);
+  });
+
+  // 核心点位计算与气泡
+  const showB = document.getElementById('showBubbles').checked;
+  let rowsHtml = '';
+  CORE_POINTS.forEach(pt => {
+    let best5 = -120, best24 = -120, owner = '-';
+    activeAPs.forEach((a, idx) => {
+      const r5 = calcRssiPoint(pt.x, pt.y, a.x, a.y, '5g');
+      const r24 = calcRssiPoint(pt.x, pt.y, a.x, a.y, '24g');
+      if (r5 > best5) { best5 = r5; owner = `AP${idx + 1}`; }
+      if (r24 > best24) best24 = r24;
+    });
+    const spd = rssiToSpeed(best5);
+    const cls = spd >= 300 ? 'ok' : (spd >= 80 ? 'warn' : 'bad');
+    const b24Cls = best24 >= -65 ? 'ok' : (best24 >= -74 ? 'warn' : 'bad');
+    rowsHtml += `<tr>
+      <td><b>${pt.name}</b></td>
+      <td><span class="pill ${cls}">${best5 > -110 ? best5.toFixed(1) : '--'}</span></td>
+      <td><b>${best5 > -110 ? Math.round(spd) + 'M' : '--'}</b></td>
+      <td><span class="pill ${b24Cls}">${best24 > -110 ? best24.toFixed(1) : '--'}</span></td>
+      <td style="color:#64748b">${owner}</td>
+    </tr>`;
+
+    const [px, py] = m2p(pt.x, pt.y);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    if (showB && best5 > -110) {
+      const valTxt = viewMode === 'speed5' ? `${Math.round(spd)} Mbps` : (viewMode === 'rssi24' ? `2.4G: ${best24.toFixed(1)} dBm` : `5G: ${best5.toFixed(1)} dBm`);
+      ctx.font = 'bold 12px sans-serif';
+      const tw = Math.max(ctx.measureText(pt.name).width, ctx.measureText(valTxt).width) + 16;
+      const bx = px - tw / 2, by = py - 42;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.strokeStyle = pt.balcony ? '#0ea5e9' : '#334155';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(bx, by, tw, 34, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center';
+      ctx.fillText(pt.name, px, by + 14);
+      ctx.fillStyle = cls === 'ok' ? '#059669' : (cls === 'warn' ? '#d97706' : '#dc2626');
+      ctx.fillText(valTxt, px, by + 29);
+    }
+  });
+  document.getElementById('statsBody').innerHTML = rowsHtml;
+
+  // 绘制 AP 标记
+  aps.forEach((a, i) => {
+    const col = AP_COLORS[i % AP_COLORS.length];
+    const [px, py] = m2p(a.x, a.y);
+    ctx.save();
+    ctx.globalAlpha = a.on ? 1 : 0.35;
+    ctx.fillStyle = col + '33'; ctx.strokeStyle = col; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(px, py, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.font = 'bold 12px sans-serif';
+    const label = a.name;
+    const lw = ctx.measureText(label).width + 14;
+    ctx.fillStyle = 'rgba(15,23,42,0.9)';
+    ctx.beginPath(); ctx.roundRect(px - lw / 2, py + 16, lw, 22, 5); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.fillText(label, px, py + 31);
+    ctx.restore();
+  });
+
+  // KPIs
+  document.getElementById('kpiCov65').textContent = insideCnt ? (cov65 / insideCnt * 100).toFixed(1) + '%' : '--';
+  document.getElementById('kpiSpd300').textContent = insideCnt ? (spd300 / insideCnt * 100).toFixed(1) + '%' : '--';
+  document.getElementById('kpiSpd1000').textContent = insideCnt ? (spd1000 / insideCnt * 100).toFixed(1) + '%' : '--';
+
+  // Colorbar（非对称生活化标注）
+  const cb = document.getElementById('colorbar');
+  if (viewMode === 'speed5') {
+    cb.style.background = 'linear-gradient(90deg, #b91c1c 0%, #ef4444 3%, #fbbf24 8%, #22c55e 16%, #14b8a6 37%, #0ea5e9 63%, #1d4ed8 100%)';
+    document.getElementById('legMin').textContent = '红<50M(卡顿) · 黄150M(够用) · 绿300M(宽带满速)';
+    document.getElementById('legMax').textContent = '青蓝 1G~1.9G (内网极速)';
+  } else {
+    cb.style.background = 'linear-gradient(90deg, #b91c1c 0%, #ef4444 11%, #f97316 20%, #a3e635 30%, #22c55e 44%, #14b8a6 63%, #0ea5e9 81%, #1d4ed8 100%)';
+    document.getElementById('legMin').textContent = '红<-80(死角) · 橙-75(够用) · 绿-70~-60(300M满速)';
+    document.getElementById('legMax').textContent = '蓝 -42~-32 (超千兆)';
+  }
+}
+
+function renderApList() {
+  document.getElementById('apCountTxt').textContent = `共 ${aps.length} 台（启用 ${aps.filter(a => a.on).length} 台）`;
+  document.getElementById('apList').innerHTML = aps.map((a, i) => `
+    <div class="ap-item">
+      <input type="checkbox" ${a.on ? 'checked' : ''} onchange="toggleAp(${i}, this.checked)" title="启用/关闭">
+      <span class="ap-dot" style="background:${AP_COLORS[i % AP_COLORS.length]}"></span>
+      <input type="text" value="${a.name}" oninput="renameAp(${i}, this.value)">
+      <span class="ap-coords">(${Math.round(a.x)}, ${Math.round(a.y)})</span>
+      <button class="btn danger" style="padding:3px 7px;font-size:11px" onclick="delAp(${i})">删</button>
+    </div>
+  `).join('');
+}
+
+window.toggleAp = (i, v) => { aps[i].on = v; renderApList(); render(); };
+window.renameAp = (i, v) => { aps[i].name = v; render(); };
+window.delAp = i => { aps.splice(i, 1); renderApList(); render(); };
+
+// 预设切换
+document.querySelectorAll('.preset').forEach(b => b.onclick = () => {
+  activePreset = b.dataset.p;
+  aps = JSON.parse(JSON.stringify(PRESETS[activePreset]));
+  document.querySelectorAll('.preset').forEach(x => x.classList.toggle('active', x === b));
+  renderApList(); render();
+});
+document.querySelector(`.preset[data-p="${activePreset}"]`).classList.add('active');
+
+document.querySelectorAll('#modeSeg button').forEach(b => b.onclick = () => {
+  viewMode = b.dataset.m;
+  document.querySelectorAll('#modeSeg button').forEach(x => x.classList.toggle('active', x === b));
+  render();
+});
+document.querySelectorAll('#doorSeg button').forEach(b => b.onclick = () => {
+  doorClosed = b.dataset.d === 'closed';
+  document.querySelectorAll('#doorSeg button').forEach(x => x.classList.toggle('active', x === b));
+  render();
+});
+document.getElementById('showBubbles').onchange = render;
+document.getElementById('slShear').oninput = e => { shearLoss5 = +e.target.value; document.getElementById('valShear').textContent = shearLoss5.toFixed(1); render(); };
+document.getElementById('slPart').oninput = e => { partLoss5 = +e.target.value; document.getElementById('valPart').textContent = partLoss5.toFixed(1); render(); };
+
+document.getElementById('addApBtn').onclick = () => {
+  addingMode = !addingMode;
+  canvas.classList.toggle('adding', addingMode);
+  document.getElementById('addApBtn').textContent = addingMode ? '请在图上点击放置新 AP（再点取消）' : '+ 点击图面新增 AP';
+};
+
+function getCanvasPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  return [(e.clientX - rect.left) * (CW / rect.width), (e.clientY - rect.top) * (CH / rect.height)];
+}
+
+canvas.addEventListener('pointerdown', e => {
+  const [px, py] = getCanvasPos(e);
+  if (addingMode) {
+    const [xm, ym] = p2m(px, py);
+    if (xm >= 0 && xm <= UNIT_W && ym >= 0 && ym <= UNIT_H) {
+      aps.push({ name: `AP${aps.length + 1} 自定义`, x: Math.round(xm), y: Math.round(ym), on: true });
+      addingMode = false;
+      canvas.classList.remove('adding');
+      document.getElementById('addApBtn').textContent = '+ 点击图面新增 AP';
+      renderApList(); render();
+    }
+    return;
+  }
+  for (let i = aps.length - 1; i >= 0; i--) {
+    const [ax, ay] = m2p(aps[i].x, aps[i].y);
+    if (Math.hypot(px - ax, py - ay) <= 22) {
+      draggingIdx = i;
+      canvas.classList.add('dragging');
+      canvas.setPointerCapture(e.pointerId);
+      return;
+    }
+  }
+});
+
+canvas.addEventListener('pointermove', e => {
+  const [px, py] = getCanvasPos(e);
+  const [xm, ym] = p2m(px, py);
+  if (draggingIdx >= 0) {
+    aps[draggingIdx].x = Math.max(250, Math.min(UNIT_W - 250, Math.round(xm)));
+    aps[draggingIdx].y = Math.max(250, Math.min(UNIT_H - 250, Math.round(ym)));
+    renderApList(); render();
+    return;
+  }
+  const activeAPs = aps.filter(a => a.on);
+  if (xm >= 0 && xm <= UNIT_W && ym >= 0 && ym <= UNIT_H && pointInPoly(xm, ym, UNIT_POLY_OUTER) && activeAPs.length) {
+    let best5 = -120, best24 = -120, owner = '-';
+    activeAPs.forEach((a, idx) => {
+      const r5 = calcRssiPoint(xm, ym, a.x, a.y, '5g');
+      const r24 = calcRssiPoint(xm, ym, a.x, a.y, '24g');
+      if (r5 > best5) { best5 = r5; owner = a.name; }
+      if (r24 > best24) best24 = r24;
+    });
+    document.getElementById('hoverInfo').innerHTML =
+      `指针 (${Math.round(xm)}, ${Math.round(ym)})mm ｜ 5G: <strong>${best5.toFixed(1)} dBm</strong> ｜ 速率: <strong>${Math.round(rssiToSpeed(best5))} Mbps</strong> ｜ 2.4G: <strong>${best24.toFixed(1)} dBm</strong> ｜ 主导: <strong>${owner}</strong>`;
+  }
+});
+
+canvas.addEventListener('pointerup', () => {
+  draggingIdx = -1;
+  canvas.classList.remove('dragging');
+});
+
+document.getElementById('exportBtn').onclick = () => {
+  const a = document.createElement('a');
+  a.download = `天琴海东户_${activePreset}_${viewMode}.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+};
+
+// ============================================================================
+// 5. 浏览器端实时 AI 全局寻优引擎（单 AP / 双 AP Top-3）
+// ============================================================================
+function getZoneLabel(x, y) {
+  if (x < 4200 && y < 3750) return '主卧A内';
+  if (x < 4200 && y >= 3750) return '主卧A过道';
+  if (x >= 4200 && x <= 7550 && y >= 5300) return '玄关/餐厅';
+  if (x >= 4200 && x <= 7550 && y < 5300) return x < 5100 ? '客厅电视侧' : (x > 6600 ? '客厅沙发侧' : '客厅中轴');
+  if (x > 7550 && y < 3350) return '卧室B';
+  if (x > 7550 && y >= 5300) return '书房C';
+  return '东侧过道';
+}
+
+const SOLID_SEGS = WALL_SEGMENTS.filter(s => s[4] === 'shear' || s[4] === 'partition').map(s => [s[0], s[1], s[2], s[3]]);
+for (let i = 0; i < UNIT_POLY_OUTER.length; i++) {
+  const p1 = UNIT_POLY_OUTER[i], p2 = UNIT_POLY_OUTER[(i + 1) % UNIT_POLY_OUTER.length];
+  SOLID_SEGS.push([p1[0], p1[1], p2[0], p2[1]]);
+}
+const DOOR_SEGS = WALL_SEGMENTS.filter(s => s[4] === 'wood_door' || s[4] === 'glass_door').map(s => [s[0], s[1], s[2], s[3]]);
+DOOR_SEGS.push([4550, 7900, 5650, 7900]);
+
+function ptSegDist(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
+  if (l2 < 1e-6) return Math.hypot(px - x1, py - y1);
+  const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l2));
+  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+
+function buildFeasibleCandidates(step = 500) {
+  const wallOnly = document.getElementById('wallOnlyOpt').checked;
+  const list = [];
+  for (let cx = 1250; cx <= 11850; cx += step) {
+    for (let cy = 350; cy <= 7750; cy += step) {
+      if (!pointInPoly(cx, cy, UNIT_POLY_INNER)) continue;
+      if (cx < 3150 && cy > 3650) continue; // 排除主卫与厨房
+      if (cx > 8600 && cy > 3250 && cy < 5400) continue; // 排除公卫
+      if (cx > 4100 && cx < 7600 && cy < 1950) continue; // 排除封闭阳台
+      if (wallOnly) {
+        let dWall = 1e9, dDoor = 1e9;
+        for (const s of SOLID_SEGS) { const d = ptSegDist(cx, cy, s[0], s[1], s[2], s[3]); if (d < dWall) dWall = d; }
+        if (dWall < 180 || dWall > 450) continue; // 必须贴实墙 (18~45cm)
+        for (const s of DOOR_SEGS) { const d = ptSegDist(cx, cy, s[0], s[1], s[2], s[3]); if (d < dDoor) dDoor = d; }
+        if (dDoor < 420) continue; // 不挡门洞
+      } else {
+        if (Math.abs(cx - 4200) < 220 && cy < 5700) continue;
+        if (Math.abs(cx - 7550) < 200 && cy < 5300) continue;
+        if (Math.abs(cy - 5700) < 220 && cx < 4300) continue;
+        if (Math.abs(cy - 5300) < 220 && cx > 8600) continue;
+      }
+      list.push([cx, cy]);
+    }
+  }
+  return list;
+}
+
+const CP_WEIGHTS = [2.2, 1.0, 0.8, 1.8, 1.5, 1.8, 0.8, 1.8];
+const PRIMARY_IDX = [0, 3, 4, 5, 7];
+
+function runAiOptimize(numAps) {
+  const bar = document.getElementById('optResultsBar');
+  bar.style.display = 'flex';
+  bar.innerHTML = `<span style="font-size:12px;color:#0369a1;font-weight:700">正在基于当前墙体与门状态运行 ${numAps} AP 全局寻优...</span>`;
+
+  setTimeout(() => {
+    const wallOnly = document.getElementById('wallOnlyOpt').checked;
+    const step = numAps === 1 ? (wallOnly ? 250 : 450) : (wallOnly ? 500 : 850);
+    const cands = buildFeasibleCandidates(step);
+    // 粗评估网格（38 x 26，毫秒级完成全组合搜索）
+    const ePts = [];
+    for (let gy = 0; gy < 26; gy++) {
+      const ym = (gy + 0.5) / 26 * UNIT_H;
+      for (let gx = 0; gx < 38; gx++) {
+        const xm = (gx + 0.5) / 38 * UNIT_W;
+        if (pointInPoly(xm, ym, UNIT_POLY_OUTER)) ePts.push([xm, ym]);
+      }
+    }
+    const cCp5 = cands.map(([ax, ay]) => CORE_POINTS.map(p => calcRssiPoint(p.x, p.y, ax, ay, '5g')));
+    const cCp24 = cands.map(([ax, ay]) => CORE_POINTS.map(p => calcRssiPoint(p.x, p.y, ax, ay, '24g')));
+    const cGrid5 = cands.map(([ax, ay]) => ePts.map(([xm, ym]) => calcRssiPoint(xm, ym, ax, ay, '5g')));
+
+    const scoreOne = (r5cp, r24cp, r5g) => {
+      let c65 = 0, c55 = 0;
+      for (let k = 0; k < r5g.length; k++) {
+        if (r5g[k] >= -65) c65++;
+        if (r5g[k] >= -55) c55++;
+      }
+      const p65 = c65 / r5g.length * 100, p55 = c55 / r5g.length * 100;
+      let wp = 0, wa = 0, wsum = 0, wtot = 0;
+      wp = Math.min(...PRIMARY_IDX.map(idx => r5cp[idx]));
+      wa = Math.min(...r5cp);
+      for (let k = 0; k < r5cp.length; k++) {
+        wsum += Math.max(-85, Math.min(-35, r5cp[k])) * CP_WEIGHTS[k];
+        wtot += CP_WEIGHTS[k];
+      }
+      let pen = 0;
+      if (r24cp[4] < -65) pen += (-65 - r24cp[4]) * 5;
+      if (wp < -65) pen += (-65 - wp) * 2.5;
+      return { score: p65 * 0.8 + p55 * 0.35 + (wsum / wtot) * 1.4 + wp * 1.3 + wa * 0.4 - pen, p65, wp };
+    };
+
+    const results = [];
+    if (numAps === 1) {
+      for (let i = 0; i < cands.length; i++) {
+        const st = scoreOne(cCp5[i], cCp24[i], cGrid5[i]);
+        results.push({ ...st, ids: [i] });
+      }
+    } else {
+      for (let i = 0; i < cands.length; i++) {
+        for (let j = i + 1; j < cands.length; j++) {
+          if (Math.hypot(cands[i][0] - cands[j][0], cands[i][1] - cands[j][1]) < 2400) continue;
+          const r5cp = cCp5[i].map((v, k) => Math.max(v, cCp5[j][k]));
+          const r24cp = cCp24[i].map((v, k) => Math.max(v, cCp24[j][k]));
+          const r5g = cGrid5[i].map((v, k) => Math.max(v, cGrid5[j][k]));
+          const st = scoreOne(r5cp, r24cp, r5g);
+          results.push({ ...st, ids: [i, j] });
+        }
+      }
+    }
+    results.sort((a, b) => b.score - a.score);
+
+    const top = [];
+    for (const r of results) {
+      const distinct = top.every(t => {
+        if (numAps === 1) return Math.hypot(cands[r.ids[0]][0] - cands[t.ids[0]][0], cands[r.ids[0]][1] - cands[t.ids[0]][1]) >= 1500;
+        const a = cands[r.ids[0]], b = cands[r.ids[1]], pa = cands[t.ids[0]], pb = cands[t.ids[1]];
+        const d1 = Math.max(Math.hypot(a[0] - pa[0], a[1] - pa[1]), Math.hypot(b[0] - pb[0], b[1] - pb[1]));
+        const d2 = Math.max(Math.hypot(a[0] - pb[0], a[1] - pb[1]), Math.hypot(b[0] - pa[0], b[1] - pa[1]));
+        return Math.min(d1, d2) >= 1600;
+      });
+      if (distinct) { top.push(r); if (top.length === 3) break; }
+    }
+
+    window._aiTop = top.map(t => t.ids.map((id, idx) => ({
+      name: `AI-${idx + 1} ${getZoneLabel(cands[id][0], cands[id][1])}`,
+      x: cands[id][0], y: cands[id][1], on: true
+    })));
+
+    bar.innerHTML = `<span style="font-size:12px;font-weight:700;color:#0369a1">✨ ${numAps} AP 实时寻优 Top-3：</span>` +
+      top.map((t, k) => {
+        const desc = t.ids.map(id => getZoneLabel(cands[id][0], cands[id][1])).join('+');
+        return `<button class="btn" onclick="applyAiTop(${k})">备选#${k + 1} ${desc} (${t.p65.toFixed(0)}%达标)</button>`;
+      }).join('');
+    applyAiTop(0);
+  }, 20);
+}
+
+window.applyAiTop = k => {
+  if (!window._aiTop || !window._aiTop[k]) return;
+  aps = JSON.parse(JSON.stringify(window._aiTop[k]));
+  activePreset = `ai_top${k + 1}`;
+  document.querySelectorAll('.preset').forEach(x => x.classList.remove('active'));
+  renderApList(); render();
+};
+
+document.getElementById('opt1Btn').onclick = () => runAiOptimize(1);
+document.getElementById('opt2Btn').onclick = () => runAiOptimize(2);
+
+renderApList();
+render();
+</script>
+</body>
+</html>

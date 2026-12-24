@@ -921,7 +921,7 @@
       <div class="hero-eyebrow">现场量房与家电预留移交单 · HANDOVER 02</div>
       <h1>天琴海 28 楼｜现场复尺与家电预留移交单</h1>
       <div class="hero-meta">
-        <span>日期：2026-12-23</span>
+        <span>日期：2026-12-24</span>
         <span>单位口径：全部尺寸默认毫米（mm）</span>
         <span>已对齐东户 CAD · 本机浏览器自动存档</span>
       </div>
@@ -1499,6 +1499,68 @@
               <div class="field-item">
                 <label for="o_toilet_socket">防溅电源插座</label>
                 <div class="input-wrap"><input id="o_toilet_socket" class="text-input" type="text" placeholder="防溅三孔位置" data-dim="o_toilet_socket"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- FDM1124乙 Smart Lock 4-Point Verification -->
+        <article class="check-card" data-check-card="o7">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_o7" data-chk="o7">
+            <div>
+              <label class="check-card-title" for="chk_o7">FDM1124乙 乙级防火防盗门换装智能锁 4 项硬核验（未核实不下单）</label>
+              <p class="check-card-desc">入户门 CAD 已确认为 <strong>FDM1124乙（1100×2400 mm 乙级防火防盗门）</strong>。选配米家或支持 Apple HomeKey 的智能门锁前，收房先变更原锁管理员密码并清零全部旧指纹/NFC 权限，现场完成以下 4 项硬核验（严禁破坏防火密封条与结构完整性）：① <strong>门厚实测</strong>（乙级防火门常见 70–90mm+，确认是否需加长方钢、加长螺丝与锁芯包）；② <strong>原锁体与导向片尺寸</strong>（测长×宽、螺丝孔距及边至锁芯中心距，辨认国标 6068 / 霸王 / 防火门专用锁体）；③ <strong>天地钩与物业防火合规性</strong>（核顶部/底部天地钩及物业是否允许换锁体或拆钩）；④ <strong>左右内开/外开方向</strong>（复核猫眼、防撞条及内侧玄关柜把手干涉）。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="o_lock_thick">门厚实测</label>
+                <div class="input-wrap"><input id="o_lock_thick" type="number" inputmode="decimal" placeholder="70–90+" data-dim="o_lock_thick"><span class="input-unit">mm</span></div>
+              </div>
+              <div class="field-item">
+                <label for="o_lock_plate">原锁体与导向片尺寸</label>
+                <div class="input-wrap"><input id="o_lock_plate" class="text-input" type="text" placeholder="6068/霸王 · 长×宽" data-dim="o_lock_plate"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_lock_hooks">天地钩与物业防火合规</label>
+                <div class="input-wrap"><input id="o_lock_hooks" class="text-input" type="text" placeholder="有无天地钩/物业意见" data-dim="o_lock_hooks"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_lock_dir">左右内开/外开方向</label>
+                <div class="input-wrap"><input id="o_lock_dir" class="text-input" type="text" placeholder="左/右 内开/外开" data-dim="o_lock_dir"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Offline Dual-Band Wi-Fi 7 Site Survey -->
+        <article class="check-card" data-check-card="o8">
+          <div class="check-card-head">
+            <input type="checkbox" id="chk_o8" data-chk="o8">
+            <div>
+              <label class="check-card-title" for="chk_o8">收房离线双频 Wi-Fi 7 实测核验（MacBook Air M4 + Type-C 2.5G 网卡 + iPhone 17 Pro Max）</label>
+              <p class="check-card-desc">收房无外网条件下，携带 <strong>MacBook Air M4 + Type-C 2.5G 有线网卡</strong>（短网线直插中兴 BE5600 2.5G 口运行本地离线测速服务）与 <strong>iPhone 17 Pro Max</strong>（开飞行模式后单开 Wi-Fi，拆独立 5G / 2.4G 双频实测）：① 验证客厅西墙 <strong>H101（200mm 剪力墙）</strong> 对西南主卧 A 的强衰减与东墙 <strong>100mm 轻质隔墙</strong> 向卧室 B / 书房 C 的低衰减穿透（5G 目标 ≥ 300 Mbps）；② 复核主 AP <strong>客厅南侧 L-03</strong> 与副 AP <strong>西南主卧入口 L-04</strong> 最佳落位；③ 关上 TM2225 推拉门复测正南封闭阳台扫地机与洗烘位 <strong>2.4GHz ≥ -65 dBm</strong>（延迟 &lt; 15 ms、0% 丢包）达标。</p>
+            </div>
+          </div>
+          <div class="check-card-body">
+            <div class="fields-grid">
+              <div class="field-item">
+                <label for="o_wifi_h101">西墙 H101 剪力墙衰减</label>
+                <div class="input-wrap"><input id="o_wifi_h101" class="text-input" type="text" placeholder="主卧 5G dBm/速率" data-dim="o_wifi_h101"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_wifi_east">东墙轻质墙穿透实测</label>
+                <div class="input-wrap"><input id="o_wifi_east" class="text-input" type="text" placeholder="B/C 房 ≥300Mbps" data-dim="o_wifi_east"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_wifi_ap_pos">L-03 / L-04 最终落位</label>
+                <div class="input-wrap"><input id="o_wifi_ap_pos" class="text-input" type="text" placeholder="客厅南侧 / 主卧入口" data-dim="o_wifi_ap_pos"></div>
+              </div>
+              <div class="field-item">
+                <label for="o_wifi_balcony">封闭阳台 2.4GHz 实测</label>
+                <div class="input-wrap"><input id="o_wifi_balcony" class="text-input" type="text" placeholder="达标 ≥ -65 dBm" data-dim="o_wifi_balcony"></div>
               </div>
             </div>
           </div>
