@@ -1704,3 +1704,219 @@ dialog.adv-dialog-wide {
     font-size: 13px;
   }
 }
+
+/* iPhone 15 Pro Max (430x932) & iPhone 17 Pro Max (440x956) Apple HIG 移动端布局 */
+@media (max-width: 480px) {
+  /* 1. 全局安全区与触控卫生 */
+  html,
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  .wrap,
+  main,
+  footer {
+    width: calc(100% - 24px);
+    max-width: 440px;
+  }
+
+  /* 2. iOS 简洁顶栏 + 底部悬浮毛玻璃导航坞（注意：header 不设 backdrop-filter，避免截断 nav 的 viewport fixed 定位） */
+  header {
+    padding-top: env(safe-area-inset-top);
+    background: rgba(250, 249, 245, 0.96);
+  }
+  header .wrap {
+    height: 52px;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 19px;
+    letter-spacing: 2px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 22px;
+    height: 25px;
+  }
+  .adv-user-pill {
+    font-size: 12px;
+    padding: 6px 11px;
+    max-width: 62vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  header nav {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    padding: 5px;
+    border-radius: 24px;
+    background: rgba(255, 254, 250, 0.92);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(207, 201, 188, 0.78);
+    box-shadow: 0 10px 28px rgba(41, 44, 37, 0.14);
+    max-width: 440px;
+    margin: 0 auto;
+    overflow: visible;
+  }
+  header nav button {
+    padding: 8px 1px;
+    min-height: 44px;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.15;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  header nav button.on {
+    background: var(--adv-green);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(49, 62, 52, 0.28);
+  }
+  .adv-toast {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+  .pair {
+    top: calc(52px + env(safe-area-inset-top));
+  }
+
+  /* 3. iPhone Pro Max 沉浸式快刷训练舞台 */
+  .adv-head {
+    padding: 8px 0 6px;
+  }
+  .adv-head .eyebrow {
+    display: none;
+  }
+  .adv-head .row {
+    gap: 8px;
+  }
+  .adv-head h1 {
+    font-size: 19px;
+    line-height: 1.28;
+    margin: 2px 0;
+  }
+  .adv-head .btn-sm {
+    padding: 6px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .adv-head p {
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 3px;
+  }
+  .swipe-layout {
+    gap: 12px;
+    margin: 6px 0 18px;
+  }
+  .swipe-stage {
+    padding: 10px 10px 12px;
+    border-radius: 20px;
+    gap: 10px;
+  }
+  .swipe-card-stack {
+    max-width: 100%;
+    height: min(41dvh, 365px);
+    min-height: 310px;
+  }
+  .swipe-card {
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(41, 44, 37, 0.12);
+  }
+  .swipe-card-cap {
+    padding: 11px 14px;
+  }
+  .swipe-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .swipe-btn {
+    padding: 11px 4px;
+    min-height: 48px;
+    font-size: 13px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .swipe-radar {
+    padding: 14px 14px;
+    border-radius: 18px;
+  }
+
+  /* 4. 单行横向滚动胶囊与 Apple HIG 触控目标 */
+  .plan-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  .plan-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .plan-tabs button {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+  .vote-btn,
+  .state-seg button {
+    min-height: 40px;
+    font-size: 12.5px;
+  }
+  .ab-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ab-actions button {
+    min-height: 44px;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .adv-banner {
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+  .adv-box,
+  .conv-card,
+  .tier-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  dialog {
+    width: calc(100% - 16px);
+    max-height: 88dvh;
+    border-radius: 20px;
+  }
+  dialog .adv-modal-body {
+    padding: 0 14px calc(18px + env(safe-area-inset-bottom));
+  }
+}
