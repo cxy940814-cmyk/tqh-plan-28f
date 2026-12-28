@@ -22,7 +22,7 @@
     CJJ: { id: 'CJJ', displayName: 'CJJ' }
   };
   const USER_IDS = ['CXY', 'CJJ'];
-  const PRIVATE_MODES = new Set(['inspire', 'quiz', 'plan']);
+  const PRIVATE_MODES = new Set(['inspire', 'quiz', 'swipe', 'plan']);
 
   const SOURCE_TYPES = ['灵感参考', '平面图纸', '自家现状', '同户型参考', '模拟效果图'];
   const BUILTIN_COUNT = 20;
@@ -134,6 +134,10 @@
         answers: [],
         conflictAnswers: []
       },
+      swipeDeck: {
+        history: [],
+        blindMode: true
+      },
       aiConfig: {
         provider: 'openai',
         endpoint: '',
@@ -166,6 +170,10 @@
         step: Number(parsed.abTest && parsed.abTest.step) || 0,
         answers: Array.isArray(parsed.abTest && parsed.abTest.answers) ? parsed.abTest.answers : [],
         conflictAnswers: Array.isArray(parsed.abTest && parsed.abTest.conflictAnswers) ? parsed.abTest.conflictAnswers : []
+      },
+      swipeDeck: {
+        history: Array.isArray(parsed.swipeDeck && parsed.swipeDeck.history) ? parsed.swipeDeck.history : [],
+        blindMode: parsed.swipeDeck && typeof parsed.swipeDeck.blindMode === 'boolean' ? parsed.swipeDeck.blindMode : true
       },
       aiConfig: { ...base.aiConfig, ...(parsed.aiConfig || {}) }
     };
@@ -212,6 +220,7 @@
     if (!st) return false;
     return (st.inspirations && st.inspirations.length > 0) ||
       (st.abTest && st.abTest.answers && st.abTest.answers.length > 0) ||
+      (st.swipeDeck && st.swipeDeck.history && st.swipeDeck.history.length > 0) ||
       (st.customStyles && st.customStyles.length > 0) ||
       Boolean(st.updatedAt);
   }
@@ -226,6 +235,7 @@
   let linkSourceType = '灵感参考';
   let inspireScope = 'both';
   let quizScope = 'both';
+  let swipeScope = currentUser ? 'mine' : 'both';
   let planTab = 'couple';
   let pendingTargetMode = '';
   let modalSelectedUser = currentUser || 'CXY';
@@ -327,6 +337,7 @@
       customStyles: st.customStyles || [],
       constraints: st.constraints || defaultState(userId).constraints,
       abTest: st.abTest || { step: 0, answers: [], conflictAnswers: [] },
+      swipeDeck: st.swipeDeck || { history: [], blindMode: true },
       aiConfig: cleanAi
     };
   }
@@ -895,6 +906,146 @@
     };
   }
 
+  // ==================== 56 张内置快刷训练卡池（+ 当前登录用户非平面图灵感） ====================
+  function deriveInspirationSwipeTraits(item) {
+    const tr = {};
+    if (item.warmth && item.warmth !== 'unknown') tr.warmth = item.warmth;
+    const woodTags = (item.elements && item.elements.wood && item.elements.wood.tags) || [];
+    if (woodTags.includes('dark_wood')) tr.wood = 'dark';
+    else if (woodTags.includes('light_wood')) tr.wood = 'light';
+    else if (woodTags.includes('no_wood')) tr.wood = 'none';
+    const furnTags = (item.elements && item.elements.furniture && item.elements.furniture.tags) || [];
+    if (furnTags.includes('fabric_round')) tr.sofa = 'fabric_round';
+    else if (furnTags.includes('leather_straight')) tr.sofa = 'leather_straight';
+    else if (furnTags.includes('minimal_low')) tr.sofa = 'minimal_low';
+    const lightTags = (item.elements && item.elements.lighting && item.elements.lighting.tags) || [];
+    if (lightTags.includes('warm_light')) tr.lightTemp = 'warm';
+    else if (lightTags.includes('neutral_light')) tr.lightTemp = 'neutral';
+    return tr;
+  }
+
+  function buildSwipeDeckCards(targetState) {
+    // 1. 16 张天琴海 28F 灰砖写实摄影卡（左右错开排列，避免同题连续出现）
+    const pairLefts = AB_QUESTIONS.map(q => ({
+      cardId: 'pair_' + q.id + '_left',
+      kind: 'img',
+      img: q.left.img,
+      title: q.left.label,
+      subtitle: q.title,
+      desc: q.left.desc,
+      traits: q.left.traits || {},
+      tags: [q.left.label],
+      grayTileFit: 92,
+      sourceLabel: '天琴海灰砖写实'
+    }));
+    const pairRights = AB_QUESTIONS.map((_, idx) => {
+      const q = AB_QUESTIONS[(idx + 3) % AB_QUESTIONS.length];
+      return {
+        cardId: 'pair_' + q.id + '_right',
+        kind: 'img',
+        img: q.right.img,
+        title: q.right.label,
+        subtitle: q.title,
+        desc: q.right.desc,
+        traits: q.right.traits || {},
+        tags: [q.right.label],
+        grayTileFit: 92,
+        sourceLabel: '天琴海灰砖写实'
+      };
+    });
+    const pairsOrdered = pairLefts.concat(pairRights); // 16 张
+
+    // 2. 40 张内置客厅风格卡（20 种风格 × 2 套示例，确定性洗牌且同风格不相邻）
+    const makeStyleCard = (id, setIdx) => ({
+      cardId: 'style_' + id + '_s' + setIdx,
+      kind: 'canvas',
+      styleId: id,
+      setIdx,
+      title: S[id][0],
+      subtitle: S[id][1],
+      desc: S[id][3],
+      traits: STYLE_TRAITS[id],
+      tags: (STYLE_TRAITS[id] && STYLE_TRAITS[id].tags) ? STYLE_TRAITS[id].tags.slice() : [],
+      grayTileFit: (STYLE_TRAITS[id] && STYLE_TRAITS[id].grayTileFit) || 75,
+      sourceLabel: setIdx === 0 ? '图鉴示例 1' : '图鉴示例 2'
+    });
+    const set0Cards = [];
+    const set1Cards = [];
+    for (let k = 0; k < BUILTIN_COUNT; k++) {
+      const id0 = ((k * 7 + 2) % BUILTIN_COUNT) + 1;
+      const id1 = ((k * 11 + 5) % BUILTIN_COUNT) + 1;
+      set0Cards.push(makeStyleCard(id0, 0));
+      set1Cards.push(makeStyleCard(id1, 1));
+    }
+    const stylesOrdered = set0Cards.concat(set1Cards); // 40 张
+
+    // 3. 确定性交错：[P, S, S, P, S, S, S] × 8 = 56 张
+    const deck = [];
+    let pIdx = 0;
+    let sIdx = 0;
+    const pattern = ['P', 'S', 'S', 'P', 'S', 'S', 'S'];
+    for (let round = 0; round < 8; round++) {
+      for (let j = 0; j < pattern.length; j++) {
+        if (pattern[j] === 'P' && pIdx < pairsOrdered.length) {
+          deck.push(pairsOrdered[pIdx++]);
+        } else if (sIdx < stylesOrdered.length) {
+          deck.push(stylesOrdered[sIdx++]);
+        }
+      }
+    }
+
+    // 4. 登录状态下，追加当前用户私有灵感库中的有效非平面图图片卡
+    const st = targetState !== undefined ? targetState : (!isGuest() ? state : null);
+    if (st && st === state && !isGuest() && Array.isArray(st.inspirations)) {
+      st.inspirations.forEach(item => {
+        if (!item || item.sourceType === '平面图纸' || !item.imageDataUrl) return;
+        const matchedId = (item.matchedStyles && item.matchedStyles[0]) ? item.matchedStyles[0].id : null;
+        deck.push({
+          cardId: 'insp_' + item.id,
+          kind: 'img',
+          img: item.imageDataUrl,
+          title: item.title || '我的灵感图',
+          subtitle: item.sourceType || '灵感参考',
+          desc: item.notes || ((item.elements && item.elements.color && item.elements.color.value) || '来自我的灵感库'),
+          traits: deriveInspirationSwipeTraits(item),
+          tags: (item.mixTags && item.mixTags.length) ? item.mixTags.slice() : ['灵感库'],
+          styleId: matchedId,
+          grayTileFit: 80,
+          sourceLabel: '我的灵感'
+        });
+      });
+    }
+
+    return deck;
+  }
+
+  function buildSwipeCardMap(st) {
+    const map = {};
+    buildSwipeDeckCards(st).forEach(c => { map[c.cardId] = c; });
+    if (st && Array.isArray(st.inspirations)) {
+      st.inspirations.forEach(item => {
+        if (!item || item.sourceType === '平面图纸' || !item.imageDataUrl) return;
+        const key = 'insp_' + item.id;
+        if (!map[key]) {
+          map[key] = {
+            cardId: key,
+            kind: 'img',
+            img: item.imageDataUrl,
+            title: item.title || '灵感图',
+            subtitle: item.sourceType || '灵感参考',
+            desc: item.notes || '',
+            traits: deriveInspirationSwipeTraits(item),
+            tags: (item.mixTags && item.mixTags.length) ? item.mixTags.slice() : ['灵感库'],
+            styleId: (item.matchedStyles && item.matchedStyles[0]) ? item.matchedStyles[0].id : null,
+            grayTileFit: 80,
+            sourceLabel: '灵感库'
+          };
+        }
+      });
+    }
+    return map;
+  }
+
   function extractUserPref(st) {
     const pref = {
       warmth: { warm: 0, neutral: 0, cool: 0 },
@@ -1009,7 +1160,168 @@
       pref.trace.push({ dim: 'conflict', sign: 1, text: '冲突追问记录：偏好木地板脚感（锁定灰砖时改用低绒大毯+暖木家具补偿）' });
     }
 
+    // 4. 来自左滑/右滑快刷训练
+    const swipeHistory = (st.swipeDeck && Array.isArray(st.swipeDeck.history)) ? st.swipeDeck.history : [];
+    if (swipeHistory.length) {
+      const cardMap = buildSwipeCardMap(st);
+      let likeCnt = 0, superCnt = 0, dislikeCnt = 0;
+      swipeHistory.forEach(entry => {
+        if (!entry) return;
+        const w = entry.action === 'superlike' ? 2 : entry.action === 'like' ? 1 : entry.action === 'dislike' ? -1 : 0;
+        if (!w) return;
+        if (entry.action === 'superlike') superCnt++;
+        else if (entry.action === 'like') likeCnt++;
+        else if (entry.action === 'dislike') dislikeCnt++;
+
+        const card = cardMap[entry.cardId];
+        const styleId = entry.styleId || (card && card.styleId) || null;
+        const t = (entry.traits && Object.keys(entry.traits).length ? entry.traits : (card && card.traits)) ||
+          (styleId && STYLE_TRAITS[styleId]) || {};
+
+        const delta = 4 * w;
+        if (t.warmth === 'warm') pref.warmth.warm += delta;
+        else if (t.warmth === 'neutral') pref.warmth.neutral += delta;
+        else if (t.warmth === 'cool') pref.warmth.cool += delta;
+
+        if (t.wood === 'dark') pref.wood.dark += delta;
+        else if (t.wood === 'light') pref.wood.light += delta;
+        else if (t.wood === 'none') pref.wood.none += delta;
+
+        if (t.sofa === 'fabric_round') pref.sofa.fabric_round += delta;
+        else if (t.sofa === 'leather_straight') pref.sofa.leather_straight += delta;
+        else if (t.sofa === 'minimal_low') pref.sofa.minimal_low += delta;
+
+        if (t.decor === 'minimal') pref.decor.minimal += delta;
+        else if (t.decor === 'moderate') pref.decor.moderate += delta;
+        else if (t.decor === 'rich') pref.decor.rich += delta;
+
+        if (t.lightTemp === 'warm') pref.light.warm += delta;
+        else if (t.lightTemp === 'neutral') pref.light.neutral += delta;
+
+        if (styleId) {
+          if (w > 0) pref.likedStyleBoost[styleId] = (pref.likedStyleBoost[styleId] || 0) + 4 * w;
+          else pref.dislikedStylePenalty[styleId] = (pref.dislikedStylePenalty[styleId] || 0) + 4 * Math.abs(w);
+        }
+      });
+
+      const validTotal = likeCnt + superCnt + dislikeCnt;
+      if (validTotal > 0) {
+        pref.trace.push({
+          dim: 'swipe',
+          sign: 1,
+          text: `快刷训练已完成 ${validTotal} 张（喜欢 ${likeCnt} / 超喜欢 ${superCnt} / 不喜欢 ${dislikeCnt}）`
+        });
+      }
+    }
+
     return pref;
+  }
+
+  function computeSwipeProfile(targetState) {
+    const st = targetState || state;
+    const deck = buildSwipeDeckCards(st);
+    const cardMap = buildSwipeCardMap(st);
+    const history = (st && st.swipeDeck && Array.isArray(st.swipeDeck.history)) ? st.swipeDeck.history : [];
+    const swipedSet = new Set(history.map(h => h.cardId));
+
+    let liked = 0, superliked = 0, disliked = 0;
+    const scores = {
+      warm: 0, neutralCool: 0,
+      darkWood: 0, lightNoWood: 0,
+      fabricRound: 0, leatherLow: 0,
+      decorMin: 0, decorRich: 0,
+      lightWarm: 0, lightNeutral: 0
+    };
+    const tagScores = {};
+
+    history.forEach(entry => {
+      if (!entry) return;
+      const w = entry.action === 'superlike' ? 2 : entry.action === 'like' ? 1 : entry.action === 'dislike' ? -1 : 0;
+      if (!w) return;
+      if (entry.action === 'superlike') superliked++;
+      else if (entry.action === 'like') liked++;
+      else if (entry.action === 'dislike') disliked++;
+
+      const card = cardMap[entry.cardId];
+      const styleId = entry.styleId || (card && card.styleId) || null;
+      const t = (entry.traits && Object.keys(entry.traits).length ? entry.traits : (card && card.traits)) ||
+        (styleId && STYLE_TRAITS[styleId]) || {};
+
+      if (t.warmth === 'warm') scores.warm += w;
+      else if (t.warmth === 'neutral' || t.warmth === 'cool') scores.neutralCool += w;
+
+      if (t.wood === 'dark') scores.darkWood += w;
+      else if (t.wood === 'light' || t.wood === 'none') scores.lightNoWood += w;
+
+      if (t.sofa === 'fabric_round') scores.fabricRound += w;
+      else if (t.sofa === 'leather_straight' || t.sofa === 'minimal_low') scores.leatherLow += w;
+
+      if (t.decor === 'minimal') scores.decorMin += w;
+      else if (t.decor === 'rich') scores.decorRich += w;
+      else if (t.decor === 'moderate') { scores.decorMin += 0.25 * w; scores.decorRich += 0.25 * w; }
+
+      if (t.lightTemp === 'warm') scores.lightWarm += w;
+      else if (t.lightTemp === 'neutral') scores.lightNeutral += w;
+
+      const tags = (Array.isArray(entry.tags) && entry.tags.length ? entry.tags : (card && card.tags)) || [];
+      tags.forEach(tag => {
+        if (!tag) return;
+        tagScores[tag] = (tagScores[tag] || 0) + w;
+      });
+    });
+
+    const total = liked + superliked + disliked;
+    const remaining = deck.filter(c => !swipedSet.has(c.cardId)).length;
+    const confidencePct = Math.min(100, Math.round((total / 30) * 100));
+
+    const makeAxis = (key, title, leftLabel, rightLabel, leftVal, rightVal) => {
+      if (total === 0 || (leftVal === 0 && rightVal === 0)) {
+        return { key, title, leftLabel, rightLabel, pct: 50, verdict: '待快刷采样' };
+      }
+      const diff = rightVal - leftVal;
+      const scale = Math.max(4, Math.abs(leftVal) + Math.abs(rightVal));
+      const pct = Math.max(8, Math.min(92, Math.round(50 + (diff / scale) * 42)));
+      let verdict = '均衡过渡';
+      if (diff <= -1.2) verdict = `偏向「${leftLabel}」`;
+      else if (diff >= 1.2) verdict = `偏向「${rightLabel}」`;
+      return { key, title, leftLabel, rightLabel, pct, verdict };
+    };
+
+    const axes = [
+      makeAxis('warmth', '色调冷暖', '暖调', '中性/清冷', scores.warm, scores.neutralCool),
+      makeAxis('wood', '木色倾向', '深胡桃木', '浅橡木/少木', scores.darkWood, scores.lightNoWood),
+      makeAxis('sofa', '沙发轮廓', '圆润布艺', '利落皮质/低背', scores.fabricRound, scores.leatherLow),
+      makeAxis('decor', '陈设密度', '极简留白', '复古丰富', scores.decorMin, scores.decorRich),
+      makeAxis('light', '灯光氛围', '2700–3000K 暖柔', '3500K 明亮中性', scores.lightWarm, scores.lightNeutral)
+    ];
+
+    const tagEntries = Object.entries(tagScores);
+    const topLikedTags = tagEntries
+      .filter(([, sc]) => sc > 0)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([tag, score]) => ({ tag, score }));
+    const topDislikedTags = tagEntries
+      .filter(([, sc]) => sc < 0)
+      .sort((a, b) => a[1] - b[1])
+      .slice(0, 5)
+      .map(([tag, score]) => ({ tag, score }));
+
+    const top3Styles = computeRecommendations(st, { builtinOnly: true }).top5.slice(0, 3);
+
+    return {
+      total,
+      deckTotal: deck.length,
+      liked,
+      superliked,
+      disliked,
+      remaining,
+      confidencePct,
+      axes,
+      topLikedTags,
+      topDislikedTags,
+      top3Styles
+    };
   }
 
   function computeRecommendations(targetState, opts) {
@@ -2806,7 +3118,10 @@
           <div class="eyebrow">PREFERENCE CALIBRATION &nbsp; / &nbsp; MODULE 03</div>
           <div class="row">
             <h1>审美偏好测试</h1>
-            <button class="btn-sm btn-primary" onclick="go('plan')">查看实时推荐方案 →</button>
+            <div class="adv-inline">
+              <button class="btn-sm" onclick="go('swipe')">⚡ 左滑/右滑快刷训练</button>
+              <button class="btn-sm btn-primary" onclick="go('plan')">查看实时推荐方案 →</button>
+            </div>
           </div>
           <p>先核对天琴海 28F 现状保留条件，再通过 8 组「固定灰砖、单次只变 1 个变量」的写实摄影对比逐步收敛真实喜好，并可实时对比 CXY 与 CJJ 双方作答。</p>
           ${scopeTabsHtml}
@@ -2847,6 +3162,473 @@
           策略保障：只要「现有浅灰亮面地砖」处于 🔒 必须保留状态，系统绝不把「砸砖换木地板」列为必做项，而是优先采用暖木家具 + 浅色低绒地毯 + 暖光过渡。
         </p>
       </div>`;
+  }
+
+  // ==================== 视图渲染：模块 3.5 快刷偏好训练器 (Swipe Trainer) ====================
+  function getSwipeDeckState(st) {
+    if (!st.swipeDeck) st.swipeDeck = { history: [], blindMode: true };
+    if (!Array.isArray(st.swipeDeck.history)) st.swipeDeck.history = [];
+    if (typeof st.swipeDeck.blindMode !== 'boolean') st.swipeDeck.blindMode = true;
+    return st.swipeDeck;
+  }
+
+  function swipeCard(action) {
+    if (!requireLoginForEdit('参与快刷训练')) return;
+    if (!['like', 'dislike', 'superlike'].includes(action)) return;
+    const sd = getSwipeDeckState(state);
+    const deck = buildSwipeDeckCards(state);
+    const swipedSet = new Set(sd.history.map(h => h.cardId));
+    const nextCard = deck.find(c => !swipedSet.has(c.cardId));
+    if (!nextCard) {
+      toast('当前卡组已全部刷完，可点击「清空重刷」或前往「我的方案」查看结果');
+      return;
+    }
+    sd.history.push({
+      cardId: nextCard.cardId,
+      action,
+      ts: new Date().toISOString(),
+      styleId: nextCard.styleId || null,
+      title: nextCard.title,
+      sourceLabel: nextCard.sourceLabel,
+      traits: nextCard.traits || {},
+      tags: Array.isArray(nextCard.tags) ? nextCard.tags.slice(0, 6) : []
+    });
+    saveState();
+    render();
+  }
+
+  function undoSwipe() {
+    if (!requireLoginForEdit('撤回快刷记录')) return;
+    const sd = getSwipeDeckState(state);
+    if (!sd.history.length) {
+      toast('还没有可撤回的快刷记录');
+      return;
+    }
+    sd.history.pop();
+    saveState();
+    render();
+    toast('已撤回上一张卡片');
+  }
+
+  function resetSwipe() {
+    if (!requireLoginForEdit('清空快刷记录')) return;
+    const sd = getSwipeDeckState(state);
+    if (!sd.history.length) return;
+    if (!confirm('确认清空当前账号的全部快刷训练记录并重新开始吗？')) return;
+    sd.history = [];
+    saveState();
+    render();
+    toast('已清空快刷记录，可以重新开始训练');
+  }
+
+  function toggleSwipeBlindMode() {
+    if (!requireLoginForEdit('切换盲测模式')) return;
+    const sd = getSwipeDeckState(state);
+    sd.blindMode = !sd.blindMode;
+    saveState();
+    render();
+  }
+
+  function setSwipeScope(scope) {
+    swipeScope = ['mine', 'both', 'peer'].includes(scope) ? scope : (isGuest() ? 'both' : 'mine');
+    render();
+  }
+
+  function renderSwipeCardMedia(card) {
+    if (card.kind === 'canvas' && card.styleId) {
+      return `<canvas data-i="${card.styleId}" data-set="${card.setIdx || 0}"></canvas>`;
+    }
+    return `<img src="${esc(card.img)}" alt="${esc(card.title)}" draggable="false">`;
+  }
+
+  function renderSwipeAxisList(axes) {
+    return axes.map(ax => `
+      <div class="swipe-axis-row">
+        <div class="swipe-axis-labels">
+          <span><strong>${esc(ax.title)}</strong> · ${esc(ax.leftLabel)}</span>
+          <span style="color:var(--adv-terra);font-weight:600">${esc(ax.verdict)}</span>
+          <span>${esc(ax.rightLabel)}</span>
+        </div>
+        <div class="swipe-axis-bar"><i style="width:${ax.pct}%"></i></div>
+      </div>`).join('');
+  }
+
+  function renderSwipeRadarCard(profile, opts) {
+    const title = (opts && opts.title) || '实时偏好画像雷达';
+    const showPlanBtn = !(opts && opts.hidePlanBtn);
+    return `
+      <div class="swipe-radar">
+        <div class="row" style="flex-wrap:wrap;gap:8px">
+          <div>
+            <strong style="font-size:16px">${esc(title)}</strong>
+            <div style="font-size:12px;color:var(--adv-muted)">已刷 ${profile.total} / ${profile.deckTotal} 张 · 置信度 ${profile.confidencePct}%</div>
+          </div>
+          <div class="adv-inline">
+            <span class="pill pill-green">♡ 喜欢 ${profile.liked}</span>
+            <span class="pill pill-terra">⭐ 超喜欢 ${profile.superliked}</span>
+            <span class="pill pill-danger">✕ 不喜欢 ${profile.disliked}</span>
+          </div>
+        </div>
+
+        <div class="ab-progress" style="margin:0"><i style="width:${profile.confidencePct}%"></i></div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${renderSwipeAxisList(profile.axes)}
+        </div>
+
+        <div>
+          <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--adv-ink)">最常右滑的特征</div>
+          <div class="adv-inline">
+            ${profile.topLikedTags.length
+              ? profile.topLikedTags.map(t => `<span class="pill pill-green">${esc(t.tag)} +${t.score}</span>`).join('')
+              : `<span style="font-size:12px;color:var(--adv-muted)">右滑或超喜欢几张卡片后自动提炼</span>`}
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--adv-ink)">最常左滑的雷区</div>
+          <div class="adv-inline">
+            ${profile.topDislikedTags.length
+              ? profile.topDislikedTags.map(t => `<span class="pill pill-danger">${esc(t.tag)} ${t.score}</span>`).join('')
+              : `<span style="font-size:12px;color:var(--adv-muted)">左滑排雷后自动归纳避坑特征</span>`}
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--adv-ink)">当前实时匹配 Top-3 风格</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            ${profile.top3Styles.map((stRow, idx) => `
+              <div class="row" style="font-size:13px;padding:6px 10px;background:#faf8f2;border:1px solid var(--adv-border);border-radius:10px">
+                <span><strong>#${idx + 1} ${esc(stRow.name)}</strong></span>
+                <span class="adv-inline">
+                  <span class="pill pill-terra">审美 ${stRow.aestheticScore}%</span>
+                  <span class="pill pill-green">灰砖适配 ${stRow.realityFit}%</span>
+                  <button class="btn-xs" onclick="detail(${stRow.id})">看图鉴</button>
+                </span>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        ${showPlanBtn ? `
+          <button class="solid" style="width:100%" onclick="go('plan')">进入「我的方案」查看完整推荐 →</button>` : ''}
+      </div>`;
+  }
+
+  function renderSwipeReviewStrip(items, heading, emptyMsg) {
+    return `
+      <div class="adv-box" style="margin-top:16px">
+        <div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:6px">
+          <strong>${esc(heading)}</strong>
+          <span class="pill pill-muted">共 ${items.length} 张</span>
+        </div>
+        ${items.length ? `
+          <div class="swipe-review-grid">
+            ${items.slice(0, 12).map(({ card, entry }) => `
+              <div class="swipe-review-item">
+                ${renderSwipeCardMedia(card)}
+                <div class="swipe-review-cap">
+                  <div class="row" style="gap:4px">
+                    <strong style="font-size:12.5px">${esc(card.title)}</strong>
+                    ${entry && entry.action === 'superlike' ? '<span class="pill pill-terra">⭐</span>' : '<span class="pill pill-green">♡</span>'}
+                  </div>
+                  <div style="font-size:11px;color:var(--adv-muted);margin-top:2px">${esc(card.sourceLabel || '')}</div>
+                </div>
+              </div>`).join('')}
+          </div>` : `<p style="font-size:13px;color:var(--adv-muted);margin:6px 0 0">${esc(emptyMsg)}</p>`}
+      </div>`;
+  }
+
+  function getLikedSwipeItems(st) {
+    const cardMap = buildSwipeCardMap(st);
+    const history = (st && st.swipeDeck && Array.isArray(st.swipeDeck.history)) ? st.swipeDeck.history : [];
+    const out = [];
+    for (let i = history.length - 1; i >= 0; i--) {
+      const entry = history[i];
+      if (!entry || (entry.action !== 'like' && entry.action !== 'superlike')) continue;
+      const card = cardMap[entry.cardId];
+      if (card) out.push({ card, entry });
+    }
+    return out;
+  }
+
+  function renderSwipeBothView() {
+    const cxyWrap = getUserStateForCompare('CXY');
+    const cjjWrap = getUserStateForCompare('CJJ');
+    const cxyProf = computeSwipeProfile(cxyWrap.state);
+    const cjjProf = computeSwipeProfile(cjjWrap.state);
+
+    const cxyLikedSet = new Set(
+      ((cxyWrap.state.swipeDeck && cxyWrap.state.swipeDeck.history) || [])
+        .filter(h => h.action === 'like' || h.action === 'superlike')
+        .map(h => h.cardId)
+    );
+    const publicMap = buildSwipeCardMap(null);
+    const sharedLiked = [];
+    ((cjjWrap.state.swipeDeck && cjjWrap.state.swipeDeck.history) || []).forEach(h => {
+      if ((h.action === 'like' || h.action === 'superlike') && cxyLikedSet.has(h.cardId)) {
+        const card = publicMap[h.cardId];
+        if (card) sharedLiked.push({ card, entry: h });
+      }
+    });
+
+    return `
+      ${!isGuest() ? `
+        <div class="adv-box" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <div>
+            <strong>当前为「两人快刷画像对比」只读视图</strong>
+            <div style="font-size:13px;color:var(--adv-muted);margin-top:2px">随时可切回「快刷训练 / 我的画像」继续左右滑刷卡。</div>
+          </div>
+          <button class="solid" onclick="RoomAdvisor.setSwipeScope('mine')">⚡ 回到我的快刷训练</button>
+        </div>` : ''}
+
+      <div class="adv-grid-2">
+        ${renderSwipeRadarCard(cxyProf, { title: `CXY 快刷画像（${cxyWrap.source}）`, hidePlanBtn: true })}
+        ${renderSwipeRadarCard(cjjProf, { title: `CJJ 快刷画像（${cjjWrap.source}）`, hidePlanBtn: true })}
+      </div>
+
+      ${renderSwipeReviewStrip(
+        sharedLiked,
+        '💚 双方都右滑喜欢的卡片（天然共识）',
+        '当 CXY 与 CJJ 都对同一张写实图或图鉴卡片右滑喜欢后，将自动汇总展示在这里。'
+      )}`;
+  }
+
+  function renderSwipeReadonlyUserView(userId) {
+    const wrap = getUserStateForCompare(userId);
+    const prof = computeSwipeProfile(wrap.state);
+    const likedItems = getLikedSwipeItems(wrap.state);
+    return `
+      <div class="adv-box" style="margin-bottom:16px">
+        <div class="row" style="flex-wrap:wrap;gap:8px">
+          <div>
+            <strong>${esc(USERS[userId].displayName)} 的快刷偏好画像（只读）</strong>
+            <span class="pill pill-muted" style="margin-left:6px">${esc(wrap.source)}</span>
+          </div>
+          <span class="pill ${prof.total >= 20 ? 'pill-green' : 'pill-warn'}">已刷 ${prof.total} / ${prof.deckTotal} 张</span>
+        </div>
+      </div>
+
+      ${renderSwipeRadarCard(prof, { title: `${userId} 实时快刷画像`, hidePlanBtn: false })}
+      ${renderSwipeReviewStrip(
+        likedItems,
+        `${userId} 最近右滑喜欢的卡片`,
+        `${userId} 暂未有右滑喜欢的快刷卡片记录。`
+      )}`;
+  }
+
+  function renderSwipeView() {
+    const { selfId, peerId } = getScopeMeta();
+    const activeScope = swipeScope;
+    const scopeTabsHtml = renderScopeTabs(activeScope, 'setSwipeScope', [
+      { key: 'mine', label: isGuest() ? `⚡ ${selfId} 快刷画像` : '⚡ 快刷训练 / 我的画像' },
+      { key: 'both', label: '👥 两人快刷画像' },
+      { key: 'peer', label: `👀 查看对方画像（${peerId}）` }
+    ]);
+
+    let bodyHtml = '';
+    if (activeScope === 'both') {
+      bodyHtml = renderSwipeBothView();
+    } else if (activeScope === 'peer') {
+      bodyHtml = renderSwipeReadonlyUserView(peerId);
+    } else if (isGuest()) {
+      bodyHtml = renderSwipeReadonlyUserView(selfId);
+    } else {
+      const sd = getSwipeDeckState(state);
+      const deck = buildSwipeDeckCards(state);
+      const swipedSet = new Set(sd.history.map(h => h.cardId));
+      const remainingCards = deck.filter(c => !swipedSet.has(c.cardId));
+      const topCard = remainingCards[0] || null;
+      const nextCard = remainingCards[1] || null;
+      const profile = computeSwipeProfile(state);
+      const likedItems = getLikedSwipeItems(state);
+      const cardNumber = sd.history.length + 1;
+
+      const renderCardInner = (card, isTop) => `
+        <div class="swipe-media">
+          ${renderSwipeCardMedia(card)}
+          ${isTop ? `
+            <div class="swipe-stamp like">💚 喜欢</div>
+            <div class="swipe-stamp nope">✕ 不喜欢</div>
+            <div class="swipe-stamp super">⭐ 超喜欢</div>` : ''}
+        </div>
+        <div class="swipe-card-cap">
+          ${sd.blindMode ? `
+            <div class="row" style="gap:8px;align-items:center">
+              <strong>盲测卡片 #${isTop ? cardNumber : cardNumber + 1} · 凭直觉左滑/右滑</strong>
+              <span class="pill pill-muted">${esc(card.sourceLabel)}</span>
+            </div>
+            <p>已隐藏风格名称，仅凭第一眼材质、色调与氛围做直觉选择。</p>
+          ` : `
+            <div class="row" style="gap:8px;align-items:center">
+              <strong>${esc(card.title)}</strong>
+              <span class="pill pill-muted">${esc(card.sourceLabel)}</span>
+            </div>
+            <p>${esc(card.desc || card.subtitle || '')}</p>
+            ${card.tags && card.tags.length ? `
+              <div class="adv-inline" style="margin-top:6px">
+                ${card.tags.slice(0, 5).map(t => `<span class="pill">${esc(t)}</span>`).join('')}
+              </div>` : ''}
+          `}
+        </div>`;
+
+      bodyHtml = `
+        <div class="adv-box" style="margin-bottom:14px">
+          <div class="row" style="flex-wrap:wrap;gap:10px;align-items:center">
+            <label class="adv-inline" style="cursor:pointer;font-size:13.5px;font-weight:600">
+              <input type="checkbox" ${sd.blindMode ? 'checked' : ''} onchange="RoomAdvisor.toggleSwipeBlindMode()">
+              <span>盲测模式（隐藏风格名，凭第一眼直觉刷）</span>
+            </label>
+            <div class="adv-inline">
+              <span class="pill pill-terra">已刷 ${profile.total} / ${deck.length}</span>
+              <button class="btn-xs" onclick="RoomAdvisor.undoSwipe()" ${sd.history.length ? '' : 'disabled'}>↩ 撤回上一张</button>
+              <button class="btn-xs btn-danger" onclick="RoomAdvisor.resetSwipe()" ${sd.history.length ? '' : 'disabled'}>清空重刷</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swipe-layout">
+          <div class="swipe-stage">
+            ${topCard ? `
+              <div class="swipe-card-stack">
+                ${nextCard ? `<div class="swipe-card is-next">${renderCardInner(nextCard, false)}</div>` : ''}
+                <div class="swipe-card is-top" id="adv-swipe-top-card">${renderCardInner(topCard, true)}</div>
+              </div>
+              <div class="swipe-controls">
+                <button class="swipe-btn is-nope" onclick="RoomAdvisor.swipeCard('dislike')" title="快捷键 ←">✕ 不喜欢</button>
+                <button class="swipe-btn is-undo" onclick="RoomAdvisor.undoSwipe()" title="快捷键 Z" ${sd.history.length ? '' : 'disabled'}>↩ 撤回</button>
+                <button class="swipe-btn is-super" onclick="RoomAdvisor.swipeCard('superlike')" title="快捷键 ↑">⭐ 超喜欢</button>
+                <button class="swipe-btn is-like" onclick="RoomAdvisor.swipeCard('like')" title="快捷键 →">♡ 喜欢</button>
+              </div>
+              <div style="font-size:12px;color:var(--adv-muted);text-align:center">
+                支持触屏/鼠标左右拖拽卡片，或按键盘 ← 不喜欢 · → 喜欢 · ↑ 超喜欢 · Z 撤回
+              </div>
+            ` : `
+              <div style="text-align:center;padding:42px 18px">
+                <span class="pill pill-green" style="margin-bottom:10px">全部 ${deck.length} 张卡片已完成</span>
+                <h3>🎉 快刷直觉画像已完整建立</h3>
+                <p style="font-size:13.5px;margin:8px 0 18px">你的每一次左滑/右滑/超喜欢均已实时写入个人推荐引擎与双人折中模型。</p>
+                <div class="adv-inline" style="justify-content:center">
+                  <button class="solid" onclick="go('plan')">进入「我的方案」查看完整推荐 →</button>
+                  <button class="soft" onclick="RoomAdvisor.undoSwipe()">↩ 撤回上一张</button>
+                  <button class="soft" onclick="RoomAdvisor.resetSwipe()">清空重刷</button>
+                </div>
+              </div>
+            `}
+          </div>
+
+          ${renderSwipeRadarCard(profile, { title: `${selfId} 实时偏好画像雷达` })}
+        </div>
+
+        ${renderSwipeReviewStrip(
+          likedItems,
+          '最近右滑喜欢的卡片',
+          '右滑或点击「♡ 喜欢 / ⭐ 超喜欢」后，喜欢的案例会汇总展示在此处方便复盘。'
+        )}`;
+    }
+
+    return `
+      <section class="adv-section">
+        <div class="adv-head">
+          <div class="eyebrow">INTUITIVE SWIPE TRAINER &nbsp; / &nbsp; MODULE 03.5</div>
+          <div class="row">
+            <h1>⚡ 快刷训练 · 左滑不喜欢 / 右滑喜欢</h1>
+            <button class="btn-sm btn-primary" onclick="go('plan')">查看实时推荐方案 →</button>
+          </div>
+          <p>用第一眼直觉快速刷过 56 张天琴海灰砖写实图与 20 种客厅风格示例，实时收敛 5 维审美倾向并联动更新推荐方案。</p>
+          ${scopeTabsHtml}
+        </div>
+
+        ${renderReadonlyBanner()}
+        ${bodyHtml}
+      </section>`;
+  }
+
+  function bindSwipePointerEvents() {
+    const card = document.getElementById('adv-swipe-top-card');
+    if (!card || card.dataset.swipeBound === '1') return;
+    card.dataset.swipeBound = '1';
+
+    let dragging = false;
+    let activePointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let dx = 0;
+    let dy = 0;
+
+    const stampLike = card.querySelector('.swipe-stamp.like');
+    const stampNope = card.querySelector('.swipe-stamp.nope');
+    const stampSuper = card.querySelector('.swipe-stamp.super');
+
+    const resetVisual = () => {
+      card.style.transform = '';
+      if (stampLike) stampLike.style.opacity = '0';
+      if (stampNope) stampNope.style.opacity = '0';
+      if (stampSuper) stampSuper.style.opacity = '0';
+    };
+
+    card.addEventListener('pointerdown', e => {
+      if (e.button && e.button !== 0) return;
+      dragging = true;
+      activePointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      dx = 0;
+      dy = 0;
+      card.classList.add('dragging');
+      try { card.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    });
+
+    card.addEventListener('pointermove', e => {
+      if (!dragging || e.pointerId !== activePointerId) return;
+      dx = e.clientX - startX;
+      dy = e.clientY - startY;
+      card.style.transform = `translate(${dx}px, ${dy * 0.25}px) rotate(${dx * 0.04}deg)`;
+      if (stampLike) stampLike.style.opacity = dx > 20 ? String(Math.min(1, (dx - 20) / 80)) : '0';
+      if (stampNope) stampNope.style.opacity = dx < -20 ? String(Math.min(1, (-dx - 20) / 80)) : '0';
+      if (stampSuper) stampSuper.style.opacity = (dy < -30 && Math.abs(dx) < 60) ? String(Math.min(1, (-dy - 30) / 70)) : '0';
+    });
+
+    const finishDrag = e => {
+      if (!dragging || e.pointerId !== activePointerId) return;
+      dragging = false;
+      activePointerId = null;
+      card.classList.remove('dragging');
+      try { card.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+
+      if (dx > 85) {
+        swipeCard('like');
+      } else if (dx < -85) {
+        swipeCard('dislike');
+      } else if (dy < -85 && Math.abs(dx) < 70) {
+        swipeCard('superlike');
+      } else {
+        resetVisual();
+      }
+    };
+
+    card.addEventListener('pointerup', finishDrag);
+    card.addEventListener('pointercancel', finishDrag);
+  }
+
+  function onSwipeKeyDown(e) {
+    if (mode !== 'swipe' || isGuest() || swipeScope !== 'mine') return;
+    if (typeof dlg !== 'undefined' && dlg && dlg.open) return;
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      swipeCard('dislike');
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      swipeCard('like');
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      swipeCard('superlike');
+    } else if (e.code === 'KeyZ' || e.key === 'z' || e.key === 'Z') {
+      e.preventDefault();
+      undoSwipe();
+    }
   }
 
   // ==================== 视图渲染：模块 4 我的装修方案 & 双人对比 ====================
@@ -3397,7 +4179,7 @@
 
   // ==================== 登录 / 账号与云同步弹窗 ====================
   function renderAuthGate(targetMode) {
-    const modeLabel = targetMode === 'inspire' ? '我的灵感' : targetMode === 'quiz' ? '偏好测试' : '我的方案';
+    const modeLabel = targetMode === 'inspire' ? '我的灵感' : targetMode === 'quiz' ? '偏好测试' : targetMode === 'swipe' ? '快刷训练' : '我的方案';
     return `
       <section class="adv-section">
         <div class="adv-gate-box">
@@ -3545,6 +4327,7 @@
     clearTimeout(syncDebounceTimer);
     currentUser = uidUpper;
     modalSelectedUser = uidUpper;
+    swipeScope = 'mine';
     localStorage.setItem(CURRENT_USER_KEY, currentUser);
     state = loadUserStateFromLocal(currentUser);
     expandedIds.clear();
@@ -3574,6 +4357,7 @@
   function logoutUser() {
     clearTimeout(syncDebounceTimer);
     currentUser = '';
+    swipeScope = 'both';
     localStorage.removeItem(CURRENT_USER_KEY);
     state = defaultState('');
     expandedIds.clear();
@@ -3854,7 +4638,7 @@
         if (idx > BUILTIN_COUNT) {
           drawCustomStyleCanvas(c, idx);
         } else {
-          const k = set;
+          const k = (c.dataset.set === '0' || c.dataset.set === '1') ? Number(c.dataset.set) : set;
           const i = idx - 1;
           const x = k ? [2, 338, 674, 1010, 1344] : [4, 389, 773, 1158];
           const y = k ? [50, 298, 531, 754] : [4, 210, 414, 619, 824];
@@ -3944,7 +4728,7 @@
     };
     syncCustomStylesToAtlas();
     updateHeaderUserPill();
-    const navMap = { home: 0, detail: 0, compare: 1, inspire: 2, quiz: 3, plan: 4 };
+    const navMap = { home: 0, detail: 0, compare: 1, inspire: 2, quiz: 3, swipe: 4, plan: 5 };
     const activeIdx = navMap[mode] ?? 0;
     document.querySelectorAll('nav button').forEach((b, k) => b.classList.toggle('on', k === activeIdx));
 
@@ -3953,9 +4737,11 @@
     else if (mode === 'compare') main.innerHTML = versus();
     else if (mode === 'inspire') main.innerHTML = renderInspireView();
     else if (mode === 'quiz') main.innerHTML = renderQuizView();
+    else if (mode === 'swipe') main.innerHTML = renderSwipeView();
     else if (mode === 'plan') main.innerHTML = renderPlanView();
 
     draw(main);
+    if (mode === 'swipe') bindSwipePointerEvents();
   };
 
   // ==================== 公共交互接口 ====================
@@ -4018,6 +4804,13 @@
       quizScope = ['both', 'mine', 'peer'].includes(scope) ? scope : 'both';
       render();
     },
+    setSwipeScope,
+    swipeCard,
+    undoSwipe,
+    resetSwipe,
+    toggleSwipeBlindMode,
+    buildSwipeDeckCards,
+    computeSwipeProfile,
     setPlanTab: tab => {
       planTab = ['couple', 'mine', 'peer'].includes(tab) ? tab : 'couple';
       render();
@@ -4169,6 +4962,7 @@
         `<button onclick="compare(A,B)">两两对比</button>`,
         `<button onclick="go('inspire')">我的灵感</button>`,
         `<button onclick="go('quiz')">偏好测试</button>`,
+        `<button onclick="go('swipe')">⚡ 快刷训练</button>`,
         `<button onclick="go('plan')">我的方案</button>`
       ].join('');
     }
@@ -4188,6 +4982,7 @@
     };
     syncCustomStylesToAtlas();
     updateHeaderUserPill();
+    document.addEventListener('keydown', onSwipeKeyDown);
     render();
 
     if (currentUser && getPAT()) {

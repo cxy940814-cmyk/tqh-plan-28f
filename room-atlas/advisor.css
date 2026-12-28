@@ -1414,16 +1414,254 @@ dialog.adv-dialog-wide {
   font-size: 12.5px;
 }
 
+/* 快刷偏好训练器 (Swipe Trainer) */
+.swipe-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 22px;
+  align-items: start;
+  margin: 14px 0 24px;
+}
+.swipe-stage {
+  background: var(--adv-card);
+  border: 1px solid var(--adv-border);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.swipe-card-stack {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 420px;
+  touch-action: none;
+  user-select: none;
+}
+.swipe-card {
+  position: absolute;
+  inset: 0;
+  background: #fffefa;
+  border: 1.5px solid var(--adv-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(41, 44, 37, 0.10);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.24s ease, opacity 0.24s ease;
+}
+.swipe-card.is-next {
+  transform: scale(0.95) translateY(12px);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 1;
+}
+.swipe-card.is-top {
+  z-index: 2;
+  cursor: grab;
+}
+.swipe-card.dragging {
+  transition: none;
+  cursor: grabbing;
+}
+.swipe-media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #eae5da;
+  overflow: hidden;
+}
+.swipe-media img,
+.swipe-media canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.swipe-stamp {
+  position: absolute;
+  top: 18px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  border: 3px solid currentColor;
+  background: rgba(255, 254, 250, 0.92);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.08s;
+}
+.swipe-stamp.like {
+  left: 18px;
+  color: #246a3b;
+  transform: rotate(-10deg);
+}
+.swipe-stamp.nope {
+  right: 18px;
+  color: #b53427;
+  transform: rotate(10deg);
+}
+.swipe-stamp.super {
+  left: 50%;
+  top: 22px;
+  transform: translateX(-50%);
+  color: #b5651d;
+}
+.swipe-card-cap {
+  padding: 13px 16px;
+  background: #fffefa;
+  border-top: 1px solid var(--adv-border);
+}
+.swipe-card-cap strong {
+  display: block;
+  font-size: 15px;
+  color: var(--adv-ink);
+  margin-bottom: 3px;
+}
+.swipe-card-cap p {
+  font-size: 12.5px;
+  color: var(--adv-muted);
+  margin: 0;
+}
+.swipe-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.swipe-btn {
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1.5px solid var(--adv-border-strong);
+  background: #fffefa;
+  color: var(--adv-ink);
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s, border-color 0.15s;
+}
+.swipe-btn:hover {
+  transform: translateY(-1px);
+}
+.swipe-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.swipe-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.swipe-btn.is-nope {
+  border-color: var(--adv-danger-bd);
+  color: var(--adv-danger-ink);
+  background: var(--adv-danger-bg);
+}
+.swipe-btn.is-nope:hover {
+  border-color: var(--adv-danger-ink);
+}
+.swipe-btn.is-like {
+  background: var(--adv-green);
+  border-color: var(--adv-green);
+  color: #fff;
+}
+.swipe-btn.is-like:hover {
+  background: #405245;
+  border-color: #405245;
+}
+.swipe-btn.is-super {
+  background: var(--adv-terra);
+  border-color: var(--adv-terra);
+  color: #fff;
+}
+.swipe-btn.is-super:hover {
+  background: #ad5636;
+  border-color: #ad5636;
+}
+.swipe-btn.is-undo {
+  background: #f5f2ea;
+  color: var(--adv-muted);
+}
+.swipe-btn.is-undo:hover {
+  border-color: var(--adv-ink);
+  color: var(--adv-ink);
+}
+.swipe-radar {
+  background: var(--adv-card);
+  border: 1px solid var(--adv-border);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.swipe-axis-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.swipe-axis-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--adv-muted);
+}
+.swipe-axis-bar {
+  height: 8px;
+  background: #ece8de;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+.swipe-axis-bar > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--adv-terra), var(--adv-green));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.swipe-review-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.swipe-review-item {
+  background: var(--adv-card);
+  border: 1px solid var(--adv-border);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 12px;
+}
+.swipe-review-item img,
+.swipe-review-item canvas {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+.swipe-review-cap {
+  padding: 7px 9px;
+}
+
 /* 响应式 */
 @media (max-width: 950px) {
   .elem-grid,
   .tier-grid,
-  .conv-dims {
+  .conv-dims,
+  .swipe-review-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .conflict-opts,
   .constraint-compare-grid,
-  .quiz-compare-grid {
+  .quiz-compare-grid,
+  .swipe-layout {
     grid-template-columns: 1fr;
   }
 }
@@ -1457,5 +1695,12 @@ dialog.adv-dialog-wide {
   .ab-actions button {
     font-size: 13px;
     padding: 8px 12px;
+  }
+  .swipe-card-stack {
+    height: 360px;
+  }
+  .swipe-btn {
+    padding: 8px 13px;
+    font-size: 13px;
   }
 }
