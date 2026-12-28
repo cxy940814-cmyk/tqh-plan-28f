@@ -677,6 +677,27 @@ nav::-webkit-scrollbar {
   font-size: 13px;
   color: #5c2a24;
 }
+.conv-followup-strip {
+  background: var(--adv-warn-bg);
+  border: 1px solid var(--adv-warn-bd);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 12px 0 20px;
+}
+.conv-followup-strip strong {
+  color: var(--adv-warn-ink);
+  display: block;
+  margin-bottom: 6px;
+}
+.conv-followup-strip ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: #5f421a;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 
 .plan-table-wrap {
   overflow-x: auto;
