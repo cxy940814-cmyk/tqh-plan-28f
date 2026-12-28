@@ -282,6 +282,147 @@
     error: ''
   };
 
+  // 私有小红书实景快刷牌堆（严格仅存内存，绝不写入 localStorage）
+  let privateDeckCatalog = null;
+  let privateDeckLoading = false;
+  let privateDeckError = '';
+  let swipeDeckFilter = 'all'; // 'all' | 'xhs' | 'builtin'
+  const privateImgUrlCache = new Map(); // imgPath -> objectUrl
+  const privateImgPending = new Map();  // imgPath -> Promise<string>
+
+  function clearPrivateDeckCache() {
+    privateImgUrlCache.forEach(url => {
+      try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ }
+    });
+    privateImgUrlCache.clear();
+    privateImgPending.clear();
+    privateDeckCatalog = null;
+    privateDeckLoading = false;
+    privateDeckError = '';
+    swipeDeckFilter = 'all';
+  }
+
+  async function loadPrivateSwipeDeck(force) {
+    const pat = getPAT();
+    if (!pat) return false;
+    if ((privateDeckCatalog && !force) || privateDeckLoading) {
+      return !!privateDeckCatalog;
+    }
+    privateDeckLoading = true;
+    privateDeckError = '';
+    const url = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/deck/catalog.json?ref=${encodeURIComponent(GH_CONFIG.branch)}`;
+    try {
+      const res = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Authorization': 'Bearer ' + pat,
+          'Accept': 'application/vnd.github.raw+json',
+          'X-GitHub-Api-Version': '2022-11-28'
+        }
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      if (!data || !Array.isArray(data.cards)) {
+        throw new Error('catalog.json 格式无效');
+      }
+      privateDeckCatalog = {
+        version: data.version || 1,
+        count: typeof data.count === 'number' ? data.count : data.cards.length,
+        buckets: data.buckets || {},
+        cards: data.cards
+      };
+      privateDeckError = '';
+      return true;
+    } catch (err) {
+      privateDeckError = (err && err.message) || '私有牌堆加载失败';
+      return false;
+    } finally {
+      privateDeckLoading = false;
+      if (mode === 'swipe') render();
+    }
+  }
+
+  async function fetchPrivateDeckImage(imgPath) {
+    if (!imgPath) return '';
+    if (privateImgUrlCache.has(imgPath)) {
+      return privateImgUrlCache.get(imgPath);
+    }
+    if (privateImgPending.has(imgPath)) {
+      return privateImgPending.get(imgPath);
+    }
+    const pat = getPAT();
+    if (!pat) return '';
+
+    const cleanPath = String(imgPath).replace(/^\/+/, '');
+    const url = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${cleanPath}?ref=${encodeURIComponent(GH_CONFIG.branch)}`;
+    const req = (async () => {
+      try {
+        const res = await fetch(url, {
+          method: 'GET',
+          headers: {
+            'Authorization': 'Bearer ' + pat,
+            'Accept': 'application/vnd.github.raw+json',
+            'X-GitHub-Api-Version': '2022-11-28'
+          }
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const blob = await res.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        privateImgUrlCache.set(imgPath, objectUrl);
+        return objectUrl;
+      } catch (err) {
+        return '';
+      } finally {
+        privateImgPending.delete(imgPath);
+      }
+    })();
+
+    privateImgPending.set(imgPath, req);
+    return req;
+  }
+
+  function hydratePrivateDeckImages(root) {
+    const scope = root || main;
+    if (!scope || !scope.querySelectorAll) return;
+    scope.querySelectorAll('img[data-gh-img]').forEach(img => {
+      const imgPath = img.getAttribute('data-gh-img');
+      if (!imgPath) return;
+      const cached = privateImgUrlCache.get(imgPath);
+      if (cached) {
+        img.src = cached;
+        img.removeAttribute('data-gh-img');
+        img.classList.remove('is-loading');
+        return;
+      }
+      img.classList.add('is-loading');
+      fetchPrivateDeckImage(imgPath).then(url => {
+        if (!img.isConnected) return;
+        img.classList.remove('is-loading');
+        if (url) {
+          img.src = url;
+          img.removeAttribute('data-gh-img');
+        }
+      });
+    });
+  }
+
+  function prefetchUpcomingPrivateCards(unseenCards) {
+    if (!Array.isArray(unseenCards) || !getPAT()) return;
+    let count = 0;
+    for (let i = 0; i < unseenCards.length && count < 4; i++) {
+      const c = unseenCards[i];
+      if (!c || c.kind !== 'gh_private_img' || !c.imgPath) continue;
+      count++;
+      if (!privateImgUrlCache.has(c.imgPath) && !privateImgPending.has(c.imgPath)) {
+        fetchPrivateDeckImage(c.imgPath);
+      }
+    }
+  }
+
   function getPAT() {
     try {
       return (localStorage.getItem(GH_PAT_KEY) || '').trim();
@@ -451,6 +592,7 @@
     syncStatus.state = 'syncing';
     syncStatus.error = '';
     updateHeaderUserPill();
+    loadPrivateSwipeDeck(false);
 
     try {
       const peerId = otherUserId(targetUser);
@@ -924,11 +1066,12 @@
     return tr;
   }
 
-  function buildSwipeDeckCards(targetState) {
+  function buildSwipeDeckCards(targetState, opts) {
     // 1. 16 张天琴海 28F 灰砖写实摄影卡（左右错开排列，避免同题连续出现）
     const pairLefts = AB_QUESTIONS.map(q => ({
       cardId: 'pair_' + q.id + '_left',
       kind: 'img',
+      deckGroup: 'builtin',
       img: q.left.img,
       title: q.left.label,
       subtitle: q.title,
@@ -943,6 +1086,7 @@
       return {
         cardId: 'pair_' + q.id + '_right',
         kind: 'img',
+        deckGroup: 'builtin',
         img: q.right.img,
         title: q.right.label,
         subtitle: q.title,
@@ -959,6 +1103,7 @@
     const makeStyleCard = (id, setIdx) => ({
       cardId: 'style_' + id + '_s' + setIdx,
       kind: 'canvas',
+      deckGroup: 'builtin',
       styleId: id,
       setIdx,
       title: S[id][0],
@@ -980,29 +1125,31 @@
     const stylesOrdered = set0Cards.concat(set1Cards); // 40 张
 
     // 3. 确定性交错：[P, S, S, P, S, S, S] × 8 = 56 张
-    const deck = [];
+    const builtinDeck = [];
     let pIdx = 0;
     let sIdx = 0;
     const pattern = ['P', 'S', 'S', 'P', 'S', 'S', 'S'];
     for (let round = 0; round < 8; round++) {
       for (let j = 0; j < pattern.length; j++) {
         if (pattern[j] === 'P' && pIdx < pairsOrdered.length) {
-          deck.push(pairsOrdered[pIdx++]);
+          builtinDeck.push(pairsOrdered[pIdx++]);
         } else if (sIdx < stylesOrdered.length) {
-          deck.push(stylesOrdered[sIdx++]);
+          builtinDeck.push(stylesOrdered[sIdx++]);
         }
       }
     }
 
-    // 4. 登录状态下，追加当前用户私有灵感库中的有效非平面图图片卡
+    // 4. 登录状态下，收集当前用户私有灵感库中的有效非平面图图片卡
+    const mineDeck = [];
     const st = targetState !== undefined ? targetState : (!isGuest() ? state : null);
     if (st && st === state && !isGuest() && Array.isArray(st.inspirations)) {
       st.inspirations.forEach(item => {
         if (!item || item.sourceType === '平面图纸' || !item.imageDataUrl) return;
         const matchedId = (item.matchedStyles && item.matchedStyles[0]) ? item.matchedStyles[0].id : null;
-        deck.push({
+        mineDeck.push({
           cardId: 'insp_' + item.id,
           kind: 'img',
+          deckGroup: 'mine',
           img: item.imageDataUrl,
           title: item.title || '我的灵感图',
           subtitle: item.sourceType || '灵感参考',
@@ -1016,12 +1163,48 @@
       });
     }
 
-    return deck;
+    // 5. 私有小红书实景训练牌堆（仅在内存已加载 privateDeckCatalog 时加入）
+    const xhsDeck = (privateDeckCatalog && Array.isArray(privateDeckCatalog.cards) && privateDeckCatalog.cards.length)
+      ? privateDeckCatalog.cards.map(c => ({
+        cardId: c.cardId,
+        kind: 'gh_private_img',
+        imgPath: c.imgPath,
+        deckGroup: 'xhs',
+        title: c.title || '小红书实景',
+        subtitle: c.sourceLabel || '小红书实景',
+        desc: c.author ? '小红书实景 · ' + c.author : (c.sourceLabel || '小红书实景'),
+        traits: c.traits || {},
+        tags: Array.isArray(c.tags) ? c.tags.slice() : [],
+        grayTileFit: typeof c.grayTileFit === 'number' ? c.grayTileFit : 82,
+        styleId: c.styleId || null,
+        sourceLabel: c.sourceLabel || '小红书实景',
+        noteUrl: c.noteUrl || ''
+      }))
+      : [];
+
+    const activeFilter = (opts && opts.ignoreFilter) ? 'all' : swipeDeckFilter;
+    if (!xhsDeck.length || activeFilter === 'builtin') {
+      return builtinDeck.concat(mineDeck);
+    }
+    if (activeFilter === 'xhs') {
+      return xhsDeck;
+    }
+
+    // 全部牌堆：每 2 张小红书实景卡交错 1 张内置精选卡，末尾追加个人灵感卡
+    const interleaved = [];
+    let xIdx = 0;
+    let bIdx = 0;
+    while (xIdx < xhsDeck.length || bIdx < builtinDeck.length) {
+      if (xIdx < xhsDeck.length) interleaved.push(xhsDeck[xIdx++]);
+      if (xIdx < xhsDeck.length) interleaved.push(xhsDeck[xIdx++]);
+      if (bIdx < builtinDeck.length) interleaved.push(builtinDeck[bIdx++]);
+    }
+    return interleaved.concat(mineDeck);
   }
 
   function buildSwipeCardMap(st) {
     const map = {};
-    buildSwipeDeckCards(st).forEach(c => { map[c.cardId] = c; });
+    buildSwipeDeckCards(st, { ignoreFilter: true }).forEach(c => { map[c.cardId] = c; });
     if (st && Array.isArray(st.inspirations)) {
       st.inspirations.forEach(item => {
         if (!item || item.sourceType === '平面图纸' || !item.imageDataUrl) return;
@@ -3234,9 +3417,21 @@
     render();
   }
 
+  function setSwipeDeckFilter(filter) {
+    swipeDeckFilter = ['all', 'xhs', 'builtin'].includes(filter) ? filter : 'all';
+    render();
+  }
+
   function renderSwipeCardMedia(card) {
     if (card.kind === 'canvas' && card.styleId) {
       return `<canvas data-i="${card.styleId}" data-set="${card.setIdx || 0}"></canvas>`;
+    }
+    if (card.kind === 'gh_private_img') {
+      const cached = card.imgPath ? privateImgUrlCache.get(card.imgPath) : '';
+      if (cached) {
+        return `<img src="${cached}" alt="${esc(card.title)}" draggable="false">`;
+      }
+      return `<img data-gh-img="${esc(card.imgPath || '')}" alt="${esc(card.title)}" draggable="false" style="background:#eae5da">`;
     }
     return `<img src="${esc(card.img)}" alt="${esc(card.title)}" draggable="false">`;
   }
@@ -3471,6 +3666,28 @@
           `}
         </div>`;
 
+      const hasPrivateDeck = !!(privateDeckCatalog && Array.isArray(privateDeckCatalog.cards) && privateDeckCatalog.cards.length);
+      const xhsCount = hasPrivateDeck ? privateDeckCatalog.cards.length : 0;
+      const allDeckCount = buildSwipeDeckCards(state, { ignoreFilter: true }).length;
+      const deckFilterRowHtml = hasPrivateDeck
+        ? `
+          <div class="adv-inline" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-border);flex-wrap:wrap;gap:6px">
+            <span style="font-size:12px;color:var(--adv-muted)">牌堆来源：</span>
+            <button class="btn-xs ${swipeDeckFilter === 'all' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('all')">全部牌堆 (${allDeckCount})</button>
+            <button class="btn-xs ${swipeDeckFilter === 'xhs' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('xhs')">小红书实景库 (${xhsCount})</button>
+            <button class="btn-xs ${swipeDeckFilter === 'builtin' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('builtin')">内置精选 (56)</button>
+          </div>`
+        : (!getPAT()
+          ? `
+            <div class="adv-inline" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-border)">
+              <button type="button" class="btn-xs" style="color:var(--adv-muted)" onclick="RoomAdvisor.openAccountModal()">💡 配置私有云 PAT 后可解锁 150+ 套小红书全谱系实景训练牌堆</button>
+            </div>`
+          : (privateDeckLoading
+            ? `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-border);font-size:12px;color:var(--adv-muted)">⏳ 正在从私有云加载小红书全谱系实景训练牌堆…</div>`
+            : (privateDeckError
+              ? `<div class="adv-inline" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-border)"><button type="button" class="btn-xs" onclick="RoomAdvisor.loadPrivateSwipeDeck(true)">⚠️ 私有实景牌堆加载失败（点击重试）</button></div>`
+              : '')));
+
       bodyHtml = `
         <div class="adv-box" style="margin-bottom:14px">
           <div class="row" style="flex-wrap:wrap;gap:10px;align-items:center">
@@ -3484,6 +3701,7 @@
               <button class="btn-xs btn-danger" onclick="RoomAdvisor.resetSwipe()" ${sd.history.length ? '' : 'disabled'}>清空重刷</button>
             </div>
           </div>
+          ${deckFilterRowHtml}
         </div>
 
         <div class="swipe-layout">
@@ -4741,7 +4959,16 @@
     else if (mode === 'plan') main.innerHTML = renderPlanView();
 
     draw(main);
-    if (mode === 'swipe') bindSwipePointerEvents();
+    if (mode === 'swipe') {
+      bindSwipePointerEvents();
+      hydratePrivateDeckImages(main);
+      if (!isGuest() && swipeScope === 'mine' && privateDeckCatalog && Array.isArray(privateDeckCatalog.cards) && privateDeckCatalog.cards.length) {
+        const sd = getSwipeDeckState(state);
+        const swipedSet = new Set(sd.history.map(h => h.cardId));
+        const unseen = buildSwipeDeckCards(state).filter(c => !swipedSet.has(c.cardId));
+        prefetchUpcomingPrivateCards(unseen);
+      }
+    }
   };
 
   // ==================== 公共交互接口 ====================
@@ -4772,6 +4999,7 @@
       if (!val) { toast('请先粘贴 Fine-grained PAT'); return; }
       setPAT(val);
       toast('同步密钥已保存至当前浏览器，开始同步…');
+      loadPrivateSwipeDeck(true);
       if (currentUser) {
         await syncFromCloud(currentUser, { notify: true });
       }
@@ -4779,6 +5007,7 @@
     },
     clearPAT: () => {
       setPAT('');
+      clearPrivateDeckCache();
       toast('已清除当前浏览器的同步密钥');
       if (dlg.open) openAccountModal();
       render();
@@ -4805,6 +5034,14 @@
       render();
     },
     setSwipeScope,
+    setSwipeDeckFilter,
+    loadPrivateSwipeDeck,
+    getPrivateDeckInfo: () => ({
+      loaded: !!privateDeckCatalog,
+      count: privateDeckCatalog && Array.isArray(privateDeckCatalog.cards) ? privateDeckCatalog.cards.length : 0,
+      loading: privateDeckLoading,
+      error: privateDeckError
+    }),
     swipeCard,
     undoSwipe,
     resetSwipe,
@@ -4985,6 +5222,9 @@
     document.addEventListener('keydown', onSwipeKeyDown);
     render();
 
+    if (getPAT()) {
+      loadPrivateSwipeDeck(false);
+    }
     if (currentUser && getPAT()) {
       syncFromCloud(currentUser, { notify: false });
     }
