@@ -1350,11 +1350,13 @@
       let likeCnt = 0, superCnt = 0, dislikeCnt = 0;
       swipeHistory.forEach(entry => {
         if (!entry) return;
-        const w = entry.action === 'superlike' ? 2 : entry.action === 'like' ? 1 : entry.action === 'dislike' ? -1 : 0;
+        const act = entry.action || entry.decision;
+        if (!act || act === 'skip') return;
+        const w = act === 'superlike' ? 2 : act === 'like' ? 1 : act === 'dislike' ? -1 : 0;
         if (!w) return;
-        if (entry.action === 'superlike') superCnt++;
-        else if (entry.action === 'like') likeCnt++;
-        else if (entry.action === 'dislike') dislikeCnt++;
+        if (act === 'superlike') superCnt++;
+        else if (act === 'like') likeCnt++;
+        else if (act === 'dislike') dislikeCnt++;
 
         const card = cardMap[entry.cardId];
         const styleId = entry.styleId || (card && card.styleId) || null;
@@ -1407,7 +1409,7 @@
     const history = (st && st.swipeDeck && Array.isArray(st.swipeDeck.history)) ? st.swipeDeck.history : [];
     const swipedSet = new Set(history.map(h => h.cardId));
 
-    let liked = 0, superliked = 0, disliked = 0;
+    let liked = 0, superliked = 0, disliked = 0, skipped = 0;
     const scores = {
       warm: 0, neutralCool: 0,
       darkWood: 0, lightNoWood: 0,
@@ -1419,11 +1421,16 @@
 
     history.forEach(entry => {
       if (!entry) return;
-      const w = entry.action === 'superlike' ? 2 : entry.action === 'like' ? 1 : entry.action === 'dislike' ? -1 : 0;
+      const act = entry.action || entry.decision;
+      if (act === 'skip') {
+        skipped++;
+        return;
+      }
+      const w = act === 'superlike' ? 2 : act === 'like' ? 1 : act === 'dislike' ? -1 : 0;
       if (!w) return;
-      if (entry.action === 'superlike') superliked++;
-      else if (entry.action === 'like') liked++;
-      else if (entry.action === 'dislike') disliked++;
+      if (act === 'superlike') superliked++;
+      else if (act === 'like') liked++;
+      else if (act === 'dislike') disliked++;
 
       const card = cardMap[entry.cardId];
       const styleId = entry.styleId || (card && card.styleId) || null;
@@ -1498,6 +1505,7 @@
       liked,
       superliked,
       disliked,
+      skipped,
       remaining,
       confidencePct,
       axes,
@@ -3355,9 +3363,9 @@
     return st.swipeDeck;
   }
 
-  function swipeCard(action) {
+  function swipeCard(decision) {
     if (!requireLoginForEdit('参与快刷训练')) return;
-    if (!['like', 'dislike', 'superlike'].includes(action)) return;
+    if (!['like', 'dislike', 'superlike', 'skip'].includes(decision)) return;
     const sd = getSwipeDeckState(state);
     const deck = buildSwipeDeckCards(state);
     const swipedSet = new Set(sd.history.map(h => h.cardId));
@@ -3366,9 +3374,24 @@
       toast('当前卡组已全部刷完，可点击「清空重刷」或前往「我的方案」查看结果');
       return;
     }
+    if (decision === 'skip') {
+      sd.history.push({
+        cardId: nextCard.cardId,
+        action: 'skip',
+        decision: 'skip',
+        ts: new Date().toISOString(),
+        traits: {},
+        styleId: null,
+        tags: []
+      });
+      saveState();
+      render();
+      toast('已跳过干扰图（不计入偏好，可按 Z 撤回）');
+      return;
+    }
     sd.history.push({
       cardId: nextCard.cardId,
-      action,
+      action: decision,
       ts: new Date().toISOString(),
       styleId: nextCard.styleId || null,
       title: nextCard.title,
@@ -3422,18 +3445,19 @@
     render();
   }
 
-  function renderSwipeCardMedia(card) {
+  function renderSwipeCardMedia(card, blindMode) {
     if (card.kind === 'canvas' && card.styleId) {
       return `<canvas data-i="${card.styleId}" data-set="${card.setIdx || 0}"></canvas>`;
     }
+    const altText = blindMode ? '盲测卡片' : (card.title || '');
     if (card.kind === 'gh_private_img') {
       const cached = card.imgPath ? privateImgUrlCache.get(card.imgPath) : '';
       if (cached) {
-        return `<img src="${cached}" alt="${esc(card.title)}" draggable="false">`;
+        return `<img src="${cached}" alt="${esc(altText)}" draggable="false">`;
       }
-      return `<img data-gh-img="${esc(card.imgPath || '')}" alt="${esc(card.title)}" draggable="false" style="background:#eae5da">`;
+      return `<img data-gh-img="${esc(card.imgPath || '')}" alt="${esc(altText)}" draggable="false" style="background:#eae5da">`;
     }
-    return `<img src="${esc(card.img)}" alt="${esc(card.title)}" draggable="false">`;
+    return `<img src="${esc(card.img)}" alt="${esc(altText)}" draggable="false">`;
   }
 
   function renderSwipeAxisList(axes) {
@@ -3451,6 +3475,41 @@
   function renderSwipeRadarCard(profile, opts) {
     const title = (opts && opts.title) || '实时偏好画像雷达';
     const showPlanBtn = !(opts && opts.hidePlanBtn);
+    const blindMode = !!(opts && opts.blindMode);
+    const spoilerHtml = `
+      <div>
+        <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--adv-ink)">最常右滑的特征</div>
+        <div class="adv-inline">
+          ${profile.topLikedTags.length
+            ? profile.topLikedTags.map(t => `<span class="pill pill-green">${esc(t.tag)} +${t.score}</span>`).join('')
+            : `<span style="font-size:12px;color:var(--adv-muted)">右滑或超喜欢几张卡片后自动提炼</span>`}
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--adv-ink)">最常左滑的雷区</div>
+        <div class="adv-inline">
+          ${profile.topDislikedTags.length
+            ? profile.topDislikedTags.map(t => `<span class="pill pill-danger">${esc(t.tag)} ${t.score}</span>`).join('')
+            : `<span style="font-size:12px;color:var(--adv-muted)">左滑排雷后自动归纳避坑特征</span>`}
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--adv-ink)">实时 Top-3 命定风格</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${profile.top3Styles.map((stRow, idx) => `
+            <div class="row" style="font-size:13px;padding:6px 10px;background:#faf8f2;border:1px solid var(--adv-border);border-radius:10px">
+              <span><strong>#${idx + 1} ${esc(stRow.name)}</strong></span>
+              <span class="adv-inline">
+                <span class="pill pill-terra">审美 ${stRow.aestheticScore}%</span>
+                <span class="pill pill-green">灰砖适配 ${stRow.realityFit}%</span>
+                <button class="btn-xs" onclick="detail(${stRow.id})">看图鉴</button>
+              </span>
+            </div>`).join('')}
+        </div>
+      </div>`;
+
     return `
       <div class="swipe-radar">
         <div class="row" style="flex-wrap:wrap;gap:8px">
@@ -3462,6 +3521,7 @@
             <span class="pill pill-green">♡ 喜欢 ${profile.liked}</span>
             <span class="pill pill-terra">⭐ 超喜欢 ${profile.superliked}</span>
             <span class="pill pill-danger">✕ 不喜欢 ${profile.disliked}</span>
+            ${profile.skipped ? `<span class="pill pill-muted">🚫 跳过 ${profile.skipped}</span>` : ''}
           </div>
         </div>
 
@@ -3471,45 +3531,22 @@
           ${renderSwipeAxisList(profile.axes)}
         </div>
 
-        <div>
-          <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--adv-ink)">最常右滑的特征</div>
-          <div class="adv-inline">
-            ${profile.topLikedTags.length
-              ? profile.topLikedTags.map(t => `<span class="pill pill-green">${esc(t.tag)} +${t.score}</span>`).join('')
-              : `<span style="font-size:12px;color:var(--adv-muted)">右滑或超喜欢几张卡片后自动提炼</span>`}
-          </div>
-        </div>
-
-        <div>
-          <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--adv-ink)">最常左滑的雷区</div>
-          <div class="adv-inline">
-            ${profile.topDislikedTags.length
-              ? profile.topDislikedTags.map(t => `<span class="pill pill-danger">${esc(t.tag)} ${t.score}</span>`).join('')
-              : `<span style="font-size:12px;color:var(--adv-muted)">左滑排雷后自动归纳避坑特征</span>`}
-          </div>
-        </div>
-
-        <div>
-          <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--adv-ink)">当前实时匹配 Top-3 风格</div>
-          <div style="display:flex;flex-direction:column;gap:6px">
-            ${profile.top3Styles.map((stRow, idx) => `
-              <div class="row" style="font-size:13px;padding:6px 10px;background:#faf8f2;border:1px solid var(--adv-border);border-radius:10px">
-                <span><strong>#${idx + 1} ${esc(stRow.name)}</strong></span>
-                <span class="adv-inline">
-                  <span class="pill pill-terra">审美 ${stRow.aestheticScore}%</span>
-                  <span class="pill pill-green">灰砖适配 ${stRow.realityFit}%</span>
-                  <button class="btn-xs" onclick="detail(${stRow.id})">看图鉴</button>
-                </span>
-              </div>`).join('')}
-          </div>
-        </div>
+        ${blindMode ? `
+          <details class="swipe-blind-spoiler">
+            <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--adv-muted);padding:8px 10px;background:#faf8f2;border:1px dashed var(--adv-border);border-radius:10px;user-select:none">🔒 盲测保护中 · 点击展开偷看当前风格画像</summary>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
+              ${spoilerHtml}
+            </div>
+          </details>
+        ` : spoilerHtml}
 
         ${showPlanBtn ? `
           <button class="solid" style="width:100%" onclick="go('plan')">进入「我的方案」查看完整推荐 →</button>` : ''}
       </div>`;
   }
 
-  function renderSwipeReviewStrip(items, heading, emptyMsg) {
+  function renderSwipeReviewStrip(items, heading, emptyMsg, opts) {
+    const blindMode = !!(opts && opts.blindMode);
     return `
       <div class="adv-box" style="margin-top:16px">
         <div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:6px">
@@ -3518,17 +3555,29 @@
         </div>
         ${items.length ? `
           <div class="swipe-review-grid">
-            ${items.slice(0, 12).map(({ card, entry }) => `
+            ${items.slice(0, 12).map(({ card, entry }, idx) => {
+              const act = entry && (entry.action || entry.decision);
+              const isSuper = act === 'superlike';
+              const num = items.length - idx;
+              return `
               <div class="swipe-review-item">
-                ${renderSwipeCardMedia(card)}
+                ${renderSwipeCardMedia(card, blindMode)}
                 <div class="swipe-review-cap">
-                  <div class="row" style="gap:4px">
-                    <strong style="font-size:12.5px">${esc(card.title)}</strong>
-                    ${entry && entry.action === 'superlike' ? '<span class="pill pill-terra">⭐</span>' : '<span class="pill pill-green">♡</span>'}
-                  </div>
-                  <div style="font-size:11px;color:var(--adv-muted);margin-top:2px">${esc(card.sourceLabel || '')}</div>
+                  ${blindMode ? `
+                    <div class="row" style="gap:4px">
+                      <strong style="font-size:12.5px">${isSuper ? '超喜欢' : '喜欢'} #${num}</strong>
+                      ${isSuper ? '<span class="pill pill-terra">⭐</span>' : '<span class="pill pill-green">♡</span>'}
+                    </div>
+                  ` : `
+                    <div class="row" style="gap:4px">
+                      <strong style="font-size:12.5px">${esc(card.title)}</strong>
+                      ${isSuper ? '<span class="pill pill-terra">⭐</span>' : '<span class="pill pill-green">♡</span>'}
+                    </div>
+                    <div style="font-size:11px;color:var(--adv-muted);margin-top:2px">${esc(card.sourceLabel || '')}</div>
+                  `}
                 </div>
-              </div>`).join('')}
+              </div>`;
+            }).join('')}
           </div>` : `<p style="font-size:13px;color:var(--adv-muted);margin:6px 0 0">${esc(emptyMsg)}</p>`}
       </div>`;
   }
@@ -3539,7 +3588,8 @@
     const out = [];
     for (let i = history.length - 1; i >= 0; i--) {
       const entry = history[i];
-      if (!entry || (entry.action !== 'like' && entry.action !== 'superlike')) continue;
+      const act = entry && (entry.action || entry.decision);
+      if (!entry || (act !== 'like' && act !== 'superlike')) continue;
       const card = cardMap[entry.cardId];
       if (card) out.push({ card, entry });
     }
@@ -3638,9 +3688,11 @@
       const likedItems = getLikedSwipeItems(state);
       const cardNumber = sd.history.length + 1;
 
-      const renderCardInner = (card, isTop) => `
+      const renderCardInner = (card, isTop) => {
+        const cardIndex = isTop ? cardNumber : cardNumber + 1;
+        return `
         <div class="swipe-media">
-          ${renderSwipeCardMedia(card)}
+          ${renderSwipeCardMedia(card, sd.blindMode)}
           ${isTop ? `
             <div class="swipe-stamp like">💚 喜欢</div>
             <div class="swipe-stamp nope">✕ 不喜欢</div>
@@ -3649,10 +3701,9 @@
         <div class="swipe-card-cap">
           ${sd.blindMode ? `
             <div class="row" style="gap:8px;align-items:center">
-              <strong>盲测卡片 #${isTop ? cardNumber : cardNumber + 1} · 凭直觉左滑/右滑</strong>
-              <span class="pill pill-muted">${esc(card.sourceLabel)}</span>
+              <strong>盲测卡片 #${cardIndex}</strong>
             </div>
-            <p>已隐藏风格名称，仅凭第一眼材质、色调与氛围做直觉选择。</p>
+            <p>凭第一眼直觉左滑不喜欢 / 右滑喜欢</p>
           ` : `
             <div class="row" style="gap:8px;align-items:center">
               <strong>${esc(card.title)}</strong>
@@ -3665,6 +3716,7 @@
               </div>` : ''}
           `}
         </div>`;
+      };
 
       const hasPrivateDeck = !!(privateDeckCatalog && Array.isArray(privateDeckCatalog.cards) && privateDeckCatalog.cards.length);
       const xhsCount = hasPrivateDeck ? privateDeckCatalog.cards.length : 0;
@@ -3697,6 +3749,7 @@
             </label>
             <div class="adv-inline">
               <span class="pill pill-terra">已刷 ${profile.total} / ${deck.length}</span>
+              <button class="btn-xs" onclick="RoomAdvisor.swipeCard('skip')" title="快捷键 S · 跳过广告/文字多的干扰图，不计入偏好" ${topCard ? '' : 'disabled'}>🚫 干扰图跳过</button>
               <button class="btn-xs" onclick="RoomAdvisor.undoSwipe()" ${sd.history.length ? '' : 'disabled'}>↩ 撤回上一张</button>
               <button class="btn-xs btn-danger" onclick="RoomAdvisor.resetSwipe()" ${sd.history.length ? '' : 'disabled'}>清空重刷</button>
             </div>
@@ -3718,7 +3771,7 @@
                 <button class="swipe-btn is-like" onclick="RoomAdvisor.swipeCard('like')" title="快捷键 →">♡ 喜欢</button>
               </div>
               <div style="font-size:12px;color:var(--adv-muted);text-align:center">
-                支持触屏/鼠标左右拖拽卡片，或按键盘 ← 不喜欢 · → 喜欢 · ↑ 超喜欢 · Z 撤回
+                支持触屏/鼠标左右拖拽卡片，或按键盘 ← 不喜欢 · → 喜欢 · ↑ 超喜欢 · S 跳过干扰图 · Z 撤回
               </div>
             ` : `
               <div style="text-align:center;padding:42px 18px">
@@ -3734,13 +3787,14 @@
             `}
           </div>
 
-          ${renderSwipeRadarCard(profile, { title: `${selfId} 实时偏好画像雷达` })}
+          ${renderSwipeRadarCard(profile, { title: `${selfId} 实时偏好画像雷达`, blindMode: sd.blindMode })}
         </div>
 
         ${renderSwipeReviewStrip(
           likedItems,
           '最近右滑喜欢的卡片',
-          '右滑或点击「♡ 喜欢 / ⭐ 超喜欢」后，喜欢的案例会汇总展示在此处方便复盘。'
+          '右滑或点击「♡ 喜欢 / ⭐ 超喜欢」后，喜欢的案例会汇总展示在此处方便复盘。',
+          { blindMode: sd.blindMode }
         )}`;
     }
 
@@ -3843,6 +3897,9 @@
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       swipeCard('superlike');
+    } else if (e.code === 'KeyS' || e.key === 's' || e.key === 'S') {
+      e.preventDefault();
+      swipeCard('skip');
     } else if (e.code === 'KeyZ' || e.key === 'z' || e.key === 'Z') {
       e.preventDefault();
       undoSwipe();
