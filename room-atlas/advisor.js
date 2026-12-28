@@ -1004,6 +1004,10 @@
       pref.light.warm += 8;
       pref.trace.push({ dim: 'conflict', sign: 1, text: '冲突追问确认：偏好整体温暖松弛氛围（靠软装与暖光实现）' });
     }
+    if (cAns.includes('wood_floor_feel')) {
+      pref.warmth.warm += 6;
+      pref.trace.push({ dim: 'conflict', sign: 1, text: '冲突追问记录：偏好木地板脚感（锁定灰砖时改用低绒大毯+暖木家具补偿）' });
+    }
 
     return pref;
   }
@@ -2254,9 +2258,10 @@
       let dim4 = 0;
       if (cxyWrap.hasData && cjjWrap.hasData) {
         dim4 = minAB >= totalAB ? 20 : (minAB >= 4 ? 15 : 10);
-      } else if (cxyWrap.hasData || cjjWrap.hasData) {
-        dim4 = 8;
       }
+
+      const allBlocked = allInsps.filter(x => (x.fetchStatus === 'login_blocked' || x.fetchStatus === 'static_cors') && !x.imageDataUrl).length;
+      const allUnvoted = validInsps.filter(x => !Object.values(x.elements || {}).some(e => e && (e.vote === 'like' || e.vote === 'dislike'))).length;
 
       const total = Math.max(0, Math.min(100, dim1 + dim2 + dim3 + dim4));
       const nextActions = [
@@ -2266,6 +2271,19 @@
           btn: '登录 CXY / CJJ'
         }
       ];
+      if (allBlocked > 0) {
+        nextActions.push({
+          text: `有 ${allBlocked} 条受限灵感链接尚未补传截图，登录后补传即可完成 6 维拆解`,
+          action: `go('inspire')`,
+          btn: '去查看灵感'
+        });
+      } else if (allUnvoted > 0) {
+        nextActions.push({
+          text: `有 ${allUnvoted} 张已解析实景图尚未对 6 维元素评价（喜欢/不喜欢），评价后可进一步精准收窄风格`,
+          action: `go('inspire')`,
+          btn: '去查看灵感'
+        });
+      }
       if (total >= 80) {
         nextActions.push({
           text: '双方收敛度较高，可直接预览或复制《人工设计师移交简报》',
@@ -2280,9 +2298,9 @@
           { title: '① 现状底线锁定', score: dim1, max: 20, sub: `核心 3 项已确认 ${coreDecided}/3` },
           { title: '② 有效灵感与元素评价', score: dim2, max: 25, sub: `双方已评价实景图 ${votedInsps.length}/3 张` },
           { title: '③ 8 组写实测试与冲突消解', score: dim3, max: 35, sub: `CXY ${cxyAB}/${totalAB} · CJJ ${cjjAB}/${totalAB}` },
-          { title: '④ CXY × CJJ 双人共识核对', score: dim4, max: 20, sub: cxyWrap.hasData && cjjWrap.hasData ? `双方均有记录` : '待双方共同完成' }
+          { title: '④ CXY × CJJ 双人共识核对', score: dim4, max: 20, sub: cxyWrap.hasData && cjjWrap.hasData ? `双方均有记录` : (cxyWrap.hasData ? '待 CJJ 加入' : '待 CXY / CJJ 加入') }
         ],
-        nextActions
+        nextActions: nextActions.slice(0, 3)
       };
     }
 
@@ -2322,6 +2340,9 @@
     const total = Math.max(0, Math.min(100, dim1 + dim2 + dim3 + dim4));
 
     // 生成下一轮最值得收敛的 1–3 个具体动作
+    const blockedCount = (state.inspirations || []).filter(x => (x.fetchStatus === 'login_blocked' || x.fetchStatus === 'static_cors') && !x.imageDataUrl).length;
+    const unvotedCount = validInsps.length - votedInsps.length;
+    const redlineUnlocked = !state.constraints.wallStructure || state.constraints.wallStructure.status !== 'lock' || !state.constraints.noColdGlare || state.constraints.noColdGlare.status !== 'lock';
     const nextActions = [];
     if (abDone < totalAB) {
       nextActions.push({
@@ -2337,12 +2358,32 @@
         btn: '去确认冲突'
       });
     }
-    if (votedInsps.length < 3) {
+    if (blockedCount > 0) {
+      nextActions.push({
+        text: `有 ${blockedCount} 条受限小红书/网页链接待补传截图，补图后即可自动完成 6 维拆解`,
+        action: `go('inspire')`,
+        btn: '去补传截图'
+      });
+    }
+    if (unvotedCount > 0) {
+      nextActions.push({
+        text: `有 ${unvotedCount} 张已解析实景图尚未对 6 维元素投票（👍喜欢/👎不喜欢），评价后推荐更精准`,
+        action: `go('inspire')`,
+        btn: '去评价元素'
+      });
+    } else if (votedInsps.length < 3) {
       const lack = 3 - votedInsps.length;
       nextActions.push({
         text: `建议再补充或逐项评价 ${lack} 张客厅实景参考图（当前已完成元素评价 ${votedInsps.length}/3）`,
         action: `go('inspire')`,
         btn: '去灵感库评价'
+      });
+    }
+    if (redlineUnlocked) {
+      nextActions.push({
+        text: '建议将「200mm 剪力墙」与「拒绝冷白光与直射眩光」设为 🔒 必须保留，与项目硬性底线对齐',
+        action: `RoomAdvisor.setQuizScope('mine');go('quiz')`,
+        btn: '核对约束底线'
       });
     }
     if (!peerWrap.hasData || peerAB < totalAB) {
@@ -3073,6 +3114,27 @@
             <ul>${rec.excludedPractices.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
           </div>` : ''}
 
+        ${(() => {
+          const abMapUser = {};
+          ((targetState.abTest && targetState.abTest.answers) || []).forEach(a => { abMapUser[a.qId] = a.choice; });
+          const cAnsUser = (targetState.abTest && targetState.abTest.conflictAnswers) || [];
+          const followups = [];
+          if (lockGray && cAnsUser.includes('wood_floor_feel')) {
+            followups.push('<strong>木地板脚感 vs 保留浅灰地砖：</strong>已勾选偏好木地板脚感但锁定灰砖 → 轻改/均衡版已严禁砸砖，改用大块 ≤8mm 低绒地毯（兼容阳台扫地机）+ 胡桃木/暖木家具补偿温润脚感；仅「理想版」单列铺木地板对门底高度与预算的代价。');
+          }
+          if (abMapUser.wood === 'both') {
+            followups.push('<strong>木色仍可进一步收窄（当前选「浅橡木与胡桃深木都喜欢」）：</strong>推荐按「大件柜体/主体走浅暖木或奶油白保通透，茶几与电视墙侧板用胡桃深木压住灰砖」落地。');
+          }
+          if (abMapUser.density === 'both') {
+            followups.push('<strong>陈设密度仍可进一步收窄（当前选「极简留白与复古混搭都喜欢」）：</strong>推荐「电视墙与主通道留白、沙发侧角与边柜集中摆画/落地灯/绿植」折中布局。');
+          }
+          return followups.length ? `
+            <div class="conv-followup-strip">
+              <strong>🧭 当前待收敛细节与折中落地提示</strong>
+              <ul>${followups.map(item => `<li>${item}</li>`).join('')}</ul>
+            </div>` : '';
+        })()}
+
         ${rec.recentTrace.length ? `
           <div class="panel">
             <strong>可追溯偏好来源（最近 ${rec.recentTrace.length} 条有效交互）</strong>
@@ -3575,23 +3637,29 @@
       }
     });
 
-    // 固定排雷硬底线
+    // 固定排雷硬底线（天琴海 28F 硬性项目底线始终入列，不因旧状态未锁而遗漏）
+    dontList.unshift('严禁对 2.64m 西墙 200mm 剪力墙横向开深槽或拆改结构（走线统一走悬空柜/装饰侧板背后或内凹藏线盒）');
+    dontList.unshift('严禁 5000K+ 冷白主灯与裸露直射筒灯（防止亮面灰砖产生刺眼眩光；试灯起点客 3000–3500K / 书房 3500K / 卧 2700–3000K）');
     if (cmp.lockGrayTile || (activeSt.constraints && activeSt.constraints.grayTile.status === 'lock')) {
       dontList.unshift('严禁把「砸掉浅灰亮面地砖 / 全屋铺木地板」作为必做硬装项');
-    }
-    if (cmp.lockNoCold || (activeSt.constraints && activeSt.constraints.noColdGlare.status === 'lock')) {
-      dontList.unshift('严禁 5000K+ 冷白主灯与裸露直射筒灯（防止亮面灰砖产生刺眼眩光）');
     }
 
     // 6 维元素规范推导
     const abMap = {};
     ((activeSt.abTest && activeSt.abTest.answers) || []).forEach(a => { abMap[a.qId] = a.choice; });
+    const cAnsActive = (activeSt.abTest && activeSt.abTest.conflictAnswers) || [];
+    const hasWoodFloorFeel = cAnsActive.includes('wood_floor_feel');
     const specColor = S[p1.id][4] + '（墙面建议暖白/燕麦哑光漆柔化亮面灰砖）';
-    const specWood = abMap.wood === 'left' ? '浅橡木/白蜡木清爽原木系（可局部点缀深木）' : abMap.wood === 'right' ? '胡桃深木温润中古系（压住浅灰亮面砖）' : '胡桃深木与浅暖木按大件浅/小件深原则搭配';
-    const specMat = S[p1.id][5] + (abMap.curtain === 'right' ? '；窗帘选浅咖/焦糖哑光厚绒垂坠感' : '；窗帘选暖白/燕麦棉麻柔光纱 + 哑光米灰遮光帘');
+    const specWood = abMap.wood === 'left' ? '浅橡木/白蜡木清爽原木系（可局部点缀深木）' : abMap.wood === 'right' ? '胡桃深木温润中古系（压住浅灰亮面砖）' : '胡桃深木与浅暖木按「大件浅/小件深」原则搭配（侧板与茶几走胡桃木，大柜走暖白/浅木）';
+    const baseMat = S[p1.id][5] + (abMap.sofa === 'left' && p1.id === 6 ? '（结合实测偏好：主体改走棉麻/奶油布艺与暖木，弱化大面积冰冷金属）' : '');
+    const specMat = baseMat + (abMap.curtain === 'right' ? '；窗帘选浅咖/焦糖哑光厚绒垂坠感' : '；窗帘选暖白/燕麦棉麻柔光纱 + 哑光米灰遮光帘');
     const specFurn = (abMap.sofa === 'right' ? '焦糖皮质直排沙发' : '奶油布艺圆润主沙发') + ' + ' + (abMap.table === 'right' ? '胡桃木外撇细腿中古长几' : '圆润奶白洞石/岩板低矮圆几');
-    const specLight = abMap.lighting === 'right' ? '客厅 3500K 暖中性防眩光日常主灯 + 局部 2700K 落地灯' : '客厅 3000–3200K 暖柔防眩光主灯 + 2700K 观影电视背光';
-    const specDecor = abMap.density === 'right' ? '复古混搭松弛陈设（挂画/绿植/落地灯/中古摆件集中于角落与边柜）' : '极简克制留白（电视墙与动线留白，单幅大画 + 少量绿植）';
+    const specLight = abMap.lighting === 'right' ? '客厅 3500K 暖中性防眩光日常主灯 + 局部 2700K 落地灯/观影背光' : '客厅 3000–3200K 暖柔防眩光主灯 + 2700K 观影电视背光';
+    const specDecor = abMap.density === 'right'
+      ? '复古混搭松弛陈设（挂画/绿植/落地灯/中古摆件集中于角落与边柜）'
+      : abMap.density === 'both'
+        ? '主视野（电视墙与动线）保持极简留白，沙发侧角/边柜适度叠加挂画、落地灯与绿植（兼顾通透与生活气息）'
+        : '极简克制留白（电视墙与动线留白，单幅大画 + 少量绿植）';
 
     const lockedSummary = (bothHaveData ? cmp.unionLockedList.map(x => `${x.label}（锁定方：${x.lockedBy.join(' + ')}）`) : Object.values(activeSt.constraints || {}).filter(c => c.status === 'lock').map(c => c.label));
 
@@ -3607,6 +3675,7 @@
       `## 一、房屋硬装底线与保留边界（不可突破）`,
       `- **项目基础条件**：厦门湖里国贸天琴海 28F 东户，产权约 98㎡ / 套内约 70㎡，客厅开间 **3.175m**，客厅西墙（电视墙）长 **2.64m**（200mm 剪力墙，严禁横向开槽或拆改结构）。`,
       `- **地面现状保留**：现有浅灰亮面地砖保留不砸砖，通过暖木家具、浅色低绒地毯（预留封闭阳台扫地机自动上下水越障余量）与漫反射暖光中和冷感。`,
+      hasWoodFloorFeel ? `- **冲突诉求说明**：业主在冲突追问中勾选了「偏好木地板温润脚感」，但同时锁定保留灰砖 → 轻改/均衡版不砸砖，优先以大块 ≤8mm 可机洗低绒地毯与暖木家具补偿脚感；仅在理想版评估通铺木地板代价。` : null,
       `- **灯光色温底线**：坚决拒绝 5000K+ 冷白光与直射眩光；试灯起点为 **客厅 3000–3500K、书房先试 3500K、卧室 2700–3000K**，晚间观影/游戏配 2700K 背光。`,
       `- **固定硬装保留**：保留玄关柜、厨房橱柜、卫生间、现有烟灶、洗碗机、净水器、空调与热水器。`,
       `- **已锁定约束（🔒 必须保留）**：`,
