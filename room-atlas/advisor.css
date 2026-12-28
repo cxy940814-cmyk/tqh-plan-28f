@@ -249,40 +249,20 @@ nav::-webkit-scrollbar {
   flex-wrap: wrap;
 }
 
-/* AI BYOK 折叠面板 */
-.ai-panel {
-  background: var(--adv-card);
-  border: 1px solid var(--adv-border);
+/* 只读访客模式提示横幅 */
+.readonly-banner {
+  background: #f4f1e8;
+  border: 1px solid var(--adv-border-strong);
   border-radius: 14px;
-  padding: 14px 18px;
-  margin: 14px 0 22px;
-}
-.ai-panel summary {
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--adv-ink);
+  padding: 12px 16px;
+  margin: 12px 0 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-}
-.ai-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 12px;
-}
-.ai-consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
+  gap: 12px;
+  flex-wrap: wrap;
   font-size: 13px;
   color: var(--adv-ink);
-  margin: 10px 0;
-  background: var(--adv-warn-bg);
-  border: 1px solid var(--adv-warn-bd);
-  border-radius: 10px;
-  padding: 10px 12px;
 }
 
 /* 灵感列表卡片 */
@@ -474,6 +454,16 @@ nav::-webkit-scrollbar {
   background: #dedad0;
   border-color: #c7c1b4;
   color: #46433b;
+}
+.vote-readonly {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #e6e1d7;
+  font-size: 12px;
+  color: var(--adv-muted);
 }
 
 .match-box {
@@ -1325,26 +1315,106 @@ dialog.adv-dialog-wide {
   }
 }
 
+/* 双人/只读对比视图（硬约束与偏好题） */
+.constraint-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 22px;
+}
+.constraint-compare-card {
+  background: var(--adv-card);
+  border: 1px solid var(--adv-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.constraint-compare-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 6px;
+}
+.quiz-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 12px 0 22px;
+}
+.quiz-compare-card {
+  background: var(--adv-card);
+  border: 1px solid var(--adv-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.quiz-mini-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.quiz-mini-photo {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--adv-border);
+  background: #eae5da;
+  cursor: zoom-in;
+  transition: border-color 0.15s;
+}
+.quiz-mini-photo:hover {
+  border-color: var(--adv-terra);
+}
+.quiz-mini-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+.quiz-mini-cap {
+  padding: 6px 8px;
+  font-size: 12px;
+  background: #faf9f5;
+  color: var(--adv-ink);
+}
+.quiz-choice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid #efece4;
+  font-size: 12.5px;
+}
+
 /* 响应式 */
 @media (max-width: 950px) {
-  .ai-grid,
   .elem-grid,
   .tier-grid,
   .conv-dims {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .conflict-opts {
+  .conflict-opts,
+  .constraint-compare-grid,
+  .quiz-compare-grid {
     grid-template-columns: 1fr;
   }
 }
 @media (max-width: 720px) {
   .adv-grid-2,
   .constraint-grid,
+  .constraint-compare-grid,
+  .quiz-compare-grid,
   .ab-pair,
   .ab-zoom-grid,
   .elem-grid,
   .tier-grid,
-  .ai-grid,
   .insp-card-main,
   .auth-user-cards,
   .couple-progress-grid,
