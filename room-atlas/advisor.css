@@ -265,6 +265,22 @@ nav::-webkit-scrollbar {
   color: var(--adv-ink);
 }
 
+/* 云同步提醒横幅 */
+.sync-nudge-banner {
+  background: #f5efe6;
+  border: 1px solid var(--adv-warn-bd);
+  border-radius: 14px;
+  padding: 11px 14px;
+  margin: 10px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--adv-warn-ink);
+}
+
 /* 灵感列表卡片 */
 .insp-toolbar {
   display: flex;
@@ -1432,6 +1448,17 @@ dialog.adv-dialog-wide {
   align-items: center;
   gap: 14px;
 }
+.swipe-rule-tip {
+  width: 100%;
+  background: #f6f3eb;
+  border: 1px solid var(--adv-border);
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--adv-muted);
+  text-align: left;
+}
 .swipe-card-stack {
   position: relative;
   width: 100%;
@@ -1512,6 +1539,15 @@ dialog.adv-dialog-wide {
   transform: translateX(-50%);
   color: #b5651d;
 }
+.swipe-stamp.styleok {
+  left: 50%;
+  bottom: 22px;
+  top: auto;
+  transform: translateX(-50%);
+  color: #9a5b13;
+  font-size: 15px;
+  white-space: nowrap;
+}
 .swipe-card-cap {
   padding: 13px 16px;
   background: #fffefa;
@@ -1583,6 +1619,14 @@ dialog.adv-dialog-wide {
 .swipe-btn.is-super:hover {
   background: #ad5636;
   border-color: #ad5636;
+}
+.swipe-btn.is-styleok {
+  background: var(--adv-warn-bg);
+  border-color: var(--adv-warn-bd);
+  color: var(--adv-warn-ink);
+}
+.swipe-btn.is-styleok:hover {
+  border-color: var(--adv-warn-ink);
 }
 .swipe-btn.is-undo {
   background: #f5f2ea;
@@ -1847,19 +1891,25 @@ dialog.adv-dialog-wide {
   .swipe-controls {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
+    gap: 6px;
     width: 100%;
   }
   .swipe-btn {
-    padding: 11px 4px;
-    min-height: 48px;
-    font-size: 13px;
+    padding: 10px 4px;
+    min-height: 46px;
+    font-size: 12px;
     border-radius: 16px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 3px;
     white-space: nowrap;
+  }
+  .swipe-btn.is-undo {
+    grid-column: 1 / -1;
+    min-height: 36px;
+    font-size: 12px;
+    padding: 6px 10px;
   }
   .swipe-radar {
     padding: 14px 14px;

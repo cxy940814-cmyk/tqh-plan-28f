@@ -272,6 +272,16 @@
       </div>`;
   }
 
+  function renderSyncNudgeBanner(contextLabel) {
+    if (isGuest() || getPAT()) return '';
+    const suffix = contextLabel ? `（${esc(contextLabel)}）` : '';
+    return `
+      <div class="sync-nudge-banner">
+        <span>☁️ 当前未配置私有云密钥（PAT）：暂无法看到对方数据，且快刷区仅显示本地基础图${suffix}</span>
+        <button class="btn-xs btn-primary" onclick="RoomAdvisor.openAccountModal()">立即配置云同步</button>
+      </div>`;
+  }
+
   // GitHub 云同步状态
   let remoteShas = { CXY: null, CJJ: null };
   let remotePeerStates = { CXY: null, CJJ: null };
@@ -286,9 +296,17 @@
   let privateDeckCatalog = null;
   let privateDeckLoading = false;
   let privateDeckError = '';
-  let swipeDeckFilter = 'all'; // 'all' | 'xhs' | 'builtin'
+  let swipeDeckFilter = 'auto'; // 'auto' | 'xhs' | 'all' | 'builtin'
   const privateImgUrlCache = new Map(); // imgPath -> objectUrl
   const privateImgPending = new Map();  // imgPath -> Promise<string>
+
+  function getEffectiveSwipeDeckFilter() {
+    const hasXhs = !!(privateDeckCatalog && Array.isArray(privateDeckCatalog.cards) && privateDeckCatalog.cards.length > 0);
+    if (swipeDeckFilter === 'auto') {
+      return hasXhs ? 'xhs' : 'builtin';
+    }
+    return swipeDeckFilter;
+  }
 
   function clearPrivateDeckCache() {
     privateImgUrlCache.forEach(url => {
@@ -299,7 +317,7 @@
     privateDeckCatalog = null;
     privateDeckLoading = false;
     privateDeckError = '';
-    swipeDeckFilter = 'all';
+    swipeDeckFilter = 'auto';
   }
 
   async function loadPrivateSwipeDeck(force) {
@@ -1182,7 +1200,9 @@
       }))
       : [];
 
-    const activeFilter = (opts && opts.ignoreFilter) ? 'all' : swipeDeckFilter;
+    const activeFilter = (opts && opts.ignoreFilter)
+      ? 'all'
+      : ((opts && opts.forceFilter) ? opts.forceFilter : getEffectiveSwipeDeckFilter());
     if (!xhsDeck.length || activeFilter === 'builtin') {
       return builtinDeck.concat(mineDeck);
     }
@@ -1347,15 +1367,17 @@
     const swipeHistory = (st.swipeDeck && Array.isArray(st.swipeDeck.history)) ? st.swipeDeck.history : [];
     if (swipeHistory.length) {
       const cardMap = buildSwipeCardMap(st);
-      let likeCnt = 0, superCnt = 0, dislikeCnt = 0;
+      let likeCnt = 0, superCnt = 0, styleOkCnt = 0, dislikeCnt = 0;
       swipeHistory.forEach(entry => {
         if (!entry) return;
         const act = entry.action || entry.decision;
         if (!act || act === 'skip') return;
-        const w = act === 'superlike' ? 2 : act === 'like' ? 1 : act === 'dislike' ? -1 : 0;
+        const isStyleOk = act === 'style_ok';
+        const w = act === 'superlike' ? 2 : act === 'like' ? 1 : isStyleOk ? 0.5 : act === 'dislike' ? -1 : 0;
         if (!w) return;
         if (act === 'superlike') superCnt++;
         else if (act === 'like') likeCnt++;
+        else if (isStyleOk) styleOkCnt++;
         else if (act === 'dislike') dislikeCnt++;
 
         const card = cardMap[entry.cardId];
@@ -1372,29 +1394,32 @@
         else if (t.wood === 'light') pref.wood.light += delta;
         else if (t.wood === 'none') pref.wood.none += delta;
 
-        if (t.sofa === 'fabric_round') pref.sofa.fabric_round += delta;
-        else if (t.sofa === 'leather_straight') pref.sofa.leather_straight += delta;
-        else if (t.sofa === 'minimal_low') pref.sofa.minimal_low += delta;
+        if (!isStyleOk) {
+          if (t.sofa === 'fabric_round') pref.sofa.fabric_round += delta;
+          else if (t.sofa === 'leather_straight') pref.sofa.leather_straight += delta;
+          else if (t.sofa === 'minimal_low') pref.sofa.minimal_low += delta;
 
-        if (t.decor === 'minimal') pref.decor.minimal += delta;
-        else if (t.decor === 'moderate') pref.decor.moderate += delta;
-        else if (t.decor === 'rich') pref.decor.rich += delta;
+          if (t.decor === 'minimal') pref.decor.minimal += delta;
+          else if (t.decor === 'moderate') pref.decor.moderate += delta;
+          else if (t.decor === 'rich') pref.decor.rich += delta;
+        }
 
         if (t.lightTemp === 'warm') pref.light.warm += delta;
         else if (t.lightTemp === 'neutral') pref.light.neutral += delta;
 
         if (styleId) {
-          if (w > 0) pref.likedStyleBoost[styleId] = (pref.likedStyleBoost[styleId] || 0) + 4 * w;
+          if (isStyleOk) pref.likedStyleBoost[styleId] = (pref.likedStyleBoost[styleId] || 0) + 1;
+          else if (w > 0) pref.likedStyleBoost[styleId] = (pref.likedStyleBoost[styleId] || 0) + 4 * w;
           else pref.dislikedStylePenalty[styleId] = (pref.dislikedStylePenalty[styleId] || 0) + 4 * Math.abs(w);
         }
       });
 
-      const validTotal = likeCnt + superCnt + dislikeCnt;
+      const validTotal = likeCnt + superCnt + styleOkCnt + dislikeCnt;
       if (validTotal > 0) {
         pref.trace.push({
           dim: 'swipe',
           sign: 1,
-          text: `快刷训练已完成 ${validTotal} 张（喜欢 ${likeCnt} / 超喜欢 ${superCnt} / 不喜欢 ${dislikeCnt}）`
+          text: `快刷训练已完成 ${validTotal} 张（喜欢 ${likeCnt} / 超喜欢 ${superCnt}${styleOkCnt ? ` / 方向对·搭配差 ${styleOkCnt}` : ''} / 不喜欢 ${dislikeCnt}）`
         });
       }
     }
@@ -1409,7 +1434,7 @@
     const history = (st && st.swipeDeck && Array.isArray(st.swipeDeck.history)) ? st.swipeDeck.history : [];
     const swipedSet = new Set(history.map(h => h.cardId));
 
-    let liked = 0, superliked = 0, disliked = 0, skipped = 0;
+    let liked = 0, superliked = 0, styleOk = 0, disliked = 0, skipped = 0;
     const scores = {
       warm: 0, neutralCool: 0,
       darkWood: 0, lightNoWood: 0,
@@ -1426,10 +1451,12 @@
         skipped++;
         return;
       }
-      const w = act === 'superlike' ? 2 : act === 'like' ? 1 : act === 'dislike' ? -1 : 0;
+      const isStyleOk = act === 'style_ok';
+      const w = act === 'superlike' ? 2 : act === 'like' ? 1 : isStyleOk ? 0.5 : act === 'dislike' ? -1 : 0;
       if (!w) return;
       if (act === 'superlike') superliked++;
       else if (act === 'like') liked++;
+      else if (isStyleOk) styleOk++;
       else if (act === 'dislike') disliked++;
 
       const card = cardMap[entry.cardId];
@@ -1443,12 +1470,14 @@
       if (t.wood === 'dark') scores.darkWood += w;
       else if (t.wood === 'light' || t.wood === 'none') scores.lightNoWood += w;
 
-      if (t.sofa === 'fabric_round') scores.fabricRound += w;
-      else if (t.sofa === 'leather_straight' || t.sofa === 'minimal_low') scores.leatherLow += w;
+      if (!isStyleOk) {
+        if (t.sofa === 'fabric_round') scores.fabricRound += w;
+        else if (t.sofa === 'leather_straight' || t.sofa === 'minimal_low') scores.leatherLow += w;
 
-      if (t.decor === 'minimal') scores.decorMin += w;
-      else if (t.decor === 'rich') scores.decorRich += w;
-      else if (t.decor === 'moderate') { scores.decorMin += 0.25 * w; scores.decorRich += 0.25 * w; }
+        if (t.decor === 'minimal') scores.decorMin += w;
+        else if (t.decor === 'rich') scores.decorRich += w;
+        else if (t.decor === 'moderate') { scores.decorMin += 0.25 * w; scores.decorRich += 0.25 * w; }
+      }
 
       if (t.lightTemp === 'warm') scores.lightWarm += w;
       else if (t.lightTemp === 'neutral') scores.lightNeutral += w;
@@ -1460,7 +1489,7 @@
       });
     });
 
-    const total = liked + superliked + disliked;
+    const total = liked + superliked + styleOk + disliked;
     const remaining = deck.filter(c => !swipedSet.has(c.cardId)).length;
     const confidencePct = Math.min(100, Math.round((total / 30) * 100));
 
@@ -1504,6 +1533,7 @@
       deckTotal: deck.length,
       liked,
       superliked,
+      styleOk,
       disliked,
       skipped,
       remaining,
@@ -3365,7 +3395,7 @@
 
   function swipeCard(decision) {
     if (!requireLoginForEdit('参与快刷训练')) return;
-    if (!['like', 'dislike', 'superlike', 'skip'].includes(decision)) return;
+    if (!['like', 'dislike', 'superlike', 'style_ok', 'skip'].includes(decision)) return;
     const sd = getSwipeDeckState(state);
     const deck = buildSwipeDeckCards(state);
     const swipedSet = new Set(sd.history.map(h => h.cardId));
@@ -3441,7 +3471,7 @@
   }
 
   function setSwipeDeckFilter(filter) {
-    swipeDeckFilter = ['all', 'xhs', 'builtin'].includes(filter) ? filter : 'all';
+    swipeDeckFilter = ['auto', 'all', 'xhs', 'builtin'].includes(filter) ? filter : 'auto';
     render();
   }
 
@@ -3520,6 +3550,7 @@
           <div class="adv-inline">
             <span class="pill pill-green">♡ 喜欢 ${profile.liked}</span>
             <span class="pill pill-terra">⭐ 超喜欢 ${profile.superliked}</span>
+            <span class="pill pill-warn">🤔 方向对·搭配差 ${profile.styleOk}</span>
             <span class="pill pill-danger">✕ 不喜欢 ${profile.disliked}</span>
             ${profile.skipped ? `<span class="pill pill-muted">🚫 跳过 ${profile.skipped}</span>` : ''}
           </div>
@@ -3696,7 +3727,8 @@
           ${isTop ? `
             <div class="swipe-stamp like">💚 喜欢</div>
             <div class="swipe-stamp nope">✕ 不喜欢</div>
-            <div class="swipe-stamp super">⭐ 超喜欢</div>` : ''}
+            <div class="swipe-stamp super">⭐ 超喜欢</div>
+            <div class="swipe-stamp styleok">🤔 方向对·搭配差</div>` : ''}
         </div>
         <div class="swipe-card-cap">
           ${sd.blindMode ? `
@@ -3719,15 +3751,17 @@
       };
 
       const hasPrivateDeck = !!(privateDeckCatalog && Array.isArray(privateDeckCatalog.cards) && privateDeckCatalog.cards.length);
+      const effectiveFilter = getEffectiveSwipeDeckFilter();
       const xhsCount = hasPrivateDeck ? privateDeckCatalog.cards.length : 0;
-      const allDeckCount = buildSwipeDeckCards(state, { ignoreFilter: true }).length;
+      const allCount = buildSwipeDeckCards(state, { ignoreFilter: true }).length;
+      const builtinCount = buildSwipeDeckCards(state, { forceFilter: 'builtin' }).length;
       const deckFilterRowHtml = hasPrivateDeck
         ? `
           <div class="adv-inline" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-border);flex-wrap:wrap;gap:6px">
             <span style="font-size:12px;color:var(--adv-muted)">牌堆来源：</span>
-            <button class="btn-xs ${swipeDeckFilter === 'all' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('all')">全部牌堆 (${allDeckCount})</button>
-            <button class="btn-xs ${swipeDeckFilter === 'xhs' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('xhs')">小红书实景库 (${xhsCount})</button>
-            <button class="btn-xs ${swipeDeckFilter === 'builtin' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('builtin')">内置精选 (56)</button>
+            <button class="btn-xs ${effectiveFilter === 'xhs' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('xhs')">高清实景牌堆 (${xhsCount})</button>
+            <button class="btn-xs ${effectiveFilter === 'all' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('all')">全部合并 (${allCount})</button>
+            <button class="btn-xs ${effectiveFilter === 'builtin' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('builtin')">内置基础图 (${builtinCount})</button>
           </div>`
         : (!getPAT()
           ? `
@@ -3759,6 +3793,7 @@
 
         <div class="swipe-layout">
           <div class="swipe-stage">
+            <div class="swipe-rule-tip">💡 判断口诀：只看「愿不愿意每天住进去」——整体顺眼右滑，风格对但具体搭配一般点「方向对·搭配差」，整体不喜欢左滑。</div>
             ${topCard ? `
               <div class="swipe-card-stack">
                 ${nextCard ? `<div class="swipe-card is-next">${renderCardInner(nextCard, false)}</div>` : ''}
@@ -3766,12 +3801,13 @@
               </div>
               <div class="swipe-controls">
                 <button class="swipe-btn is-nope" onclick="RoomAdvisor.swipeCard('dislike')" title="快捷键 ←">✕ 不喜欢</button>
+                <button class="swipe-btn is-styleok" onclick="RoomAdvisor.swipeCard('style_ok')" title="快捷键 ↓">🤔 方向对</button>
                 <button class="swipe-btn is-undo" onclick="RoomAdvisor.undoSwipe()" title="快捷键 Z" ${sd.history.length ? '' : 'disabled'}>↩ 撤回</button>
                 <button class="swipe-btn is-super" onclick="RoomAdvisor.swipeCard('superlike')" title="快捷键 ↑">⭐ 超喜欢</button>
                 <button class="swipe-btn is-like" onclick="RoomAdvisor.swipeCard('like')" title="快捷键 →">♡ 喜欢</button>
               </div>
               <div style="font-size:12px;color:var(--adv-muted);text-align:center">
-                支持触屏/鼠标左右拖拽卡片，或按键盘 ← 不喜欢 · → 喜欢 · ↑ 超喜欢 · S 跳过干扰图 · Z 撤回
+                支持触屏/鼠标拖拽卡片，或按键盘 ← 不喜欢 · → 喜欢 · ↑ 超喜欢 · ↓ 方向对·搭配差 · S 跳过干扰图 · Z 撤回
               </div>
             ` : `
               <div style="text-align:center;padding:42px 18px">
@@ -3811,6 +3847,7 @@
         </div>
 
         ${renderReadonlyBanner()}
+        ${renderSyncNudgeBanner()}
         ${bodyHtml}
       </section>`;
   }
@@ -3830,12 +3867,14 @@
     const stampLike = card.querySelector('.swipe-stamp.like');
     const stampNope = card.querySelector('.swipe-stamp.nope');
     const stampSuper = card.querySelector('.swipe-stamp.super');
+    const stampStyleOk = card.querySelector('.swipe-stamp.styleok');
 
     const resetVisual = () => {
       card.style.transform = '';
       if (stampLike) stampLike.style.opacity = '0';
       if (stampNope) stampNope.style.opacity = '0';
       if (stampSuper) stampSuper.style.opacity = '0';
+      if (stampStyleOk) stampStyleOk.style.opacity = '0';
     };
 
     card.addEventListener('pointerdown', e => {
@@ -3858,6 +3897,7 @@
       if (stampLike) stampLike.style.opacity = dx > 20 ? String(Math.min(1, (dx - 20) / 80)) : '0';
       if (stampNope) stampNope.style.opacity = dx < -20 ? String(Math.min(1, (-dx - 20) / 80)) : '0';
       if (stampSuper) stampSuper.style.opacity = (dy < -30 && Math.abs(dx) < 60) ? String(Math.min(1, (-dy - 30) / 70)) : '0';
+      if (stampStyleOk) stampStyleOk.style.opacity = (dy > 25 && Math.abs(dx) < 60) ? String(Math.min(1, (dy - 25) / 70)) : '0';
     });
 
     const finishDrag = e => {
@@ -3873,6 +3913,8 @@
         swipeCard('dislike');
       } else if (dy < -85 && Math.abs(dx) < 70) {
         swipeCard('superlike');
+      } else if (dy > 85 && Math.abs(dx) < 70) {
+        swipeCard('style_ok');
       } else {
         resetVisual();
       }
@@ -3897,6 +3939,9 @@
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       swipeCard('superlike');
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      swipeCard('style_ok');
     } else if (e.code === 'KeyS' || e.key === 's' || e.key === 'S') {
       e.preventDefault();
       swipeCard('skip');
@@ -3977,6 +4022,7 @@
         </div>
 
         ${renderReadonlyBanner()}
+        ${renderSyncNudgeBanner()}
         ${renderConvergenceMeter()}
 
         ${(!cmp.cxy.wrap.hasData || !cmp.cjj.wrap.hasData) ? `
