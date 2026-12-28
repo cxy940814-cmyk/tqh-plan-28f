@@ -1,10 +1,29 @@
 /* 居间 · 客厅风格决策助手 (advisor.js)
- * 零外部依赖 · 纯本地私有存储 (localStorage) · 100% 兼容原有 20 种风格图鉴与两两对比
+ * 零外部依赖 · 双用户隔离存储 (CXY / CJJ) · GitHub 私有仓库双向云同步 · 100% 兼容原有 20 种风格图鉴与两两对比
  */
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'tqh-room-atlas-private-v1';
+  const LEGACY_STORAGE_KEY = 'tqh-room-atlas-private-v1';
+  const USER_STORAGE_PREFIX = 'tqh-room-atlas-private-v1:';
+  const CURRENT_USER_KEY = 'tqh-atlas-current-user-v1';
+  const MIGRATED_KEY = 'tqh-atlas-migrated-v1';
+  const GH_PAT_KEY = 'tqh-atlas-gh-pat-v1';
+  const REMOTE_PEER_PREFIX = 'tqh-atlas-remote-peer-v1:';
+
+  const GH_CONFIG = {
+    owner: 'cxy940814-cmyk',
+    repo: 'tqh-atlas-private',
+    branch: 'main'
+  };
+
+  const USERS = {
+    CXY: { id: 'CXY', displayName: 'CXY（我）' },
+    CJJ: { id: 'CJJ', displayName: 'CJJ' }
+  };
+  const USER_IDS = ['CXY', 'CJJ'];
+  const PRIVATE_MODES = new Set(['inspire', 'quiz', 'plan']);
+
   const SOURCE_TYPES = ['灵感参考', '平面图纸', '自家现状', '同户型参考', '模拟效果图'];
   const BUILTIN_COUNT = 20;
 
@@ -32,56 +51,72 @@
     20: { warmth: 'warm',    wood: 'light', sofa: 'fabric_round',     decor: 'minimal',  lightTemp: 'warm',    grayTileFit: 79, effort: '低',   needsWoodFloor: false, tags: ['洞石', '曲线', '苔绿', '自然有机'] }
   };
 
-  // 单变量同场景对比 6 题（固定浅灰亮面地砖与基线，每次只改变 1 个变量）
+  // 单变量同场景写实摄影对比 8 题（固定天琴海 28F 浅灰亮面地砖与基线，每次只改变 1 个变量）
   const AB_QUESTIONS = [
     {
       id: 'wood',
-      title: '变量 1 / 6 · 木色基调（固定浅灰亮面地砖 + 暖白墙 + 奶油沙发）',
+      title: '变量 1 / 8 · 木色基调（固定浅灰亮面地砖 + 暖白墙 + 奶油沙发）',
       fixedDesc: '固定：浅灰亮面地砖、暖白墙面、奶油布艺沙发、3200K 暖光',
-      left:  { label: '浅橡木（清爽原木系）', desc: '茶几与电视柜采用浅橡木/白蜡木，视觉更轻盈透气。', traits: { wood: 'light', warmth: 'warm' } },
-      right: { label: '胡桃深木（温润中古系）', desc: '茶几与边柜采用胡桃木色，与浅灰砖形成沉稳冷暖对比。', traits: { wood: 'dark', warmth: 'warm' } }
+      left:  { img: 'pairs/p1_a.jpg', label: '浅橡木（清爽原木系）', desc: '茶几与电视柜采用浅橡木/白蜡木，视觉更轻盈透气。', traits: { wood: 'light', warmth: 'warm' } },
+      right: { img: 'pairs/p1_b.jpg', label: '胡桃深木（温润中古系）', desc: '茶几与边柜采用胡桃木色，与浅灰砖形成沉稳冷暖对比。', traits: { wood: 'dark', warmth: 'warm' } }
     },
     {
       id: 'sofa',
-      title: '变量 2 / 6 · 主沙发材质与轮廓（固定灰砖 + 胡桃木茶几）',
+      title: '变量 2 / 8 · 主沙发材质与轮廓（固定灰砖 + 胡桃木茶几）',
       fixedDesc: '固定：浅灰亮面地砖、暖白墙面、胡桃木茶几、暖中性灯光',
-      left:  { label: '奶油布艺圆润沙发', desc: '柔和弧线与暖白布艺，中和灰砖的利落感，松弛包裹。', traits: { sofa: 'fabric_round', warmth: 'warm' } },
-      right: { label: '焦糖皮直排沙发', desc: '线条利落、焦糖棕皮质提暖，带出中古/意式复古质感。', traits: { sofa: 'leather_straight', warmth: 'warm' } }
+      left:  { img: 'pairs/p2_a.jpg', label: '奶油布艺圆润沙发', desc: '柔和弧线与暖白布艺，中和灰砖的利落感，松弛包裹。', traits: { sofa: 'fabric_round', warmth: 'warm' } },
+      right: { img: 'pairs/p2_b.jpg', label: '焦糖皮质直排沙发', desc: '线条利落、焦糖棕皮质提暖，带出中古/意式复古质感。', traits: { sofa: 'leather_straight', warmth: 'warm' } }
     },
     {
       id: 'tvwall',
-      title: '变量 3 / 6 · 电视墙做法（固定灰砖 + 暖白墙 + 85″ 电视比例）',
-      fixedDesc: '固定：浅灰亮面地砖、暖白墙面、85 英寸电视居中位置',
-      left:  { label: '简洁悬空电视柜', desc: '只做一字型悬空低柜，墙面留白最大、预算与改动极低。', traits: { decor: 'minimal' } },
-      right: { label: '悬空柜 + 暖木装饰侧板', desc: '局部增加胡桃木护墙侧板与暗藏洗墙灯带，层次更丰富。', traits: { decor: 'moderate', wood: 'dark' } }
+      title: '变量 3 / 8 · 2.64m 电视墙造型（固定灰砖 + 暖白墙 + 85″ 电视比例）',
+      fixedDesc: '固定：浅灰亮面地砖、暖白墙面、2.64m 西墙与 85 英寸电视居中位置',
+      left:  { img: 'pairs/p3_a.jpg', label: '简洁悬空柜 + 暖白留白', desc: '只做一字型悬空低柜，墙面留白最大、预算与改动极低。', traits: { decor: 'minimal' } },
+      right: { img: 'pairs/p3_b.jpg', label: '悬空柜 + 局部胡桃木饰面侧板', desc: '局部增加胡桃木护墙侧板与暗藏洗墙灯带，层次更丰富。', traits: { decor: 'moderate', wood: 'dark' } }
     },
     {
       id: 'warmth',
-      title: '变量 4 / 6 · 灰砖暖感策略（固定浅灰亮面地砖不砸砖）',
+      title: '变量 4 / 8 · 保留浅灰亮面地砖的暖感中和（不砸砖策略）',
       fixedDesc: '固定：保留原有浅灰亮面地砖，对比两种不换地板的暖化手法',
-      left:  { label: '浅色低绒地毯 + 暖光漫反射', desc: '用大面积米白低绒地毯柔化亮面反光，脚感与视觉同步变暖。', traits: { warmth: 'warm', sofa: 'fabric_round' } },
-      right: { label: '保留灰砖大面 + 复古单椅点睛', desc: '不铺大毯、方便扫地机通行，靠胡桃木/焦糖单椅与落地灯提暖。', traits: { warmth: 'neutral', sofa: 'leather_straight' } }
+      left:  { img: 'pairs/p4_a.jpg', label: '大块浅色低绒地毯 + 暖光', desc: '用大面积米白低绒地毯柔化亮面反光，脚感与视觉同步变暖。', traits: { warmth: 'warm', sofa: 'fabric_round' } },
+      right: { img: 'pairs/p4_b.jpg', label: '裸露灰砖 + 焦糖复古单椅点缀', desc: '不铺大毯、方便扫地机通行，靠胡桃木/焦糖单椅与落地灯提暖。', traits: { warmth: 'neutral', sofa: 'leather_straight' } }
     },
     {
       id: 'lighting',
-      title: '变量 5 / 6 · 灯光色温与氛围（固定灰砖与软装，拒绝冷白眩光）',
+      title: '变量 5 / 8 · 傍晚灯光色温与氛围（固定灰砖与软装，拒绝冷白眩光）',
       fixedDesc: '固定：同样家具与灰砖，对比两种防眩光暖中性照明方案',
-      left:  { label: '3200K 暖中性 + 2700K 观影背光', desc: '日常柔和偏暖，晚间观影/游戏开低色温背光，松弛氛围强。', traits: { lightTemp: 'warm', warmth: 'warm' } },
-      right: { label: '3500K 偏中性日常照明', desc: '色温更通透明亮、显色清爽，兼顾阅读与日常活动。', traits: { lightTemp: 'neutral', warmth: 'neutral' } }
+      left:  { img: 'pairs/p5_a.jpg', label: '3000K 暖柔 + 2700K 观影背景光', desc: '日常柔和偏暖，晚间观影/游戏开低色温背光，松弛氛围强。', traits: { lightTemp: 'warm', warmth: 'warm' } },
+      right: { img: 'pairs/p5_b.jpg', label: '3500K 暖中性明亮日常光', desc: '色温更通透明亮、显色清爽，兼顾阅读与日常活动。', traits: { lightTemp: 'neutral', warmth: 'neutral' } }
     },
     {
       id: 'density',
-      title: '变量 6 / 6 · 陈设与装饰密度（固定灰砖 + 主家具）',
+      title: '变量 6 / 8 · 软装陈设密度（固定灰砖 + 主家具）',
       fixedDesc: '固定：浅灰亮面地砖、主沙发与电视柜，只对比软装陈设密度',
-      left:  { label: '克制留白（少而精）', desc: '墙面仅留单幅大画与少量绿植，保持空间通透与易打理。', traits: { decor: 'minimal' } },
-      right: { label: '复古混搭陈设（画框/绿植/边几）', desc: '叠加挂画、落地灯、绿植与中古摆件，生活气息更浓。', traits: { decor: 'rich' } }
+      left:  { img: 'pairs/p6_a.jpg', label: '极简克制留白', desc: '墙面仅留单幅大画与少量绿植，保持空间通透与易打理。', traits: { decor: 'minimal' } },
+      right: { img: 'pairs/p6_b.jpg', label: '复古混搭松弛陈设', desc: '叠加挂画、落地灯、绿植与中古摆件，生活气息更浓。', traits: { decor: 'rich' } }
+    },
+    {
+      id: 'table',
+      title: '变量 7 / 8 · 茶几形态与材质（固定灰砖 + 奶油沙发 + 暖光）',
+      fixedDesc: '固定：浅灰亮面地砖、暖白墙面与主沙发，只对比茶几形态与材质',
+      left:  { img: 'pairs/p7_a.jpg', label: '圆润奶白洞石/岩板低矮圆几', desc: '圆弧边角更安全柔和，浅色石材与奶油沙发形成柔雅一体感。', traits: { sofa: 'fabric_round', decor: 'minimal', warmth: 'warm' } },
+      right: { img: 'pairs/p7_b.jpg', label: '胡桃木外撇细腿中古长几', desc: '胡桃木温润纹理配外撇细腿，视觉轻盈且强化中古复古秩序。', traits: { wood: 'dark', sofa: 'leather_straight', decor: 'moderate' } }
+    },
+    {
+      id: 'curtain',
+      title: '变量 8 / 8 · 南向阳台窗帘质感与色系（固定灰砖与采光面）',
+      fixedDesc: '固定：天琴海 28F 南向封闭阳台采光面与客厅主家具，只对比窗帘材质与色系',
+      left:  { img: 'pairs/p8_a.jpg', label: '暖白/燕麦棉麻柔光纱 + 哑光米灰遮光帘', desc: '白天柔化强光、拉高空间透气感，与浅灰砖自然衔接。', traits: { warmth: 'neutral', decor: 'minimal', lightTemp: 'neutral' } },
+      right: { img: 'pairs/p8_b.jpg', label: '浅咖/焦糖哑光厚绒垂坠窗帘', desc: '垂坠感与暖度更强，强化傍晚松弛包裹的中古/暖居氛围。', traits: { warmth: 'warm', decor: 'rich', lightTemp: 'warm' } }
     }
   ];
 
   // 默认状态（天琴海 28F 现状约束预填）
-  function defaultState() {
+  function defaultState(userId) {
     return {
-      version: 1,
+      version: 2,
+      userId: userId || '',
+      updatedAt: '',
       inspirations: [],
       customStyles: [],
       constraints: {
@@ -109,35 +144,397 @@
     };
   }
 
-  let state = loadState();
+  function userStorageKey(userId) {
+    return USER_STORAGE_PREFIX + userId;
+  }
+
+  function otherUserId(userId) {
+    return userId === 'CXY' ? 'CJJ' : 'CXY';
+  }
+
+  function normalizeStateObject(parsed, userId) {
+    const base = defaultState(userId);
+    if (!parsed || typeof parsed !== 'object') return base;
+    return {
+      ...base,
+      ...parsed,
+      userId: userId || parsed.userId || '',
+      inspirations: Array.isArray(parsed.inspirations) ? parsed.inspirations : [],
+      customStyles: Array.isArray(parsed.customStyles) ? parsed.customStyles : [],
+      constraints: { ...base.constraints, ...(parsed.constraints || {}) },
+      abTest: {
+        step: Number(parsed.abTest && parsed.abTest.step) || 0,
+        answers: Array.isArray(parsed.abTest && parsed.abTest.answers) ? parsed.abTest.answers : [],
+        conflictAnswers: Array.isArray(parsed.abTest && parsed.abTest.conflictAnswers) ? parsed.abTest.conflictAnswers : []
+      },
+      aiConfig: { ...base.aiConfig, ...(parsed.aiConfig || {}) }
+    };
+  }
+
+  function migrateLegacyDataIfNeeded() {
+    try {
+      if (localStorage.getItem(MIGRATED_KEY) === '1') return;
+      const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      const cxyRaw = localStorage.getItem(userStorageKey('CXY'));
+      if (legacyRaw && !cxyRaw) {
+        const parsed = JSON.parse(legacyRaw);
+        const migrated = normalizeStateObject(parsed, 'CXY');
+        if (!migrated.updatedAt) migrated.updatedAt = new Date().toISOString();
+        localStorage.setItem(userStorageKey('CXY'), JSON.stringify(migrated));
+      }
+      localStorage.setItem(MIGRATED_KEY, '1');
+    } catch (e) {
+      // ignore migration errors
+    }
+  }
+
+  function loadStoredCurrentUser() {
+    try {
+      const u = localStorage.getItem(CURRENT_USER_KEY);
+      return u && USERS[u] ? u : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function loadUserStateFromLocal(userId) {
+    if (!userId || !USERS[userId]) return defaultState('');
+    try {
+      const raw = localStorage.getItem(userStorageKey(userId));
+      if (!raw) return defaultState(userId);
+      return normalizeStateObject(JSON.parse(raw), userId);
+    } catch (e) {
+      return defaultState(userId);
+    }
+  }
+
+  function hasMeaningfulData(st) {
+    if (!st) return false;
+    return (st.inspirations && st.inspirations.length > 0) ||
+      (st.abTest && st.abTest.answers && st.abTest.answers.length > 0) ||
+      (st.customStyles && st.customStyles.length > 0) ||
+      Boolean(st.updatedAt);
+  }
+
+  migrateLegacyDataIfNeeded();
+
+  let currentUser = loadStoredCurrentUser();
+  let state = currentUser ? loadUserStateFromLocal(currentUser) : defaultState('');
   let expandedIds = new Set();
   let inspFilter = '全部';
   let uploadSourceType = '灵感参考';
   let linkSourceType = '灵感参考';
+  let planTab = 'mine';
+  let pendingTargetMode = '';
+  let modalSelectedUser = currentUser || 'CXY';
 
-  function loadState() {
+  // GitHub 云同步状态
+  let remoteShas = { CXY: null, CJJ: null };
+  let remotePeerStates = { CXY: null, CJJ: null };
+  let syncDebounceTimer = null;
+  let syncStatus = {
+    state: getPAT() ? 'idle' : 'local', // local | idle | syncing | synced | error
+    lastSyncedAt: '',
+    error: ''
+  };
+
+  function getPAT() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      const base = defaultState();
-      return {
-        ...base,
-        ...parsed,
-        constraints: { ...base.constraints, ...(parsed.constraints || {}) },
-        abTest: { ...base.abTest, ...(parsed.abTest || {}) },
-        aiConfig: { ...base.aiConfig, ...(parsed.aiConfig || {}) }
-      };
+      return (localStorage.getItem(GH_PAT_KEY) || '').trim();
     } catch (e) {
-      return defaultState();
+      return '';
     }
   }
 
-  function saveState() {
+  function setPAT(token) {
+    const clean = (token || '').trim();
+    if (clean) {
+      localStorage.setItem(GH_PAT_KEY, clean);
+      if (syncStatus.state === 'local') syncStatus.state = 'idle';
+    } else {
+      localStorage.removeItem(GH_PAT_KEY);
+      syncStatus = { state: 'local', lastSyncedAt: '', error: '' };
+    }
+    updateHeaderUserPill();
+  }
+
+  function formatHHMM(dateObj) {
+    const d = dateObj || new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const clean = String(b64 || '').replace(/\s+/g, '');
+    const bin = atob(clean);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function ghContentUrl(userId, withRef) {
+    const base = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/users/${userId}.json`;
+    return withRef ? `${base}?ref=${encodeURIComponent(GH_CONFIG.branch)}` : base;
+  }
+
+  function buildCloudPayload(st, userId) {
+    const cleanAi = { ...(st.aiConfig || {}), apiKey: '' }; // 不将第三方 AI API Key 上传至 GitHub
+    return {
+      version: 2,
+      userId,
+      updatedAt: st.updatedAt || new Date().toISOString(),
+      inspirations: st.inspirations || [],
+      customStyles: st.customStyles || [],
+      constraints: st.constraints || defaultState(userId).constraints,
+      abTest: st.abTest || { step: 0, answers: [], conflictAnswers: [] },
+      aiConfig: cleanAi
+    };
+  }
+
+  function getSyncBadgeInfo() {
+    const pat = getPAT();
+    if (!pat) {
+      return {
+        pillText: '📱 本地',
+        fullText: '📱 仅本地（点此配置云同步）',
+        cls: 'is-local',
+        pillCls: 'pill-muted'
+      };
+    }
+    if (syncStatus.state === 'syncing') {
+      return {
+        pillText: '🔄 同步中...',
+        fullText: '🔄 同步中...',
+        cls: 'is-syncing',
+        pillCls: 'pill-warn'
+      };
+    }
+    if (syncStatus.state === 'synced') {
+      const tm = syncStatus.lastSyncedAt || formatHHMM();
+      return {
+        pillText: `☁️ 已同步 ${tm}`,
+        fullText: `☁️ 已同步 ${tm}`,
+        cls: 'is-synced',
+        pillCls: 'pill-green'
+      };
+    }
+    if (syncStatus.state === 'error') {
+      return {
+        pillText: '⚠️ 同步失败',
+        fullText: `⚠️ 同步失败（点击重试）${syncStatus.error ? ' · ' + syncStatus.error : ''}`,
+        cls: 'is-error',
+        pillCls: 'pill-danger'
+      };
+    }
+    return {
+      pillText: '☁️ 待同步',
+      fullText: '☁️ 已配置云同步（等待拉取/推送）',
+      cls: 'is-synced',
+      pillCls: 'pill-green'
+    };
+  }
+
+  function updateHeaderUserPill() {
+    const btn = document.getElementById('adv-user-pill');
+    if (!btn) return;
+    if (!currentUser) {
+      btn.className = 'adv-user-pill is-guest';
+      btn.textContent = '👤 登录 / 切换';
+      return;
+    }
+    const info = getSyncBadgeInfo();
+    btn.className = `adv-user-pill ${info.cls}`;
+    btn.textContent = `👤 ${currentUser} · ${info.pillText}`;
+  }
+
+  async function ghGetUserFile(userId, pat) {
+    const res = await fetch(ghContentUrl(userId, true), {
+      method: 'GET',
+      headers: {
+        'Authorization': 'Bearer ' + pat,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      }
+    });
+    if (res.status === 404) return { notFound: true, sha: null, data: null };
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      throw new Error(`HTTP ${res.status}${errText ? ': ' + errText.slice(0, 80) : ''}`);
+    }
+    const json = await res.json();
+    const sha = json.sha || null;
+    remoteShas[userId] = sha;
+    let parsed = null;
+    if (json.content) {
+      const decoded = base64ToUtf8(json.content);
+      parsed = decoded.trim() ? JSON.parse(decoded) : null;
+    }
+    return { notFound: false, sha, data: parsed };
+  }
+
+  async function pullPeerReadOnly(peerId, pat) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const resp = await ghGetUserFile(peerId, pat);
+      if (!resp.notFound && resp.data) {
+        const normalized = normalizeStateObject(resp.data, peerId);
+        remotePeerStates[peerId] = normalized;
+        try {
+          localStorage.setItem(REMOTE_PEER_PREFIX + peerId, JSON.stringify(normalized));
+        } catch (e) { /* ignore quota */ }
+        return normalized;
+      }
+    } catch (e) {
+      // 只读拉取对方失败不阻塞当前用户
+    }
+    return null;
+  }
+
+  async function syncFromCloud(userId, opts) {
+    const targetUser = userId || currentUser;
+    const pat = getPAT();
+    if (!targetUser || !pat) {
+      syncStatus.state = pat ? 'idle' : 'local';
+      updateHeaderUserPill();
+      return false;
+    }
+    syncStatus.state = 'syncing';
+    syncStatus.error = '';
+    updateHeaderUserPill();
+
+    try {
+      const peerId = otherUserId(targetUser);
+      const [selfResp] = await Promise.all([
+        ghGetUserFile(targetUser, pat),
+        pullPeerReadOnly(peerId, pat)
+      ]);
+
+      if (!selfResp.notFound && selfResp.data) {
+        const remoteState = normalizeStateObject(selfResp.data, targetUser);
+        // 保留本机 aiConfig.apiKey
+        if (state.aiConfig && state.aiConfig.apiKey && (!remoteState.aiConfig || !remoteState.aiConfig.apiKey)) {
+          remoteState.aiConfig = { ...remoteState.aiConfig, apiKey: state.aiConfig.apiKey };
+        }
+        const remoteTs = remoteState.updatedAt ? Date.parse(remoteState.updatedAt) : 0;
+        const localTs = state.updatedAt ? Date.parse(state.updatedAt) : 0;
+        const remoteHasData = hasMeaningfulData(remoteState);
+        const localHasData = hasMeaningfulData(state);
+
+        if (remoteHasData && (!localHasData || remoteTs >= localTs || (opts && opts.forceRemote))) {
+          state = remoteState;
+          saveState({ skipCloud: true, preserveUpdatedAt: true });
+          syncStatus = { state: 'synced', lastSyncedAt: formatHHMM(), error: '' };
+          updateHeaderUserPill();
+          render();
+          if (opts && opts.notify) toast(`已从云端拉取 ${targetUser} 与 ${peerId} 的最新数据`);
+          return true;
+        } else if (localHasData && localTs > remoteTs) {
+          if (opts && opts.notify) toast('检测到本地数据较新，正在推送至云端…');
+          return await pushUserToCloud(targetUser, false);
+        }
+      } else if (hasMeaningfulData(state)) {
+        return await pushUserToCloud(targetUser, false);
+      }
+
+      syncStatus = { state: 'synced', lastSyncedAt: formatHHMM(), error: '' };
+      updateHeaderUserPill();
+      if (mode === 'plan' && planTab === 'couple') render();
+      if (opts && opts.notify) toast(`云端已是最新（${syncStatus.lastSyncedAt}）`);
+      return true;
+    } catch (err) {
+      syncStatus = { state: 'error', lastSyncedAt: syncStatus.lastSyncedAt, error: err.message || '网络异常' };
+      updateHeaderUserPill();
+      if (opts && opts.notify) toast('云端拉取失败：' + (err.message || '请检查 PAT 权限或网络'));
+      return false;
+    }
+  }
+
+  async function pushUserToCloud(userId, isRetry) {
+    const targetUser = userId || currentUser;
+    const pat = getPAT();
+    if (!targetUser || !pat) return false;
+
+    syncStatus.state = 'syncing';
+    syncStatus.error = '';
+    updateHeaderUserPill();
+
+    try {
+      let sha = remoteShas[targetUser];
+      if (!sha) {
+        const probe = await ghGetUserFile(targetUser, pat);
+        sha = probe.sha || null;
+      }
+      const payload = buildCloudPayload(state, targetUser);
+      const bodyObj = {
+        message: `sync(${targetUser}): update room-atlas data ${payload.updatedAt}`,
+        content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+        branch: GH_CONFIG.branch
+      };
+      if (sha) bodyObj.sha = sha;
+
+      const res = await fetch(ghContentUrl(targetUser, false), {
+        method: 'PUT',
+        headers: {
+          'Authorization': 'Bearer ' + pat,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(bodyObj)
+      });
+
+      if (res.status === 409 && !isRetry) {
+        // 遇到 409 Conflict 自动重新 GET 最新 sha 后重试一次
+        remoteShas[targetUser] = null;
+        await ghGetUserFile(targetUser, pat);
+        return await pushUserToCloud(targetUser, true);
+      }
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`HTTP ${res.status}${errText ? ': ' + errText.slice(0, 80) : ''}`);
+      }
+
+      const result = await res.json();
+      if (result && result.content && result.content.sha) {
+        remoteShas[targetUser] = result.content.sha;
+      }
+      syncStatus = { state: 'synced', lastSyncedAt: formatHHMM(), error: '' };
+      updateHeaderUserPill();
+      return true;
+    } catch (err) {
+      syncStatus = { state: 'error', lastSyncedAt: syncStatus.lastSyncedAt, error: err.message || '写入失败' };
+      updateHeaderUserPill();
+      return false;
+    }
+  }
+
+  function scheduleCloudPush() {
+    if (!currentUser || !getPAT()) return;
+    clearTimeout(syncDebounceTimer);
+    syncDebounceTimer = setTimeout(() => {
+      pushUserToCloud(currentUser, false);
+    }, 1800);
+  }
+
+  function saveState(opts) {
+    if (!currentUser) return;
+    if (!(opts && opts.preserveUpdatedAt)) {
+      state.updatedAt = new Date().toISOString();
+    }
+    state.userId = currentUser;
+    try {
+      localStorage.setItem(userStorageKey(currentUser), JSON.stringify(state));
     } catch (e) {
       toast('本地存储空间接近上限，建议删除部分旧图或导出备份。');
+    }
+    if (!(opts && opts.skipCloud)) {
+      scheduleCloudPush();
     }
   }
 
@@ -433,11 +830,12 @@
   }
 
   // ==================== 冲突检测与动态双维推荐引擎 ====================
-  function detectWoodFloorConflict() {
-    if (state.constraints.grayTile.status !== 'lock') return null;
+  function detectWoodFloorConflict(targetState) {
+    const st = targetState || state;
+    if (!st || !st.constraints || !st.constraints.grayTile || st.constraints.grayTile.status !== 'lock') return null;
 
     const likedWoodReasons = [];
-    state.inspirations.forEach(item => {
+    (st.inspirations || []).forEach(item => {
       if (item.sourceType === '平面图纸') return;
       const woodEl = item.elements && item.elements.wood;
       const spaceEl = item.elements && item.elements.space;
@@ -449,28 +847,21 @@
       }
     });
 
-    const woodAns = state.abTest.answers.find(a => a.qId === 'wood');
+    const woodAns = ((st.abTest && st.abTest.answers) || []).find(a => a.qId === 'wood');
     if (woodAns && (woodAns.choice === 'right' || woodAns.choice === 'left' || woodAns.choice === 'both')) {
       likedWoodReasons.push('单变量测试中明确表达了对暖木色的偏好');
     }
 
     if (!likedWoodReasons.length) return null;
+    const cAnswers = (st.abTest && st.abTest.conflictAnswers) || [];
     return {
       reasons: likedWoodReasons,
-      resolved: state.abTest.conflictAnswers.length > 0,
-      answers: state.abTest.conflictAnswers
+      resolved: cAnswers.length > 0,
+      answers: cAnswers
     };
   }
 
-  function computeRecommendations() {
-    syncCustomStylesToAtlas();
-    const lockGrayTile = state.constraints.grayTile.status === 'lock';
-    const lockWall = state.constraints.wallStructure.status === 'lock';
-    const lockNoCold = state.constraints.noColdGlare.status === 'lock';
-    const lockCeiling = state.constraints.ceilingMEP.status === 'lock';
-    const conflict = detectWoodFloorConflict();
-
-    // 汇总用户偏好画像（严格跳过 平面图纸！）
+  function extractUserPref(st) {
     const pref = {
       warmth: { warm: 0, neutral: 0, cool: 0 },
       wood:   { dark: 0, light: 0, none: 0 },
@@ -483,7 +874,7 @@
     };
 
     // 1. 来自灵感库逐元素投票（仅非平面图）
-    state.inspirations.forEach(item => {
+    (st.inspirations || []).forEach(item => {
       if (item.sourceType === '平面图纸') return; // 硬规则：绝不纳入审美偏好打分
       if (!item.elements) return;
       Object.entries(item.elements).forEach(([k, el]) => {
@@ -534,7 +925,7 @@
     });
 
     // 2. 来自单变量同场景对比测试
-    state.abTest.answers.forEach(ans => {
+    ((st.abTest && st.abTest.answers) || []).forEach(ans => {
       if (ans.choice === 'skip') return;
       const q = AB_QUESTIONS.find(x => x.id === ans.qId);
       if (!q) return;
@@ -569,7 +960,7 @@
     });
 
     // 3. 来自冲突追问（明确区分要“木质家具/暖氛围”还是“木地板脚感”）
-    const cAns = state.abTest.conflictAnswers || [];
+    const cAns = (st.abTest && st.abTest.conflictAnswers) || [];
     if (cAns.includes('wood_furniture')) {
       pref.wood.dark += 10;
       pref.trace.push({ dim: 'conflict', sign: 1, text: '冲突追问确认：偏好暖木家具色泽（保留灰砖）' });
@@ -580,12 +971,32 @@
       pref.trace.push({ dim: 'conflict', sign: 1, text: '冲突追问确认：偏好整体温暖松弛氛围（靠软装与暖光实现）' });
     }
 
+    return pref;
+  }
+
+  function computeRecommendations(targetState, opts) {
+    const isSelf = !targetState || targetState === state;
+    const st = targetState || state;
+    if (isSelf) syncCustomStylesToAtlas();
+
+    const lockGrayTile = st.constraints.grayTile.status === 'lock';
+    const lockWall = st.constraints.wallStructure.status === 'lock';
+    const lockNoCold = st.constraints.noColdGlare.status === 'lock';
+    const lockCeiling = st.constraints.ceilingMEP.status === 'lock';
+    const conflict = detectWoodFloorConflict(st);
+    const pref = extractUserPref(st);
+
+    const builtinOnly = !isSelf || (opts && opts.builtinOnly);
+    const candidateIds = builtinOnly
+      ? Array.from({ length: BUILTIN_COUNT }, (_, idx) => idx + 1)
+      : ids.slice();
+
     // 计算所有风格（20 个内置 + 用户新建自定义风格）
-    const candidates = ids.map(id => {
+    const candidates = candidateIds.map(id => {
       const isCustom = id > BUILTIN_COUNT;
-      const customObj = isCustom ? state.customStyles.find(c => c.atlasId === id) : null;
+      const customObj = isCustom ? st.customStyles.find(c => c.atlasId === id) : null;
       const tr = isCustom
-        ? (customObj.traits || { warmth: 'warm', wood: 'dark', sofa: 'fabric_round', decor: 'moderate', lightTemp: 'warm', grayTileFit: 92, effort: '极低', needsWoodFloor: false })
+        ? ((customObj && customObj.traits) || { warmth: 'warm', wood: 'dark', sofa: 'fabric_round', decor: 'moderate', lightTemp: 'warm', grayTileFit: 92, effort: '极低', needsWoodFloor: false })
         : STYLE_TRAITS[id];
 
       let aes = isCustom ? 66 : 52;
@@ -665,6 +1076,8 @@
       };
     });
 
+    const byId = {};
+    candidates.forEach(c => { byId[c.id] = c; });
     candidates.sort((a, b) => b.total - a.total);
 
     // 被约束拦截的做法列表
@@ -684,12 +1097,242 @@
 
     return {
       top5: candidates.slice(0, 5),
+      all: candidates,
+      byId,
+      pref,
       primary: candidates[0],
       secondary: candidates[1],
       excludedPractices,
       conflict,
       traceCount: pref.trace.length,
       recentTrace: pref.trace.slice(-6)
+    };
+  }
+
+  // ==================== 双人对比数据获取与 CXY × CJJ 折中计算 ====================
+  function getUserStateForCompare(userId) {
+    if (userId === currentUser) {
+      return {
+        state,
+        source: getPAT() && syncStatus.state === 'synced' ? '当前账号 · 云端已同步' : '当前账号 · 本机',
+        hasData: hasMeaningfulData(state)
+      };
+    }
+
+    // 另一位用户：同时读取同设备本地与云端只读缓存，取 updatedAt 较新且有数据的一份
+    const localSt = loadUserStateFromLocal(userId);
+    let remoteSt = remotePeerStates[userId] || null;
+    if (!remoteSt) {
+      try {
+        const cached = localStorage.getItem(REMOTE_PEER_PREFIX + userId);
+        if (cached) remoteSt = normalizeStateObject(JSON.parse(cached), userId);
+      } catch (e) { /* ignore */ }
+    }
+
+    const localHas = hasMeaningfulData(localSt);
+    const remoteHas = hasMeaningfulData(remoteSt);
+    const localTs = localSt && localSt.updatedAt ? Date.parse(localSt.updatedAt) : 0;
+    const remoteTs = remoteSt && remoteSt.updatedAt ? Date.parse(remoteSt.updatedAt) : 0;
+
+    if (remoteHas && (!localHas || remoteTs >= localTs)) {
+      return { state: remoteSt, source: '云端同步数据', hasData: true };
+    }
+    if (localHas) {
+      return { state: localSt, source: '同设备本地账号数据', hasData: true };
+    }
+    return { state: defaultState(userId), source: '尚无记录', hasData: false };
+  }
+
+  const AB_COMPROMISE_MAP = {
+    wood: {
+      dim: '木色基调',
+      compromise: '大件主体（电视柜/定制柜门或主体布艺）采用浅暖木/奶油色显通透，单椅、茶几或中古边柜用胡桃深木点缀提质感，在浅灰亮面地砖上实现轻重平衡。',
+      agreeLeft: '双方一致偏好浅橡木清爽原木系，建议茶几/边柜统一选白蜡木或浅橡木，搭配暖白墙面更显开阔。',
+      agreeRight: '双方一致偏好胡桃深木温润中古系，建议用胡桃木茶几与边柜压住浅灰亮面地砖，搭配 3000K 暖光。'
+    },
+    sofa: {
+      dim: '主沙发材质与轮廓',
+      compromise: '主沙发选耐看松弛的奶油/燕麦圆润布艺保证日常坐感与柔和度，搭配一把焦糖皮中古单椅（或焦糖皮脚凳与抱枕）满足皮质复古质感。',
+      agreeLeft: '双方一致偏好奶油布艺圆润沙发，可直接作为客厅核心大件柔化灰砖利落感。',
+      agreeRight: '双方一致偏好焦糖皮直排沙发，可直接提暖浅灰地砖，再配米白织物抱枕与低绒地毯平衡。'
+    },
+    tvwall: {
+      dim: '2.64m 电视墙做法',
+      compromise: '西墙保持大面积暖白留白 + 一字型悬空低柜（不压空间），仅在 85″ 电视一侧做 45–60cm 窄幅胡桃木装饰侧板配柔和洗墙灯带，兼顾极简与层次。',
+      agreeLeft: '双方一致偏好简洁悬空电视柜，西墙最大留白、改动极低且最省预算。',
+      agreeRight: '双方一致偏好悬空柜 + 暖木装饰侧板，可结合右墙理线顺势隐藏线路并加暗藏洗墙灯带。'
+    },
+    warmth: {
+      dim: '浅灰亮面地砖暖化策略',
+      compromise: '沙发与茶几核心区铺设薄款可机洗低绒浅米地毯（厚度 ≤8mm、预留扫地机越障与阳台动线不铺毯），同时在侧角配中古单椅与落地灯提暖。',
+      agreeLeft: '双方一致倾向铺浅色低绒地毯 + 暖光漫反射，可显著柔化 28F 亮面灰砖反光。',
+      agreeRight: '双方一致倾向不铺大毯以利扫地机通行，重点靠胡桃木/焦糖单椅与暖光落地灯提暖。'
+    },
+    lighting: {
+      dim: '灯光色温与观影氛围',
+      compromise: '主照明选可调色温防眩光灯具（日常 3500K 通透明亮，晚间观影一键切换 3000K + 2700K 电视背光/落地灯），一套灯具兼顾两人习惯。',
+      agreeLeft: '双方一致偏好 3200K 暖中性 + 2700K 观影背光，晚间松弛氛围极佳且完全避开冷白眩光。',
+      agreeRight: '双方一致偏好 3500K 偏中性日常照明，通透明亮且不发冷，晚间按需辅以局部暖光落地灯。'
+    },
+    density: {
+      dim: '软装陈设密度',
+      compromise: '采用「主视野留白 + 角落混搭」策略：电视墙与动线区保持克制清爽易打理，将挂画、绿植、落地灯与中古摆件集中在沙发侧角与边柜区。',
+      agreeLeft: '双方一致偏好极简克制留白（少而精），单幅大画 + 少量绿植最耐看且易打理。',
+      agreeRight: '双方一致偏好复古混搭松弛陈设，可大胆叠加挂画、落地灯、绿植与中古摆件营造生活气息。'
+    },
+    table: {
+      dim: '茶几形态与材质',
+      compromise: '采用「大小子母组合茶几」：主几选圆润奶白洞石/哑光岩板低圆几保安全通透，副几/沙发边几用胡桃木外撇细腿中古小几呼应木色秩序。',
+      agreeLeft: '双方一致偏好圆润奶白洞石/岩板低矮圆几，圆弧防磕碰且与奶油沙发柔和呼应。',
+      agreeRight: '双方一致偏好胡桃木外撇细腿中古长几，造型利落、下方留空利于扫地机清扫。'
+    },
+    curtain: {
+      dim: '南向阳台窗帘质感与色系',
+      compromise: '采用「双轨双层方案」：内层挂暖白/燕麦棉麻柔光纱保白天采光通透，外层选浅咖/燕麦深一度的哑光垂坠遮光帘，拉上即有傍晚包裹暖感。',
+      agreeLeft: '双方一致偏好暖白/燕麦棉麻柔光纱 + 哑光米灰遮光帘，白天清爽透气且与浅灰砖自然衔接。',
+      agreeRight: '双方一致偏好浅咖/焦糖哑光厚绒垂坠窗帘，垂感与傍晚暖度更出彩，建议配轻透白纱平衡白天光线。'
+    }
+  };
+
+  function computeCoupleComparison() {
+    const cxyWrap = getUserStateForCompare('CXY');
+    const cjjWrap = getUserStateForCompare('CJJ');
+    const cxySt = cxyWrap.state;
+    const cjjSt = cjjWrap.state;
+
+    const cxyRec = computeRecommendations(cxySt, { builtinOnly: true });
+    const cjjRec = computeRecommendations(cjjSt, { builtinOnly: true });
+
+    // 1. 严格取双方 🔒 必须保留约束的并集底线
+    const unionConstraints = {};
+    const unionLockedList = [];
+    const baseKeys = Object.keys(defaultState().constraints);
+    baseKeys.forEach(k => {
+      const c1 = cxySt.constraints[k] || defaultState().constraints[k];
+      const c2 = cjjSt.constraints[k] || defaultState().constraints[k];
+      const isLocked = c1.status === 'lock' || c2.status === 'lock';
+      const lockedBy = [];
+      if (c1.status === 'lock') lockedBy.push('CXY');
+      if (c2.status === 'lock') lockedBy.push('CJJ');
+      unionConstraints[k] = {
+        ...c1,
+        status: isLocked ? 'lock' : (c1.status === 'adjust' && c2.status === 'adjust' ? 'adjust' : 'unsure'),
+        lockedBy
+      };
+      if (isLocked) {
+        unionLockedList.push({ key: k, label: c1.label, lockedBy });
+      }
+    });
+
+    const lockGrayTile = unionConstraints.grayTile.status === 'lock';
+    const lockNoCold = unionConstraints.noColdGlare.status === 'lock';
+    const lockWall = unionConstraints.wallStructure.status === 'lock';
+    const lockCeiling = unionConstraints.ceilingMEP.status === 'lock';
+
+    // 2. 分析 6 组单变量测试与灵感元素评价的共识与分歧
+    const consensus = [];
+    const conflicts = [];
+
+    const cxyAbMap = {};
+    ((cxySt.abTest && cxySt.abTest.answers) || []).forEach(a => { cxyAbMap[a.qId] = a.choice; });
+    const cjjAbMap = {};
+    ((cjjSt.abTest && cjjSt.abTest.answers) || []).forEach(a => { cjjAbMap[a.qId] = a.choice; });
+
+    AB_QUESTIONS.forEach(q => {
+      const a1 = cxyAbMap[q.id];
+      const a2 = cjjAbMap[q.id];
+      const meta = AB_COMPROMISE_MAP[q.id];
+      if (!a1 || !a2 || a1 === 'skip' || a2 === 'skip') return;
+
+      const labelOf = ch => ch === 'left' ? q.left.label : ch === 'right' ? q.right.label : ch === 'both' ? '两者都喜欢' : '两者都不喜欢';
+
+      if (a1 === a2) {
+        if (a1 === 'left') {
+          consensus.push({ dim: meta.dim, choice: q.left.label, tip: meta.agreeLeft });
+        } else if (a1 === 'right') {
+          consensus.push({ dim: meta.dim, choice: q.right.label, tip: meta.agreeRight });
+        } else if (a1 === 'both') {
+          consensus.push({ dim: meta.dim, choice: `均接受「${q.left.label}」与「${q.right.label}」`, tip: meta.compromise });
+        } else if (a1 === 'neither') {
+          consensus.push({ dim: meta.dim, choice: '双方均排除当前两个选项', tip: '建议在「我的灵感」补充双方共同认可的替代参考图。' });
+        }
+      } else if ((a1 === 'left' && a2 === 'right') || (a1 === 'right' && a2 === 'left')) {
+        conflicts.push({
+          qId: q.id,
+          dim: meta.dim,
+          cxyChoice: labelOf(a1),
+          cjjChoice: labelOf(a2),
+          compromise: meta.compromise
+        });
+      } else if (a1 === 'both' || a2 === 'both') {
+        const picked = a1 === 'both' ? a2 : a1;
+        if (picked === 'left' || picked === 'right') {
+          consensus.push({
+            dim: meta.dim,
+            choice: `可优先采纳「${picked === 'left' ? q.left.label : q.right.label}」（另一方两者皆可）`,
+            tip: picked === 'left' ? meta.agreeLeft : meta.agreeRight
+          });
+        }
+      }
+    });
+
+    // 额外检查灵感元素评价中的共同喜欢（若单变量未覆盖）
+    const p1 = cxyRec.pref;
+    const p2 = cjjRec.pref;
+    if (p1.warmth.warm > 0 && p2.warmth.warm > 0 && !consensus.some(c => /暖/.test(c.dim + c.choice))) {
+      consensus.push({ dim: '整体色温与暖感', choice: '双方在灵感评价中均偏好暖色调', tip: '全屋以暖白墙面 + 暖木家具 + 3000–3500K 暖光统一基调。' });
+    }
+    if (p1.wood.dark > 0 && p2.wood.dark > 0 && !consensus.some(c => c.dim === '木色基调') && !conflicts.some(c => c.qId === 'wood')) {
+      consensus.push({ dim: '灵感木色倾向', choice: '双方在灵感拆解中均点赞了胡桃/暖深木色', tip: AB_COMPROMISE_MAP.wood.agreeRight });
+    }
+    if (p1.wood.light > 0 && p2.wood.light > 0 && !consensus.some(c => c.dim === '木色基调') && !conflicts.some(c => c.qId === 'wood')) {
+      consensus.push({ dim: '灵感木色倾向', choice: '双方在灵感拆解中均点赞了浅橡木/原木色', tip: AB_COMPROMISE_MAP.wood.agreeLeft });
+    }
+    if (p1.sofa.fabric_round > 0 && p2.sofa.fabric_round > 0 && !consensus.some(c => c.dim === '主沙发材质与轮廓') && !conflicts.some(c => c.qId === 'sofa')) {
+      consensus.push({ dim: '灵感沙发倾向', choice: '双方在灵感拆解中均点赞了奶油/圆润布艺沙发', tip: AB_COMPROMISE_MAP.sofa.agreeLeft });
+    }
+
+    // 3. 双人综合推荐风格 Top-4 评分表（基于 20 种公共风格 + 双方并集约束）
+    const rows = [];
+    for (let id = 1; id <= BUILTIN_COUNT; id++) {
+      const r1 = cxyRec.byId[id];
+      const r2 = cjjRec.byId[id];
+      const tr = STYLE_TRAITS[id];
+      let unionFit = tr.grayTileFit || 75;
+      if (lockGrayTile && tr.needsWoodFloor) unionFit -= 18;
+      if (lockNoCold && tr.warmth === 'cool') unionFit -= 12;
+      if (lockWall && (id === 16 || id === 17 || id === 18)) unionFit -= 15;
+      if (lockCeiling && (id === 16 || id === 15)) unionFit -= 10;
+      unionFit = Math.max(25, Math.min(99, Math.round(unionFit)));
+
+      const avgAes = (r1.aestheticScore + r2.aestheticScore) / 2;
+      const gapPenalty = Math.abs(r1.aestheticScore - r2.aestheticScore) * 0.16;
+      const effortBonus = tr.effort === '极低' ? 5 : tr.effort === '低' ? 3 : tr.effort === '中' ? 0 : -5;
+      const coupleScore = Math.max(25, Math.min(99, Math.round(avgAes * 0.56 + unionFit * 0.44 - gapPenalty + effortBonus)));
+
+      rows.push({
+        id,
+        name: S[id][0],
+        cxyScore: r1.aestheticScore,
+        cjjScore: r2.aestheticScore,
+        coupleScore,
+        realityFit: unionFit,
+        effort: tr.effort || '低',
+        needsWoodFloor: !!tr.needsWoodFloor
+      });
+    }
+    rows.sort((a, b) => b.coupleScore - a.coupleScore);
+
+    return {
+      cxy: { wrap: cxyWrap, rec: cxyRec, state: cxySt },
+      cjj: { wrap: cjjWrap, rec: cjjRec, state: cjjSt },
+      unionConstraints,
+      unionLockedList,
+      lockGrayTile,
+      lockNoCold,
+      consensus,
+      conflicts,
+      top4: rows.slice(0, 4)
     };
   }
 
@@ -719,13 +1362,14 @@
     reader.onload = function (ev) {
       const img = new Image();
       img.onload = function () {
-        const maxW = 720;
-        const scale = img.width > maxW ? maxW / img.width : 1;
+        const maxSide = 720;
+        const longest = Math.max(img.width, img.height);
+        const scale = longest > maxSide ? maxSide / longest : 1;
         const c = document.createElement('canvas');
-        c.width = Math.round(img.width * scale);
-        c.height = Math.round(img.height * scale);
+        c.width = Math.max(1, Math.round(img.width * scale));
+        c.height = Math.max(1, Math.round(img.height * scale));
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        const dataUrl = c.toDataURL('image/jpeg', 0.78);
+        const dataUrl = c.toDataURL('image/jpeg', 0.72);
         const px = analyzeCanvasPixels(c);
         callback({ dataUrl, px, fileName: file.name });
       };
@@ -946,7 +1590,7 @@
         url: '',
         normalizedUrl: norm1,
         fetchStatus: 'ok',
-        imageDataUrl: c1.toDataURL('image/jpeg', 0.82),
+        imageDataUrl: c1.toDataURL('image/jpeg', 0.72),
         fingerprint: px1.fingerprint,
         fileName: 'sample-warm-mcm.jpg',
         palette: px1.palette,
@@ -1287,25 +1931,32 @@
   // ==================== 视图渲染：模块 1 & 2 我的灵感 ====================
   function renderPrivacyBanner() {
     const aiReady = state.aiConfig.endpoint && state.aiConfig.apiKey && state.aiConfig.model && state.aiConfig.consented;
+    const syncInfo = getSyncBadgeInfo();
+    const curKey = currentUser ? userStorageKey(currentUser) : LEGACY_STORAGE_KEY;
+    const syncClickAction = syncStatus.state === 'error'
+      ? `RoomAdvisor.syncNow()`
+      : `RoomAdvisor.openAccountModal()`;
     return `
       <div class="adv-banner">
         <div class="adv-banner-top">
           <div class="adv-banner-title">
-            <span class="pill pill-green">本地私有存储</span>
-            <span>所有上传图片、链接、偏好与自定义风格均仅存当前浏览器（<code>${STORAGE_KEY}</code>），绝不写入公开仓库。</span>
+            <span class="pill pill-green">${currentUser ? esc(USERS[currentUser].displayName) + ' · 隔离存储' : '本地私有存储'}</span>
+            <button class="pill ${syncInfo.pillCls}" style="cursor:pointer" onclick="${syncClickAction}">${esc(syncInfo.fullText)}</button>
+            <span>数据独立存于 <code>${esc(curKey)}</code>，绝不写入公开图鉴仓库。</span>
           </div>
           <div class="adv-banner-actions">
+            <button class="btn-xs" onclick="RoomAdvisor.openAccountModal()">账号与云同步</button>
             <button class="btn-xs" onclick="RoomAdvisor.exportBackup()">导出私有备份 JSON</button>
             <button class="btn-xs" onclick="document.getElementById('adv-import-json').click()">导入备份</button>
             <input id="adv-import-json" type="file" accept="application/json" hidden onchange="RoomAdvisor.importBackup(this.files[0])">
-            <button class="btn-xs btn-danger" onclick="RoomAdvisor.clearAllData()">清空全部个人数据</button>
+            <button class="btn-xs btn-danger" onclick="RoomAdvisor.clearAllData()">清空当前账号数据</button>
           </div>
         </div>
         <details>
-          <summary>查看静态前端边界与 AI 外传说明（${aiReady ? '已配置并授权自定义 AI 接口' : '当前未接入云端 AI 解析服务，已启用本地色彩采样 + 人工引导拆解'}）</summary>
-          <p>1. 本站部署为静态前端（GitHub Pages / 本地局域网离线可用），不会把你的个人图片、链接、偏好或 API Key 上传到任何公共服务器或 Git 仓库。</p>
-          <p>2. 默认解析完全在浏览器本地通过 HTML5 Canvas 完成像素色彩采样与引导拆解，零数据外传；仅当你主动填写自定义 AI 接口（BYOK）并勾选授权后，才会将你点击解析的那一张图片发送至你指定的接口。</p>
-          <p>3. 你可以随时单条删除任意灵感，或点击右上角「清空全部个人数据」彻底清除本机记录。</p>
+          <summary>查看私有云同步与 AI 外传说明（${aiReady ? '已配置并授权自定义 AI 接口' : '当前未接入云端 AI 解析服务，已启用本地色彩采样 + 人工引导拆解'}）</summary>
+          <p>1. <code>CXY</code> 与 <code>CJJ</code> 两套账号数据在浏览器本地完全隔离存储；若你在「账号与云同步」填入私有仓库 Fine-grained PAT，数据将自动双向同步至私有仓库 <code>${GH_CONFIG.owner}/${GH_CONFIG.repo}</code> 的 <code>users/${currentUser || 'CXY'}.json</code>。</p>
+          <p>2. 前端代码不包含任何 Token/PAT，密钥仅保存在你当前浏览器的 <code>localStorage</code>（<code>${GH_PAT_KEY}</code>），支持随时一键清除；上传图片自动压缩至最大边 ≤720px、JPEG 0.72 质量以控制体积。</p>
+          <p>3. 默认解析完全在浏览器本地完成，零数据外传；仅当你主动配置并授权 BYOK AI 接口后，才会发送单张选定图片。</p>
         </details>
       </div>`;
   }
@@ -1562,6 +2213,178 @@
       </div>`;
   }
 
+  // ==================== 逐步收敛仪表盘 (Convergence Meter 0% → 100%) ====================
+  function computeConvergence() {
+    // ① 现状底线锁定（20%）
+    const cEntries = Object.entries(state.constraints || {});
+    const coreKeys = ['grayTile', 'wallStructure', 'noColdGlare'];
+    const coreDecided = coreKeys.filter(k => state.constraints[k] && state.constraints[k].status !== 'unsure').length;
+    const allDecided = cEntries.filter(([, c]) => c && c.status !== 'unsure').length;
+    const dim1 = Math.min(20, Math.round((coreDecided / 3) * 12 + (allDecided / Math.max(1, cEntries.length)) * 8));
+
+    // ② 有效灵感参考与元素拆解（25%，≥3 条非平面图且有元素评价达满）
+    const validInsps = (state.inspirations || []).filter(x => x.sourceType !== '平面图纸' && x.imageDataUrl);
+    const votedInsps = validInsps.filter(x => Object.values(x.elements || {}).some(e => e && (e.vote === 'like' || e.vote === 'dislike')));
+    const inspBase = Math.min(3, validInsps.length) * 4; // 最多 12
+    const inspVote = Math.min(3, votedInsps.length) * 4.34; // 最多 13
+    const dim2 = Math.min(25, Math.round(inspBase + inspVote));
+
+    // ③ 8 组写实单变量测试与冲突消解（35%）
+    const totalAB = AB_QUESTIONS.length;
+    const abDone = Math.min(totalAB, ((state.abTest && state.abTest.answers) || []).length);
+    const conflict = detectWoodFloorConflict(state);
+    const abPart = Math.round((abDone / totalAB) * 30);
+    const conflictPart = conflict ? (conflict.resolved ? 5 : 0) : (abDone >= 4 ? 5 : Math.round((abDone / 4) * 5));
+    const dim3 = Math.min(35, abPart + conflictPart);
+
+    // ④ CXY × CJJ 双人共识核对（20%）
+    const peerId = otherUserId(currentUser || 'CXY');
+    const peerWrap = getUserStateForCompare(peerId);
+    const peerAB = ((peerWrap.state && peerWrap.state.abTest && peerWrap.state.abTest.answers) || []).length;
+    const selfHas = hasMeaningfulData(state);
+    let dim4 = 0;
+    if (peerWrap.hasData && selfHas) {
+      dim4 = peerAB >= totalAB ? 20 : (peerAB >= 4 ? 15 : 10);
+    } else if (peerWrap.hasData) {
+      dim4 = 8;
+    }
+
+    const total = Math.max(0, Math.min(100, dim1 + dim2 + dim3 + dim4));
+
+    // 生成下一轮最值得收敛的 1–3 个具体动作
+    const nextActions = [];
+    if (abDone < totalAB) {
+      nextActions.push({
+        text: `还差 ${totalAB - abDone} 组写实单变量对比测试（完成 8 组可精准锁定木色/沙发/茶几/窗帘）`,
+        action: `go('quiz')`,
+        btn: '去完成测试'
+      });
+    }
+    if (conflict && !conflict.resolved) {
+      nextActions.push({
+        text: '已检测到「保留灰砖 × 暖木偏好」冲突，请勾选真实喜欢原因以消解方案矛盾',
+        action: `go('quiz')`,
+        btn: '去确认冲突'
+      });
+    }
+    if (votedInsps.length < 3) {
+      const lack = 3 - votedInsps.length;
+      nextActions.push({
+        text: `建议再补充或逐项评价 ${lack} 张客厅实景参考图（当前已完成元素评价 ${votedInsps.length}/3）`,
+        action: `go('inspire')`,
+        btn: '去灵感库评价'
+      });
+    }
+    if (!peerWrap.hasData || peerAB < totalAB) {
+      nextActions.push({
+        text: !peerWrap.hasData
+          ? `等待 ${peerId} 登录完成偏好测试，即可解锁「CXY × CJJ 双人折中方案」`
+          : `${peerId} 已完成 ${peerAB}/${totalAB} 组测试，完成后双人共识核对即可达满`,
+        action: `RoomAdvisor.openAccountModal()`,
+        btn: `切换 ${peerId} / 同步`
+      });
+    }
+    if (!nextActions.length) {
+      nextActions.push({
+        text: '当前收敛度已达 100%，可直接生成《人工设计师移交简报》进入深化出图与现场复尺阶段！',
+        action: `RoomAdvisor.openDesignerBriefModal('balanced')`,
+        btn: '生成移交简报'
+      });
+    }
+
+    return {
+      total,
+      dims: [
+        { title: '① 现状底线锁定', score: dim1, max: 20, sub: `核心 3 项已确认 ${coreDecided}/3` },
+        { title: '② 有效灵感与元素评价', score: dim2, max: 25, sub: `已评价实景图 ${votedInsps.length}/3 张` },
+        { title: '③ 8 组写实测试与冲突消解', score: dim3, max: 35, sub: `写实对比 ${abDone}/${totalAB}${conflict ? (conflict.resolved ? ' · 冲突已解' : ' · 冲突待解') : ''}` },
+        { title: '④ CXY × CJJ 双人共识核对', score: dim4, max: 20, sub: peerWrap.hasData ? `${peerId} 测试 ${peerAB}/${totalAB}` : `待 ${peerId} 加入` }
+      ],
+      nextActions: nextActions.slice(0, 3)
+    };
+  }
+
+  function renderConvergenceMeter() {
+    const cv = computeConvergence();
+    const stageText = cv.total >= 85 ? '高收敛 · 可移交深化' : cv.total >= 55 ? '中度收敛 · 方向已明' : '初步探索 · 建议继续收窄';
+    return `
+      <div class="conv-card" id="adv-convergence-meter">
+        <div class="conv-head">
+          <div>
+            <span class="pill ${cv.total >= 80 ? 'pill-green' : 'pill-terra'}">风格收敛仪表盘 · ${stageText}</span>
+            <strong style="margin-left:8px;font-size:15px">多轮传图与写实问答逐步收窄进度</strong>
+          </div>
+          <div class="adv-inline">
+            <span class="conv-score-big" id="adv-conv-pct">${cv.total}%</span>
+            <span style="font-size:12px;color:var(--adv-muted)">/ 100%</span>
+          </div>
+        </div>
+        <div class="conv-track"><i style="width:${cv.total}%"></i></div>
+        <div class="conv-dims">
+          ${cv.dims.map(d => `
+            <div class="conv-dim">
+              <div class="conv-dim-top">
+                <strong>${esc(d.title)}</strong>
+                <span class="pill ${d.score >= d.max ? 'pill-green' : 'pill-muted'}">${d.score}/${d.max}%</span>
+              </div>
+              <div class="conv-dim-sub">${esc(d.sub)}</div>
+            </div>`).join('')}
+        </div>
+        <div class="conv-next">
+          <div class="conv-next-title">下一轮最值得收敛的动作：</div>
+          <div class="conv-actions">
+            ${cv.nextActions.map(a => `
+              <button class="conv-action-chip" onclick="${a.action}">
+                <span>• ${esc(a.text)}</span>
+                <strong style="color:var(--adv-terra)">${esc(a.btn)} →</strong>
+              </button>`).join('')}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // ==================== 写实 A/B 大图对比弹窗 ====================
+  function openABZoomModal(qIndex, layout) {
+    const idx = typeof qIndex === 'number' ? qIndex : Math.min(state.abTest.step, AB_QUESTIONS.length - 1);
+    const q = AB_QUESTIONS[idx];
+    if (!q) return;
+    const isStack = layout === 'stack';
+    dlg.classList.add('adv-dialog-wide');
+    modal(`大图对比 · ${q.title}`, `
+      <div class="adv-modal-body">
+        <div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <span style="font-size:13px;color:var(--adv-muted)">${esc(q.fixedDesc)}</span>
+          <div class="adv-inline">
+            <button class="btn-xs ${!isStack ? 'btn-primary' : ''}" onclick="RoomAdvisor.openABZoomModal(${idx},'side')">左右并排对比</button>
+            <button class="btn-xs ${isStack ? 'btn-primary' : ''}" onclick="RoomAdvisor.openABZoomModal(${idx},'stack')">上下全宽放大</button>
+          </div>
+        </div>
+        <div class="ab-zoom-grid ${isStack ? 'stack' : ''}">
+          <div class="ab-zoom-card">
+            <img src="${q.left.img}" alt="${esc(q.left.label)}">
+            <div class="ab-zoom-cap">
+              <strong>A（左）· ${esc(q.left.label)}</strong>
+              <p>${esc(q.left.desc)}</p>
+            </div>
+          </div>
+          <div class="ab-zoom-card">
+            <img src="${q.right.img}" alt="${esc(q.right.label)}">
+            <div class="ab-zoom-cap">
+              <strong>B（右）· ${esc(q.right.label)}</strong>
+              <p>${esc(q.right.desc)}</p>
+            </div>
+          </div>
+        </div>
+        ${idx === state.abTest.step ? `
+          <div class="ab-actions" style="margin-top:16px">
+            <button class="ab-pick" onclick="dlg.close();RoomAdvisor.answerAB('left')">← 选左（A）</button>
+            <button class="ab-pick" onclick="dlg.close();RoomAdvisor.answerAB('right')">选右（B）→</button>
+            <button onclick="dlg.close();RoomAdvisor.answerAB('both')">都喜欢</button>
+            <button onclick="dlg.close();RoomAdvisor.answerAB('neither')">都不喜欢</button>
+          </div>` : ''}
+      </div>`);
+  }
+
   // ==================== 视图渲染：模块 3 偏好测试 ====================
   function renderQuizView() {
     const step = state.abTest.step;
@@ -1578,8 +2401,10 @@
             <h1>审美偏好测试</h1>
             <button class="btn-sm btn-primary" onclick="go('plan')">查看实时推荐方案 →</button>
           </div>
-          <p>先核对天琴海 28F 现状保留条件，再通过 6 组「固定灰砖、单次只变 1 个变量」的同场景对比校准真实喜好。</p>
+          <p>先核对天琴海 28F 现状保留条件，再通过 8 组「固定灰砖、单次只变 1 个变量」的写实摄影对比逐步收敛真实喜好。</p>
         </div>
+
+        ${renderConvergenceMeter()}
 
         <h2>步骤 1 · 天琴海现状约束核对表</h2>
         <p style="font-size:13px;margin-bottom:10px">点击可随时切换每项的保留态度（<code>🔒 必须保留</code> 将在方案中严格拦截冲突做法）。</p>
@@ -1598,12 +2423,13 @@
             </div>`).join('')}
         </div>
 
-        <h2>步骤 2 · 单变量同场景对比测试</h2>
+        <h2>步骤 2 · 8 组写实单变量同场景对比测试</h2>
         <div class="ab-arena">
           <div class="row" style="flex-wrap:wrap;gap:8px">
-            <strong>${isDone ? `已完成全部 ${total} 组单变量对比` : q.title}</strong>
+            <strong>${isDone ? `已完成全部 ${total} 组写实单变量对比` : q.title}</strong>
             <div class="adv-inline">
               <span class="pill">进度 ${Math.min(step, total)} / ${total}</span>
+              ${!isDone ? `<button class="btn-xs btn-accent" onclick="RoomAdvisor.openABZoomModal(${step},'side')">🔍 点击大图对比</button>` : ''}
               ${state.abTest.answers.length ? `<button class="btn-xs" onclick="RoomAdvisor.undoAB()">↩ 撤回上一步</button>` : ''}
               ${isDone ? `<button class="btn-xs" onclick="RoomAdvisor.resetAB()">重新测试</button>` : ''}
             </div>
@@ -1613,7 +2439,7 @@
           ${isDone ? `
             <div style="text-align:center;padding:18px 8px">
               <h3>单变量偏好画像已生成</h3>
-              <p style="margin:8px 0 16px">你的每一步选择都已精确计入推荐权重，可随时点击「撤回上一步」修改，或直接查看动态生成的装修方案。</p>
+              <p style="margin:8px 0 16px">你的每一步写实对比选择都已精确计入推荐权重与双人折中模型，可随时点击「撤回上一步」修改，或直接查看动态生成的装修方案与设计师移交简报。</p>
               <div class="adv-inline" style="justify-content:center">
                 <button class="solid" onclick="go('plan')">进入「我的方案」查看推荐 →</button>
                 <button class="soft" onclick="RoomAdvisor.undoAB()">↩ 撤回最后一题</button>
@@ -1623,14 +2449,22 @@
             <p style="font-size:13px;color:var(--adv-muted)">${esc(q.fixedDesc)}</p>
             <div class="ab-pair">
               <div class="ab-option">
-                <canvas id="ab-canvas-left"></canvas>
+                <div class="ab-photo-wrap" onclick="RoomAdvisor.openABZoomModal(${step},'side')" title="点击放大对比 A / B 细节">
+                  <img class="ab-photo" src="${q.left.img}" loading="lazy" alt="${esc(q.left.label)}">
+                  <span class="ab-photo-badge">固定基线：浅灰亮面地砖</span>
+                  <span class="ab-zoom-hint">🔍 放大对比</span>
+                </div>
                 <div class="ab-option-cap">
                   <strong>A（左）· ${esc(q.left.label)}</strong>
                   <p>${esc(q.left.desc)}</p>
                 </div>
               </div>
               <div class="ab-option">
-                <canvas id="ab-canvas-right"></canvas>
+                <div class="ab-photo-wrap" onclick="RoomAdvisor.openABZoomModal(${step},'side')" title="点击放大对比 A / B 细节">
+                  <img class="ab-photo" src="${q.right.img}" loading="lazy" alt="${esc(q.right.label)}">
+                  <span class="ab-photo-badge">固定基线：浅灰亮面地砖</span>
+                  <span class="ab-zoom-hint">🔍 放大对比</span>
+                </div>
                 <div class="ab-option-cap">
                   <strong>B（右）· ${esc(q.right.label)}</strong>
                   <p>${esc(q.right.desc)}</p>
@@ -1643,6 +2477,7 @@
               <button onclick="RoomAdvisor.answerAB('both')">都喜欢</button>
               <button onclick="RoomAdvisor.answerAB('neither')">都不喜欢</button>
               <button onclick="RoomAdvisor.answerAB('skip')">跳过</button>
+              <button onclick="RoomAdvisor.openABZoomModal(${step},'side')">🔍 大图对比</button>
               ${state.abTest.answers.length ? `<button onclick="RoomAdvisor.undoAB()">↩ 撤回上一步</button>` : ''}
             </div>
           `}
@@ -1687,8 +2522,238 @@
       </div>`;
   }
 
-  // ==================== 视图渲染：模块 4 我的装修方案 ====================
+  // ==================== 视图渲染：模块 4 我的装修方案 & 双人对比 ====================
+  function renderPlanTabs() {
+    const curLabel = currentUser ? USERS[currentUser].displayName : '当前用户';
+    return `
+      <div class="plan-tabs" role="tablist">
+        <button class="${planTab === 'mine' ? 'on' : ''}" role="tab" onclick="RoomAdvisor.setPlanTab('mine')">👤 我的方案（${esc(curLabel)}）</button>
+        <button class="${planTab === 'couple' ? 'on' : ''}" role="tab" onclick="RoomAdvisor.setPlanTab('couple')">💑 CXY × CJJ 双人对比与折中</button>
+      </div>`;
+  }
+
+  function renderCoupleCompareView() {
+    const cmp = computeCoupleComparison();
+    const top1 = cmp.top4[0];
+    const top2 = cmp.top4[1];
+    const hasPat = !!getPAT();
+
+    const renderUserCard = (uidKey, pack) => {
+      const st = pack.state;
+      const rec = pack.rec;
+      const inspCount = (st.inspirations || []).length;
+      const abDone = ((st.abTest && st.abTest.answers) || []).length;
+      const abTotal = AB_QUESTIONS.length;
+      const lockedNames = Object.values(st.constraints || {})
+        .filter(c => c && c.status === 'lock')
+        .map(c => c.label.split('（')[0]);
+      return `
+        <div class="couple-user-card">
+          <div class="couple-user-head">
+            <div class="adv-inline">
+              <span class="couple-avatar ${uidKey === 'CJJ' ? 'is-cjj' : ''}">${uidKey}</span>
+              <div>
+                <strong>${esc(USERS[uidKey].displayName)}</strong>
+                <div style="font-size:12px;color:var(--adv-muted)">${esc(pack.wrap.source)}</div>
+              </div>
+            </div>
+            <span class="pill ${pack.wrap.hasData ? 'pill-green' : 'pill-muted'}">${pack.wrap.hasData ? '已有记录' : '待完成测试'}</span>
+          </div>
+          <div class="couple-stat-row">
+            <span class="pill">灵感素材 ${inspCount} 条</span>
+            <span class="pill ${abDone === abTotal ? 'pill-green' : 'pill-warn'}">单变量测试 ${abDone} / ${abTotal}</span>
+            <span class="pill pill-terra">首选风格：${pack.wrap.hasData ? esc(rec.primary.name) : '未测'}</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--adv-muted)">
+            <strong>🔒 锁定约束：</strong>${lockedNames.length ? esc(lockedNames.join('、')) : '无'}
+          </div>
+        </div>`;
+    };
+
+    const woodConflict = cmp.conflicts.find(c => c.qId === 'wood');
+    const sofaConflict = cmp.conflicts.find(c => c.qId === 'sofa');
+    const lightConflict = cmp.conflicts.find(c => c.qId === 'lighting');
+    const tvConflict = cmp.conflicts.find(c => c.qId === 'tvwall');
+    const warmthConflict = cmp.conflicts.find(c => c.qId === 'warmth');
+
+    return `
+      <section class="adv-section">
+        <div class="adv-head">
+          <div class="eyebrow">COUPLE DECISION &amp; COMPROMISE &nbsp; / &nbsp; CXY × CJJ</div>
+          <div class="row">
+            <h1>CXY × CJJ 双人审美对比与折中方案</h1>
+            <div class="adv-inline">
+              <button class="btn-sm btn-accent" onclick="RoomAdvisor.openDesignerBriefModal('balanced')">📋 生成人工设计师移交简报</button>
+              ${hasPat ? `<button class="btn-sm btn-primary" onclick="RoomAdvisor.syncNow()">🔄 刷新云端双方数据</button>` : `<button class="btn-sm" onclick="RoomAdvisor.openAccountModal()">☁️ 配置云同步</button>`}
+              <button class="btn-sm" onclick="RoomAdvisor.openAccountModal()">切换账号测试</button>
+            </div>
+          </div>
+          <p>同时兼容「GitHub 私有云双人同步」与「同设备双账号本地数据」：自动拆解共识与分歧，严守双方锁定约束并集底线，输出天琴海 28F 专属折中方案。</p>
+          ${renderPlanTabs()}
+        </div>
+
+        ${renderConvergenceMeter()}
+
+        ${(!cmp.cxy.wrap.hasData || !cmp.cjj.wrap.hasData) ? `
+          <div class="insp-alert" style="margin-bottom:16px">
+            <span>提示：${!cmp.cxy.wrap.hasData && !cmp.cjj.wrap.hasData ? 'CXY 与 CJJ 均尚未完成偏好测试' : (!cmp.cxy.wrap.hasData ? '尚未检测到 CXY 的测试数据' : '尚未检测到 CJJ 的测试数据')}。可在右上角切换账号在本机完成测试，或配置 GitHub PAT 拉取另一位的云端记录。</span>
+            <button class="btn-xs btn-primary" onclick="RoomAdvisor.openAccountModal()">切换账号 / 配置同步</button>
+          </div>` : ''}
+
+        <h2>1. 双方进度与偏好概览</h2>
+        <div class="couple-progress-grid">
+          ${renderUserCard('CXY', cmp.cxy)}
+          ${renderUserCard('CJJ', cmp.cjj)}
+        </div>
+
+        <div class="couple-union-bar">
+          <strong>🔒 双人共同底线（双方「必须保留」约束的并集，任一方锁定均严格遵守）</strong>
+          <div class="adv-inline">
+            ${cmp.unionLockedList.length
+              ? cmp.unionLockedList.map(item => `<span class="pill pill-green">🔒 ${esc(item.label.split('（')[0])}（${item.lockedBy.join(' + ')}）</span>`).join('')
+              : `<span style="font-size:13px;color:#425045">双方当前未锁定硬性保留约束。</span>`}
+          </div>
+        </div>
+
+        <h2>2. 审美共识区（共同喜欢 · 直接落地）</h2>
+        ${cmp.consensus.length ? `
+          <div class="couple-consensus-grid">
+            ${cmp.consensus.map(item => `
+              <div class="couple-consensus-card">
+                <div class="adv-inline" style="justify-content:space-between">
+                  <strong>✓ ${esc(item.dim)}</strong>
+                  <span class="pill pill-green">方向一致</span>
+                </div>
+                <p><strong>共同倾向：</strong>${esc(item.choice)}</p>
+                <p>${esc(item.tip)}</p>
+              </div>`).join('')}
+          </div>
+        ` : `
+          <div class="panel">
+            <strong>暂无可对齐的共同偏好项</strong>
+            <p>当 CXY 与 CJJ 双方均完成单变量对比测试（或对灵感元素点赞）后，所有方向一致的审美维度会自动汇聚于此。</p>
+          </div>`}
+
+        <h2>3. 审美分歧与天琴海空间折中建议（冲突区）</h2>
+        ${cmp.conflicts.length ? `
+          <div class="couple-conflict-list">
+            ${cmp.conflicts.map(cf => `
+              <div class="couple-conflict-card">
+                <div class="adv-inline" style="justify-content:space-between">
+                  <strong>⚖️ ${esc(cf.dim)}存在分歧</strong>
+                  <span class="pill pill-warn">天琴海 28F 折中建议</span>
+                </div>
+                <div class="couple-conflict-vs">
+                  <div class="couple-side-box">
+                    <span class="pill pill-green" style="margin-bottom:4px">CXY 选择</span>
+                    <div>${esc(cf.cxyChoice)}</div>
+                  </div>
+                  <div style="text-align:center;font-weight:700;color:var(--adv-terra)">VS</div>
+                  <div class="couple-side-box">
+                    <span class="pill pill-terra" style="margin-bottom:4px">CJJ 选择</span>
+                    <div>${esc(cf.cjjChoice)}</div>
+                  </div>
+                </div>
+                <div class="couple-compromise-box">
+                  <strong>折中落地方案：</strong>${esc(cf.compromise)}
+                </div>
+              </div>`).join('')}
+          </div>
+        ` : `
+          <div class="panel">
+            <strong>当前未检测到明显审美冲突</strong>
+            <p>${cmp.cxy.wrap.hasData && cmp.cjj.wrap.hasData ? '双方已完成的测试维度基本一致或互补，可直接按下方 Top-4 综合推荐落地。' : '待双方分别完成 6 组单变量测试后，此处将逐项拆解相反维度并给出针对天琴海 28F 灰砖空间的折中方案。'}</p>
+          </div>`}
+
+        <h2>4. 双人综合推荐风格 Top-4 评分表</h2>
+        <div class="plan-table-wrap">
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th>排名与风格</th>
+                <th>CXY 匹配度 %</th>
+                <th>CJJ 匹配度 %</th>
+                <th>双人综合分 %</th>
+                <th>现状适配度 %</th>
+                <th>改造量</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cmp.top4.map((row, idx) => `
+                <tr>
+                  <td>
+                    <strong>#${idx + 1} ${esc(row.name)}</strong>
+                    ${idx === 0 ? `<div><span class="pill pill-green" style="margin-top:4px">双人最佳折中</span></div>` : ''}
+                  </td>
+                  <td>
+                    <div class="score-bar">
+                      <span class="score-track"><i style="width:${row.cxyScore}%"></i></span>
+                      <span>${row.cxyScore}%</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="score-bar">
+                      <span class="score-track"><i style="width:${row.cjjScore}%"></i></span>
+                      <span>${row.cjjScore}%</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="score-bar">
+                      <span class="score-track fit"><i style="width:${row.coupleScore}%"></i></span>
+                      <strong>${row.coupleScore}%</strong>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="score-bar">
+                      <span class="score-track fit"><i style="width:${row.realityFit}%"></i></span>
+                      <span>${row.realityFit}%</span>
+                    </div>
+                  </td>
+                  <td><span class="pill ${row.effort === '极低' || row.effort === '低' ? 'pill-green' : row.effort === '中' ? 'pill-warn' : 'pill-danger'}">${row.effort}</span></td>
+                  <td>
+                    <div class="adv-inline">
+                      <button class="btn-xs" onclick="detail(${row.id})">详情</button>
+                      <button class="btn-xs" onclick="compare(${row.id}, ${idx === 0 && top2 ? top2.id : top1.id})">对比</button>
+                    </div>
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>5. 双人折中落地方案（严格严守双方锁定底线）</h2>
+        <div class="couple-tier-grid">
+          <div class="tier-card">
+            <span class="pill pill-green">双人折中 · 轻改版（100% 可逆纯软装）</span>
+            <h3>以「${esc(top1.name)}」为底，零硬装拆改</h3>
+            <p style="font-size:13px">严格遵守${cmp.lockGrayTile ? '「保留浅灰亮面地砖、绝不砸砖」' : '结构安全底线'}${cmp.lockNoCold ? '与「拒绝 5000K+ 冷白光」' : ''}，纯靠家具、织物与灯具达成双人共识。</p>
+            <ul>
+              <li><strong>地面与灰砖过渡：</strong>${cmp.lockGrayTile ? '完整保留天琴海 28F 原有浅灰亮面地砖；' : ''}${warmthConflict ? '沙发核心区铺 ≤8mm 可机洗薄款低绒米白地毯（兼顾柔化反光与扫地机越障），侧角搭复古单椅提暖。' : '采用浅色低绒地毯或暖木家具中和亮面灰砖反光，保持阳台扫地机通道畅通。'}</li>
+              <li><strong>木色与沙发组合：</strong>${woodConflict ? '大件柜体/主体走浅暖木与奶油布艺保通透，茶几与单椅用胡桃深木点缀提质感；' : '主家具木色按双方共识统一选材；'}${sofaConflict ? '主沙发选奶油布艺圆润款保证松弛坐感，配一把焦糖皮单椅/脚凳满足复古皮质偏好。' : '主沙发沿用双方认可的材质与轮廓。'}</li>
+              <li><strong>双人折中照明：</strong>${lightConflict ? '客厅主灯选 3000–3500K 可调色温防眩光灯（日常 3500K 明亮通透，晚间观影一键切 3000K + 2700K 落地灯/电视背光）。' : '客厅统一 3000–3500K 防眩光漫反射主灯，晚间配合 2700K 氛围落地灯，彻底杜绝冷白眩光。'}</li>
+            </ul>
+          </div>
+
+          <div class="tier-card recommended">
+            <span class="pill pill-terra">双人折中 · 均衡版（推荐主力落地）</span>
+            <h3>软装组合 + 2.64m 电视墙与墙面轻升级</h3>
+            <p style="font-size:13px">在轻改版基础上叠加低造价、高完成度的局部轻硬装，兼顾双方审美诉求与长期耐看度。</p>
+            <ul>
+              <li><strong>包含双人轻改版全部可逆软装与约束底线</strong>，${cmp.lockGrayTile ? '严禁砸砖换木地板。' : '控制地面改动成本。'}</li>
+              <li><strong>墙面与采光调和：</strong>客厅通刷暖白 / 燕麦浅米哑光漆，降低亮面灰砖反光同时让浅木与胡桃木都显高级。</li>
+              <li><strong>2.64m 西墙 85″ 电视折中做法：</strong>${tvConflict ? '采用一字型简洁悬空低柜留足呼吸感，并在电视一侧做 45–60cm 窄幅胡桃木装饰侧板 + 暗藏洗墙灯带，顺势隐藏右墙接线。' : '按双方一致偏好配置一字型悬空电视柜（居中预留 85 英寸电视与右墙理线空间）。'}</li>
+              <li><strong>观影/日常双模式灯光：</strong>电视背后预留 2700K 柔和漫反射背光灯带，配合书房 3500K 先试方案与卧室 2700–3000K 暖光。</li>
+            </ul>
+          </div>
+        </div>
+      </section>`;
+  }
+
   function renderPlanView() {
+    if (planTab === 'couple') {
+      return renderCoupleCompareView();
+    }
     const rec = computeRecommendations();
     const p1 = rec.primary;
     const p2 = rec.secondary;
@@ -1701,12 +2766,16 @@
           <div class="row">
             <h1>我的装修方案</h1>
             <div class="adv-inline">
+              <button class="btn-sm btn-accent" onclick="RoomAdvisor.openDesignerBriefModal('balanced')">📋 生成人工设计师移交简报</button>
               <button class="btn-sm" onclick="RoomAdvisor.openCustomStyleModal()">基于当前偏好新建个人风格</button>
               <button class="btn-sm" onclick="go('quiz')">调整约束或重测</button>
             </div>
           </div>
-          <p>严格先排除违反保留条件的做法，再结合你的灵感拆解与单变量测试结果实时重算（全部依据可追溯，优先可逆软装与少改动）。</p>
+          <p>严格先排除违反保留条件的做法，再结合你的灵感拆解与 8 组写实单变量测试结果实时重算（全部依据可追溯，优先可逆软装与少改动）。</p>
+          ${renderPlanTabs()}
         </div>
+
+        ${renderConvergenceMeter()}
 
         ${rec.excludedPractices.length ? `
           <div class="excl-strip">
@@ -1929,6 +2998,11 @@
       traits: { warmth: 'warm', wood: 'dark', sofa: 'fabric_round', decor: 'moderate', lightTemp: 'warm', grayTileFit: 94, effort: '极低', needsWoodFloor: false }
     };
     state.customStyles.push(cs);
+    const origDlgClose = dlg.onclose;
+    dlg.onclose = () => {
+      dlg.classList.remove('adv-dialog-wide');
+      if (origDlgClose) origDlgClose();
+    };
     syncCustomStylesToAtlas();
     saveState();
     dlg.close();
@@ -1943,6 +3017,11 @@
     const nm = state.customStyles[idx].name;
     if (!confirm(`确定删除自定义风格「${nm}」吗？`)) return;
     state.customStyles.splice(idx, 1);
+    const origDlgClose = dlg.onclose;
+    dlg.onclose = () => {
+      dlg.classList.remove('adv-dialog-wide');
+      if (origDlgClose) origDlgClose();
+    };
     syncCustomStylesToAtlas();
     saveState();
     toast(`已删除自定义风格「${nm}」`);
@@ -1950,29 +3029,422 @@
     go('home');
   }
 
+  // ==================== 登录 / 账号与云同步弹窗 ====================
+  function renderAuthGate(targetMode) {
+    const modeLabel = targetMode === 'inspire' ? '我的灵感' : targetMode === 'quiz' ? '偏好测试' : '我的方案';
+    return `
+      <section class="adv-section">
+        <div class="adv-gate-box">
+          <div class="eyebrow">PRIVATE WORKSPACE &nbsp; / &nbsp; CXY · CJJ</div>
+          <h2>请先登录以进入「${esc(modeLabel)}」</h2>
+          <p>公开的 20 种客厅风格图鉴与两两对比无需登录即可自由浏览；进入个人灵感、偏好测试与双人对比方案前，请先选择 <strong>CXY</strong> 或 <strong>CJJ</strong> 账号登录（两套数据严格隔离，支持跨设备私有云同步）。</p>
+          <div class="adv-inline" style="justify-content:center">
+            <button class="solid" onclick="RoomAdvisor.openLoginModal('${esc(targetMode)}')">选择 CXY / CJJ 立即登录</button>
+            <button class="soft" onclick="go('home')">继续浏览 20 种公开图鉴</button>
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function getLocalSummary(userId) {
+    const st = userId === currentUser ? state : loadUserStateFromLocal(userId);
+    const insp = (st.inspirations || []).length;
+    const ab = ((st.abTest && st.abTest.answers) || []).length;
+    return `灵感 ${insp} 条 · 测试 ${ab}/${AB_QUESTIONS.length}`;
+  }
+
+  function openLoginModal(targetMode, errMsg) {
+    if (targetMode) pendingTargetMode = targetMode;
+    const picked = USERS[modalSelectedUser] ? modalSelectedUser : 'CXY';
+    modalSelectedUser = picked;
+
+    modal('登录居间 · 选择个人账号', `
+      <div class="adv-modal-body">
+        <p style="font-size:13px;margin-bottom:8px">点击选择 <strong>CXY</strong> 或 <strong>CJJ</strong>，并输入对应密码登录（密码与用户名相同，自动忽略首尾空格与大小写）。</p>
+        <div class="auth-user-cards">
+          ${USER_IDS.map(u => `
+            <button type="button" class="auth-user-card ${picked === u ? 'selected' : ''}" data-auth-user="${u}" onclick="RoomAdvisor.selectModalUser('${u}', 'login')">
+              <strong>${esc(USERS[u].displayName)} ${picked === u ? '<span class="pill pill-green">已选</span>' : ''}</strong>
+              <small>账号：${u} · ${esc(getLocalSummary(u))}</small>
+            </button>`).join('')}
+        </div>
+        <div class="adv-field">
+          <label for="auth-pwd-input">输入 ${esc(picked)} 的密码</label>
+          <input id="auth-pwd-input" class="adv-input" type="password" placeholder="请输入密码（提示：与用户名一致）" onkeydown="if(event.key==='Enter'){event.preventDefault();RoomAdvisor.submitLogin('login');}">
+        </div>
+        ${errMsg ? `<div id="auth-err-box" class="auth-error">${esc(errMsg)}</div>` : `<div id="auth-err-box" class="auth-error" style="display:none"></div>`}
+        <div class="adv-inline" style="justify-content:flex-end;margin-top:14px">
+          <button class="soft" onclick="dlg.close()">暂不登录（继续浏览图鉴）</button>
+          <button class="solid" id="auth-submit-btn" onclick="RoomAdvisor.submitLogin('login')">确认登录 ${esc(picked)}</button>
+        </div>
+      </div>`);
+    setTimeout(() => {
+      const inp = document.getElementById('auth-pwd-input');
+      if (inp) inp.focus();
+    }, 30);
+  }
+
+  function openAccountModal(errMsg) {
+    const picked = USERS[modalSelectedUser] ? modalSelectedUser : (currentUser || 'CXY');
+    modalSelectedUser = picked;
+    const pat = getPAT();
+    const syncInfo = getSyncBadgeInfo();
+
+    modal('账号切换与 GitHub 私有云同步', `
+      <div class="adv-modal-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <span style="font-size:13px;color:var(--adv-muted)">
+            当前登录：${currentUser ? `<strong>${esc(USERS[currentUser].displayName)}</strong>` : '<strong>未登录（访客）</strong>'}
+          </span>
+          ${currentUser ? `<button class="btn-xs btn-danger" onclick="RoomAdvisor.logout()">退出登录</button>` : ''}
+        </div>
+
+        <div class="auth-user-cards">
+          ${USER_IDS.map(u => `
+            <button type="button" class="auth-user-card ${picked === u ? 'selected' : ''}" data-auth-user="${u}" onclick="RoomAdvisor.selectModalUser('${u}', 'account')">
+              <strong>
+                ${esc(USERS[u].displayName)}
+                ${currentUser === u ? '<span class="pill pill-green">当前</span>' : (picked === u ? '<span class="pill pill-terra">将切换</span>' : '')}
+              </strong>
+              <small>本地：${esc(getLocalSummary(u))}</small>
+            </button>`).join('')}
+        </div>
+
+        ${picked !== currentUser ? `
+          <div class="adv-field">
+            <label for="auth-pwd-input">输入 ${esc(picked)} 的密码以登录 / 切换</label>
+            <div class="adv-inline" style="flex-wrap:nowrap">
+              <input id="auth-pwd-input" class="adv-input" type="password" placeholder="请输入密码（与用户名一致）" onkeydown="if(event.key==='Enter'){event.preventDefault();RoomAdvisor.submitLogin('account');}">
+              <button class="solid" id="auth-submit-btn" style="flex-shrink:0" onclick="RoomAdvisor.submitLogin('account')">登录 ${esc(picked)}</button>
+            </div>
+          </div>
+          ${errMsg ? `<div id="auth-err-box" class="auth-error">${esc(errMsg)}</div>` : `<div id="auth-err-box" class="auth-error" style="display:none"></div>`}
+        ` : ''}
+
+        <div class="sync-card">
+          <h4>☁️ GitHub 私有仓库双向云同步</h4>
+          <div class="sync-status-bar">
+            <span>状态：<strong id="sync-modal-status">${esc(syncInfo.fullText)}</strong></span>
+            <span class="pill pill-muted">${GH_CONFIG.owner}/${GH_CONFIG.repo} (${GH_CONFIG.branch})</span>
+          </div>
+          <div style="font-size:12px;color:var(--adv-muted);margin-bottom:10px">
+            云端路径：<code>users/CXY.json</code> 与 <code>users/CJJ.json</code>（登录或切换时自动拉取本人并只读拉取另一位数据；任意变更后 1.8 秒防抖自动回写）
+          </div>
+          <div class="adv-field">
+            <label for="gh-pat-input">Fine-grained PAT（仅存于当前浏览器 localStorage，绝不写入代码）</label>
+            <input id="gh-pat-input" class="adv-input" type="password" value="${esc(pat)}" placeholder="github_pat_...（新设备首次粘贴一次即可）">
+          </div>
+          <div class="adv-inline" style="margin-bottom:10px">
+            <button class="btn-sm btn-primary" onclick="RoomAdvisor.savePATAndSync()">保存密钥并立即同步</button>
+            ${pat ? `<button class="btn-sm" onclick="RoomAdvisor.syncNow()">⬇ 立即拉取</button>` : ''}
+            ${pat && currentUser ? `<button class="btn-sm" onclick="RoomAdvisor.pushNow()">⬆ 立即推送</button>` : ''}
+            ${pat ? `<button class="btn-sm btn-danger" onclick="RoomAdvisor.clearPAT()">一键清除本机密钥</button>` : ''}
+          </div>
+          <details ${!pat ? 'open' : ''}>
+            <summary style="font-size:13px;font-weight:600;color:var(--adv-ink)">3 步获取专用同步密钥（Fine-grained PAT）</summary>
+            <ol class="sync-steps">
+              <li>打开 GitHub 创建页：<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">https://github.com/settings/personal-access-tokens/new ↗</a></li>
+              <li>在 <strong>Repository access</strong> 选择 <code>Only select repositories</code> → 仅勾选 <code>${GH_CONFIG.repo}</code>。</li>
+              <li>展开 <strong>Permissions → Repository permissions</strong>，将 <code>Contents</code> 设为 <code>Read and write</code>，点击 Generate token 后粘贴到上方输入框即可。</li>
+            </ol>
+          </details>
+        </div>
+      </div>`);
+  }
+
+  function selectModalUser(userId, modalType) {
+    if (!USERS[userId]) return;
+    modalSelectedUser = userId;
+    if (modalType === 'login') openLoginModal(pendingTargetMode);
+    else openAccountModal();
+  }
+
+  function loginAsUser(userId, rawPwd, modalType) {
+    const uidUpper = String(userId || '').trim().toUpperCase();
+    const pwdUpper = String(rawPwd || '').trim().toUpperCase();
+    if (!USERS[uidUpper] || !pwdUpper || pwdUpper !== uidUpper) {
+      const err = `密码错误：账号 ${uidUpper || '未选择'} 校验未通过，请输入正确密码（密码即用户名，不区分大小写）。`;
+      const errBox = document.getElementById('auth-err-box');
+      if (errBox) {
+        errBox.textContent = err;
+        errBox.style.display = 'block';
+      } else if (modalType === 'login') {
+        openLoginModal(pendingTargetMode, err);
+      } else {
+        openAccountModal(err);
+      }
+      return false;
+    }
+
+    clearTimeout(syncDebounceTimer);
+    currentUser = uidUpper;
+    modalSelectedUser = uidUpper;
+    localStorage.setItem(CURRENT_USER_KEY, currentUser);
+    state = loadUserStateFromLocal(currentUser);
+    expandedIds.clear();
+    const origDlgClose = dlg.onclose;
+    dlg.onclose = () => {
+      dlg.classList.remove('adv-dialog-wide');
+      if (origDlgClose) origDlgClose();
+    };
+    syncCustomStylesToAtlas();
+    updateHeaderUserPill();
+    dlg.close();
+
+    if (pendingTargetMode) {
+      mode = pendingTargetMode;
+      pendingTargetMode = '';
+    }
+    render();
+    toast(`已登录 ${USERS[currentUser].displayName}`);
+
+    // 若已配置 PAT，登录后自动从云端拉取本人最新数据 + 只读拉取对方数据
+    if (getPAT()) {
+      syncFromCloud(currentUser, { notify: false });
+    }
+    return true;
+  }
+
+  function logoutUser() {
+    clearTimeout(syncDebounceTimer);
+    currentUser = '';
+    localStorage.removeItem(CURRENT_USER_KEY);
+    state = defaultState('');
+    expandedIds.clear();
+    const origDlgClose = dlg.onclose;
+    dlg.onclose = () => {
+      dlg.classList.remove('adv-dialog-wide');
+      if (origDlgClose) origDlgClose();
+    };
+    syncCustomStylesToAtlas();
+    updateHeaderUserPill();
+    dlg.close();
+    if (PRIVATE_MODES.has(mode)) {
+      mode = 'home';
+    }
+    render();
+    toast('已退出登录，当前为公开图鉴浏览模式');
+  }
+
+  // ==================== 一键生成《人工设计师移交简报》 ====================
+  let briefTier = 'balanced'; // light | balanced | ideal
+  let lastBriefMarkdown = '';
+
+  function buildDesignerBriefMarkdown(tierKey) {
+    const tier = tierKey || briefTier || 'balanced';
+    const tierLabel = tier === 'light' ? '轻改版（100% 可逆纯软装）' : tier === 'ideal' ? '理想版（完整风格参考，含硬装评估）' : '均衡版（推荐主力：软装 + 局部轻硬装）';
+    const rec = computeRecommendations();
+    const cmp = computeCoupleComparison();
+    const cv = computeConvergence();
+    const p1 = rec.primary;
+    const p2 = rec.secondary;
+    const bothHaveData = cmp.cxy.wrap.hasData && cmp.cjj.wrap.hasData;
+    const today = new Date().toISOString().slice(0, 10);
+    const curName = currentUser ? USERS[currentUser].displayName : '未指定';
+
+    // 整理 Do / Don't 清单（可追溯至灵感投票 + 8 组写实单变量测试）
+    const doList = [];
+    const dontList = [];
+
+    (state.inspirations || []).forEach(item => {
+      if (item.sourceType === '平面图纸' || !item.elements) return;
+      Object.values(item.elements).forEach(el => {
+        if (!el || !el.vote || el.vote === 'ignore') return;
+        const line = `${el.label}：${el.value}（来源：灵感《${item.title}》）`;
+        if (el.vote === 'like') doList.push(line);
+        else if (el.vote === 'dislike') dontList.push(line);
+      });
+    });
+
+    ((state.abTest && state.abTest.answers) || []).forEach(ans => {
+      if (ans.choice === 'skip') return;
+      const q = AB_QUESTIONS.find(x => x.id === ans.qId);
+      if (!q) return;
+      if (ans.choice === 'left') {
+        doList.push(`${q.left.label}（来源：写实对比「${q.title.split('·')[1]?.trim() || q.id}」）`);
+        dontList.push(`尽量避免：${q.right.label}`);
+      } else if (ans.choice === 'right') {
+        doList.push(`${q.right.label}（来源：写实对比「${q.title.split('·')[1]?.trim() || q.id}」）`);
+        dontList.push(`尽量避免：${q.left.label}`);
+      } else if (ans.choice === 'both') {
+        doList.push(`${q.left.label} 与 ${q.right.label} 均可接受（来源：写实对比）`);
+      } else if (ans.choice === 'neither') {
+        dontList.push(`排除：${q.left.label} / ${q.right.label}（来源：写实对比）`);
+      }
+    });
+
+    // 固定排雷硬底线
+    if (cmp.lockGrayTile || state.constraints.grayTile.status === 'lock') {
+      dontList.unshift('严禁把「砸掉浅灰亮面地砖 / 全屋铺木地板」作为必做硬装项');
+    }
+    if (cmp.lockNoCold || state.constraints.noColdGlare.status === 'lock') {
+      dontList.unshift('严禁 5000K+ 冷白主灯与裸露直射筒灯（防止亮面灰砖产生刺眼眩光）');
+    }
+
+    // 6 维元素规范推导
+    const abMap = {};
+    ((state.abTest && state.abTest.answers) || []).forEach(a => { abMap[a.qId] = a.choice; });
+    const specColor = S[p1.id][4] + '（墙面建议暖白/燕麦哑光漆柔化亮面灰砖）';
+    const specWood = abMap.wood === 'left' ? '浅橡木/白蜡木清爽原木系（可局部点缀深木）' : abMap.wood === 'right' ? '胡桃深木温润中古系（压住浅灰亮面砖）' : '胡桃深木与浅暖木按大件浅/小件深原则搭配';
+    const specMat = S[p1.id][5] + (abMap.curtain === 'right' ? '；窗帘选浅咖/焦糖哑光厚绒垂坠感' : '；窗帘选暖白/燕麦棉麻柔光纱 + 哑光米灰遮光帘');
+    const specFurn = (abMap.sofa === 'right' ? '焦糖皮质直排沙发' : '奶油布艺圆润主沙发') + ' + ' + (abMap.table === 'right' ? '胡桃木外撇细腿中古长几' : '圆润奶白洞石/岩板低矮圆几');
+    const specLight = abMap.lighting === 'right' ? '客厅 3500K 暖中性防眩光日常主灯 + 局部 2700K 落地灯' : '客厅 3000–3200K 暖柔防眩光主灯 + 2700K 观影电视背光';
+    const specDecor = abMap.density === 'right' ? '复古混搭松弛陈设（挂画/绿植/落地灯/中古摆件集中于角落与边柜）' : '极简克制留白（电视墙与动线留白，单幅大画 + 少量绿植）';
+
+    const lockedSummary = (bothHaveData ? cmp.unionLockedList.map(x => `${x.label}（锁定方：${x.lockedBy.join(' + ')}）`) : Object.values(state.constraints).filter(c => c.status === 'lock').map(c => c.label));
+
+    const lines = [
+      `# 厦门国贸天琴海 28F 东户 · 客厅风格人工设计师移交简报`,
+      ``,
+      `- **生成日期**：${today}`,
+      `- **导出账号**：${curName}（当前风格收敛度：**${cv.total}%**）`,
+      `- **选定改造档位**：**${tierLabel}**`,
+      ``,
+      `---`,
+      ``,
+      `## 一、房屋硬装底线与保留边界（不可突破）`,
+      `- **项目基础条件**：厦门湖里国贸天琴海 28F 东户，产权约 98㎡ / 套内约 70㎡，客厅开间 **3.175m**，客厅西墙（电视墙）长 **2.64m**（200mm 剪力墙，严禁横向开槽或拆改结构）。`,
+      `- **地面现状保留**：现有浅灰亮面地砖保留不砸砖，通过暖木家具、浅色低绒地毯（预留封闭阳台扫地机自动上下水越障余量）与漫反射暖光中和冷感。`,
+      `- **灯光色温底线**：坚决拒绝 5000K+ 冷白光与直射眩光；试灯起点为 **客厅 3000–3500K、书房先试 3500K、卧室 2700–3000K**，晚间观影/游戏配 2700K 背光。`,
+      `- **固定硬装保留**：保留玄关柜、厨房橱柜、卫生间、现有烟灶、洗碗机、净水器、空调与热水器。`,
+      `- **已锁定约束（🔒 必须保留）**：`,
+      ...(lockedSummary.length ? lockedSummary.map(s => `  - ${s}`) : ['  - （当前未额外锁定）']),
+      ``,
+      `## 二、收敛后的风格方向与 6 维元素规范`,
+      `- **首选方向**：**${p1.name}**（审美匹配度 ${p1.aestheticScore}% ｜ 现状适配度 ${p1.realityFit}% ｜ 改造量：${p1.effort}）`,
+      p2 ? `- **备选方向**：**${p2.name}**（审美匹配度 ${p2.aestheticScore}% ｜ 现状适配度 ${p2.realityFit}% ｜ 改造量：${p2.effort}）` : '',
+      `- **6 维落地元素规范**：`,
+      `  1. **配色**：${specColor}`,
+      `  2. **木色**：${specWood}`,
+      `  3. **材质与窗帘**：${specMat}`,
+      `  4. **主力家具**：${specFurn}`,
+      `  5. **灯光色温**：${specLight}`,
+      `  6. **陈设密度**：${specDecor}`,
+      ``,
+      `## 三、明确「喜欢清单（Do）」与「排雷清单（Don't）」`,
+      `### ✅ 喜欢清单（Do）`,
+      ...(doList.length ? doList.slice(0, 12).map(x => `- ${x}`) : ['- 保留浅灰亮面地砖，优先通过可逆软装与 3000–3500K 暖光提升松弛感']),
+      ``,
+      `### ⛔ 排雷清单（Don't）`,
+      ...(dontList.length ? dontList.slice(0, 12).map(x => `- ${x}`) : ['- 避免冷白光眩光与大拆大改硬装']),
+      ``
+    ];
+
+    if (bothHaveData) {
+      lines.push(
+        `## 四、CXY × CJJ 双人共识与分歧折中策略`,
+        `- **双人综合最佳折中风格**：${cmp.top4.slice(0, 2).map((r, i) => `#${i + 1} ${r.name}（CXY ${r.cxyScore}% / CJJ ${r.cjjScore}% / 综合 ${r.coupleScore}%）`).join('；')}`,
+        `### 共同共识（直接落地）`,
+        ...(cmp.consensus.length ? cmp.consensus.map(c => `- **${c.dim}**：${c.choice} → ${c.tip}`) : ['- 双方在当前已完成维度上无冲突，均遵守保留灰砖与防眩暖光底线。']),
+        ``,
+        `### 审美分歧与天琴海空间折中方案`,
+        ...(cmp.conflicts.length ? cmp.conflicts.map(c => `- **${c.dim}**（CXY：${c.cxyChoice} vs CJJ：${c.cjjChoice}）→ **折中**：${c.compromise}`) : ['- 当前未检测到相反维度分歧。']),
+        ``
+      );
+    } else {
+      lines.push(
+        `## 四、双人协同状态说明`,
+        `- 当前仅检测到单方数据（待另一位账号完成 8 组写实对比后，可重新导出带 CXY × CJJ 完整双人折中策略的简报）。`,
+        ``
+      );
+    }
+
+    lines.push(
+      `## 五、选定改造档位与人工设计师深化出图重点`,
+      `- **选定档位**：${tierLabel}`,
+      tier === 'light'
+        ? `- **轻改版落地重点**：零硬装拆改，聚焦主沙发、茶几、成品低柜、低绒可机洗地毯、双层窗帘及防眩光灯具选型与尺寸落位。`
+        : tier === 'ideal'
+          ? `- **理想版评估重点**：在完整风格参考下单独列明地面/吊顶硬装增项报价与对现有门底高度、工期的实际影响，供业主决策是否采纳。`
+          : `- **均衡版深化重点**：保留灰砖与结构墙，重点深化暖白/燕麦墙面乳胶漆色号、2.64m 西墙悬空电视柜 + 局部木饰面侧板、及双模式防眩光照明。`,
+      `- **需人工设计师深化出图与现场复尺清单**：`,
+      `  1. **2.64m 客厅西墙（200mm 剪力墙）深化**：核对 **85 英寸电视**上墙中心高度与 3.175m 开间观影视距，设计**悬空电视柜 + 局部木侧板**比例，并利用装饰板/悬空柜背后做**内凹藏线盒与右墙弱电/电源隐藏理线**（绝不横向深开剪力墙槽）。`,
+      `  2. **防眩光灯位与洗墙深化**：结合亮面浅灰地砖反射角，出客厅 3000–3500K 漫反射主灯 + 2700K 电视背光/洗墙灯带控制回路图，避免坐在沙发抬头或低头看砖面见灯珠倒影。`,
+      `  3. **全身镜两案择一与玄关衔接**：现场核对入户玄关柜侧或客餐厅过道处全身镜两案（壁挂隐框 vs 落地微倾防倒）尺寸与动线余量。`,
+      `  4. **现场复尺与小样核对**：现场复核封闭阳台门轨、自动上下水扫地机基站水电位及洗烘设备余量；将胡桃木/浅橡木/墙漆色卡平放灰砖旁，在白天自然光与晚间 3200K 灯光下最终定色。`
+    );
+
+    return lines.filter(l => l !== null && l !== undefined).join('\n');
+  }
+
+  function openDesignerBriefModal(tierKey) {
+    if (tierKey) briefTier = tierKey;
+    lastBriefMarkdown = buildDesignerBriefMarkdown(briefTier);
+    dlg.classList.add('adv-dialog-wide');
+    modal('📋 人工设计师移交简报（可直接复制或打印 PDF）', `
+      <div class="adv-modal-body">
+        <div class="brief-toolbar">
+          <div class="adv-inline">
+            <span style="font-size:13px;font-weight:600">改造档位：</span>
+            <button class="btn-xs ${briefTier === 'light' ? 'btn-primary' : ''}" onclick="RoomAdvisor.openDesignerBriefModal('light')">轻改版</button>
+            <button class="btn-xs ${briefTier === 'balanced' ? 'btn-primary' : ''}" onclick="RoomAdvisor.openDesignerBriefModal('balanced')">均衡版（推荐）</button>
+            <button class="btn-xs ${briefTier === 'ideal' ? 'btn-primary' : ''}" onclick="RoomAdvisor.openDesignerBriefModal('ideal')">理想版</button>
+          </div>
+          <div class="adv-inline">
+            <button class="btn-sm btn-primary" id="brief-copy-btn" onclick="RoomAdvisor.copyDesignerBrief()">📋 一键复制 Markdown</button>
+            <button class="btn-sm" onclick="RoomAdvisor.printDesignerBrief()">🖨️ 打印 / 存 PDF</button>
+          </div>
+        </div>
+        <pre class="brief-preview" id="adv-brief-content">${esc(lastBriefMarkdown)}</pre>
+      </div>`);
+  }
+
+  async function copyDesignerBrief() {
+    const text = lastBriefMarkdown || buildDesignerBriefMarkdown(briefTier);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        throw new Error('fallback');
+      }
+      toast('已复制《人工设计师移交简报》Markdown 到剪贴板');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast('已复制《人工设计师移交简报》Markdown 到剪贴板');
+    }
+  }
+
+  function printDesignerBrief() {
+    window.print();
+  }
+
   // ==================== 备份导出 / 导入 / 清空 ====================
   function exportBackup() {
+    if (!currentUser) { openLoginModal(mode); return; }
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `room-atlas-private-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `room-atlas-${currentUser}-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
-    toast('已导出本机私有备份 JSON');
+    toast(`已导出 ${currentUser} 的本机私有备份 JSON`);
   }
 
   function importBackup(file) {
+    if (!currentUser) { openLoginModal(mode); return; }
     if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
       try {
         const parsed = JSON.parse(ev.target.result);
         if (!parsed || typeof parsed !== 'object') throw new Error('无效格式');
-        state = { ...defaultState(), ...parsed };
-        syncCustomStylesToAtlas();
+        state = normalizeStateObject(parsed, currentUser);
+        const origDlgClose = dlg.onclose;
+    dlg.onclose = () => {
+      dlg.classList.remove('adv-dialog-wide');
+      if (origDlgClose) origDlgClose();
+    };
+    syncCustomStylesToAtlas();
         saveState();
         render();
-        toast('已成功恢复私有备份');
+        toast(`已成功恢复 ${currentUser} 的私有备份`);
       } catch (e) {
         toast('备份文件解析失败，请确认是本工具导出的 JSON');
       }
@@ -1981,14 +3453,21 @@
   }
 
   function clearAllData() {
-    if (!confirm('确认清空全部个人灵感、偏好测试记录、自定义风格与本机 API 配置吗？此操作不可撤销（原有 20 种公共风格不受影响）。')) return;
-    localStorage.removeItem(STORAGE_KEY);
-    state = defaultState();
+    if (!currentUser) { openLoginModal(mode); return; }
+    if (!confirm(`确认清空账号 ${USERS[currentUser].displayName} 的全部灵感、偏好测试记录、自定义风格与本机 API 配置吗？此操作不影响另一位用户的隔离数据及原有 20 种公共风格。`)) return;
+    localStorage.removeItem(userStorageKey(currentUser));
+    state = defaultState(currentUser);
     expandedIds.clear();
+    const origDlgClose = dlg.onclose;
+    dlg.onclose = () => {
+      dlg.classList.remove('adv-dialog-wide');
+      if (origDlgClose) origDlgClose();
+    };
     syncCustomStylesToAtlas();
+    saveState();
     group = '全部';
     render();
-    toast('已彻底清空全部本地个人数据');
+    toast(`已清空 ${currentUser} 的全部个人数据`);
   }
 
   // ==================== 挂钩原有图鉴函数（零侵入 line 12） ====================
@@ -2077,11 +3556,39 @@
       <div class="near">${near(i).map(j => `<article>${photo(j, 'detail(' + j + ')')}<div><div class="row"><button onclick="detail(${j})"><h3>${n(j)}</h3></button></div><p>${pair(i, j)[3]}。</p><button class="link" onclick="compare(${i},${j})">看完整对比 ↗</button></div></article>`).join('')}</div>`;
   };
 
+  const origGo = window.go;
+  window.go = function (m) {
+    if (PRIVATE_MODES.has(m) && !currentUser) {
+      if (mode === 'home' && m !== 'home') homeY = scrollY;
+      mode = m;
+      render();
+      window.scrollTo(0, 0);
+      openLoginModal(m);
+      return;
+    }
+    if (origGo) origGo(m);
+    else {
+      mode = m;
+      render();
+    }
+  };
+
   window.render = function () {
+    const origDlgClose = dlg.onclose;
+    dlg.onclose = () => {
+      dlg.classList.remove('adv-dialog-wide');
+      if (origDlgClose) origDlgClose();
+    };
     syncCustomStylesToAtlas();
+    updateHeaderUserPill();
     const navMap = { home: 0, detail: 0, compare: 1, inspire: 2, quiz: 3, plan: 4 };
     const activeIdx = navMap[mode] ?? 0;
     document.querySelectorAll('nav button').forEach((b, k) => b.classList.toggle('on', k === activeIdx));
+
+    if (PRIVATE_MODES.has(mode) && !currentUser) {
+      main.innerHTML = renderAuthGate(mode);
+      return;
+    }
 
     if (mode === 'home') main.innerHTML = home();
     else if (mode === 'detail') main.innerHTML = info(cur);
@@ -2091,19 +3598,64 @@
     else if (mode === 'plan') main.innerHTML = renderPlanView();
 
     draw(main);
-
-    if (mode === 'quiz' && state.abTest.step < AB_QUESTIONS.length) {
-      const q = AB_QUESTIONS[state.abTest.step];
-      drawABScene(document.getElementById('ab-canvas-left'), q.id, 'left');
-      drawABScene(document.getElementById('ab-canvas-right'), q.id, 'right');
-    }
   };
 
   // ==================== 公共交互接口 ====================
   window.RoomAdvisor = {
     getState: () => state,
+    getCurrentUser: () => currentUser,
+    getSyncStatus: () => ({ ...syncStatus, hasPAT: !!getPAT(), shas: { ...remoteShas } }),
     computeRecommendations,
+    computeCoupleComparison,
+    computeConvergence,
     detectWoodFloorConflict,
+    openABZoomModal,
+    buildDesignerBriefMarkdown,
+    openDesignerBriefModal,
+    copyDesignerBrief,
+    printDesignerBrief,
+    openLoginModal,
+    openAccountModal,
+    selectModalUser,
+    submitLogin: modalType => {
+      const inp = document.getElementById('auth-pwd-input');
+      return loginAsUser(modalSelectedUser, inp ? inp.value : '', modalType);
+    },
+    logout: logoutUser,
+    savePATAndSync: async () => {
+      const inp = document.getElementById('gh-pat-input');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) { toast('请先粘贴 Fine-grained PAT'); return; }
+      setPAT(val);
+      toast('同步密钥已保存至当前浏览器，开始同步…');
+      if (currentUser) {
+        await syncFromCloud(currentUser, { notify: true });
+      }
+      if (dlg.open) openAccountModal();
+    },
+    clearPAT: () => {
+      setPAT('');
+      toast('已清除当前浏览器的同步密钥');
+      if (dlg.open) openAccountModal();
+      render();
+    },
+    syncNow: async () => {
+      if (!currentUser) { openLoginModal(mode); return; }
+      if (!getPAT()) { openAccountModal(); return; }
+      await syncFromCloud(currentUser, { notify: true });
+      if (dlg.open) openAccountModal();
+    },
+    pushNow: async () => {
+      if (!currentUser) { openLoginModal(mode); return; }
+      if (!getPAT()) { openAccountModal(); return; }
+      const ok = await pushUserToCloud(currentUser, false);
+      toast(ok ? `已将 ${currentUser} 的数据推送至云端` : '推送失败，请检查 PAT 权限或网络');
+      if (dlg.open) openAccountModal();
+    },
+    setPlanTab: tab => {
+      planTab = tab === 'couple' ? 'couple' : 'mine';
+      render();
+    },
     loadSamples: loadPublicSamples,
     handleFiles: addUploadedFiles,
     handleLinks: () => {
@@ -2254,8 +3806,27 @@
         `<button onclick="go('plan')">我的方案</button>`
       ].join('');
     }
+    const wrapEl = document.querySelector('header .wrap');
+    if (wrapEl && !document.getElementById('adv-user-pill')) {
+      const pillBtn = document.createElement('button');
+      pillBtn.id = 'adv-user-pill';
+      pillBtn.type = 'button';
+      pillBtn.className = 'adv-user-pill';
+      pillBtn.onclick = () => openAccountModal();
+      wrapEl.appendChild(pillBtn);
+    }
+    const origDlgClose = dlg.onclose;
+    dlg.onclose = () => {
+      dlg.classList.remove('adv-dialog-wide');
+      if (origDlgClose) origDlgClose();
+    };
     syncCustomStylesToAtlas();
+    updateHeaderUserPill();
     render();
+
+    if (currentUser && getPAT()) {
+      syncFromCloud(currentUser, { notify: false });
+    }
   }
 
   init();
