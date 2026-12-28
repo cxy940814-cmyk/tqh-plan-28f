@@ -1384,28 +1384,29 @@
         const styleId = entry.styleId || (card && card.styleId) || null;
         const t = (entry.traits && Object.keys(entry.traits).length ? entry.traits : (card && card.traits)) ||
           (styleId && STYLE_TRAITS[styleId]) || {};
+        const isPairCard = String(entry.cardId || '').startsWith('pair_');
+        const traitDelta = (act === 'dislike' && !isPairCard) ? (4 * w * 0.35) : (4 * w);
 
-        const delta = 4 * w;
-        if (t.warmth === 'warm') pref.warmth.warm += delta;
-        else if (t.warmth === 'neutral') pref.warmth.neutral += delta;
-        else if (t.warmth === 'cool') pref.warmth.cool += delta;
+        if (t.warmth === 'warm') pref.warmth.warm += traitDelta;
+        else if (t.warmth === 'neutral') pref.warmth.neutral += traitDelta;
+        else if (t.warmth === 'cool') pref.warmth.cool += traitDelta;
 
-        if (t.wood === 'dark') pref.wood.dark += delta;
-        else if (t.wood === 'light') pref.wood.light += delta;
-        else if (t.wood === 'none') pref.wood.none += delta;
+        if (t.wood === 'dark') pref.wood.dark += traitDelta;
+        else if (t.wood === 'light') pref.wood.light += traitDelta;
+        else if (t.wood === 'none') pref.wood.none += traitDelta;
 
         if (!isStyleOk) {
-          if (t.sofa === 'fabric_round') pref.sofa.fabric_round += delta;
-          else if (t.sofa === 'leather_straight') pref.sofa.leather_straight += delta;
-          else if (t.sofa === 'minimal_low') pref.sofa.minimal_low += delta;
+          if (t.sofa === 'fabric_round') pref.sofa.fabric_round += traitDelta;
+          else if (t.sofa === 'leather_straight') pref.sofa.leather_straight += traitDelta;
+          else if (t.sofa === 'minimal_low') pref.sofa.minimal_low += traitDelta;
 
-          if (t.decor === 'minimal') pref.decor.minimal += delta;
-          else if (t.decor === 'moderate') pref.decor.moderate += delta;
-          else if (t.decor === 'rich') pref.decor.rich += delta;
+          if (t.decor === 'minimal') pref.decor.minimal += traitDelta;
+          else if (t.decor === 'moderate') pref.decor.moderate += traitDelta;
+          else if (t.decor === 'rich') pref.decor.rich += traitDelta;
         }
 
-        if (t.lightTemp === 'warm') pref.light.warm += delta;
-        else if (t.lightTemp === 'neutral') pref.light.neutral += delta;
+        if (t.lightTemp === 'warm') pref.light.warm += traitDelta;
+        else if (t.lightTemp === 'neutral') pref.light.neutral += traitDelta;
 
         if (styleId) {
           if (isStyleOk) pref.likedStyleBoost[styleId] = (pref.likedStyleBoost[styleId] || 0) + 1;
@@ -1463,24 +1464,26 @@
       const styleId = entry.styleId || (card && card.styleId) || null;
       const t = (entry.traits && Object.keys(entry.traits).length ? entry.traits : (card && card.traits)) ||
         (styleId && STYLE_TRAITS[styleId]) || {};
+      const isPairCard = String(entry.cardId || '').startsWith('pair_');
+      const tw = (act === 'dislike' && !isPairCard) ? (w * 0.35) : w;
 
-      if (t.warmth === 'warm') scores.warm += w;
-      else if (t.warmth === 'neutral' || t.warmth === 'cool') scores.neutralCool += w;
+      if (t.warmth === 'warm') scores.warm += tw;
+      else if (t.warmth === 'neutral' || t.warmth === 'cool') scores.neutralCool += tw;
 
-      if (t.wood === 'dark') scores.darkWood += w;
-      else if (t.wood === 'light' || t.wood === 'none') scores.lightNoWood += w;
+      if (t.wood === 'dark') scores.darkWood += tw;
+      else if (t.wood === 'light' || t.wood === 'none') scores.lightNoWood += tw;
 
       if (!isStyleOk) {
-        if (t.sofa === 'fabric_round') scores.fabricRound += w;
-        else if (t.sofa === 'leather_straight' || t.sofa === 'minimal_low') scores.leatherLow += w;
+        if (t.sofa === 'fabric_round') scores.fabricRound += tw;
+        else if (t.sofa === 'leather_straight' || t.sofa === 'minimal_low') scores.leatherLow += tw;
 
-        if (t.decor === 'minimal') scores.decorMin += w;
-        else if (t.decor === 'rich') scores.decorRich += w;
-        else if (t.decor === 'moderate') { scores.decorMin += 0.25 * w; scores.decorRich += 0.25 * w; }
+        if (t.decor === 'minimal') scores.decorMin += tw;
+        else if (t.decor === 'rich') scores.decorRich += tw;
+        else if (t.decor === 'moderate') { scores.decorMin += 0.25 * tw; scores.decorRich += 0.25 * tw; }
       }
 
-      if (t.lightTemp === 'warm') scores.lightWarm += w;
-      else if (t.lightTemp === 'neutral') scores.lightNeutral += w;
+      if (t.lightTemp === 'warm') scores.lightWarm += tw;
+      else if (t.lightTemp === 'neutral') scores.lightNeutral += tw;
 
       const tags = (Array.isArray(entry.tags) && entry.tags.length ? entry.tags : (card && card.tags)) || [];
       tags.forEach(tag => {
@@ -1582,6 +1585,7 @@
 
       if (tr.sofa === 'fabric_round' && pref.sofa.fabric_round > 0) { aes += Math.min(14, pref.sofa.fabric_round * 0.65); reasons.push('匹配奶油/圆润布艺沙发偏好'); }
       if (tr.sofa === 'leather_straight' && pref.sofa.leather_straight > 0) { aes += Math.min(14, pref.sofa.leather_straight * 0.65); reasons.push('匹配焦糖皮/中古利落轮廓偏好'); }
+      if (tr.sofa === 'minimal_low' && pref.sofa.minimal_low > 0) { aes += Math.min(14, pref.sofa.minimal_low * 0.65); reasons.push('匹配意式/低背利落沙发轮廓偏好'); }
 
       if (tr.decor === 'minimal' && pref.decor.minimal > 0) { aes += Math.min(12, pref.decor.minimal * 0.65); reasons.push('符合克制留白、易打理的陈设密度'); }
       if (tr.decor === 'rich' && pref.decor.rich > 0) { aes += Math.min(12, pref.decor.rich * 0.65); reasons.push('符合复古混搭、有生活气息的陈设密度'); }
@@ -1589,8 +1593,9 @@
       if (tr.lightTemp === 'warm' && pref.light.warm > 0) { aes += Math.min(10, pref.light.warm * 0.55); reasons.push('契合 2700–3200K 暖光观影氛围'); }
       if (tr.lightTemp === 'neutral' && pref.light.neutral > 0) { aes += Math.min(10, pref.light.neutral * 0.55); reasons.push('契合 3500K 中性通透照明'); }
 
-      if (pref.likedStyleBoost[id]) { aes += Math.min(14, pref.likedStyleBoost[id]); reasons.push('与已点赞灵感案例高度重合'); }
-      if (pref.dislikedStylePenalty[id]) { aes -= Math.min(14, pref.dislikedStylePenalty[id]); }
+      const netStyleBoost = (pref.likedStyleBoost[id] || 0) - (pref.dislikedStylePenalty[id] || 0);
+      if (netStyleBoost > 0) { aes += Math.min(22, netStyleBoost); reasons.push('与已点赞灵感/快刷案例高度重合'); }
+      else if (netStyleBoost < 0) { aes -= Math.min(22, Math.abs(netStyleBoost)); }
       if (isCustom) reasons.unshift('你亲手创建的个人定制风格');
 
       // 现状适配度
@@ -2756,6 +2761,11 @@
   }
 
   // ==================== 逐步收敛仪表盘 (Convergence Meter 0% → 100%) ====================
+  function getValidSwipeCount(st) {
+    const hist = (st && st.swipeDeck && Array.isArray(st.swipeDeck.history)) ? st.swipeDeck.history : [];
+    return hist.filter(h => h && (h.action || h.decision) && (h.action || h.decision) !== 'skip').length;
+  }
+
   function computeConvergence() {
     const totalAB = AB_QUESTIONS.length;
     const cxyWrap = getUserStateForCompare('CXY');
@@ -2780,17 +2790,22 @@
       const cjjAB = Math.min(totalAB, ((cjjWrap.state.abTest && cjjWrap.state.abTest.answers) || []).length);
       const maxAB = Math.max(cxyAB, cjjAB);
       const minAB = Math.min(cxyAB, cjjAB);
+      const cxySwipe = getValidSwipeCount(cxyWrap.state);
+      const cjjSwipe = getValidSwipeCount(cjjWrap.state);
+      const maxSwipe = Math.max(cxySwipe, cjjSwipe);
+      const minSwipe = Math.min(cxySwipe, cjjSwipe);
       const cf1 = detectWoodFloorConflict(cxyWrap.state);
       const cf2 = detectWoodFloorConflict(cjjWrap.state);
       const unresolvedCf = (cf1 && !cf1.resolved) || (cf2 && !cf2.resolved);
       const anyCf = !!(cf1 || cf2);
       const abPart = Math.round((maxAB / totalAB) * 30);
+      const swipeBridge = Math.round(((totalAB - maxAB) / totalAB) * Math.min(22, Math.round((maxSwipe / 40) * 22)));
       const conflictPart = anyCf ? (unresolvedCf ? 0 : 5) : (maxAB >= 4 ? 5 : Math.round((maxAB / 4) * 5));
-      const dim3 = Math.min(35, abPart + conflictPart);
+      const dim3 = Math.min(35, abPart + swipeBridge + conflictPart);
 
       let dim4 = 0;
       if (cxyWrap.hasData && cjjWrap.hasData) {
-        dim4 = minAB >= totalAB ? 20 : (minAB >= 4 ? 15 : 10);
+        dim4 = minAB >= totalAB ? 20 : (minAB >= 4 || minSwipe >= 30) ? 15 : 10;
       }
 
       const allBlocked = allInsps.filter(x => (x.fetchStatus === 'login_blocked' || x.fetchStatus === 'static_cors') && !x.imageDataUrl).length;
@@ -2830,7 +2845,7 @@
         dims: [
           { title: '① 现状底线锁定', score: dim1, max: 20, sub: `核心 3 项已确认 ${coreDecided}/3` },
           { title: '② 有效灵感与元素评价', score: dim2, max: 25, sub: `双方已评价实景图 ${votedInsps.length}/3 张` },
-          { title: '③ 8 组写实测试与冲突消解', score: dim3, max: 35, sub: `CXY ${cxyAB}/${totalAB} · CJJ ${cjjAB}/${totalAB}` },
+          { title: '③ 写实对比与快刷校准', score: dim3, max: 35, sub: `CXY ${cxyAB}/${totalAB} (刷${cxySwipe}) · CJJ ${cjjAB}/${totalAB}${cjjSwipe ? ` (刷${cjjSwipe})` : ''}` },
           { title: '④ CXY × CJJ 双人共识核对', score: dim4, max: 20, sub: cxyWrap.hasData && cjjWrap.hasData ? `双方均有记录` : (cxyWrap.hasData ? '待 CJJ 加入' : '待 CXY / CJJ 加入') }
         ],
         nextActions: nextActions.slice(0, 3)
@@ -2851,21 +2866,24 @@
     const inspVote = Math.min(3, votedInsps.length) * 4.34; // 最多 13
     const dim2 = Math.min(25, Math.round(inspBase + inspVote));
 
-    // ③ 8 组写实单变量测试与冲突消解（35%）
+    // ③ 8 组写实单变量测试、快刷校准与冲突消解（35%）
     const abDone = Math.min(totalAB, ((state.abTest && state.abTest.answers) || []).length);
+    const validSwipes = getValidSwipeCount(state);
     const conflict = detectWoodFloorConflict(state);
     const abPart = Math.round((abDone / totalAB) * 30);
+    const swipeBridge = Math.round(((totalAB - abDone) / totalAB) * Math.min(22, Math.round((validSwipes / 40) * 22)));
     const conflictPart = conflict ? (conflict.resolved ? 5 : 0) : (abDone >= 4 ? 5 : Math.round((abDone / 4) * 5));
-    const dim3 = Math.min(35, abPart + conflictPart);
+    const dim3 = Math.min(35, abPart + swipeBridge + conflictPart);
 
     // ④ CXY × CJJ 双人共识核对（20%）
     const peerId = otherUserId(currentUser || 'CXY');
     const peerWrap = getUserStateForCompare(peerId);
     const peerAB = ((peerWrap.state && peerWrap.state.abTest && peerWrap.state.abTest.answers) || []).length;
+    const peerSwipes = getValidSwipeCount(peerWrap.state);
     const selfHas = hasMeaningfulData(state);
     let dim4 = 0;
     if (peerWrap.hasData && selfHas) {
-      dim4 = peerAB >= totalAB ? 20 : (peerAB >= 4 ? 15 : 10);
+      dim4 = peerAB >= totalAB ? 20 : (peerAB >= 4 || peerSwipes >= 30) ? 15 : 10;
     } else if (peerWrap.hasData) {
       dim4 = 8;
     }
@@ -2879,9 +2897,11 @@
     const nextActions = [];
     if (abDone < totalAB) {
       nextActions.push({
-        text: `还差 ${totalAB - abDone} 组写实单变量对比测试（完成 8 组可精准锁定木色/沙发/茶几/窗帘）`,
+        text: validSwipes > 0
+          ? `已完成 ${validSwipes} 张快刷校准，还差 ${totalAB - abDone} 组天琴海同场景单变量对比（锁定 2.64m 西墙/茶几/窗帘细节）`
+          : `还差 ${totalAB - abDone} 组写实单变量对比测试（完成 8 组可精准锁定木色/沙发/茶几/窗帘）`,
         action: `RoomAdvisor.setQuizScope('mine');go('quiz')`,
-        btn: '去完成测试'
+        btn: '去完成对比'
       });
     }
     if (conflict && !conflict.resolved) {
@@ -2919,11 +2939,11 @@
         btn: '核对约束底线'
       });
     }
-    if (!peerWrap.hasData || peerAB < totalAB) {
+    if (!peerWrap.hasData || (peerAB < totalAB && peerSwipes < 30)) {
       nextActions.push({
         text: !peerWrap.hasData
           ? `等待 ${peerId} 登录完成偏好测试，即可解锁「CXY × CJJ 双人折中方案」`
-          : `${peerId} 已完成 ${peerAB}/${totalAB} 组测试，完成后双人共识核对即可达满`,
+          : `${peerId} 已完成 ${peerAB}/${totalAB} 组对比（快刷 ${peerSwipes} 张），完成后双人共识核对即可达满`,
         action: `RoomAdvisor.openAccountModal()`,
         btn: `切换 ${peerId} / 同步`
       });
@@ -2941,8 +2961,8 @@
       dims: [
         { title: '① 现状底线锁定', score: dim1, max: 20, sub: `核心 3 项已确认 ${coreDecided}/3` },
         { title: '② 有效灵感与元素评价', score: dim2, max: 25, sub: `已评价实景图 ${votedInsps.length}/3 张` },
-        { title: '③ 8 组写实测试与冲突消解', score: dim3, max: 35, sub: `写实对比 ${abDone}/${totalAB}${conflict ? (conflict.resolved ? ' · 冲突已解' : ' · 冲突待解') : ''}` },
-        { title: '④ CXY × CJJ 双人共识核对', score: dim4, max: 20, sub: peerWrap.hasData ? `${peerId} 测试 ${peerAB}/${totalAB}` : `待 ${peerId} 加入` }
+        { title: '③ 写实对比与快刷校准', score: dim3, max: 35, sub: `写实对比 ${abDone}/${totalAB}${validSwipes ? ` · 快刷 ${validSwipes} 张` : ''}${conflict ? (conflict.resolved ? ' · 冲突已解' : ' · 冲突待解') : ''}` },
+        { title: '④ CXY × CJJ 双人共识核对', score: dim4, max: 20, sub: peerWrap.hasData ? `${peerId} 对比 ${peerAB}/${totalAB} · 快刷 ${peerSwipes} 张` : `待 ${peerId} 加入` }
       ],
       nextActions: nextActions.slice(0, 3)
     };
@@ -3973,6 +3993,7 @@
       const inspCount = (st.inspirations || []).length;
       const abDone = ((st.abTest && st.abTest.answers) || []).length;
       const abTotal = AB_QUESTIONS.length;
+      const swipeCount = getValidSwipeCount(st);
       const lockedNames = Object.values(st.constraints || {})
         .filter(c => c && c.status === 'lock')
         .map(c => c.label.split('（')[0]);
@@ -3990,7 +4011,8 @@
           </div>
           <div class="couple-stat-row">
             <span class="pill">灵感素材 ${inspCount} 条</span>
-            <span class="pill ${abDone === abTotal ? 'pill-green' : 'pill-warn'}">单变量测试 ${abDone} / ${abTotal}</span>
+            <span class="pill ${abDone === abTotal ? 'pill-green' : 'pill-warn'}">单变量对比 ${abDone} / ${abTotal}</span>
+            <span class="pill ${swipeCount >= 30 ? 'pill-green' : 'pill-muted'}">快刷 ${swipeCount} 张</span>
             <span class="pill pill-terra">首选风格：${pack.wrap.hasData ? esc(rec.primary.name) : '未测'}</span>
           </div>
           <div style="font-size:12.5px;color:var(--adv-muted)">
@@ -4221,6 +4243,7 @@
           const abMapUser = {};
           ((targetState.abTest && targetState.abTest.answers) || []).forEach(a => { abMapUser[a.qId] = a.choice; });
           const cAnsUser = (targetState.abTest && targetState.abTest.conflictAnswers) || [];
+          const swipeCountUser = getValidSwipeCount(targetState);
           const followups = [];
           if (lockGray && cAnsUser.includes('wood_floor_feel')) {
             followups.push('<strong>木地板脚感 vs 保留浅灰地砖：</strong>已勾选偏好木地板脚感但锁定灰砖 → 轻改/均衡版已严禁砸砖，改用大块 ≤8mm 低绒地毯（兼容阳台扫地机）+ 胡桃木/暖木家具补偿温润脚感；仅「理想版」单列铺木地板对门底高度与预算的代价。');
@@ -4230,6 +4253,12 @@
           }
           if (abMapUser.density === 'both') {
             followups.push('<strong>陈设密度仍可进一步收窄（当前选「极简留白与复古混搭都喜欢」）：</strong>推荐「电视墙与主通道留白、沙发侧角与边柜集中摆画/落地灯/绿植」折中布局。');
+          }
+          if (Object.keys(abMapUser).length < AB_QUESTIONS.length && swipeCountUser > 0) {
+            followups.push(`<strong>快刷已校准 ${swipeCountUser} 张，建议补答 8 组天琴海单变量精准对比：</strong>尤其建议明确「2.64m 西墙悬空柜 vs 护墙侧板」「奶油布艺圆润沙发 vs 低背意式轮廓」「3000K vs 3500K 傍晚主色温」，避免纯靠多风格混刷留下互斥细节。`);
+          }
+          if (!targetState.constraints.wallStructure || targetState.constraints.wallStructure.status !== 'lock') {
+            followups.push('<strong>结构底线待统一锁定：</strong>建议在「偏好测试」中将「200mm 剪力墙 / 100mm 轻质墙」设为 🔒 必须保留，与项目硬装底线保持一致。');
           }
           return followups.length ? `
             <div class="conv-followup-strip">
@@ -4711,7 +4740,7 @@
     const today = new Date().toISOString().slice(0, 10);
     const curName = currentUser ? USERS[currentUser].displayName : '访客只读视图';
 
-    // 整理 Do / Don't 清单（可追溯至灵感投票 + 8 组写实单变量测试）
+    // 整理 Do / Don't 清单（可追溯至灵感投票 + 8 组写实单变量测试 + 快刷训练）
     const doList = [];
     const dontList = [];
 
@@ -4725,7 +4754,9 @@
       });
     });
 
+    const abMap = {};
     ((activeSt.abTest && activeSt.abTest.answers) || []).forEach(ans => {
+      abMap[ans.qId] = ans.choice;
       if (ans.choice === 'skip') return;
       const q = AB_QUESTIONS.find(x => x.id === ans.qId);
       if (!q) return;
@@ -4742,6 +4773,69 @@
       }
     });
 
+    // 若写实单变量未作答，则从快刷训练中的「天琴海灰砖写实」卡与高频风格簇提炼证据
+    const swipeHistoryActive = (activeSt.swipeDeck && Array.isArray(activeSt.swipeDeck.history)) ? activeSt.swipeDeck.history : [];
+    const swipePairStatus = {};
+    const swipeClusterCounts = {};
+    swipeHistoryActive.forEach(entry => {
+      if (!entry || !entry.action || entry.action === 'skip') return;
+      const cid = String(entry.cardId || '');
+      const m = cid.match(/^pair_([a-z0-9_]+)_(left|right)$/i);
+      if (m) {
+        const qId = m[1];
+        const side = m[2];
+        if (!swipePairStatus[qId]) swipePairStatus[qId] = {};
+        swipePairStatus[qId][side] = entry.action;
+      }
+      const clusterLabel = entry.sourceLabel || '';
+      if (clusterLabel && clusterLabel !== '天琴海灰砖写实' && !clusterLabel.startsWith('图鉴示例')) {
+        if (!swipeClusterCounts[clusterLabel]) swipeClusterCounts[clusterLabel] = { like: 0, dislike: 0 };
+        if (entry.action === 'like' || entry.action === 'superlike') swipeClusterCounts[clusterLabel].like += (entry.action === 'superlike' ? 2 : 1);
+        else if (entry.action === 'dislike') swipeClusterCounts[clusterLabel].dislike += 1;
+      }
+    });
+
+    AB_QUESTIONS.forEach(q => {
+      if (abMap[q.id] && abMap[q.id] !== 'skip') return;
+      const ps = swipePairStatus[q.id];
+      if (!ps) return;
+      const lPos = ps.left === 'like' || ps.left === 'superlike';
+      const rPos = ps.right === 'like' || ps.right === 'superlike';
+      const lNeg = ps.left === 'dislike';
+      const rNeg = ps.right === 'dislike';
+      if (lPos && !rPos) {
+        abMap[q.id] = 'left';
+        doList.push(`${q.left.label}（来源：快刷写实卡右滑喜欢）`);
+        if (rNeg) dontList.push(`尽量避免：${q.right.label}（来源：快刷写实卡左滑排除）`);
+      } else if (rPos && !lPos) {
+        abMap[q.id] = 'right';
+        doList.push(`${q.right.label}（来源：快刷写实卡右滑喜欢）`);
+        if (lNeg) dontList.push(`尽量避免：${q.left.label}（来源：快刷写实卡左滑排除）`);
+      } else if (lPos && rPos) {
+        abMap[q.id] = 'both';
+        doList.push(`${q.left.label} 与 ${q.right.label} 在快刷中均获喜欢（建议按折中或二选一复核）`);
+      } else if (lNeg && !rNeg && !rPos) {
+        dontList.push(`尽量避免：${q.left.label}（来源：快刷写实卡左滑排除）`);
+      } else if (rNeg && !lNeg && !lPos) {
+        dontList.push(`尽量避免：${q.right.label}（来源：快刷写实卡左滑排除）`);
+      }
+    });
+
+    const likedClusters = Object.entries(swipeClusterCounts)
+      .filter(([, c]) => c.like >= 3 && c.like > c.dislike)
+      .sort((a, b) => (b[1].like - b[1].dislike) - (a[1].like - a[1].dislike))
+      .slice(0, 4);
+    likedClusters.forEach(([lbl, c]) => {
+      doList.push(`高频右滑方向：${lbl}（喜欢 ${c.like} / 排除 ${c.dislike}）`);
+    });
+    const dislikedClusters = Object.entries(swipeClusterCounts)
+      .filter(([, c]) => c.dislike >= 5 && c.dislike >= c.like * 2)
+      .sort((a, b) => b[1].dislike - a[1].dislike)
+      .slice(0, 4);
+    dislikedClusters.forEach(([lbl, c]) => {
+      dontList.push(`高频左滑排雷：${lbl}（排除 ${c.dislike} / 喜欢 ${c.like}）`);
+    });
+
     // 固定排雷硬底线（天琴海 28F 硬性项目底线始终入列，不因旧状态未锁而遗漏）
     dontList.unshift('严禁对 2.64m 西墙 200mm 剪力墙横向开深槽或拆改结构（走线统一走悬空柜/装饰侧板背后或内凹藏线盒）');
     dontList.unshift('严禁 5000K+ 冷白主灯与裸露直射筒灯（防止亮面灰砖产生刺眼眩光；试灯起点客 3000–3500K / 书房 3500K / 卧 2700–3000K）');
@@ -4750,16 +4844,15 @@
     }
 
     // 6 维元素规范推导
-    const abMap = {};
-    ((activeSt.abTest && activeSt.abTest.answers) || []).forEach(a => { abMap[a.qId] = a.choice; });
     const cAnsActive = (activeSt.abTest && activeSt.abTest.conflictAnswers) || [];
     const hasWoodFloorFeel = cAnsActive.includes('wood_floor_feel');
+    const swipeProfActive = computeSwipeProfile(activeSt);
     const specColor = S[p1.id][4] + '（墙面建议暖白/燕麦哑光漆柔化亮面灰砖）';
     const specWood = abMap.wood === 'left' ? '浅橡木/白蜡木清爽原木系（可局部点缀深木）' : abMap.wood === 'right' ? '胡桃深木温润中古系（压住浅灰亮面砖）' : '胡桃深木与浅暖木按「大件浅/小件深」原则搭配（侧板与茶几走胡桃木，大柜走暖白/浅木）';
-    const baseMat = S[p1.id][5] + (abMap.sofa === 'left' && p1.id === 6 ? '（结合实测偏好：主体改走棉麻/奶油布艺与暖木，弱化大面积冰冷金属）' : '');
+    const baseMat = S[p1.id][5] + (abMap.sofa === 'left' && (p1.id === 6 || p1.id === 2) ? '（结合实测偏好：主体改走棉麻/奶油布艺与暖木，弱化大面积冰冷金属）' : '');
     const specMat = baseMat + (abMap.curtain === 'right' ? '；窗帘选浅咖/焦糖哑光厚绒垂坠感' : '；窗帘选暖白/燕麦棉麻柔光纱 + 哑光米灰遮光帘');
-    const specFurn = (abMap.sofa === 'right' ? '焦糖皮质直排沙发' : '奶油布艺圆润主沙发') + ' + ' + (abMap.table === 'right' ? '胡桃木外撇细腿中古长几' : '圆润奶白洞石/岩板低矮圆几');
-    const specLight = abMap.lighting === 'right' ? '客厅 3500K 暖中性防眩光日常主灯 + 局部 2700K 落地灯/观影背光' : '客厅 3000–3200K 暖柔防眩光主灯 + 2700K 观影电视背光';
+    const specFurn = (abMap.sofa === 'right' ? '焦糖皮质直排沙发' : p1.id === 2 && !abMap.sofa ? '意式低背利落沙发（或奶油布艺圆润款）' : '奶油布艺圆润主沙发') + ' + ' + (abMap.table === 'right' ? '胡桃木外撇细腿中古长几' : abMap.table === 'both' ? '奶白洞石/岩板圆几 + 胡桃木中古边几子母组合' : '圆润奶白洞石/岩板低矮圆几');
+    const specLight = abMap.lighting === 'right' ? '客厅 3500K 暖中性防眩光日常主灯 + 局部 2700K 落地灯/观影背光' : abMap.lighting === 'both' ? '可调色温防眩光主灯（日常 3500K 明亮通透，观影切 3000K + 2700K 电视背光）' : '客厅 3000–3200K 暖柔防眩光主灯 + 2700K 观影电视背光';
     const specDecor = abMap.density === 'right'
       ? '复古混搭松弛陈设（挂画/绿植/落地灯/中古摆件集中于角落与边柜）'
       : abMap.density === 'both'
@@ -4767,6 +4860,9 @@
         : '极简克制留白（电视墙与动线留白，单幅大画 + 少量绿植）';
 
     const lockedSummary = (bothHaveData ? cmp.unionLockedList.map(x => `${x.label}（锁定方：${x.lockedBy.join(' + ')}）`) : Object.values(activeSt.constraints || {}).filter(c => c.status === 'lock').map(c => c.label));
+    const swipeBasisLine = swipeProfActive.total > 0
+      ? `- **快刷盲测样本依据**：已完成 **${swipeProfActive.total}** 张实景盲刷（喜欢 ${swipeProfActive.liked} / 超喜欢 ${swipeProfActive.superliked}${swipeProfActive.styleOk ? ` / 方向对·搭配差 ${swipeProfActive.styleOk}` : ''} / 排除 ${swipeProfActive.disliked}）${likedClusters.length ? `；高频命中：${likedClusters.slice(0, 3).map(([l, c]) => `${l}(${c.like}赞)`).join('、')}` : ''}`
+      : null;
 
     const lines = [
       `# 厦门国贸天琴海 28F 东户 · 客厅风格人工设计师移交简报`,
@@ -4789,6 +4885,7 @@
       `## 二、收敛后的风格方向与 6 维元素规范`,
       `- **首选方向**：**${p1.name}**（审美匹配度 ${p1.aestheticScore}% ｜ 现状适配度 ${p1.realityFit}% ｜ 改造量：${p1.effort}）`,
       p2 ? `- **备选方向**：**${p2.name}**（审美匹配度 ${p2.aestheticScore}% ｜ 现状适配度 ${p2.realityFit}% ｜ 改造量：${p2.effort}）` : '',
+      swipeBasisLine,
       `- **6 维落地元素规范**：`,
       `  1. **配色**：${specColor}`,
       `  2. **木色**：${specWood}`,
