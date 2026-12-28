@@ -3060,7 +3060,7 @@
 
     modal('登录居间 · 选择个人账号', `
       <div class="adv-modal-body">
-        <p style="font-size:13px;margin-bottom:8px">点击选择 <strong>CXY</strong> 或 <strong>CJJ</strong>，并输入对应密码登录（密码与用户名相同，自动忽略首尾空格与大小写）。</p>
+        <p style="font-size:13px;margin-bottom:8px">点击选择 <strong>CXY</strong> 或 <strong>CJJ</strong>，并输入对应访问密码登录。</p>
         <div class="auth-user-cards">
           ${USER_IDS.map(u => `
             <button type="button" class="auth-user-card ${picked === u ? 'selected' : ''}" data-auth-user="${u}" onclick="RoomAdvisor.selectModalUser('${u}', 'login')">
@@ -3070,7 +3070,7 @@
         </div>
         <div class="adv-field">
           <label for="auth-pwd-input">输入 ${esc(picked)} 的密码</label>
-          <input id="auth-pwd-input" class="adv-input" type="password" placeholder="请输入密码（提示：与用户名一致）" onkeydown="if(event.key==='Enter'){event.preventDefault();RoomAdvisor.submitLogin('login');}">
+          <input id="auth-pwd-input" class="adv-input" type="password" placeholder="请输入访问密码" onkeydown="if(event.key==='Enter'){event.preventDefault();RoomAdvisor.submitLogin('login');}">
         </div>
         ${errMsg ? `<div id="auth-err-box" class="auth-error">${esc(errMsg)}</div>` : `<div id="auth-err-box" class="auth-error" style="display:none"></div>`}
         <div class="adv-inline" style="justify-content:flex-end;margin-top:14px">
@@ -3114,7 +3114,7 @@
           <div class="adv-field">
             <label for="auth-pwd-input">输入 ${esc(picked)} 的密码以登录 / 切换</label>
             <div class="adv-inline" style="flex-wrap:nowrap">
-              <input id="auth-pwd-input" class="adv-input" type="password" placeholder="请输入密码（与用户名一致）" onkeydown="if(event.key==='Enter'){event.preventDefault();RoomAdvisor.submitLogin('account');}">
+              <input id="auth-pwd-input" class="adv-input" type="password" placeholder="请输入访问密码" onkeydown="if(event.key==='Enter'){event.preventDefault();RoomAdvisor.submitLogin('account');}">
               <button class="solid" id="auth-submit-btn" style="flex-shrink:0" onclick="RoomAdvisor.submitLogin('account')">登录 ${esc(picked)}</button>
             </div>
           </div>
@@ -3163,7 +3163,7 @@
     const uidUpper = String(userId || '').trim().toUpperCase();
     const pwdUpper = String(rawPwd || '').trim().toUpperCase();
     if (!USERS[uidUpper] || !pwdUpper || pwdUpper !== uidUpper) {
-      const err = `密码错误：账号 ${uidUpper || '未选择'} 校验未通过，请输入正确密码（密码即用户名，不区分大小写）。`;
+      const err = `密码错误：账号 ${uidUpper || '未选择'} 校验未通过，请重新输入访问密码。`;
       const errBox = document.getElementById('auth-err-box');
       if (errBox) {
         errBox.textContent = err;
