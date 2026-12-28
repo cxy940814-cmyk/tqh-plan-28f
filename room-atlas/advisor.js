@@ -1429,6 +1429,19 @@
     });
   }
 
+  function deriveLinkTitle(url, platform) {
+    const raw = String(url || '').trim();
+    const xhsMatch = raw.match(/\/(?:explore|discovery\/item)\/([0-9a-zA-Z]{16,32})/i);
+    if (xhsMatch) return `${platform}笔记 · ${xhsMatch[1].slice(0, 10)}…`;
+    try {
+      const u = new URL(raw);
+      const seg = u.pathname.replace(/\/+$/, '').split('/').filter(Boolean).pop() || u.hostname;
+      return `${platform}案例 · ${seg.slice(0, 18)}`;
+    } catch (e) {
+      return `${platform}案例 · ${raw.replace(/[?#].*$/, '').slice(-14)}`;
+    }
+  }
+
   function addLinksFromText(rawText) {
     const lines = String(rawText || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
     if (!lines.length) { toast('请先粘贴 1 条或多条链接（每行一条）'); return; }
@@ -1447,7 +1460,7 @@
       const item = {
         id: uid('insp'),
         createdAt: new Date().toISOString(),
-        title: `${rest.platform}案例 · ${url.slice(-14)}`,
+        title: deriveLinkTitle(url, rest.platform),
         sourceType: linkSourceType,
         originKind: 'link',
         url,
