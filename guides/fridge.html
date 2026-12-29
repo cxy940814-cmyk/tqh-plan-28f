@@ -86,7 +86,82 @@ li{margin-bottom:5px;font-size:14px}
   details,.box{break-inside:avoid}
   *{print-color-adjust:exact}
 }
+/* ===== 天琴海 · 统一建筑杂志风精修（自包含） ===== */
+:root{
+  --tqh-bg:#f6f5f0;--tqh-surface:#ffffff;--tqh-surface-soft:#f2f0e8;
+  --tqh-primary:#153e38;--tqh-primary-hover:#1e544c;--tqh-primary-soft:#e8f0ed;
+  --tqh-accent:#a86f44;--tqh-accent-soft:#f6ede4;
+  --tqh-ink:#1e2a27;--tqh-muted:#616d68;--tqh-border:#e3dfd5;--tqh-border-strong:#cfc9bc;
+  --tqh-radius:14px;--tqh-shadow:0 4px 18px rgba(21,62,56,.045);
+  --tqh-serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;
+  --tqh-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+html{color-scheme:light;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--tqh-bg);color:var(--tqh-ink);font-family:var(--tqh-sans)}
+main,nav>div{max-width:1120px;padding:0 20px}
+nav{background:rgba(246,245,240,.94);border-bottom:1px solid var(--tqh-border);backdrop-filter:blur(6px)}
+nav>div{height:52px;gap:20px}
+nav b{font-family:var(--tqh-serif);color:var(--tqh-primary);font-size:15px;letter-spacing:.03em}
+nav a{color:var(--tqh-muted);transition:color .15s}
+nav a:hover{color:var(--tqh-primary)}
+h1,h2{font-family:var(--tqh-serif);letter-spacing:.015em;color:var(--tqh-primary)}
+header h1{color:#fff}
+h3{color:var(--tqh-ink)}
+small,.sub{color:var(--tqh-muted)}
+code{background:var(--tqh-surface-soft);color:var(--tqh-primary);border:1px solid var(--tqh-border)}
+.k{color:var(--tqh-accent);letter-spacing:.12em}
+header{background:linear-gradient(135deg,#153e38 0%,#1d4e46 100%);border-radius:var(--tqh-radius);padding:24px 28px;margin:16px 0 18px;gap:20px;box-shadow:var(--tqh-shadow);border-top:3px solid var(--tqh-accent)}
+header .k,header strong{color:#e8c996}
+header h1{font-size:clamp(24px,3vw,34px);line-height:1.28;letter-spacing:.01em;margin:8px 0 10px}
+header p{color:#e0ebe6;font-size:14px;line-height:1.68;margin:6px 0 10px}
+header p strong{font-size:inherit;color:#f3ddb1;font-weight:700}
+header code{background:rgba(255,255,255,.14);color:#f3ddb1;border:1px solid rgba(255,255,255,.22)}
+header svg{max-height:220px}
+section{margin:24px 0 34px}
+.box,details{background:var(--tqh-surface);border:1px solid var(--tqh-border);border-radius:var(--tqh-radius);padding:18px 20px;box-shadow:var(--tqh-shadow);min-width:0}
+.tqh-pick-card{border:1.5px solid var(--tqh-primary);border-top:3px solid var(--tqh-primary)}
+.three>.box:nth-child(2){border-top:3px solid var(--tqh-accent)}
+.three>.box:nth-child(3){border-top:3px solid var(--tqh-border-strong)}
+.two,.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:10px}
+th{background:var(--tqh-surface-soft);color:var(--tqh-primary);border-bottom:1px solid var(--tqh-border-strong)}
+td,th{border-bottom-color:var(--tqh-border)}
+.note{background:var(--tqh-primary-soft);border-left-color:var(--tqh-primary);border-radius:10px}
+.note.alert{background:var(--tqh-accent-soft);color:#75451e;border-left-color:var(--tqh-accent)}
+.warn{color:var(--tqh-accent)}
+.big{color:var(--tqh-primary)}
+input,select,button{border-color:var(--tqh-border-strong);border-radius:9px}
+button{background:var(--tqh-surface);color:var(--tqh-primary);font-weight:600;transition:.15s}
+button:hover{background:var(--tqh-primary);color:#fff;border-color:var(--tqh-primary)}
+:where(button,a,input,select,summary):focus-visible{outline:2px solid var(--tqh-accent);outline-offset:2px}
+/* 嵌入式去套娃与首屏精简 */
+html.tqh-embedded nav>div{height:42px}
+html.tqh-embedded nav b{display:none}
+html.tqh-embedded header{margin:10px 0 12px;padding:15px 20px;gap:14px;grid-template-columns:1.25fr .85fr}
+html.tqh-embedded header h1{font-size:clamp(21px,2.3vw,27px);margin:5px 0 6px}
+html.tqh-embedded header p{font-size:13.5px;line-height:1.56;margin:4px 0 8px}
+html.tqh-embedded header strong{font-size:17px}
+html.tqh-embedded header svg{max-height:160px}
+html.tqh-embedded .three .box{padding:12px 15px}
+html.tqh-embedded .three .box p{font-size:13.5px;margin-bottom:0}
+html.tqh-embedded section{margin:18px 0 24px}
+/* 移动端自适应 */
+@media(max-width:768px){
+  html,body{overflow-x:clip;max-width:100%}
+  main,nav>div{padding:0 12px}
+  header,.two,.three{grid-template-columns:1fr!important}
+  .fields{grid-template-columns:1fr 1fr}
+  header{padding:16px 15px;margin:10px 0 14px}
+  .box,details{padding:14px}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border:1px solid var(--tqh-border)}
+  .box.scroll{padding:0}
+  .box.scroll .sub{padding:10px 12px;margin:0}
+  td:first-child,th:first-child{background:#f7f6f1}
+  td,th{padding:9px 9px;font-size:13px}
+}
 </style>
+<script>try{if(window.self!==window.top||/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add('tqh-embedded');}catch(e){document.documentElement.classList.add('tqh-embedded');}</script>
 </head>
 <body>
 <nav>
@@ -103,7 +178,7 @@ li{margin-bottom:5px;font-size:14px}
 <main>
   <header>
     <div>
-      <div class="k">2026-12-29 拍板锁定 · 厦门 28F 东户 · 玄关北墙 594mm 超薄零嵌</div>
+      <div class="k">拍板锁定 · 2026.12.29 · 玄关北墙 594mm 超薄零嵌</div>
       <h1>锁定海尔和悦 625L，<br>玄关北墙 W ≥ 915mm 一锤定音。</h1>
       <p>当前暂定主选：<strong>海尔和悦 625L（<code>BCD-625WLHTD2BW4U1</code> 云肤白）</strong>，机身 <code>905×594×1900 mm</code>，官方最小留位 <code>宽 ≥913 × 深 600 × 高 ≥1909 mm</code>（不加围板玄关北墙扣门吸真实净宽须 <strong>W ≥ 915 mm</strong>，加两侧 18mm 围板须 <strong>≥955 mm</strong>）。若实测 <strong>900–912 mm</strong> 切东芝大白梨 639 / 美的熊墩墩 Pro 600L（892 宽）；<strong>&lt;900 mm</strong> 切回海尔 830mm 宽 550–560L 零嵌。</p>
       <strong>¥6,800–7,200</strong> 目标实付（上限 ¥7,500）　/　<strong>¥15,290</strong> 卡萨帝 625L 旗舰对照
@@ -112,7 +187,7 @@ li{margin-bottom:5px;font-size:14px}
   </header>
 
   <div class="three">
-    <div class="box" style="border:2px solid #126b60">
+    <div class="box tqh-pick-card">
       <div class="k">⭐ 当前暂定主选（W ≥ 915 mm）</div>
       <h3>海尔和悦 625L 云肤白</h3>
       <p>型号 <strong><code>BCD-625WLHTD2BW4U1</code></strong>，机身 <strong>905×594×1900 mm</strong>，最小留位 ≥913×600×≥1909 mm（不加围板 W≥915mm / 加两侧 18mm 围板 ≥955mm），目标实付 <strong>¥6,800–7,200</strong>（上限 ¥7,500）。</p>

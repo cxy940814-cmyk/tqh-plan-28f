@@ -3,34 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>全屋定制柜规划与造价估算 · 厦门国贸天琴海 28F</title>
+  <title>全屋定制柜规划与造价估算</title>
+  <link rel="stylesheet" href="../assets/tqh-theme.css">
+  <script src="../assets/tqh-embed.js"></script>
   <style>
     :root {
-      --bg: #f5f5ef;
-      --surface: #ffffff;
-      --surface-soft: #faf9f4;
-      --primary: #123d38;
-      --primary-deep: #0b2925;
-      --primary-tint: rgba(18, 61, 56, 0.08);
-      --accent: #c48850;
-      --accent-dark: #9c6532;
-      --accent-tint: rgba(196, 136, 80, 0.14);
-      --ink: #1c2422;
-      --ink-secondary: #4d5b57;
-      --ink-muted: #768580;
-      --border: #e2dfd5;
-      --border-strong: #cbc6b8;
-      --success: #1d6b57;
-      --success-tint: rgba(29, 107, 87, 0.1);
-      --warn: #a65d1e;
-      --warn-tint: rgba(196, 136, 80, 0.16);
-      --radius-lg: 16px;
-      --radius-md: 10px;
-      --radius-sm: 6px;
-      --shadow-sm: 0 2px 10px rgba(18, 61, 56, 0.05);
-      --shadow-md: 0 10px 28px rgba(18, 61, 56, 0.08);
-      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --bg: var(--tqh-bg, #f6f5f0);
+      --surface: var(--tqh-surface, #ffffff);
+      --surface-soft: var(--tqh-surface-soft, #f2f0e8);
+      --primary: var(--tqh-primary, #153e38);
+      --primary-deep: #0e2c27;
+      --primary-tint: var(--tqh-primary-soft, #e8f0ed);
+      --accent: var(--tqh-accent, #a86f44);
+      --accent-dark: var(--tqh-accent-hover, #8f5c36);
+      --accent-tint: var(--tqh-accent-soft, #f6ede4);
+      --ink: var(--tqh-ink, #1e2a27);
+      --ink-secondary: #485652;
+      --ink-muted: var(--tqh-muted, #616d68);
+      --border: var(--tqh-border, #e3dfd5);
+      --border-strong: var(--tqh-border-strong, #cfc9bc);
+      --success: var(--tqh-ok, #1f6d52);
+      --success-tint: var(--tqh-ok-soft, #e6f3ec);
+      --warn: var(--tqh-warn, #b06e26);
+      --warn-tint: var(--tqh-warn-soft, #fbf1e2);
+      --radius-lg: var(--tqh-radius, 14px);
+      --radius-md: var(--tqh-radius, 14px);
+      --radius-sm: var(--tqh-radius-sm, 10px);
+      --shadow-sm: var(--tqh-shadow, 0 4px 18px rgba(21, 62, 56, 0.045));
+      --shadow-md: var(--tqh-shadow-md, 0 10px 28px rgba(21, 62, 56, 0.08));
+      --font-serif: var(--tqh-font-serif, "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif);
+      --font-sans: var(--tqh-font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif);
       --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
     }
 
@@ -42,8 +44,7 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 14px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
     }
 
     /* Top Editorial Navigation */
@@ -51,19 +52,22 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(245, 245, 239, 0.94);
+      background: rgba(246, 245, 240, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1180px;
+      max-width: var(--tqh-container, 1120px);
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
+    }
+    html.tqh-embedded .topbar-inner {
+      padding: 7px 16px;
     }
     .brand {
       display: flex;
@@ -73,45 +77,37 @@
       color: var(--primary);
     }
     .brand-mark {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       background: var(--primary);
-      color: #f5f5ef;
+      color: #f6f5f0;
       display: grid;
       place-items: center;
       font-family: var(--font-serif);
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
     }
     .brand-text {
       font-family: var(--font-serif);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    .brand-sub {
-      font-family: var(--font-sans);
-      font-size: 11px;
-      color: var(--ink-muted);
-      letter-spacing: 0.08em;
-      display: block;
-      line-height: 1.2;
+      letter-spacing: 0.03em;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
     }
     .nav-link {
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--ink-secondary);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
     }
     .nav-link:hover {
       color: var(--primary);
@@ -120,19 +116,22 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-left: auto;
     }
     .btn {
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
       cursor: pointer;
-      transition: all 0.16s ease;
+      text-decoration: none;
+      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -145,128 +144,151 @@
     .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
-      color: #f5f5ef;
+      color: #ffffff;
     }
     .btn-primary:hover {
       background: var(--primary-deep);
       color: #ffffff;
     }
+    .btn-ext-accent {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      background: var(--accent-tint);
+    }
+    .btn-ext-primary {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-tint);
+    }
 
     /* Main Container */
     .container {
-      max-width: 1180px;
+      max-width: var(--tqh-container, 1120px);
       margin: 0 auto;
-      padding: 28px 24px 64px;
+      padding: 18px 18px 48px;
+    }
+    html.tqh-embedded .container {
+      padding: 12px 16px 34px;
     }
 
-    /* Editorial Hero */
+    /* Compact Editorial Hero Band */
     .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, #174b44 62%, #1d584f 100%);
-      color: #f5f5ef;
+      background: var(--primary);
+      color: #f6f5f0;
       border-radius: var(--radius-lg);
-      padding: 32px 34px;
-      position: relative;
-      overflow: hidden;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
       box-shadow: var(--shadow-md);
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -60px;
-      top: -60px;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(196, 136, 80, 0.28) 0%, rgba(196, 136, 80, 0) 70%);
-      pointer-events: none;
-    }
-    .hero-kicker {
-      font-size: 11.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #e8c996;
-      font-weight: 700;
-      margin-bottom: 8px;
+    html.tqh-embedded .hero {
+      padding: 13px 18px;
+      margin-bottom: 12px;
     }
     .hero h1 {
-      margin: 0 0 10px;
+      margin: 0;
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: clamp(19px, 2.2vw, 24px);
       font-weight: 700;
       letter-spacing: 0.02em;
-      line-height: 1.3;
+      line-height: 1.28;
+      color: #ffffff;
     }
     .hero-lead {
-      margin: 0 0 20px;
-      color: rgba(245, 245, 239, 0.86);
-      max-width: 780px;
-      font-size: 14px;
+      margin: 4px 0 0;
+      color: rgba(246, 245, 240, 0.84);
+      font-size: 12.5px;
     }
     .hero-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 7px;
     }
     .hero-pill {
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12.5px;
-      color: #f5f5ef;
+      font-size: 12px;
+      color: #f6f5f0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
-    .hero-pill strong { color: #e8c996; font-weight: 700; }
+    .hero-pill strong { color: #f0d5b4; font-weight: 700; }
 
-    /* Retained Banner */
-    .retained-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--success);
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-sm);
-    }
-    .retained-title {
-      font-weight: 700;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
     .badge {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
     .badge-green { background: var(--success-tint); color: var(--success); }
     .badge-gold { background: var(--accent-tint); color: var(--accent-dark); }
     .badge-ink { background: var(--primary-tint); color: var(--primary); }
 
+    /* Collapsible Fold */
+    details.tqh-fold {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+    details.tqh-fold summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--primary);
+      user-select: none;
+    }
+    details.tqh-fold summary::-webkit-details-marker { display: none; }
+    details.tqh-fold summary:hover { background: var(--surface-soft); }
+    details.tqh-fold summary::after {
+      content: "展开 ▾";
+      font-size: 12px;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    details.tqh-fold[open] summary::after { content: "收起 ▴"; }
+    details.tqh-fold[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: #faf9f4;
+    }
+    .tqh-fold-body {
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
     /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 26px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
+      padding: 13px 16px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -275,62 +297,60 @@
     .kpi-card.highlight {
       background: var(--primary);
       border-color: var(--primary);
-      color: #f5f5ef;
+      color: #f6f5f0;
     }
     .kpi-label {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-muted);
       font-weight: 600;
-      letter-spacing: 0.04em;
     }
-    .kpi-card.highlight .kpi-label { color: #c7dcd6; }
+    .kpi-card.highlight .kpi-label { color: rgba(246, 245, 240, 0.78); }
     .kpi-value {
       font-family: var(--font-mono);
-      font-size: 25px;
-      font-weight: 700;
+      font-size: 22px;
+      font-weight: 750;
       color: var(--primary);
-      margin: 6px 0 4px;
+      margin: 4px 0 3px;
       letter-spacing: -0.02em;
     }
-    .kpi-card.highlight .kpi-value { color: #e8c996; }
+    .kpi-card.highlight .kpi-value { color: #f0d5b4; }
     .kpi-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-secondary);
     }
-    .kpi-card.highlight .kpi-sub { color: rgba(245, 245, 239, 0.8); }
+    .kpi-card.highlight .kpi-sub { color: rgba(246, 245, 240, 0.78); }
 
     /* Section Header */
-    .section {
-      margin-bottom: 32px;
-    }
+    .section { margin-bottom: 24px; }
     .section-head {
       display: flex;
-      align-items: flex-end;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
     .section-num {
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent-dark);
+      font-size: 11.5px;
+      color: var(--accent);
       font-weight: 700;
-      letter-spacing: 0.1em;
-      display: block;
-      margin-bottom: 2px;
+      letter-spacing: 0.06em;
+      margin-right: 7px;
     }
     .section h2 {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 21px;
+      font-size: 18.5px;
       color: var(--primary);
       font-weight: 700;
+      display: flex;
+      align-items: baseline;
     }
     .section-desc {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-muted);
       margin: 0;
     }
@@ -339,18 +359,19 @@
     .tier-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
     .tier-card {
       background: var(--surface);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
+      padding: 14px 16px;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
       position: relative;
       text-align: left;
+      box-shadow: var(--shadow-sm);
     }
     .tier-card:hover {
       border-color: var(--accent);
@@ -365,30 +386,29 @@
       font-size: 11px;
       font-weight: 700;
       color: var(--accent-dark);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
     .tier-name {
       font-family: var(--font-serif);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--primary);
-      margin: 4px 0 6px;
+      margin: 4px 0 5px;
     }
     .tier-range {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-secondary);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .tier-meta {
       font-size: 12px;
       color: var(--ink-muted);
       line-height: 1.5;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     .tier-live-total {
-      padding-top: 10px;
+      padding-top: 9px;
       border-top: 1px dashed var(--border);
       display: flex;
       align-items: baseline;
@@ -401,27 +421,26 @@
       font-size: 16px;
       color: var(--primary);
     }
-    .tier-card.active .tier-live-total strong {
-      color: var(--accent-dark);
-    }
+    .tier-card.active .tier-live-total strong { color: var(--accent); }
 
     /* Unit Price Fine-tune Bar */
     .price-bar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
     }
     .price-bar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .price-bar label {
@@ -432,18 +451,19 @@
     .range-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      flex-wrap: wrap;
     }
     input[type="range"] {
       accent-color: var(--primary);
-      width: 180px;
+      width: 160px;
       cursor: pointer;
     }
     .num-input {
-      width: 82px;
-      padding: 5px 8px;
+      width: 78px;
+      padding: 4px 8px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+      border-radius: 8px;
       font-family: var(--font-mono);
       font-size: 13px;
       color: var(--ink);
@@ -460,18 +480,18 @@
     .cab-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 13px;
     }
     .cab-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
+      padding: 15px 16px;
       box-shadow: var(--shadow-sm);
-      transition: opacity 0.18s ease, border-color 0.18s ease;
+      transition: opacity 0.16s ease, border-color 0.16s ease;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .cab-card.disabled {
       opacity: 0.56;
@@ -481,26 +501,29 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .cab-title-wrap {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
     }
     .cab-check {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
       accent-color: var(--primary);
       cursor: pointer;
       flex-shrink: 0;
     }
     .cab-name {
       font-family: var(--font-serif);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--primary);
       margin: 0;
+      line-height: 1.35;
     }
     .cab-room {
       font-size: 11.5px;
@@ -509,36 +532,37 @@
     }
     .cab-area-pill {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--primary);
       background: var(--primary-tint);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 8px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .cab-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       background: var(--surface-soft);
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
     }
     .dim-field {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       font-size: 12.5px;
       color: var(--ink-secondary);
     }
     .dim-field input {
-      width: 66px;
-      padding: 4px 6px;
+      width: 62px;
+      padding: 3px 6px;
       border: 1px solid var(--border-strong);
-      border-radius: 5px;
+      border-radius: 6px;
       font-family: var(--font-mono);
       font-size: 13px;
       text-align: right;
@@ -552,31 +576,35 @@
       color: var(--accent-dark);
     }
     .seg-toggle {
-      display: inline-flex;
-      background: #eceae1;
-      border-radius: 999px;
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       padding: 3px;
       gap: 3px;
-      align-self: flex-start;
+      align-self: stretch;
     }
     .seg-btn {
       border: none;
       background: transparent;
       color: var(--ink-secondary);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
+      padding: 5px 10px;
+      border-radius: 7px;
       cursor: pointer;
       transition: all 0.15s ease;
+      text-align: left;
+      line-height: 1.35;
     }
     .seg-btn.active {
       background: var(--primary);
-      color: #f5f5ef;
+      color: #ffffff;
     }
     .cab-note {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-secondary);
       margin: 0;
       line-height: 1.55;
@@ -587,7 +615,7 @@
       color: var(--warn);
       border-left: 3px solid var(--accent);
       padding: 7px 10px;
-      border-radius: 4px;
+      border-radius: 6px;
       line-height: 1.5;
     }
 
@@ -598,50 +626,51 @@
       border-radius: var(--radius-md);
       overflow: hidden;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     .table-scroll {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     table {
       width: 100%;
+      min-width: 660px;
       border-collapse: collapse;
       font-size: 13px;
     }
     thead th {
       background: var(--primary);
-      color: #f5f5ef;
+      color: #f6f5f0;
       text-align: left;
-      padding: 11px 14px;
+      padding: 10px 13px;
       font-weight: 600;
-      font-size: 12.5px;
-      letter-spacing: 0.03em;
+      font-size: 12px;
       white-space: nowrap;
     }
     tbody td {
-      padding: 11px 14px;
+      padding: 10px 13px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
       color: var(--ink);
     }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:nth-child(even) { background: var(--surface-soft); }
+    tbody tr:nth-child(even) { background: #faf9f5; }
     .mono { font-family: var(--font-mono); }
 
     /* Add-ons & Pitfalls */
     .addon-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 11px;
     }
     .addon-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       box-shadow: var(--shadow-sm);
     }
     .addon-item.checked {
@@ -659,18 +688,20 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
+      font-size: 13px;
       color: var(--primary);
       cursor: pointer;
     }
     .addon-label input {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       accent-color: var(--primary);
     }
     .addon-qty {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
       font-size: 12px;
       color: var(--ink-secondary);
     }
@@ -678,7 +709,7 @@
       width: 58px;
       padding: 3px 6px;
       border: 1px solid var(--border-strong);
-      border-radius: 5px;
+      border-radius: 6px;
       font-family: var(--font-mono);
       text-align: right;
     }
@@ -687,72 +718,36 @@
       font-weight: 700;
       color: var(--accent-dark);
       font-size: 13px;
+      white-space: nowrap;
     }
     .addon-desc {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-secondary);
       margin: 0;
       line-height: 1.5;
     }
 
-    /* Callout box */
-    .callout {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      margin-top: 16px;
-      font-size: 13px;
-      color: var(--ink-secondary);
-    }
-    .callout strong { color: var(--primary); }
-
-    /* Full-Length Mirror Comparison Block */
-    .mirror-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--primary);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      margin-top: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-    .mirror-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .mirror-title {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--primary);
-    }
+    /* Full-Length Mirror Comparison inside Fold */
     .mirror-constraint {
       font-size: 12.5px;
       background: var(--primary-tint);
       color: var(--ink);
       border-left: 3px solid var(--primary);
       padding: 8px 12px;
-      border-radius: 6px;
-      margin-bottom: 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
       line-height: 1.55;
     }
     .mirror-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
     .mirror-plan {
-      background: var(--surface-soft);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -766,7 +761,7 @@
     }
     .mirror-plan-name {
       font-family: var(--font-serif);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--primary);
       margin: 0;
@@ -775,28 +770,25 @@
       margin: 0;
       font-size: 12.5px;
       color: var(--ink-secondary);
-      line-height: 1.6;
+      line-height: 1.55;
     }
     .mirror-foot {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 11px;
+      padding-top: 9px;
       border-top: 1px dashed var(--border-strong);
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--warn);
       font-weight: 600;
     }
 
     /* Footer */
     .footer-note {
-      margin-top: 36px;
-      padding-top: 16px;
+      margin-top: 22px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       font-size: 12px;
       color: var(--ink-muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
+      text-align: center;
     }
 
     @media (max-width: 960px) {
@@ -807,16 +799,19 @@
       .addon-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      .container { padding: 18px 14px 48px; }
-      .hero { padding: 22px 20px; }
-      .hero h1 { font-size: 22px; }
-      .kpi-grid { grid-template-columns: 1fr; }
+      .container { padding: 12px 12px 36px; }
+      .hero { padding: 14px 15px; }
+      .hero h1 { font-size: 19px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .kpi-card { padding: 11px 12px; }
+      .kpi-value { font-size: 18px; }
+      .nav-links { display: none; }
     }
     @media print {
       .topbar, .topbar-actions, .seg-toggle, input[type="range"] { display: none !important; }
       body { background: #fff; font-size: 12px; }
       .container { max-width: 100%; padding: 0; }
-      .hero { background: #123d38 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hero { background: #153e38 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .cab-card, .kpi-card, .table-card, .addon-item { break-inside: avoid; box-shadow: none; }
     }
   </style>
@@ -824,12 +819,9 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark">琴</span>
-        <span>
-          <span class="brand-text">全屋定制柜规划</span>
-          <span class="brand-sub">厦门湖里 · 国贸天琴海 28F · 套内约 70㎡</span>
-        </span>
+      <a class="brand tqh-embed-hide" href="#top">
+        <span class="brand-mark">柜</span>
+        <span class="brand-text">全屋定制柜规划</span>
       </a>
       <nav class="nav-links" aria-label="页面目录">
         <a class="nav-link" href="#tier-sec">档位与单价</a>
@@ -838,8 +830,8 @@
         <a class="nav-link" href="#addon-sec">增项与避坑</a>
       </nav>
       <div class="topbar-actions">
-        <a class="btn" href="cabinet-materials.html" style="text-decoration:none;border-color:var(--accent);color:var(--accent-dark);background:var(--accent-tint);">📊 定制板材与母婴溢价看板</a>
-        <a class="btn" href="board-anatomy.html" style="text-decoration:none;border-color:var(--primary);color:var(--primary);background:var(--primary-tint);">🔬 七大板材剖面科普</a>
+        <a class="btn btn-ext-accent tqh-embed-hide" href="cabinet-materials.html">📊 定制板材与母婴溢价看板</a>
+        <a class="btn btn-ext-primary tqh-embed-hide" href="board-anatomy.html">🔬 七大板材剖面科普</a>
         <button class="btn" id="btnReset" type="button">↺ 重置默认</button>
         <button class="btn btn-primary" id="btnPrint" type="button">🖨 打印方案</button>
       </div>
@@ -847,68 +839,47 @@
   </header>
 
   <main class="container" id="top">
-    <!-- Hero -->
+    <!-- Compact Editorial Hero -->
     <section class="hero">
-      <div class="hero-kicker">CABINETRY &amp; MILLWORK ESTIMATOR · XIAMEN</div>
-      <h1>全屋定制柜规划与造价估算</h1>
-      <p class="hero-lead">
-        基于国贸天琴海 28F 套内约 70㎡ 实况编制。核心原则：<strong>保留既有固定玄关柜与厨房橱柜（0 元，不重复计算）</strong>，新增约 <strong>21.53 ㎡</strong> 暂定推荐 <strong>「母婴甜点混搭档（¥2.8 万–3.5 万）」</strong>——干区国产 HENF/ENF 欧松板 LSB（MDI 无醛胶）+ ≥9mm 背板，餐边下柜/嵌机位 ENF 多层板，正南阳台 <strong>2.26 ㎡ 全铝蜂窝板</strong>，全屋 PUR 封边 + 海蒂诗/DTC 高配阻尼五金；客厅悬空电视柜统一对齐 <strong>离地 16cm</strong>（兼容石头 G30 79.8mm 机身与 PS5/Switch 散热）。
-      </p>
+      <div>
+        <h1>全屋定制柜规划与造价估算</h1>
+        <p class="hero-lead">保留玄关固定柜与厨房橱柜 ¥0 · 新增 21.53㎡ · 推荐母婴甜点混搭档（干区 LSB + 餐边下柜 ENF 多层 + 阳台全铝蜂窝）</p>
+      </div>
       <div class="hero-pills">
-        <span class="hero-pill">重点推荐 <strong>母婴甜点混搭档 · ¥2.8–3.5 万</strong></span>
-        <span class="hero-pill">新增投影 <strong>21.53 ㎡（阳台 2.26㎡ 全铝蜂窝）</strong></span>
-        <span class="hero-pill">悬空电视柜 <strong>离地 16cm · 兼容石头 G30（79.8mm）</strong></span>
-        <span class="hero-pill">玄关柜 / 橱柜 <strong>保留 · ¥0</strong></span>
-        <span class="hero-pill">东户 CAD 校准 <strong>R550/R400 弧角 · 西墙 200mm 剪力墙 · 1240mm 阳台</strong></span>
+        <span class="hero-pill">推荐档 <strong>¥2.8–3.5 万</strong></span>
+        <span class="hero-pill">悬空电视柜 <strong>离地 16cm</strong></span>
       </div>
     </section>
-
-    <!-- Retained Fixed Cabinetry -->
-    <div class="retained-bar">
-      <div>
-        <div class="retained-title">
-          <span>已保留固定柜体（不计入新增造价）</span>
-          <span class="badge badge-green">¥0 · 原硬装保留</span>
-        </div>
-        <div style="font-size:12.5px; color:var(--ink-secondary); margin-top:4px;">
-          ① <strong>玄关整排固定柜</strong>（朝厨房左侧整排保留）；② <strong>厨房既有橱柜</strong>（5.4㎡，保留右侧嵌入式双灶、烟机、尽端水槽、洗碗机与净水器）；③ <strong>两卫镜柜/浴室柜</strong>（主卫 3.4㎡、公卫 3.2㎡ 沿用）。
-        </div>
-      </div>
-      <span class="badge badge-ink">仅算新增 6 大区域</span>
-    </div>
 
     <!-- Live KPI Summary -->
     <section class="kpi-grid" aria-label="造价实时汇总">
       <div class="kpi-card">
         <span class="kpi-label">新增柜体总投影面积</span>
-        <div class="kpi-value" id="kpiArea">21.46 ㎡</div>
+        <div class="kpi-value" id="kpiArea">21.53 ㎡</div>
         <span class="kpi-sub" id="kpiAreaHint">处于常规合理区间（21–26 ㎡）</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">柜体主材估算（投影计价）</span>
-        <div class="kpi-value" id="kpiBaseCost">¥28,971</div>
-        <span class="kpi-sub" id="kpiUnitHint">当前单价 ¥1,350 / ㎡</span>
+        <div class="kpi-value" id="kpiBaseCost">¥27,558</div>
+        <span class="kpi-sub" id="kpiUnitHint">当前单价 ¥1,280 / ㎡</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">已勾选五金与工艺增项</span>
-        <div class="kpi-value" id="kpiAddonCost">¥6,600</div>
-        <span class="kpi-sub" id="kpiAddonCount">含抽屉/拉直器/见光板/50L 嵌机配合等</span>
+        <div class="kpi-value" id="kpiAddonCost">¥6,000</div>
+        <span class="kpi-sub" id="kpiAddonCount">含见光板 / 抽屉 / 拉直器 / PUR 封边</span>
       </div>
       <div class="kpi-card highlight">
         <span class="kpi-label">全屋定制预估落地总价</span>
-        <div class="kpi-value" id="kpiGrandTotal">¥35,571</div>
-        <span class="kpi-sub" id="kpiTierName">国产一线品牌主流套餐</span>
+        <div class="kpi-value" id="kpiGrandTotal">¥33,558</div>
+        <span class="kpi-sub" id="kpiTierName">母婴甜点混搭档</span>
       </div>
     </section>
 
     <!-- Section 1: Brand Tier Switcher -->
     <section class="section" id="tier-sec">
       <div class="section-head">
-        <div>
-          <span class="section-num">01 / BRAND TIERS</span>
-          <h2>厦门市场品牌档位一键切换</h2>
-        </div>
-        <p class="section-desc">点击卡片即时切换全屋计价单价，下方可进一步微调每平米投影单价</p>
+        <h2><span class="section-num">01</span>厦门市场品牌档位一键切换</h2>
+        <p class="section-desc">点击卡片切换基准单价，下方可微调每平米投影单价</p>
       </div>
 
       <div class="tier-grid" id="tierGrid">
@@ -919,78 +890,81 @@
         <div class="price-bar-left">
           <label for="unitPriceRange">当前投影单价微调：</label>
           <div class="range-wrap">
-            <input type="range" id="unitPriceRange" min="650" max="2600" step="50" value="1350">
-            <input type="number" id="unitPriceInput" class="num-input" min="500" max="3500" step="10" value="1350">
-            <span style="font-size:12.5px; color:var(--ink-muted);">元 / ㎡（投影面积）</span>
+            <input type="range" id="unitPriceRange" min="650" max="2600" step="50" value="1280">
+            <input type="number" id="unitPriceInput" class="num-input" min="500" max="3500" step="10" value="1280">
+            <span style="font-size:12px; color:var(--ink-muted);">元 / ㎡（投影面积）</span>
           </div>
         </div>
         <div style="font-size:12px; color:var(--ink-muted);">
-          提示：全屋定制常规按 <strong>柜体正面宽 × 高</strong> 计投影面积（深度 ≤ 600mm），异形与超深柜另计。
+          按柜体正面 <strong>宽 × 高</strong> 计投影（深度 ≤ 600mm），异形与超深柜另计。
         </div>
       </div>
+
+      <details class="tqh-fold" style="margin-top:0;">
+        <summary>已保留固定柜体 ¥0（不计入新增造价）：玄关固定柜 · 厨房橱柜 · 两卫浴室柜</summary>
+        <div class="tqh-fold-body">
+          ① <strong>玄关整排固定柜</strong>（朝厨房左侧整排保留）；② <strong>厨房既有橱柜</strong>（5.4㎡，保留右侧嵌入式双灶、烟机、尽端水槽、洗碗机与净水器）；③ <strong>两卫镜柜/浴室柜</strong>（主卫 3.4㎡、公卫 3.2㎡ 沿用）。本试算器仅统计新增 6 大区域。
+        </div>
+      </details>
     </section>
 
     <!-- Section 2: Interactive Room-by-Room Cabinet Calculator -->
     <section class="section" id="calc-sec">
       <div class="section-head">
-        <div>
-          <span class="section-num">02 / SPACE CONFIGURATOR</span>
-          <h2>全屋分空间定制柜交互试算器</h2>
-        </div>
-        <p class="section-desc">勾选启用/停用、修改宽×高米数，支持餐边柜 50L 蒸烤方案、电视柜样式、书房下翻床及阳台 1240mm 双布局切换</p>
+        <h2><span class="section-num">02</span>全屋分空间定制柜交互试算器</h2>
+        <p class="section-desc">修改宽×高米数、切换餐边/电视柜/书房下翻床/阳台布局</p>
       </div>
 
       <div class="cab-list" id="cabList">
         <!-- Rendered by JS -->
       </div>
 
-      <section class="mirror-box" aria-label="全身镜收纳方案对比">
-        <div class="mirror-head">
-          <h3 class="mirror-title">全身镜收纳方案（两案择一，勿重复计价）</h3>
-          <span class="badge badge-gold">玄关 / 主卧 A · 位置未定 · 复尺后二选一</span>
-        </div>
-        <div class="mirror-constraint">
-          <strong>硬约束：</strong>明确需要一面全身镜；要求收纳后<strong>不占地、不挡通道</strong>，且<strong>避开正对入户门和床</strong>。
-        </div>
-        <div class="mirror-grid">
-          <div class="mirror-plan">
-            <div class="mirror-plan-head">
-              <h4 class="mirror-plan-name">方案 A：保留玄关柜门内侧</h4>
-              <span class="badge badge-green">原固定柜改造</span>
-            </div>
-            <p>利用原房保留的固定玄关柜门内侧安装超薄防爆全身镜，关门即隐藏，出门整理仪容顺手且完全不占用玄关通行净宽。</p>
-            <p><strong>复尺必核：</strong>先核对玄关柜<strong>中间开放格</strong>是否打断整门高度、单扇<strong>整门高度</strong>、原门<strong>铰链承重</strong>余量，以及开门角度与入户门/过道的<strong>开门碰撞冲突</strong>。</p>
+      <details class="tqh-fold">
+        <summary>全身镜收纳方案对比（玄关门内侧 vs 主卧 A 抽拉旋转镜 · 两案择一不重复计价）</summary>
+        <div class="tqh-fold-body">
+          <div class="mirror-constraint">
+            <strong>硬约束：</strong>明确需要一面全身镜；要求收纳后<strong>不占地、不挡通道</strong>，且<strong>避开正对入户门和床</strong>。
           </div>
-          <div class="mirror-plan">
-            <div class="mirror-plan-head">
-              <h4 class="mirror-plan-name">方案 B：主卧 A 衣柜抽拉旋转镜</h4>
-              <span class="badge badge-ink">定制衣柜内置五金</span>
+          <div class="mirror-grid">
+            <div class="mirror-plan">
+              <div class="mirror-plan-head">
+                <h4 class="mirror-plan-name">方案 A：保留玄关柜门内侧</h4>
+                <span class="badge badge-green">原固定柜改造</span>
+              </div>
+              <p>利用原房保留的固定玄关柜门内侧安装超薄防爆全身镜，关门即隐藏，出门整理仪容顺手且完全不占用玄关通行净宽。</p>
+              <p><strong>复尺必核：</strong>先核对玄关柜<strong>中间开放格</strong>是否打断整门高度、单扇<strong>整门高度</strong>、原门<strong>铰链承重</strong>余量，以及开门角度与入户门/过道的<strong>开门碰撞冲突</strong>。</p>
             </div>
-            <p>内嵌于主卧 A 新增定制衣柜侧板，使用时拉出旋转、不用时推回隐藏，规避镜面正对主卧床头与床尾。</p>
-            <p><strong>复尺必核：</strong>核对主卧 A 衣柜<strong>净深（600mm）</strong>是否满足导轨安装深度，并核验侧向<strong>展开空间</strong>（衣柜前净距约 970mm），避免与床头、床头柜或过道打架。</p>
+            <div class="mirror-plan">
+              <div class="mirror-plan-head">
+                <h4 class="mirror-plan-name">方案 B：主卧 A 衣柜抽拉旋转镜</h4>
+                <span class="badge badge-ink">定制衣柜内置五金</span>
+              </div>
+              <p>内嵌于主卧 A 新增定制衣柜侧板，使用时拉出旋转、不用时推回隐藏，规避镜面正对主卧床头与床尾。</p>
+              <p><strong>复尺必核：</strong>核对主卧 A 衣柜<strong>净深（600mm）</strong>是否满足导轨安装深度，并核验侧向<strong>展开空间</strong>（衣柜前净距约 970mm），避免与床头、床头柜或过道打架。</p>
+            </div>
+          </div>
+          <div class="mirror-foot">
+            决策与计价提醒：以上两案当前位置均未定，待收房现场复尺确认后二选一落地；总预算表仅按单面全身镜计价，玄关与主卧切勿重复计价。
           </div>
         </div>
-        <div class="mirror-foot">
-          决策与计价提醒：以上两案当前位置均未定，待收房现场复尺确认后二选一落地；总预算表仅按单面全身镜计价，玄关与主卧切勿重复计价。
-        </div>
-      </section>
+      </details>
 
-      <div class="callout">
-        <strong>一票否决原则（兼容石头 G30 79.8mm 超薄机身）：</strong>客厅悬空电视柜统一对齐 <strong>离地 16cm（160mm）</strong>、外深 40cm / 内深 ≥35cm（兼顾 PS5/Switch 隐蔽散热且不顶 85″ 电视下沿）；其余活动家具与落地柜严格满足 <strong>底部净高 ≥120–140mm</strong> 或 <strong>落地零缝密闭封底</strong>，绝不留积灰矮脚。<br>
-        <strong>2026-12-29 拍板推荐口径（母婴甜点混搭档 · 21.53 ㎡ · ¥2.8–3.5 万）：</strong>
-        ① <strong>分区混搭</strong>：干区（主卧/次卧/书房/客厅）采用 <strong>国产 HENF/ENF 欧松板 LSB（MDI 无醛胶）+ ≥9mm 背板</strong>，餐边下柜/嵌机位采用 <strong>ENF 多层板</strong>，正南阳台 <strong>2.26 ㎡ 锁定全铝蜂窝板 + 南侧遮光封板</strong>；② <strong>工艺与门板分层</strong>：全屋标配 <strong>PUR 封边 + 海蒂诗/DTC 高配阻尼五金</strong>，A 版国产双饰面落地约 <strong>¥2.9 万</strong>，B 版客餐与双卧外露门板升级 <strong>正品爱格 + 激光封边</strong> 落地约 <strong>¥3.3–3.5 万</strong>（详见顶栏「定制板材与母婴溢价看板」与「七大板材剖面科普」）；③ <strong>厨电与冰箱协同</strong>：餐边柜 <strong>600mm 深</strong> 齐平锁定的 <strong>海尔和悦 625L（BCD-625WLHTD2BW4U1 云肤白，机身 905×594×1900mm，不加围板玄关北墙须 W≥915mm，加两侧 18mm 围板须 ≥955mm）</strong>；<strong>50L–60L 纯蒸烤一体机 + 20L 独立微波炉</strong> 正式拍板主选厨房灶下嵌入（放弃微蒸烤一体机，餐边高柜仅作兜底）。<br>
-        <strong>施工图精确门洞高、窗型弧角与结构墙体约束：</strong>卧室/书房门 <strong>M0925（900×2500mm）</strong>、阳台推拉门 <strong>TM2225（2200×2500mm）</strong>、入户门 <strong>FDM1124乙（1100×2400mm）</strong>、厨卫门 <strong>M0824（800×2400mm）</strong>；主卧 A（西南）转角窗 <strong>R550</strong>、卧室 B（东南）<strong>R400 + C1822b反 + JT-09 护栏</strong>、书房 C（东北）<strong>C1015</strong>；客厅西墙（电视墙 H101）为 <strong>200mm 剪力墙</strong>（严禁暴力横槽伤主筋），客厅东墙为 <strong>100mm 轻质隔墙</strong>；28F 配 <strong>DT2 担架电梯</strong>，超 2.4m 高门板收房仍须实测轿厢净高。正式下单前须上门激光复尺。
-      </div>
+      <details class="tqh-fold">
+        <summary>查看设计口径与施工图红线约束（石头 G30 离地 16cm / 母婴混搭 / 门洞墙体）</summary>
+        <div class="tqh-fold-body">
+          <strong>一票否决原则（兼容石头 G30 79.8mm 超薄机身）：</strong>客厅悬空电视柜统一对齐 <strong>离地 16cm（160mm）</strong>、外深 40cm / 内深 ≥35cm（兼顾 PS5/Switch 隐蔽散热且不顶 85″ 电视下沿）；其余活动家具与落地柜严格满足 <strong>底部净高 ≥120–140mm</strong> 或 <strong>落地零缝密闭封底</strong>，绝不留积灰矮脚。<br><br>
+          <strong>拍板推荐口径（母婴甜点混搭档 · 21.53 ㎡ · ¥2.8–3.5 万）：</strong>
+          ① <strong>分区混搭</strong>：干区（主卧/次卧/书房/客厅）采用 <strong>国产 HENF/ENF 欧松板 LSB（MDI 无醛胶）+ ≥9mm 背板</strong>，餐边下柜/嵌机位采用 <strong>ENF 多层板</strong>，正南阳台 <strong>2.26 ㎡ 锁定全铝蜂窝板 + 南侧遮光封板</strong>；② <strong>工艺与门板分层</strong>：全屋标配 <strong>PUR 封边 + 海蒂诗/DTC 高配阻尼五金</strong>，A 版国产双饰面落地约 <strong>¥2.9 万</strong>，B 版客餐与双卧外露门板升级 <strong>正品爱格 + 激光封边</strong> 落地约 <strong>¥3.3–3.5 万</strong>；③ <strong>厨电与冰箱协同</strong>：餐边柜 <strong>600mm 深</strong> 齐平锁定的 <strong>海尔和悦 625L（BCD-625WLHTD2BW4U1 云肤白，机身 905×594×1900mm，不加围板玄关北墙须 W≥915mm，加两侧 18mm 围板须 ≥955mm）</strong>；<strong>50L–60L 纯蒸烤一体机 + 20L 独立微波炉</strong> 主选厨房灶下嵌入（放弃微蒸烤一体机，餐边高柜仅作兜底）。<br><br>
+          <strong>施工图精确门洞高、窗型弧角与结构墙体约束：</strong>卧室/书房门 <strong>M0925（900×2500mm）</strong>、阳台推拉门 <strong>TM2225（2200×2500mm）</strong>、入户门 <strong>FDM1124乙（1100×2400mm）</strong>、厨卫门 <strong>M0824（800×2400mm）</strong>；主卧 A（西南）转角窗 <strong>R550</strong>、卧室 B（东南）<strong>R400 + C1822b反 + JT-09 护栏</strong>、书房 C（东北）<strong>C1015</strong>；客厅西墙（电视墙 H101）为 <strong>200mm 剪力墙</strong>（严禁暴力横槽伤主筋），客厅东墙为 <strong>100mm 轻质隔墙</strong>；28F 配 <strong>DT2 担架电梯</strong>，超 2.4m 高门板收房仍须实测轿厢净高。正式下单前须上门激光复尺。
+        </div>
+      </details>
     </section>
 
     <!-- Section 3: Material & Door Panel Comparison -->
     <section class="section" id="mat-sec">
       <div class="section-head">
-        <div>
-          <span class="section-num">03 / MATERIALS &amp; DOORS</span>
-          <h2>厦门市场常见基材与门板材质对比</h2>
-        </div>
-        <p class="section-desc">以下均为厦门本地市场投影面积估算参考，最终以实测与商家报价单为准</p>
+        <h2><span class="section-num">03</span>厦门市场常见基材与门板材质对比</h2>
+        <p class="section-desc">以下均为厦门市场投影面积估算参考，以实测与报价合同为准</p>
       </div>
 
       <div class="table-card">
@@ -1089,30 +1063,26 @@
     <!-- Section 4: Add-ons & Pitfalls Checklist -->
     <section class="section" id="addon-sec">
       <div class="section-head">
-        <div>
-          <span class="section-num">04 / ADD-ONS &amp; PITFALLS</span>
-          <h2>必看增项预算与厦门避坑清单</h2>
-        </div>
-        <p class="section-desc">勾选预计会发生的增项并调整数量，自动计入上方「全屋定制预估落地总价」</p>
+        <h2><span class="section-num">04</span>必看增项预算与厦门避坑清单</h2>
+        <p class="section-desc">勾选预计增项并调整数量，自动计入上方预估总价</p>
       </div>
 
       <div class="addon-grid" id="addonGrid">
         <!-- Rendered by JS -->
       </div>
 
-      <div class="callout">
-        <strong>厦门海边防潮工艺 4 条硬杠杠：</strong>
-        ① <strong>封边工艺</strong>：全屋柜体与门板务必书面约定 <strong>PUR 热熔胶封边</strong>（或激光封边），耐水防潮远超廉价 EVA 封边；
-        ② <strong>背板厚度</strong>：背板至少选 <strong>9mm</strong>（不要 5mm 薄背板），靠卫生间或外墙侧加贴防潮锡箔/刷防潮底漆；
-        ③ <strong>五金底线</strong>：铰链与导轨优先百隆（Blum）、海蒂诗（Hettich）或国产一线 DTC 东泰/悍高缓冲阻尼款，海边建议关注防锈等级；
-        ④ <strong>收口与留缝</strong>：定制柜进场前确认地面找平与墙面垂平，否则收口条宽窄不一影响美观。
-      </div>
+      <details class="tqh-fold">
+        <summary>厦门海边防潮工艺 4 条硬杠杠（PUR 封边 / ≥9mm 背板 / 阻尼五金 / 找平收口）</summary>
+        <div class="tqh-fold-body">
+          ① <strong>封边工艺</strong>：全屋柜体与门板务必书面约定 <strong>PUR 热熔胶封边</strong>（或激光封边），耐水防潮远超廉价 EVA 封边；<br>
+          ② <strong>背板厚度</strong>：背板至少选 <strong>9mm</strong>（不要 5mm 薄背板），靠卫生间或外墙侧加贴防潮锡箔/刷防潮底漆；<br>
+          ③ <strong>五金底线</strong>：铰链与导轨优先百隆（Blum）、海蒂诗（Hettich）或国产一线 DTC 东泰/悍高缓冲阻尼款，海边建议关注防锈等级；<br>
+          ④ <strong>收口与留缝</strong>：定制柜进场前确认地面找平与墙面垂平，否则收口条宽窄不一影响美观。
+        </div>
+      </details>
     </section>
 
-    <footer class="footer-note">
-      <span>厦门湖里国贸天琴海 28F · 全屋定制柜估算模型（数据自动保存于本机浏览器）</span>
-      <span>注：所有单价与尺寸均为前期规划估算，不替代设计师上门实测与正式报价合同。</span>
-    </footer>
+    <footer class="footer-note">数据自动保存于本机浏览器 · 单价与尺寸均为前期估算，不替代上门复尺与正式合同</footer>
   </main>
 
   <script>

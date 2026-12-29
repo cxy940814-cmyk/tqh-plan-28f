@@ -3,34 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>墙面涂刷规划：乳胶漆 vs 艺术漆与面积估算 · 厦门国贸天琴海 28F</title>
+  <title>墙面涂刷规划：乳胶漆 vs 艺术漆</title>
+  <link rel="stylesheet" href="../assets/tqh-theme.css">
+  <script src="../assets/tqh-embed.js"></script>
   <style>
     :root {
-      --bg: #f5f5ef;
-      --surface: #ffffff;
-      --surface-soft: #faf9f4;
-      --primary: #123d38;
-      --primary-deep: #0b2925;
-      --primary-tint: rgba(18, 61, 56, 0.08);
-      --accent: #c48850;
-      --accent-dark: #9c6532;
-      --accent-tint: rgba(196, 136, 80, 0.14);
-      --ink: #1c2422;
-      --ink-secondary: #4d5b57;
-      --ink-muted: #768580;
-      --border: #e2dfd5;
-      --border-strong: #cbc6b8;
-      --success: #1d6b57;
-      --success-tint: rgba(29, 107, 87, 0.1);
-      --warn: #a65d1e;
-      --warn-tint: rgba(196, 136, 80, 0.16);
-      --radius-lg: 16px;
-      --radius-md: 10px;
-      --radius-sm: 6px;
-      --shadow-sm: 0 2px 10px rgba(18, 61, 56, 0.05);
-      --shadow-md: 0 10px 28px rgba(18, 61, 56, 0.08);
-      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --bg: var(--tqh-bg, #f6f5f0);
+      --surface: var(--tqh-surface, #ffffff);
+      --surface-soft: var(--tqh-surface-soft, #f2f0e8);
+      --primary: var(--tqh-primary, #153e38);
+      --primary-deep: #0e2c27;
+      --primary-tint: var(--tqh-primary-soft, #e8f0ed);
+      --accent: var(--tqh-accent, #a86f44);
+      --accent-dark: var(--tqh-accent-hover, #8f5c36);
+      --accent-tint: var(--tqh-accent-soft, #f6ede4);
+      --ink: var(--tqh-ink, #1e2a27);
+      --ink-secondary: #485652;
+      --ink-muted: var(--tqh-muted, #616d68);
+      --border: var(--tqh-border, #e3dfd5);
+      --border-strong: var(--tqh-border-strong, #cfc9bc);
+      --success: var(--tqh-ok, #1f6d52);
+      --success-tint: var(--tqh-ok-soft, #e6f3ec);
+      --warn: var(--tqh-warn, #b06e26);
+      --warn-tint: var(--tqh-warn-soft, #fbf1e2);
+      --radius-lg: var(--tqh-radius, 14px);
+      --radius-md: var(--tqh-radius, 14px);
+      --radius-sm: var(--tqh-radius-sm, 10px);
+      --shadow-sm: var(--tqh-shadow, 0 4px 18px rgba(21, 62, 56, 0.045));
+      --shadow-md: var(--tqh-shadow-md, 0 10px 28px rgba(21, 62, 56, 0.08));
+      --font-serif: var(--tqh-font-serif, "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif);
+      --font-sans: var(--tqh-font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif);
       --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
     }
 
@@ -42,28 +44,30 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 14px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
     }
 
-    /* Top Editorial Navigation */
+    /* Top Navigation */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(245, 245, 239, 0.94);
+      background: rgba(246, 245, 240, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1180px;
+      max-width: var(--tqh-container, 1120px);
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
+    }
+    html.tqh-embedded .topbar-inner {
+      padding: 7px 16px;
     }
     .brand {
       display: flex;
@@ -73,45 +77,37 @@
       color: var(--primary);
     }
     .brand-mark {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       background: var(--primary);
-      color: #f5f5ef;
+      color: #f6f5f0;
       display: grid;
       place-items: center;
       font-family: var(--font-serif);
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
     }
     .brand-text {
       font-family: var(--font-serif);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    .brand-sub {
-      font-family: var(--font-sans);
-      font-size: 11px;
-      color: var(--ink-muted);
-      letter-spacing: 0.08em;
-      display: block;
-      line-height: 1.2;
+      letter-spacing: 0.03em;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
     }
     .nav-link {
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--ink-secondary);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
     }
     .nav-link:hover {
       color: var(--primary);
@@ -120,19 +116,20 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      margin-left: auto;
     }
     .btn {
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -145,7 +142,7 @@
     .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
-      color: #f5f5ef;
+      color: #ffffff;
     }
     .btn-primary:hover {
       background: var(--primary-deep);
@@ -154,85 +151,76 @@
 
     /* Main Container */
     .container {
-      max-width: 1180px;
+      max-width: var(--tqh-container, 1120px);
       margin: 0 auto;
-      padding: 28px 24px 64px;
+      padding: 18px 18px 48px;
+    }
+    html.tqh-embedded .container {
+      padding: 12px 16px 34px;
     }
 
-    /* Hero */
+    /* Compact Editorial Hero Band */
     .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, #174b44 62%, #1d584f 100%);
-      color: #f5f5ef;
+      background: var(--primary);
+      color: #f6f5f0;
       border-radius: var(--radius-lg);
-      padding: 32px 34px;
-      position: relative;
-      overflow: hidden;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
       box-shadow: var(--shadow-md);
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -60px;
-      top: -60px;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(196, 136, 80, 0.28) 0%, rgba(196, 136, 80, 0) 70%);
-      pointer-events: none;
-    }
-    .hero-kicker {
-      font-size: 11.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #e8c996;
-      font-weight: 700;
-      margin-bottom: 8px;
+    html.tqh-embedded .hero {
+      padding: 13px 18px;
+      margin-bottom: 12px;
     }
     .hero h1 {
-      margin: 0 0 10px;
+      margin: 0;
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: clamp(19px, 2.2vw, 24px);
       font-weight: 700;
       letter-spacing: 0.02em;
-      line-height: 1.3;
+      line-height: 1.28;
+      color: #ffffff;
     }
     .hero-lead {
-      margin: 0 0 20px;
-      color: rgba(245, 245, 239, 0.86);
-      max-width: 800px;
-      font-size: 14px;
+      margin: 4px 0 0;
+      color: rgba(246, 245, 240, 0.82);
+      font-size: 12.5px;
     }
     .hero-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 7px;
     }
     .hero-pill {
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12.5px;
-      color: #f5f5ef;
+      font-size: 12px;
+      color: #f6f5f0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
-    .hero-pill strong { color: #e8c996; font-weight: 700; }
+    .hero-pill strong { color: #f0d5b4; font-weight: 700; }
 
     /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 26px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
+      padding: 13px 16px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -241,60 +229,60 @@
     .kpi-card.highlight {
       background: var(--primary);
       border-color: var(--primary);
-      color: #f5f5ef;
+      color: #f6f5f0;
     }
     .kpi-label {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-muted);
       font-weight: 600;
-      letter-spacing: 0.04em;
     }
-    .kpi-card.highlight .kpi-label { color: #c7dcd6; }
+    .kpi-card.highlight .kpi-label { color: rgba(246, 245, 240, 0.78); }
     .kpi-value {
       font-family: var(--font-mono);
-      font-size: 25px;
-      font-weight: 700;
+      font-size: 22px;
+      font-weight: 750;
       color: var(--primary);
-      margin: 6px 0 4px;
+      margin: 4px 0 3px;
       letter-spacing: -0.02em;
     }
-    .kpi-card.highlight .kpi-value { color: #e8c996; }
+    .kpi-card.highlight .kpi-value { color: #f0d5b4; }
     .kpi-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-secondary);
     }
-    .kpi-card.highlight .kpi-sub { color: rgba(245, 245, 239, 0.8); }
+    .kpi-card.highlight .kpi-sub { color: rgba(246, 245, 240, 0.78); }
 
     /* Section */
-    .section { margin-bottom: 32px; }
+    .section { margin-bottom: 24px; }
     .section-head {
       display: flex;
-      align-items: flex-end;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
     .section-num {
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent-dark);
+      font-size: 11.5px;
+      color: var(--accent);
       font-weight: 700;
-      letter-spacing: 0.1em;
-      display: block;
-      margin-bottom: 2px;
+      letter-spacing: 0.06em;
+      margin-right: 7px;
     }
     .section h2 {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 21px;
+      font-size: 18.5px;
       color: var(--primary);
       font-weight: 700;
+      display: flex;
+      align-items: baseline;
     }
     .section-desc {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-muted);
       margin: 0;
     }
@@ -304,19 +292,19 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
-      margin-bottom: 16px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 14px;
       flex-wrap: wrap;
       box-shadow: var(--shadow-sm);
     }
     .ctrl-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .ctrl-group label {
@@ -329,10 +317,10 @@
       cursor: pointer;
     }
     .num-input {
-      width: 74px;
+      width: 72px;
       padding: 4px 7px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+      border-radius: 8px;
       font-family: var(--font-mono);
       font-size: 13px;
       text-align: right;
@@ -348,7 +336,7 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink);
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -356,23 +344,23 @@
       border-radius: 999px;
     }
     .switch-label input {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       accent-color: var(--primary);
     }
 
-    /* Exclusions Strip */
+    /* Exclusions Strip (inside details fold) */
     .excl-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     .excl-chip {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      padding: 9px 11px;
       font-size: 12px;
       color: var(--ink-secondary);
     }
@@ -390,43 +378,47 @@
       border-radius: var(--radius-md);
       overflow: hidden;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .table-scroll { overflow-x: auto; }
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
     table {
       width: 100%;
+      min-width: 660px;
       border-collapse: collapse;
       font-size: 13px;
     }
     thead th {
       background: var(--primary);
-      color: #f5f5ef;
+      color: #f6f5f0;
       text-align: left;
-      padding: 11px 13px;
+      padding: 10px 12px;
       font-weight: 600;
-      font-size: 12.5px;
+      font-size: 12px;
       white-space: nowrap;
     }
     tbody td {
-      padding: 10px 13px;
+      padding: 9px 12px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:nth-child(even) { background: var(--surface-soft); }
+    tbody tr:nth-child(even) { background: #faf9f5; }
     tfoot td {
-      background: #edf2ef;
+      background: var(--primary-tint);
       font-weight: 700;
       color: var(--primary);
-      padding: 11px 13px;
-      border-top: 2px solid var(--primary);
+      padding: 10px 12px;
+      border-top: 1.5px solid var(--primary);
     }
     .mono { font-family: var(--font-mono); }
     .tbl-input {
       width: 64px;
       padding: 3px 6px;
       border: 1px solid var(--border-strong);
-      border-radius: 5px;
+      border-radius: 6px;
       font-family: var(--font-mono);
       font-size: 12.5px;
       text-align: right;
@@ -437,13 +429,14 @@
     .crosscheck {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--success);
+      border-left: 3.5px solid var(--success);
       border-radius: var(--radius-md);
-      padding: 13px 16px;
+      padding: 11px 16px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       font-size: 13px;
     }
@@ -458,25 +451,68 @@
     .badge-gold { background: var(--accent-tint); color: var(--accent-dark); }
     .badge-ink { background: var(--primary-tint); color: var(--primary); }
 
+    /* Collapsible Fold */
+    details.tqh-fold {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-top: 12px;
+    }
+    details.tqh-fold summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--primary);
+      user-select: none;
+    }
+    details.tqh-fold summary::-webkit-details-marker { display: none; }
+    details.tqh-fold summary:hover { background: var(--surface-soft); }
+    details.tqh-fold summary::after {
+      content: "展开 ▾";
+      font-size: 12px;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    details.tqh-fold[open] summary::after { content: "收起 ▴"; }
+    details.tqh-fold[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: #faf9f4;
+    }
+    .tqh-fold-body {
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
     /* Plans Grid */
     .plan-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 14px;
+      gap: 14px;
+      margin-top: 12px;
+      align-items: stretch;
     }
     .plan-card {
       background: var(--surface);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 17px 18px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       cursor: pointer;
-      transition: all 0.18s ease;
-      position: relative;
+      transition: all 0.16s ease;
     }
     .plan-card:hover {
       border-color: var(--accent);
@@ -495,40 +531,41 @@
     }
     .plan-code {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      color: var(--accent-dark);
-      letter-spacing: 0.08em;
+      color: var(--accent);
+      letter-spacing: 0.06em;
     }
     .plan-name {
       font-family: var(--font-serif);
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--primary);
       margin: 0;
     }
     .plan-price {
       font-family: var(--font-mono);
-      font-size: 26px;
-      font-weight: 700;
+      font-size: 24px;
+      font-weight: 750;
       color: var(--primary);
       margin: 2px 0;
     }
-    .plan-card.active .plan-price { color: var(--accent-dark); }
+    .plan-card.active .plan-price { color: var(--accent); }
     .plan-breakdown {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 9px 11px;
+      padding: 8px 10px;
       font-size: 12px;
       color: var(--ink-secondary);
-      line-height: 1.6;
+      line-height: 1.55;
     }
     .plan-pros {
       font-size: 12.5px;
       color: var(--ink-secondary);
       margin: 0;
       padding-left: 16px;
+      flex: 1;
     }
     .plan-pros li { margin-bottom: 4px; }
 
@@ -537,31 +574,31 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .brand-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 15px 18px;
+      padding: 15px 17px;
       box-shadow: var(--shadow-sm);
     }
     .brand-box h3 {
       margin: 0 0 8px;
       font-family: var(--font-serif);
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--primary);
     }
     .chip-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
       margin-bottom: 8px;
     }
     .chip {
       background: var(--primary-tint);
       color: var(--primary);
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -575,16 +612,16 @@
     .check-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 11px;
     }
     .check-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       align-items: flex-start;
-      gap: 11px;
+      gap: 10px;
       box-shadow: var(--shadow-sm);
       cursor: pointer;
       transition: border-color 0.15s ease;
@@ -594,8 +631,8 @@
       background: #f6fbf8;
     }
     .check-item input {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       margin-top: 2px;
       accent-color: var(--success);
       flex-shrink: 0;
@@ -603,7 +640,7 @@
     .check-title {
       font-weight: 700;
       color: var(--primary);
-      font-size: 13.5px;
+      font-size: 13px;
       margin-bottom: 3px;
     }
     .check-item.done .check-title {
@@ -611,33 +648,18 @@
       color: var(--ink-muted);
     }
     .check-desc {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-secondary);
       line-height: 1.5;
     }
 
-    .callout {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      margin-top: 14px;
-      font-size: 13px;
-      color: var(--ink-secondary);
-    }
-    .callout strong { color: var(--primary); }
-
     .footer-note {
-      margin-top: 36px;
-      padding-top: 16px;
+      margin-top: 22px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       font-size: 12px;
       color: var(--ink-muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
+      text-align: center;
     }
 
     @media (max-width: 960px) {
@@ -648,17 +670,20 @@
       .check-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      .container { padding: 18px 14px 48px; }
-      .hero { padding: 22px 20px; }
-      .hero h1 { font-size: 22px; }
-      .kpi-grid { grid-template-columns: 1fr; }
+      .container { padding: 12px 12px 36px; }
+      .hero { padding: 14px 15px; }
+      .hero h1 { font-size: 19px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .kpi-card { padding: 11px 12px; }
+      .kpi-value { font-size: 18px; }
       .excl-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
     }
     @media print {
       .topbar, .topbar-actions, input[type="range"] { display: none !important; }
       body { background: #fff; font-size: 12px; }
       .container { max-width: 100%; padding: 0; }
-      .hero { background: #123d38 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hero { background: #153e38 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .plan-card, .kpi-card, .table-card, .check-item { break-inside: avoid; box-shadow: none; }
     }
   </style>
@@ -666,12 +691,9 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#top">
+      <a class="brand tqh-embed-hide" href="#top">
         <span class="brand-mark">漆</span>
-        <span>
-          <span class="brand-text">墙面涂刷规划</span>
-          <span class="brand-sub">乳胶漆 vs 艺术漆 · 厦门国贸天琴海 28F</span>
-        </span>
+        <span class="brand-text">墙面涂刷规划</span>
       </a>
       <nav class="nav-links" aria-label="页面目录">
         <a class="nav-link" href="#area-sec">涂刷面积估算</a>
@@ -687,18 +709,15 @@
   </header>
 
   <main class="container" id="top">
-    <!-- Hero -->
+    <!-- Compact Editorial Hero -->
     <section class="hero">
-      <div class="hero-kicker">WALL FINISH &amp; COATING PLANNER · XIAMEN COASTAL CLIMATE</div>
-      <h1>墙面涂刷规划：乳胶漆 vs 艺术漆与面积估算</h1>
-      <p class="hero-lead">
-        严格依据东户施工图精确墙长（外墙 12100×8000mm · 结构投影 83.82㎡ · 层高 2.75m）与 7 扇外窗/全屋门洞实测尺寸，透明拆算各空间墙面与顶面净面积，显式扣减厨卫阳台瓷砖、保留固定玄关柜及新建定制柜遮挡；结合<strong>厦门海边/回南天高湿气候</strong>，深度对比乳胶漆与艺术漆并实时测算三套落地预算。
-      </p>
+      <div>
+        <h1>墙面涂刷规划：乳胶漆 vs 艺术漆</h1>
+        <p class="hero-lead">东户 CAD 精确核算（层高 2.75m · 净涂刷 172.2㎡）· 针对厦门高湿回南天实时测算三套落地造价</p>
+      </div>
       <div class="hero-pills">
-        <span class="hero-pill">CAD 外墙轴皮 <strong>12100×8000 mm</strong></span>
-        <span class="hero-pill">精准层高 <strong>2.75 m</strong></span>
-        <span class="hero-pill">CAD 核算净面积 <strong>172.2 ㎡</strong></span>
-        <span class="hero-pill">套内等效系数 <strong>2.46×（2.2–2.5× 合理区间）</strong></span>
+        <span class="hero-pill">净面积 <strong>172.2 ㎡</strong></span>
+        <span class="hero-pill">等效系数 <strong>2.46×</strong></span>
       </div>
     </section>
 
@@ -716,7 +735,7 @@
       </div>
       <div class="kpi-card">
         <span class="kpi-label">当前选定方案</span>
-        <div class="kpi-value" id="kpiSelectedName" style="font-size:20px; font-family:var(--font-serif);">方案 B · 均衡点缀</div>
+        <div class="kpi-value" id="kpiSelectedName" style="font-size:18px; font-family:var(--font-serif);">方案 B · 均衡点缀</div>
         <span class="kpi-sub" id="kpiSelectedMeta">含 18㎡ 局部艺术漆点缀</span>
       </div>
       <div class="kpi-card highlight">
@@ -729,45 +748,22 @@
     <!-- Section 1: Transparent Area Estimator -->
     <section class="section" id="area-sec">
       <div class="section-head">
-        <div>
-          <span class="section-num">01 / AREA ESTIMATOR</span>
-          <h2>全屋涂刷面积透明估算器</h2>
-        </div>
-        <p class="section-desc">可调层高、切换新建定制柜背面是否照刷，并可微调各房间周长与门窗扣除</p>
-      </div>
-
-      <!-- Exclusions -->
-      <div class="excl-grid">
-        <div class="excl-chip">
-          <strong>厨房（5.4㎡ · C0615）· 不刷</strong>
-          全墙瓷砖 + 既有吊顶与 U 型橱柜，0㎡ 计入
-        </div>
-        <div class="excl-chip">
-          <strong>主卫 + 公卫（6.6㎡ · C0715/NC0715）</strong>
-          主卫 3.4㎡ + 公卫 3.2㎡，瓷砖硬装沿用不刷
-        </div>
-        <div class="excl-chip">
-          <strong>封闭阳台（4.0㎡ · C2122b）· 不刷</strong>
-          墙面瓷砖 + 既有顶面，不计入乳胶漆工程量
-        </div>
-        <div class="excl-chip">
-          <strong>固定玄关柜 + 门窗洞口精准扣除</strong>
-          入户门 FDM1124乙、TM2225、M0824×2 及各窗精确扣减
-        </div>
+        <h2><span class="section-num">01</span>全屋涂刷面积透明估算器</h2>
+        <p class="section-desc">调节层高、切换新建定制柜背面是否照刷，并可微调各房间周长与门窗扣除</p>
       </div>
 
       <!-- Global Controls -->
       <div class="control-bar">
         <div class="ctrl-group">
           <label for="heightRange">实测/预估净层高：</label>
-          <input type="range" id="heightRange" min="2.50" max="3.10" step="0.05" value="2.75" style="width:150px;">
+          <input type="range" id="heightRange" min="2.50" max="3.10" step="0.05" value="2.75" style="width:140px;">
           <input type="number" id="heightInput" class="num-input" min="2.40" max="3.30" step="0.05" value="2.75">
           <span style="font-size:12.5px; color:var(--ink-muted);">米</span>
         </div>
 
         <label class="switch-label">
           <input type="checkbox" id="chkPaintBehind">
-          <span>新建定制柜背面照刷防潮底漆/面漆（不扣除约 16.9㎡ 柜体遮挡）</span>
+          <span>新建定制柜背面照刷防潮底漆/面漆（不扣约 16.9㎡ 柜体遮挡）</span>
         </label>
       </div>
 
@@ -805,35 +801,53 @@
         </div>
       </div>
 
-      <div class="callout" style="margin-top:0; margin-bottom:14px;">
-        <strong>东户 CAD 精确门窗与柜体扣减明细（层高 2.75 m · 共扣门窗/固定柜 44.3 ㎡ + 新建柜 16.9 ㎡）：</strong>
-        <ul style="margin:6px 0 0; padding-left:18px; line-height:1.7;">
-          <li><strong>客厅 + 餐区（含卧区过道，墙长 17.85 m）</strong>：扣阳台推拉门 <code>TM2225</code>（2.20×2.50 = 5.50㎡）+ 三卧门外侧 <code>M0925×3</code>（6.75㎡）+ 公卫门外侧 <code>M0824</code>（0.80×2.40 = 1.92㎡）= <strong>14.17㎡</strong>；新建餐边柜 2.00×2.40 = <strong>4.80㎡</strong>。</li>
-          <li><strong>主卧 A（墙长 16.45 m）</strong>：扣西南 <code>R550</code> 弧角窗展开（窗台 220–2450mm，展开 3.66×2.23 = 8.16㎡）+ <code>M0925</code>（2.25㎡）+ 主卫门 <code>FM0824乙</code>（1.92㎡）= <strong>12.33㎡</strong>；新建主卧衣柜 1.90×2.40 = <strong>4.56㎡</strong>。</li>
-          <li><strong>卧室 B（净周长 11.94 m）</strong>：扣南窗 <code>C1822b</code>（1.80×2.20 = 3.96㎡）+ <code>M0925</code>（2.25㎡）= <strong>6.21㎡</strong>；新建次卧衣柜 1.85×2.40 = <strong>4.44㎡</strong>。</li>
-          <li><strong>书房 C（净周长 12.64 m）</strong>：扣外窗 <code>C1015</code>（1.00×1.50 = 1.50㎡）+ <code>M0925</code>（2.25㎡）= <strong>3.75㎡</strong>；北凹位定制柜 1.27×2.40 = <strong>3.05㎡</strong>。</li>
-          <li><strong>玄关过道（墙长 5.75 m，顶面 3.8㎡ 从客餐 25.1㎡ 拆分无重复）</strong>：扣入户门 <code>FDM1124乙</code>（1.10×2.40 = 2.64㎡）+ 厨房门外侧 <code>M0824</code>（0.80×2.40 = 1.92㎡）+ 保留固定玄关柜整排背面（3.30㎡）= <strong>7.86㎡</strong>。</li>
-        </ul>
-      </div>
-
       <div class="crosscheck">
         <div>
           <strong>行业经验系数交叉校验：</strong>
-          套内面积 <code>70 ㎡ × (2.2 ~ 2.5)</code> = <strong>154 ~ 175 ㎡</strong>。
-          当前 CAD 精确测算净面积为 <strong class="mono" id="ccArea">172.2 ㎡</strong>（等效系数 <strong class="mono" id="ccRatio">2.46×</strong>）。
+          套内面积 <code>70 ㎡ × (2.2 ~ 2.5)</code> = <strong>154 ~ 175 ㎡</strong>，
+          当前净面积 <strong class="mono" id="ccArea">172.2 ㎡</strong>（等效系数 <strong class="mono" id="ccRatio">2.46×</strong>）。
         </div>
         <span class="badge badge-green" id="ccBadge">校验通过 · 处于合理区间</span>
       </div>
+
+      <details class="tqh-fold">
+        <summary>查看不刷区域与东户 CAD 精确门窗/柜体扣减明细（共扣 61.2 ㎡）</summary>
+        <div class="tqh-fold-body">
+          <div class="excl-grid">
+            <div class="excl-chip">
+              <strong>厨房（5.4㎡ · C0615）· 不刷</strong>
+              全墙瓷砖 + 既有吊顶与 U 型橱柜，0㎡ 计入
+            </div>
+            <div class="excl-chip">
+              <strong>主卫 + 公卫（6.6㎡ · C0715/NC0715）</strong>
+              主卫 3.4㎡ + 公卫 3.2㎡，瓷砖硬装沿用不刷
+            </div>
+            <div class="excl-chip">
+              <strong>封闭阳台（4.0㎡ · C2122b）· 不刷</strong>
+              墙面瓷砖 + 既有顶面，不计入乳胶漆工程量
+            </div>
+            <div class="excl-chip">
+              <strong>固定玄关柜 + 门窗洞口精准扣除</strong>
+              入户门 FDM1124乙、TM2225、M0824×2 及各窗精确扣减
+            </div>
+          </div>
+          <strong>东户 CAD 精确扣减明细（层高 2.75 m · 门窗/固定柜 44.3 ㎡ + 新建柜 16.9 ㎡）：</strong>
+          <ul style="margin:6px 0 0; padding-left:18px; line-height:1.7;">
+            <li><strong>客厅 + 餐区（含卧区过道，墙长 17.85 m）</strong>：扣阳台推拉门 <code>TM2225</code>（2.20×2.50 = 5.50㎡）+ 三卧门外侧 <code>M0925×3</code>（6.75㎡）+ 公卫门外侧 <code>M0824</code>（0.80×2.40 = 1.92㎡）= <strong>14.17㎡</strong>；新建餐边柜 2.00×2.40 = <strong>4.80㎡</strong>。</li>
+            <li><strong>主卧 A（墙长 16.45 m）</strong>：扣西南 <code>R550</code> 弧角窗展开（窗台 220–2450mm，展开 3.66×2.23 = 8.16㎡）+ <code>M0925</code>（2.25㎡）+ 主卫门 <code>FM0824乙</code>（1.92㎡）= <strong>12.33㎡</strong>；新建主卧衣柜 1.90×2.40 = <strong>4.56㎡</strong>。</li>
+            <li><strong>卧室 B（净周长 11.94 m）</strong>：扣南窗 <code>C1822b</code>（1.80×2.20 = 3.96㎡）+ <code>M0925</code>（2.25㎡）= <strong>6.21㎡</strong>；新建次卧衣柜 1.85×2.40 = <strong>4.44㎡</strong>。</li>
+            <li><strong>书房 C（净周长 12.64 m）</strong>：扣外窗 <code>C1015</code>（1.00×1.50 = 1.50㎡）+ <code>M0925</code>（2.25㎡）= <strong>3.75㎡</strong>；北凹位定制柜 1.27×2.40 = <strong>3.05㎡</strong>。</li>
+            <li><strong>玄关过道（墙长 5.75 m，顶面 3.8㎡ 从客餐 25.1㎡ 拆分无重复）</strong>：扣入户门 <code>FDM1124乙</code>（1.10×2.40 = 2.64㎡）+ 厨房门外侧 <code>M0824</code>（0.80×2.40 = 1.92㎡）+ 保留固定玄关柜整排背面（3.30㎡）= <strong>7.86㎡</strong>。</li>
+          </ul>
+        </div>
+      </details>
     </section>
 
     <!-- Section 2: Three Plans Live Calculator -->
     <section class="section" id="plan-sec">
       <div class="section-head">
-        <div>
-          <span class="section-num">02 / BUDGET SCENARIOS</span>
-          <h2>三套方案实时造价对比计算器</h2>
-        </div>
-        <p class="section-desc">联动上方实测/估算总面积，点击卡片切换倾向方案，支持微调单价与点缀面积</p>
+        <h2><span class="section-num">02</span>三套方案实时造价对比计算器</h2>
+        <p class="section-desc">联动上方实测/估算总面积，点击卡片切换倾向方案</p>
       </div>
 
       <div class="control-bar">
@@ -859,20 +873,19 @@
         <!-- Rendered by JS -->
       </div>
 
-      <div class="callout">
-        <strong>口径说明：</strong>
-        上述单价按精装/二手房常规「局部耐水腻子修补顺平 + 一底两面（乳胶漆）或冲筋找平+艺术漆工艺」包工包料估算。若现场验房发现原有墙面大面积起粉空鼓需<strong>全屋铲除重批耐水腻子+挂纤维网</strong>，建议额外预留 <strong>¥25–40/㎡</strong>（全屋约 +¥3,800–6,000）基层翻新预算。
-      </div>
+      <details class="tqh-fold">
+        <summary>查看翻新报价口径与全屋铲除耐水腻子增项说明</summary>
+        <div class="tqh-fold-body">
+          上述单价按精装/二手房常规「局部耐水腻子修补顺平 + 一底两面（乳胶漆）或冲筋找平+艺术漆工艺」包工包料估算。若现场验房发现原有墙面大面积起粉空鼓需<strong>全屋铲除重批耐水腻子+挂纤维网</strong>，建议额外预留 <strong>¥25–40/㎡</strong>（全屋约 +¥3,800–6,000）基层翻新预算。
+        </div>
+      </details>
     </section>
 
     <!-- Section 3: Deep Comparison Table -->
     <section class="section" id="compare-sec">
       <div class="section-head">
-        <div>
-          <span class="section-num">03 / LATEX VS ART PAINT</span>
-          <h2>乳胶漆 vs 艺术漆全维度深度对比（结合厦门气候）</h2>
-        </div>
-        <p class="section-desc">重点关注海边高湿回南天防霉、腻子基层门槛、后期磕碰修补与四套风格适配</p>
+        <h2><span class="section-num">03</span>乳胶漆 vs 艺术漆全维度对比</h2>
+        <p class="section-desc">聚焦厦门回南天防霉、基层门槛、修补成本与四套风格适配</p>
       </div>
 
       <div class="table-card">
@@ -963,11 +976,8 @@
     <!-- Section 4: Renovation Acceptance Checklist -->
     <section class="section" id="accept-sec">
       <div class="section-head">
-        <div>
-          <span class="section-num">04 / RENOVATION ACCEPTANCE</span>
-          <h2>旧房 / 精装房翻新刷漆施工验收要点</h2>
-        </div>
-        <p class="section-desc" id="acceptProgress">已核对 0 / 8 项 · 现场施工与验收可直接勾选留档</p>
+        <h2><span class="section-num">04</span>翻新刷漆施工验收要点</h2>
+        <p class="section-desc" id="acceptProgress">已核对 0 / 8 项 · 现场可直接勾选留档</p>
       </div>
 
       <div class="check-grid" id="checkGrid">
@@ -975,10 +985,7 @@
       </div>
     </section>
 
-    <footer class="footer-note">
-      <span>厦门湖里国贸天琴海 28F · 墙面涂刷规划与估算模型（数据自动保存于本机浏览器）</span>
-      <span>注：面积与造价均为前期估算，最终以现场激光实测、原基层铲除评估与施工合同为准。</span>
-    </footer>
+    <footer class="footer-note">数据自动保存于本机浏览器 · 面积与造价均为前期估算，最终以现场激光实测与施工合同为准</footer>
   </main>
 
   <script>

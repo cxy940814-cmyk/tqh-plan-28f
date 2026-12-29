@@ -94,7 +94,84 @@ svg{width:100%;display:block}
   table{font-size:10.5px}
   *{print-color-adjust:exact}
 }
+/* ===== 天琴海 · 统一建筑杂志风精修（自包含） ===== */
+:root{
+  --tqh-bg:#f6f5f0;--tqh-surface:#ffffff;--tqh-surface-soft:#f2f0e8;
+  --tqh-primary:#153e38;--tqh-primary-hover:#1e544c;--tqh-primary-soft:#e8f0ed;
+  --tqh-accent:#a86f44;--tqh-accent-soft:#f6ede4;
+  --tqh-ink:#1e2a27;--tqh-muted:#616d68;--tqh-border:#e3dfd5;--tqh-border-strong:#cfc9bc;
+  --tqh-radius:14px;--tqh-shadow:0 4px 18px rgba(21,62,56,.045);
+  --tqh-serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;
+  --tqh-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+html{color-scheme:light;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--tqh-bg);color:var(--tqh-ink);font-family:var(--tqh-sans)}
+main,nav>div{max-width:1120px;padding:0 20px}
+nav{background:rgba(246,245,240,.94);border-bottom:1px solid var(--tqh-border);backdrop-filter:blur(6px)}
+nav>div{height:52px;gap:18px}
+nav b{font-family:var(--tqh-serif);color:var(--tqh-primary);font-size:15px;letter-spacing:.03em}
+nav a{color:var(--tqh-muted);transition:color .15s}
+nav a:hover{color:var(--tqh-primary);text-decoration:none}
+h1,h2{font-family:var(--tqh-serif);letter-spacing:.015em;color:var(--tqh-primary)}
+header h1{color:#fff}
+h3{color:var(--tqh-ink)}
+small,.sub{color:var(--tqh-muted)}
+.k{color:var(--tqh-accent);letter-spacing:.12em}
+header{background:linear-gradient(135deg,#153e38 0%,#1d4e46 100%);border-radius:var(--tqh-radius);padding:24px 28px;margin:16px 0 22px;gap:20px;box-shadow:var(--tqh-shadow);border-top:3px solid var(--tqh-accent)}
+header .k,header strong{color:#e8c996}
+header h1{font-size:clamp(24px,3vw,34px);line-height:1.28;letter-spacing:.01em;margin:8px 0 10px}
+header p{color:#e0ebe6;font-size:14px;line-height:1.65;margin:6px 0 10px}
+header p strong{font-size:inherit;color:#f3ddb1;font-weight:700}
+.stats{margin-top:12px;padding-top:12px}
+.stats div b{color:#e8c996;font-size:17px}
+.svg-card{background:var(--tqh-surface);border:1px solid var(--tqh-border);border-radius:12px;padding:12px}
+section{margin:22px 0 34px}
+.box,details{background:var(--tqh-surface);border:1px solid var(--tqh-border);border-radius:var(--tqh-radius);padding:18px 20px;box-shadow:var(--tqh-shadow);min-width:0}
+.two,.three,.cards7{grid-template-columns:repeat(2,minmax(0,1fr))}
+.three,.cards7{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:12px}
+th{background:var(--tqh-surface-soft);color:var(--tqh-primary);border-bottom:1px solid var(--tqh-border-strong)}
+td,th{border-bottom-color:var(--tqh-border)}
+.note{background:var(--tqh-primary-soft);border-left-color:var(--tqh-primary);border-radius:10px}
+.note.alert{background:var(--tqh-accent-soft);color:#75451e;border-left-color:var(--tqh-accent)}
+.warn{color:var(--tqh-accent)}
+.big{color:var(--tqh-primary)}
+.chip{background:var(--tqh-primary-soft);color:var(--tqh-primary)}
+.chip.warm{background:var(--tqh-accent-soft);color:var(--tqh-accent)}
+.chip.dark{background:var(--tqh-primary);color:#e8c996}
+input,select,button{border-color:var(--tqh-border-strong);border-radius:9px}
+button{background:var(--tqh-surface);color:var(--tqh-primary);font-weight:600}
+button:hover{background:var(--tqh-primary-soft);border-color:var(--tqh-primary)}
+button.pill.on{background:var(--tqh-primary);color:#e8c996;border-color:var(--tqh-primary)}
+:where(button,a,input,select,summary):focus-visible{outline:2px solid var(--tqh-accent);outline-offset:2px}
+.foot{border-top-color:var(--tqh-border);padding:18px 0 32px}
+/* 嵌入式去套娃与首屏精简 */
+html.tqh-embedded nav>div{height:42px}
+html.tqh-embedded nav b{display:none}
+html.tqh-embedded header{margin:10px 0 14px;padding:15px 20px;gap:16px;grid-template-columns:1.2fr .9fr}
+html.tqh-embedded header h1{font-size:clamp(21px,2.3vw,27px);margin:4px 0 6px}
+html.tqh-embedded header p{font-size:13.5px;line-height:1.54;margin:4px 0 8px}
+html.tqh-embedded .stats{margin-top:8px;padding-top:8px}
+html.tqh-embedded .svg-card svg{max-height:180px}
+html.tqh-embedded section{margin:16px 0 24px}
+/* 移动端自适应 */
+@media(max-width:768px){
+  html,body{overflow-x:clip;max-width:100%}
+  main,nav>div{padding:0 12px}
+  header,.two,.three,.cards7{grid-template-columns:1fr!important}
+  .card-wide{grid-column:auto!important}
+  .fields{grid-template-columns:1fr 1fr}
+  header{padding:16px 15px;margin:10px 0 14px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stats div b{font-size:14.5px}
+  .box,details{padding:14px}
+  .box.scroll{padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .box.scroll table{min-width:680px}
+  td:first-child,th:first-child{background:#f7f6f1}
+  td,th{padding:9px 9px;font-size:13px}
+}
 </style>
+<script>try{if(window.self!==window.top||/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add('tqh-embedded');}catch(e){document.documentElement.classList.add('tqh-embedded');}</script>
 </head>
 <body>
 <nav>
@@ -112,7 +189,7 @@ svg{width:100%;display:block}
 <main>
   <header>
     <div>
-      <div class="k">BATHROOM UPGRADE · 厦门湖里国贸天琴海 28F 东户</div>
+      <div class="k">主卫 + 公卫整机选型 · 28F 稳压与零误触导向</div>
       <h1>主卫 + 公卫智能马桶<br>实用选购与复核指南</h1>
       <p>定位<strong>实用高性价比全功能整机</strong>（不要求接入米家），重点围绕 28 层次顶楼冲水稳压、大厂易洁釉面、泡沫盾防溅与 3.2–3.4㎡ 紧凑卫浴防误触展开，保留原有硬装与管线，先复尺再下单。</p>
       <div class="stats">
@@ -297,7 +374,7 @@ svg{width:100%;display:block}
             <td>恒洁 HEGII<br>H360mate<small>釉面均衡档</small></td>
             <td><strong>¥2,900–3,500</strong><small>两台约 ¥5,800–7,000</small></td>
             <td class="wrap">内置水箱 + 泵冲无压限制<br><small>支持停电冲水（核对机械/电池版本）</small></td>
-            <td class="wrap"><strong>水净易洁釉面</strong>口碑强 + 泡沫盾 2.0 + UV 除菌</td>
+            <td class="wrap"><strong>水净易洁釉面</strong>口碑强 + 二代泡沫盾 + UV 除菌</td>
             <td class="wrap">微波翻盖 + 隐藏脚感冲水/翻圈（确认距离可调/可关）</td>
             <td class="wrap"><span class="chip">釉面口碑强</span><br>预算卡在 ¥6,500 左右时的全能水桶机</td>
           </tr>
@@ -310,7 +387,7 @@ svg{width:100%;display:block}
             <td class="wrap"><span class="chip">一步到位</span><br>适合预算接近上限、看重综合品控与清洗舒适度</td>
           </tr>
           <tr>
-            <td>九牧 JOMOO<br>ZS780P 全家桶2.0<small>福建本土一线</small></td>
+            <td>九牧 JOMOO<br>ZS780P 全家桶升级版<small>福建本土一线</small></td>
             <td><strong>¥3,400–3,900</strong><small>两台约 ¥6,800–7,800</small></td>
             <td class="wrap">内置水箱无水压限制<br><small>一级水效，支持停电冲水</small></td>
             <td class="wrap">大厂易洁釉面 + 魔力泡泡沫盾 + 全功能清洗烘干</td>
@@ -459,7 +536,7 @@ svg{width:100%;display:block}
   </section>
 
   <footer class="foot">
-    <div><strong>天琴海 28F · 智能马桶选购指南</strong> ｜ 仅本地离线使用 · 零外部链接 · 价格与活动以实际下单当日官方旗舰店为准，未经确认不下单。</div>
+    <div><strong>智能马桶整机选型指南</strong> ｜ 仅本地离线使用 · 零外部链接 · 价格与活动以实际下单当日官方旗舰店为准，未经确认不下单。</div>
     <div style="margin-top:4px">配合文件：<code>05_guides/天琴海电器采购清单.md</code> · <code>05_guides/天琴海家电预留移交单.md</code> · <code>03_originals/floorplan.jpg</code></div>
   </footer>
 </main>
@@ -471,7 +548,7 @@ const STORE='tqh-toilet-guide-v1';
 // 1. 防误触交互
 const modes={
   far:{far:.34,near:0,foot:0,badge:'⚠ 洗手刷牙或出淋浴房都会反复触发翻盖，易烦人且损电机',color:'#9e4c20',
-    desc:'普通固定距离（约 1.0–1.2m）微波雷达在 3.2–3.4㎡ 卫生间里几乎覆盖洗手台前和淋浴房门口，日常路过就会频繁“点头”，不建议选不可调/不可关的型号。'},
+    desc:'普通固定距离（约 1–1.2m）微波雷达在 3.2–3.4㎡ 卫生间里几乎覆盖洗手台前和淋浴房门口，日常路过就会频繁“点头”，不建议选不可调/不可关的型号。'},
   near:{far:0,near:.42,foot:0,badge:'✓ 调近至 30–50cm：仅走到马桶正前才开盖，大幅减少误触',color:'#156953',
     desc:'支持多档感应距离调节的机型，把触发半径收到 30–50cm 后，站洗手台前通常不会误翻；但进出淋浴房如果贴得极近，仍可能偶发触发。'},
   foot:{far:0,near:0,foot:.55,badge:'★ 最推荐：关掉自动翻盖，脚感开盖/翻圈 + 离座自动合盖冲水',color:'#123d38',

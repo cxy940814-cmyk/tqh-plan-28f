@@ -3,641 +3,337 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>网络拓扑与影音布线移交单 · 厦门国贸天琴海 28F</title>
+  <title>网络拓扑与影音布线方案 · 天琴海</title>
+  <link rel="stylesheet" href="../assets/tqh-theme.css">
+  <script src="../assets/tqh-embed.js"></script>
   <style>
-    :root {
-      --bg: #f5f5ef;
-      --surface: #ffffff;
-      --surface-soft: #faf9f4;
-      --primary: #123d38;
-      --primary-deep: #0b2925;
-      --primary-tint: rgba(18, 61, 56, 0.08);
-      --accent: #c48850;
-      --accent-dark: #9c6532;
-      --accent-tint: rgba(196, 136, 80, 0.14);
-      --ink: #1c2422;
-      --ink-secondary: #4d5b57;
-      --ink-muted: #768580;
-      --border: #e2dfd5;
-      --border-strong: #cbc6b8;
-      --success: #1d6b57;
-      --success-tint: rgba(29, 107, 87, 0.1);
-      --radius-lg: 16px;
-      --radius-md: 10px;
-      --radius-sm: 6px;
-      --shadow-sm: 0 2px 10px rgba(18, 61, 56, 0.05);
-      --shadow-md: 0 10px 28px rgba(18, 61, 56, 0.08);
-      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-      --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      background: var(--tqh-bg);
+      color: var(--tqh-ink);
+      font: 14.5px/1.68 var(--tqh-font-sans);
     }
 
-    /* Top Editorial Navigation */
+    /* Standalone topbar (hidden when embedded) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(245, 245, 239, 0.92);
+      background: rgba(246, 245, 240, 0.94);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--tqh-border);
     }
-
     .topbar-inner {
-      max-width: 1140px;
+      max-width: var(--tqh-container);
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 11px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
-      color: var(--primary);
-    }
-
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #f5f5ef;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-text {
-      font-family: var(--font-serif);
+      color: var(--tqh-primary);
+      font-family: var(--tqh-font-serif);
       font-size: 16px;
       font-weight: 700;
-      letter-spacing: 0.04em;
     }
-
-    .brand-sub {
-      font-family: var(--font-sans);
-      font-size: 11px;
-      color: var(--ink-muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      display: block;
-      line-height: 1.2;
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--tqh-primary);
+      color: #f6f5f0;
+      display: grid;
+      place-items: center;
+      font-size: 13.5px;
     }
-
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
-
     .nav-link {
       text-decoration: none;
       font-size: 13px;
       font-weight: 500;
-      color: var(--ink-secondary);
-      padding: 6px 12px;
+      color: var(--tqh-muted);
+      padding: 5px 11px;
       border-radius: 999px;
-      transition: all 0.18s ease;
-      border: 1px solid transparent;
+      transition: all 0.16s ease;
     }
+    .nav-link:hover { color: var(--tqh-primary); background: var(--tqh-primary-soft); }
+    .nav-link.active { background: var(--tqh-primary); color: #f6f5f0; }
 
-    .nav-link:hover {
-      color: var(--primary);
-      background: var(--primary-tint);
-    }
-
-    .nav-link.active {
-      background: var(--primary);
-      color: #f5f5ef;
-    }
-
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      font-family: var(--font-sans);
-      cursor: pointer;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--primary);
-      transition: all 0.18s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--primary);
-      background: var(--primary);
-      color: #f5f5ef;
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-accent:hover {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-      color: #ffffff;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border-color: var(--border-strong);
-      color: var(--ink-secondary);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(18, 61, 56, 0.06);
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-
-    /* Main Layout */
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 36px 24px 72px;
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, #123d38 0%, #0d2e2a 65%, #164943 100%);
-      color: #f5f5ef;
-      border-radius: var(--radius-lg);
-      padding: 40px 42px 36px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 28px;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -60px;
-      top: -60px;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(196, 136, 80, 0.28) 0%, rgba(196, 136, 80, 0) 70%);
-      pointer-events: none;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #e4ba90;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-
-    .hero-eyebrow::before {
-      content: "";
-      width: 22px;
-      height: 1.5px;
-      background: var(--accent);
-      display: inline-block;
-    }
-
-    .hero h1 {
-      margin: 0 0 12px;
-      font-family: var(--font-serif);
-      font-size: clamp(26px, 3.6vw, 38px);
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      line-height: 1.25;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 13px;
-      color: rgba(245, 245, 239, 0.78);
-      margin-bottom: 22px;
-    }
-
-    .hero-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hero-brief {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      font-size: 14px;
-      line-height: 1.75;
-      color: rgba(245, 245, 239, 0.94);
-    }
-
-    .hero-brief strong {
-      color: #f0c9a2;
-    }
-
-    /* RF Simulator Quick Launch Banner */
-    .rf-launch-card {
-      background: linear-gradient(135deg, #fdfbf7 0%, #f4f7f5 100%);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius-lg);
-      padding: 20px 24px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .rf-launch-info {
-      flex: 1;
-      min-width: 260px;
-    }
-
-    .rf-launch-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--accent-dark);
-      background: var(--accent-tint);
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .rf-launch-title {
-      margin: 0 0 6px;
-      font-family: var(--font-serif);
-      font-size: 19px;
-      color: var(--primary);
-    }
-
-    .rf-launch-desc {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      line-height: 1.65;
-    }
-
-    .rf-launch-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, var(--primary) 0%, #17524b 100%);
-      color: #f5f5ef;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(18, 61, 56, 0.22);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .rf-launch-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(18, 61, 56, 0.28);
-      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
-    }
-
-    /* Hardware Topology Pre */
-    .topo-pre {
-      margin: 0 0 18px;
-      padding: 18px 20px;
-      background: #102a27;
-      color: #e6f0ec;
-      border-radius: var(--radius-md);
-      font-family: var(--font-mono);
-      font-size: 12.8px;
-      line-height: 1.7;
-      overflow-x: auto;
-      border: 1px solid #1e4742;
-    }
-
-    .topo-pre strong {
-      color: #f0c9a2;
-    }
-
-    .arch-list {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      line-height: 1.75;
-    }
-
-    .arch-list li {
-      margin-bottom: 6px;
-    }
-
-    .arch-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Metric Grid */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-
-    .metric-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 20px 18px;
-      box-shadow: var(--shadow-sm);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .metric-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      border-radius: var(--radius-md) var(--radius-md) 0 0;
-      background: var(--primary);
-    }
-
-    .metric-card.gold::before {
-      background: var(--accent);
-    }
-
-    .metric-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      letter-spacing: 0.04em;
-    }
-
-    .metric-value {
-      font-family: var(--font-serif);
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1.15;
-    }
-
-    .metric-card.gold .metric-value {
-      color: var(--accent-dark);
-    }
-
-    .metric-unit {
-      font-size: 14px;
-      font-weight: 500;
-      margin-left: 3px;
-      font-family: var(--font-sans);
-    }
-
-    .metric-desc {
       font-size: 12.5px;
-      color: var(--ink-secondary);
-      line-height: 1.5;
+      font-weight: 600;
+      font-family: var(--tqh-font-sans);
+      cursor: pointer;
+      border: 1px solid var(--tqh-border-strong);
+      background: var(--tqh-surface);
+      color: var(--tqh-primary);
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--tqh-primary); border-color: var(--tqh-primary); color: #f6f5f0; }
+    .btn-accent { background: var(--tqh-accent); border-color: var(--tqh-accent); color: #fff; }
+    .btn-accent:hover { background: var(--tqh-accent-hover); border-color: var(--tqh-accent-hover); color: #fff; }
+
+    /* Main Container */
+    .container {
+      max-width: var(--tqh-container);
+      margin: 0 auto;
+      padding: 20px 22px 56px;
+    }
+    html.tqh-embedded .container {
+      padding-top: 14px;
+      padding-bottom: 36px;
     }
 
-    /* Section Header */
-    .section {
-      margin-bottom: 40px;
+    /* Editorial Masthead */
+    .masthead {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--tqh-border);
+      margin-bottom: 18px;
     }
-
-    .section-head {
+    .masthead-row {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      gap: 14px;
       flex-wrap: wrap;
     }
-
-    .section-num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent-dark);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .section-head h2 {
+    .masthead h1 {
       margin: 0;
-      font-family: var(--font-serif);
-      font-size: 22px;
-      color: var(--primary);
-      letter-spacing: 0.02em;
+      font-size: clamp(23px, 3vw, 31px);
+      color: var(--tqh-primary);
+      line-height: 1.25;
     }
-
-    .section-sub {
-      font-size: 13px;
-      color: var(--ink-muted);
+    .masthead-sub {
+      margin: 6px 0 0;
+      font-size: 13.8px;
+      color: var(--tqh-muted);
     }
+    .masthead-sub strong { color: var(--tqh-primary); }
 
-    /* Card & Table */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    thead th {
-      background: #f0efe7;
-      color: var(--primary);
-      font-weight: 600;
-      text-align: left;
-      padding: 14px 18px;
-      font-size: 12.5px;
-      letter-spacing: 0.04em;
-      border-bottom: 1px solid var(--border-strong);
-      white-space: nowrap;
-    }
-
-    tbody td {
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-      line-height: 1.65;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background: var(--surface-soft);
-    }
-
-    .code-id {
-      font-family: var(--font-mono);
-      font-weight: 700;
+    /* Compact single-line RF simulator strip (hidden when embedded in shell) */
+    .rf-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--tqh-surface);
+      border: 1px solid var(--tqh-border);
+      border-left: 3.5px solid var(--tqh-accent);
+      border-radius: var(--tqh-radius-sm);
+      padding: 9px 15px;
+      margin-bottom: 16px;
       font-size: 13.5px;
-      color: var(--primary);
-      white-space: nowrap;
     }
-
-    .code-id.av {
-      color: var(--accent-dark);
-    }
-
-    .badge {
+    .rf-strip-text { color: var(--tqh-ink); }
+    .rf-strip-text strong { color: var(--tqh-primary); }
+    .rf-launch-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 12px;
+      border: none;
+      background: var(--tqh-primary);
+      color: #f6f5f0;
+      font-family: var(--tqh-font-sans);
+      font-size: 12.5px;
       font-weight: 600;
+      cursor: pointer;
       white-space: nowrap;
+      transition: background 0.16s ease;
     }
+    .rf-launch-btn:hover { background: var(--tqh-accent); }
 
-    .badge-lan {
-      background: var(--primary-tint);
-      color: var(--primary);
-      border: 1px solid rgba(18, 61, 56, 0.2);
-    }
-
-    .badge-av {
-      background: var(--accent-tint);
-      color: var(--accent-dark);
-      border: 1px solid rgba(196, 136, 80, 0.38);
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .dot-lan { background: var(--primary); }
-    .dot-av { background: var(--accent); }
-
-    .callout-strip {
+    /* First-screen Metrics Grid */
+    .metrics-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 16px;
-      margin-top: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
     }
-
-    .callout-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      line-height: 1.7;
+    .metric-card {
+      background: var(--tqh-surface);
+      border: 1px solid var(--tqh-border);
+      border-radius: var(--tqh-radius);
+      padding: 15px 16px 14px;
+      box-shadow: var(--tqh-shadow);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-
-    .callout-box.gold {
-      border-left-color: var(--accent);
-      background: #fdfbf7;
+    .metric-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 14px; right: 14px;
+      height: 2.5px;
+      border-radius: 0 0 4px 4px;
+      background: var(--tqh-primary);
     }
-
-    .callout-title {
-      font-family: var(--font-serif);
-      font-size: 15px;
+    .metric-card.gold::before { background: var(--tqh-accent); }
+    .metric-label { font-size: 11.5px; font-weight: 600; color: var(--tqh-muted); }
+    .metric-value {
+      font-family: var(--tqh-font-serif);
+      font-size: 26px;
       font-weight: 700;
-      color: var(--primary);
-      margin: 0 0 6px;
+      color: var(--tqh-primary);
+      line-height: 1.2;
     }
+    .metric-card.gold .metric-value { color: var(--tqh-accent); }
+    .metric-unit { font-size: 13px; font-weight: 500; margin-left: 3px; font-family: var(--tqh-font-sans); }
+    .metric-desc { font-size: 12.2px; color: var(--tqh-muted); line-height: 1.48; }
 
-    .callout-box.gold .callout-title {
-      color: var(--accent-dark);
+    /* Core Architecture Hero Split (Topology + 3 Verdict Pillars) */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 16px;
+      margin-bottom: 26px;
+      align-items: stretch;
     }
+    .topo-card {
+      background: #122d2a;
+      color: #e6f0ec;
+      border-radius: var(--tqh-radius);
+      padding: 16px 18px;
+      border: 1px solid #1e4742;
+      box-shadow: var(--tqh-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .topo-scroll-hint {
+      display: none;
+      font-size: 11px;
+      color: rgba(233, 197, 157, 0.78);
+      margin-top: 2px;
+    }
+    .topo-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #e9c59d;
+      margin-bottom: 8px;
+    }
+    .topo-pre {
+      margin: 0;
+      font-family: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.66;
+      overflow-x: auto;
+      color: #e6f0ec;
+    }
+    .topo-pre strong { color: #f2cfa6; }
 
-    /* Visual Gallery */
+    .verdict-card {
+      background: var(--tqh-surface);
+      border: 1px solid var(--tqh-border);
+      border-radius: var(--tqh-radius);
+      padding: 18px 20px;
+      box-shadow: var(--tqh-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .verdict-item {
+      padding-left: 12px;
+      border-left: 2.5px solid var(--tqh-primary);
+    }
+    .verdict-item.accent { border-left-color: var(--tqh-accent); }
+    .verdict-item h3 {
+      margin: 0 0 3px;
+      font-size: 14.5px;
+      color: var(--tqh-primary);
+    }
+    .verdict-item p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--tqh-muted);
+      line-height: 1.55;
+    }
+    .verdict-item strong { color: var(--tqh-ink); }
+
+    /* Section Headers */
+    .section { margin-bottom: 30px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--tqh-border);
+      flex-wrap: wrap;
+    }
+    .section-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--tqh-accent);
+      letter-spacing: 0.1em;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(19px, 2.2vw, 23px);
+      color: var(--tqh-primary);
+    }
+    .section-sub { font-size: 12.5px; color: var(--tqh-muted); }
+
+    /* 6-Plate Lightbox Gallery (3 col desktop -> 2 col tablet -> 1 col mobile) */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
     }
-
     .figure-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      margin: 0;
+      background: var(--tqh-surface);
+      border: 1px solid var(--tqh-border);
+      border-radius: var(--tqh-radius);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--tqh-shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       cursor: zoom-in;
+      display: flex;
+      flex-direction: column;
     }
-
     .figure-card:hover {
       transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--accent);
+      box-shadow: var(--tqh-shadow-md);
+      border-color: var(--tqh-accent);
     }
-
     .figure-img-wrap {
-      background: #f0efe7;
+      background: var(--tqh-surface-soft);
       aspect-ratio: 16 / 10;
       overflow: hidden;
       position: relative;
@@ -645,238 +341,284 @@
       align-items: center;
       justify-content: center;
     }
-
     .figure-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
-      transition: transform 0.28s ease;
+      transition: transform 0.24s ease;
     }
-
-    .figure-card:hover .figure-img-wrap img {
-      transform: scale(1.02);
-    }
-
+    .figure-card:hover .figure-img-wrap img { transform: scale(1.03); }
     .zoom-pill {
       position: absolute;
-      right: 12px;
-      bottom: 12px;
-      background: rgba(18, 61, 56, 0.86);
-      color: #f5f5ef;
-      font-size: 11.5px;
-      padding: 4px 10px;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(21, 62, 56, 0.86);
+      color: #f6f5f0;
+      font-size: 11px;
+      padding: 3px 9px;
       border-radius: 999px;
-      backdrop-filter: blur(4px);
     }
-
     .figure-caption {
-      padding: 16px 20px;
-      border-top: 1px solid var(--border);
+      padding: 11px 14px 12px;
+      border-top: 1px solid var(--tqh-border);
+      flex: 1;
     }
-
     .figure-caption h3 {
-      margin: 0 0 4px;
-      font-family: var(--font-serif);
-      font-size: 16px;
-      color: var(--primary);
+      margin: 0 0 3px;
+      font-family: var(--tqh-font-serif);
+      font-size: 14.5px;
+      color: var(--tqh-primary);
+      line-height: 1.35;
     }
-
     .figure-caption p {
       margin: 0;
+      font-size: 12.2px;
+      color: var(--tqh-muted);
+      line-height: 1.5;
+    }
+
+    /* Table Card */
+    .card {
+      background: var(--tqh-surface);
+      border: 1px solid var(--tqh-border);
+      border-radius: var(--tqh-radius);
+      box-shadow: var(--tqh-shadow);
+      overflow: hidden;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+    thead th {
+      background: var(--tqh-surface-soft);
+      color: var(--tqh-primary);
+      font-weight: 600;
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 12px;
+      border-bottom: 1px solid var(--tqh-border-strong);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--tqh-border);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #faf9f4; }
+    code {
+      background: var(--tqh-surface-soft);
+      color: var(--tqh-primary);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .code-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
       font-size: 13px;
-      color: var(--ink-muted);
+      color: var(--tqh-primary);
+      white-space: nowrap;
     }
-
-    /* Coordination Grid */
-    .coord-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .coord-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px 24px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .coord-tag {
-      display: inline-block;
+    .code-id.av { color: var(--tqh-accent-hover); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--accent-dark);
-      background: var(--accent-tint);
+      white-space: nowrap;
+    }
+    .badge-lan { background: var(--tqh-primary-soft); color: var(--tqh-primary); }
+    .badge-av { background: var(--tqh-accent-soft); color: var(--tqh-accent-hover); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+    .dot-lan { background: var(--tqh-primary); }
+    .dot-av { background: var(--tqh-accent); }
+
+    /* Compact Coordination & Engineering Cards */
+    .coord-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .coord-card {
+      background: var(--tqh-surface);
+      border: 1px solid var(--tqh-border);
+      border-radius: var(--tqh-radius);
+      padding: 16px 18px;
+      box-shadow: var(--tqh-shadow);
+    }
+    .coord-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--tqh-accent-hover);
+      background: var(--tqh-accent-soft);
       padding: 2px 9px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-
     .coord-card h3 {
-      margin: 0 0 10px;
-      font-family: var(--font-serif);
-      font-size: 17px;
-      color: var(--primary);
+      margin: 0 0 8px;
+      font-family: var(--tqh-font-serif);
+      font-size: 16px;
+      color: var(--tqh-primary);
     }
-
-    .coord-card p {
+    .arch-list {
       margin: 0;
-      font-size: 13.8px;
-      color: var(--ink-secondary);
-      line-height: 1.75;
+      padding-left: 17px;
+      font-size: 13.3px;
+      color: var(--tqh-ink);
+      line-height: 1.68;
     }
-
+    .arch-list li { margin-bottom: 5px; }
+    .arch-list li:last-child { margin-bottom: 0; }
     .highlight-num {
-      font-family: var(--font-mono);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-weight: 700;
-      color: var(--accent-dark);
-      background: var(--accent-tint);
-      padding: 1px 6px;
+      color: var(--tqh-accent-hover);
+      background: var(--tqh-accent-soft);
+      padding: 1px 5px;
       border-radius: 4px;
     }
 
-    /* Checklist Section */
-    .checklist-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px 28px;
-      box-shadow: var(--shadow-sm);
+    /* Collapsible details */
+    details.fold {
+      background: var(--tqh-surface);
+      border: 1px solid var(--tqh-border);
+      border-radius: var(--tqh-radius-sm);
+      padding: 0 16px;
+      margin-top: 12px;
     }
+    details.fold summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--tqh-primary);
+      padding: 10px 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    details.fold summary::-webkit-details-marker { display: none; }
+    details.fold summary::after {
+      content: "展开细则 ▾";
+      font-size: 12px;
+      color: var(--tqh-accent);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    details.fold[open] summary::after { content: "收起 ▴"; }
+    details.fold .fold-body {
+      padding: 8px 0 14px;
+      border-top: 1px dashed var(--tqh-border);
+      font-size: 13.3px;
+      color: var(--tqh-muted);
+      line-height: 1.68;
+    }
+    details.fold .fold-body strong { color: var(--tqh-ink); }
 
+    /* Checklist Card */
+    .checklist-card {
+      background: var(--tqh-surface);
+      border: 1px solid var(--tqh-border);
+      border-radius: var(--tqh-radius);
+      padding: 20px 22px;
+      box-shadow: var(--tqh-shadow);
+    }
     .progress-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 12px;
+      gap: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
-
-    .progress-stats {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--primary);
-    }
-
-    .progress-stats span {
-      font-family: var(--font-mono);
-      color: var(--accent-dark);
-    }
-
+    .progress-stats { font-size: 13.5px; font-weight: 600; color: var(--tqh-primary); }
+    .progress-stats span { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--tqh-accent); }
     .progress-track {
-      height: 8px;
+      height: 7px;
       background: #e9e6dc;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
-
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      background: linear-gradient(90deg, var(--tqh-primary) 0%, var(--tqh-accent) 100%);
       border-radius: 999px;
       transition: width 0.25s ease;
     }
-
-    .check-group {
-      margin-bottom: 20px;
-    }
-
-    .check-group:last-child {
-      margin-bottom: 0;
-    }
-
+    .check-group { margin-bottom: 16px; }
+    .check-group:last-child { margin-bottom: 0; }
     .check-group-title {
-      font-family: var(--font-serif);
-      font-size: 15px;
+      font-family: var(--tqh-font-serif);
+      font-size: 14.5px;
       font-weight: 700;
-      color: var(--primary);
-      margin: 0 0 10px;
-      padding-left: 10px;
-      border-left: 3px solid var(--accent);
+      color: var(--tqh-primary);
+      margin: 0 0 8px;
+      padding-left: 9px;
+      border-left: 3px solid var(--tqh-accent);
     }
-
     .check-item {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
-
-    .check-item:hover {
-      background: var(--surface-soft);
-      border-color: var(--border);
-    }
-
+    .check-item:hover { background: #faf9f4; border-color: var(--tqh-border); }
     .check-item input[type="checkbox"] {
       appearance: none;
       -webkit-appearance: none;
-      width: 19px;
-      height: 19px;
-      min-width: 19px;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
       margin-top: 2px;
-      border: 2px solid var(--border-strong);
+      border: 2px solid var(--tqh-border-strong);
       border-radius: 5px;
       background: #fff;
       cursor: pointer;
       position: relative;
-      transition: all 0.15s ease;
     }
-
     .check-item input[type="checkbox"]:checked {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: var(--tqh-primary);
+      border-color: var(--tqh-primary);
     }
-
     .check-item input[type="checkbox"]:checked::after {
       content: "";
       position: absolute;
       left: 5px;
       top: 1px;
       width: 5px;
-      height: 10px;
-      border: solid #f5f5ef;
+      height: 9px;
+      border: solid #f6f5f0;
       border-width: 0 2px 2px 0;
       transform: rotate(45deg);
     }
+    .check-text { font-size: 13.5px; color: var(--tqh-ink); line-height: 1.55; }
+    .check-item.done .check-text { color: var(--tqh-muted); text-decoration: line-through; }
+    .save-status { font-size: 12px; color: var(--tqh-ok); }
 
-    .check-text {
-      font-size: 14px;
-      color: var(--ink);
-      line-height: 1.6;
-    }
-
-    .check-item.done .check-text {
-      color: var(--ink-muted);
-      text-decoration: line-through;
-    }
-
-    .save-status {
-      font-size: 12px;
-      color: var(--success);
-      margin-right: 8px;
-    }
-
-    /* Footer Provenance */
     .doc-footer {
-      margin-top: 32px;
-      padding: 18px 22px;
-      background: #eeede4;
-      border-radius: var(--radius-md);
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--tqh-border);
       font-size: 12.5px;
-      color: var(--ink-muted);
+      color: var(--tqh-muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -885,245 +627,261 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(11, 24, 22, 0.88);
+      background: rgba(12, 26, 24, 0.88);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 28px;
+      padding: 20px;
     }
-
-    .lightbox.open {
-      display: flex;
-    }
-
+    .lightbox.open { display: flex; }
     .lightbox-inner {
       max-width: 92vw;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      position: relative;
+      gap: 10px;
     }
-
     .lightbox-inner img {
       max-width: 90vw;
       max-height: 78vh;
       object-fit: contain;
       border-radius: 10px;
-      background: #ffffff;
+      background: #fff;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
     }
-
     .lightbox-bar {
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: #f5f5ef;
-      gap: 16px;
+      color: #f6f5f0;
+      gap: 12px;
     }
-
-    .lightbox-caption {
-      font-family: var(--font-serif);
-      font-size: 15px;
-    }
-
-    .lightbox-close {
+    .lightbox-caption { font-family: var(--tqh-font-serif); font-size: 14.5px; }
+    .lightbox-actions { display: flex; align-items: center; gap: 6px; }
+    .lightbox-btn {
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: #fff;
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 5px 12px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12.5px;
+    }
+    .lightbox-btn:hover { background: var(--tqh-accent); border-color: var(--tqh-accent); }
+
+    /* Responsive: 2-col -> 1-col */
+    @media (max-width: 960px) {
+      .arch-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .coord-grid { grid-template-columns: 1fr; }
+      .container { padding: 14px 14px 40px; }
+      .checklist-card { padding: 16px 14px; }
+      .metric-value { font-size: 22px; }
+      .topo-scroll-hint { display: block; }
+    }
+    @media (max-width: 520px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     }
 
-    .lightbox-close:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .metrics-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .callout-strip,
-      .gallery-grid,
-      .coord-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero {
-        padding: 28px 24px;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .metrics-grid {
-        grid-template-columns: 1fr;
-      }
-      .container {
-        padding: 20px 14px 48px;
-      }
-      .topbar-inner {
-        padding: 10px 14px;
-      }
-      .checklist-card {
-        padding: 18px 16px;
-      }
-    }
-
-    /* Print Styles */
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 12mm;
-      }
-      body {
-        background: #ffffff;
-        color: #111;
-        font-size: 11pt;
-      }
-      .topbar,
-      .no-print,
-      .zoom-pill,
-      .lightbox {
-        display: none !important;
-      }
-      .container {
-        max-width: none;
-        padding: 0;
-      }
-      .hero {
-        background: #123d38 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        padding: 18px 22px;
-        margin-bottom: 16px;
-        box-shadow: none;
-      }
-      .metrics-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-        margin-bottom: 18px;
-      }
-      .metric-card,
-      .card,
-      .callout-box,
-      .coord-card,
-      .figure-card,
-      .checklist-card {
-        box-shadow: none;
-        break-inside: avoid;
-      }
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-      .coord-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-      .section {
-        margin-bottom: 20px;
-      }
-      .badge {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .progress-fill {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #fff; color: #111; font-size: 10.5pt; }
+      .topbar, .rf-strip, .no-print, .zoom-pill, .lightbox { display: none !important; }
+      .container { max-width: none; padding: 0; }
+      .metrics-grid { grid-template-columns: repeat(4, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .coord-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric-card, .card, .coord-card, .figure-card, .checklist-card { box-shadow: none; break-inside: avoid; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar tqh-embed-hide">
     <div class="topbar-inner">
       <a class="brand" href="../index.html">
         <span class="brand-mark">琴</span>
-        <span>
-          <span class="brand-text">天琴海 28F · 家装门户</span>
-          <span class="brand-sub">TIANQINHAI RESIDENCE · HANDOVER</span>
-        </span>
+        <span>网络拓扑与影音布线</span>
       </a>
       <nav class="nav-links" aria-label="页面导航">
-        <a class="nav-link" href="../index.html">平面图首页</a>
-        <a class="nav-link active" href="network.html">网络与影音布线</a>
-        <a class="nav-link" href="checklist.html">现场复尺与家电预留</a>
+        <a class="nav-link" href="../index.html">首页</a>
+        <a class="nav-link active" href="network.html">网络与影音</a>
+        <a class="nav-link" href="rf-simulator.html">射频热力图</a>
+        <a class="nav-link" href="checklist.html">现场复尺单</a>
         <button class="btn" type="button" onclick="window.print()">打印移交单</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-eyebrow">弱电与影音专项移交单 · 零改线收敛定案</div>
-      <h1>新房网络拓扑与影音布线移交单</h1>
-      <div class="hero-meta">
-        <span>更新：2026-12-29</span>
-        <span>项目：厦门湖里国贸天琴海 28 层（产证约 98 ㎡ / 套内约 70 ㎡ · 东户 CAD 校准）</span>
-        <span>策略：零改线优先复用既有 RJ45 / 边吊顶 · 收房测线后落位</span>
+    <!-- Compact Masthead -->
+    <div class="masthead">
+      <div class="masthead-row">
+        <div>
+          <h1>零改线网络拓扑与影音布线方案</h1>
+          <p class="masthead-sub">东户 CAD 校准 · 优先复用既有 RJ45 与玄关柜开放格 · <strong>核心新增预算 ¥245</strong> · 单 AP 首测再按需补双 AP</p>
+        </div>
+        <button class="btn no-print" type="button" onclick="window.print()">打印移交单</button>
       </div>
-      <div class="hero-brief">
-        <strong>最新收敛定案（零改线纯复用空房既有 RJ45 / 边吊顶）：</strong><br>
-        ① <strong>Wi-Fi 7 AP 落位：</strong>先单 AP 首测<strong>「玄关柜开放格」</strong>（全屋日常流畅 ≥100M 达 <strong>98.3%</strong>、300M 满速 93.7%）；若主卧 A / 主卫因 200mm 剪力墙需满速补盲，直接复用既有墙面网口升级双 AP 最稳组合<strong>「玄关柜开放格 + 主卧 A 既有 RJ45」</strong>（300M 满速 97.7%）。<br>
-        ② <strong>米家蓝牙 Mesh 收敛：</strong>全屋<strong>只买 1 台小米中枢网关</strong>，摆放在<strong>玄关柜开放格</strong>并有线直插中兴星云 <strong>LAN3</strong>，<strong>无需额外购买从网关或小爱音箱</strong>（全屋零火智能开关免费自带蓝牙 Mesh 中继）。<br>
-        ③ <strong>独立影音专线：</strong>书房 C 到客厅电视墙仍单独规划一条影音直连专线 <code>A-01 ↔ A-02</code>（不经交换机），在电源图与柜体立面上复核两端。
-      </div>
-    </section>
+    </div>
 
-    <!-- RF Simulator Quick Launch -->
-    <section class="rf-launch-card no-print" aria-label="Wi-Fi 7 + 米家蓝牙网关双工作台热力图模拟器">
-      <div class="rf-launch-info">
-        <span class="rf-launch-kicker">东户 CAD 精确墙体 · 6 套零改线 RJ45/边吊顶预设 + 蓝牙零火中继</span>
-        <h2 class="rf-launch-title">Wi-Fi 7 + 米家蓝牙网关双工作台热力图模拟器</h2>
-        <p class="rf-launch-desc">
-          内置 <strong>6 套零改线复用空房既有 RJ45 / 边吊顶预设</strong>（含首测单 AP「玄关柜开放格」与最稳双 AP「玄关柜 + 主卧 A 既有 RJ45」）及<strong>1 台小米中枢 + 6 个零火开关中继</strong>蓝牙预设，支持自由拖拽节点、AI 贴墙寻优与开门/关门对比。
-        </p>
-      </div>
-      <button class="rf-launch-btn" type="button" id="openRfSimBtn">
-        <span>📶 打开 Wi-Fi 7 + 米家蓝牙网关双工作台热力图模拟器</span>
-        <span aria-hidden="true">→</span>
-      </button>
-    </section>
+    <!-- Compact 1-line RF Simulator launch strip (hidden inside portal iframe where sidebar/sub-tab handles it) -->
+    <div class="rf-strip tqh-embed-hide no-print">
+      <span class="rf-strip-text"><strong>实时射频工作台</strong> · 6 套零改线 RJ45 / 边吊顶 Wi-Fi 7 预设 + 1 台小米中枢 &amp; 零火开关蓝牙中继</span>
+      <button class="rf-launch-btn" type="button" id="openRfSimBtn">打开热力图模拟器 →</button>
+    </div>
 
-    <!-- Core Metrics -->
-    <section class="metrics-grid" aria-label="核心指标">
+    <!-- First-screen KPI Strip -->
+    <section class="metrics-grid" aria-label="核心硬件与覆盖定案">
       <article class="metric-card">
-        <span class="metric-label">零改线 Wi-Fi 7 策略</span>
+        <span class="metric-label">核心有线新增</span>
+        <div class="metric-value">¥245<span class="metric-unit">定案</span></div>
+        <div class="metric-desc">光猫桥接 + 中兴星云千兆版 ¥125 + 5口 2.5G 交换机 ¥120</div>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">零改线 Wi-Fi 7</span>
         <div class="metric-value">98.3<span class="metric-unit">% 流畅</span></div>
-        <div class="metric-desc">单 AP 首测「玄关开放格」；双 AP 最稳加「主卧 A 既有 RJ45」（300M+ 97.7%）</div>
+        <div class="metric-desc">单 AP 首测玄关开放格；双 AP 加主卧 A RJ45（300M+ 97.7%）</div>
       </article>
       <article class="metric-card gold">
-        <span class="metric-label">米家蓝牙中枢收敛</span>
+        <span class="metric-label">米家蓝牙收敛</span>
         <div class="metric-value">1<span class="metric-unit">台足矣</span></div>
-        <div class="metric-desc">小米中枢放玄关开放格接星云 LAN3；零火开关自带中继，免买从网关/小爱</div>
-      </article>
-      <article class="metric-card">
-        <span class="metric-label">核心有线硬件定案</span>
-        <div class="metric-value">¥245<span class="metric-unit">新增</span></div>
-        <div class="metric-desc">光猫桥接 + 中兴星云千兆版（¥125）+ 5 口 2.5G 交换机（¥120）</div>
+        <div class="metric-desc">小米中枢放玄关开放格接 LAN3 · 零火开关自带中继免买从网关</div>
       </article>
       <article class="metric-card gold">
-        <span class="metric-label">独立影音直连专线</span>
-        <div class="metric-value">1<span class="metric-unit">条直连</span></div>
-        <div class="metric-desc">A-01 ↔ A-02 书房直达电视墙（15m/20m 光纤 HDMI 2.1），严禁接交换机</div>
+        <span class="metric-label">独立影音直连</span>
+        <div class="metric-value">1<span class="metric-unit">条专线</span></div>
+        <div class="metric-desc">A-01↔A-02 书房直达西墙电视（15/20m 光纤 HDMI 2.1）</div>
       </article>
     </section>
 
-    <!-- Section 1: Cable & Point Table -->
+    <!-- First-screen Core Architecture + 3 Verdict Pillars -->
+    <section class="arch-grid" aria-label="核心架构与收敛结论">
+      <div class="topo-card">
+        <div class="topo-title">核心有线拓扑 · 弱电箱低热瘦身 + 玄关开放格集中外置</div>
+        <pre class="topo-pre">电井（前室西北角 · 距入户门约 6.7m）→ 光猫（桥接，弱电箱）
+  └─► <strong>中兴星云千兆版（¥125 · 弱电箱纯有线拨号）</strong>
+        ├─ LAN 1 ─► <strong>5 口 2.5G 交换机（¥120 · 内网二层直通）</strong>
+        │            ├─ 绿联 NAS（2.5G，玄关开放格 · v2rayA + ntopng）
+        │            ├─ <strong>AP1 玄关柜开放格（L-03 首测主 AP · 单机 98.3%）</strong>
+        │            ├─ <strong>AP2 主卧 A 既有 RJ45（L-04 双 AP 最稳 · 97.7%）</strong>
+        │            └─ 书房 C Mac mini（L-01 复用既有 RJ45 · 2.5G）
+        ├─ LAN 2 ─► 客厅西墙电视（L-02 既有 RJ45 · PS5/Switch 加 ¥40 交换机）
+        ├─ LAN 3 ─► <strong>小米中枢网关（全屋仅 1 台 · 玄关开放格有线直连）</strong>
+        └─ LAN 4 ─► 备用口（淘汰开发商自带交换机）</pre>
+        <div class="topo-scroll-hint">← 左右滑动查看完整拓扑 →</div>
+      </div>
+
+      <div class="verdict-card">
+        <div class="verdict-item">
+          <h3>① 单 AP 首测 → 双 AP 零改线渐进升级</h3>
+          <p>先仅买 <strong>1 台主 AP</strong> 放玄关柜开放格实测（单机 98.3% 流畅、300M+ 93.7%）；若主卧 A / 主卫受西墙 200mm 剪力墙衰减，直接插<strong>主卧 A 既有 RJ45</strong> 补第二台 AP（300M+ 升至 97.7%）。</p>
+        </div>
+        <div class="verdict-item accent">
+          <h3>② 仅买 1 台小米中枢网关 · 零冗余蓝牙 Mesh</h3>
+          <p>摆玄关柜开放格直插中兴 <strong>LAN3</strong>（严禁塞铁盒），全屋<strong>零火版智能开关免费自带蓝牙 Mesh 中继</strong>，无需再买从网关或小爱音箱。</p>
+        </div>
+        <div class="verdict-item">
+          <h3>③ 书房至西墙独立影音直连（不经交换机）</h3>
+          <p><code>A-01 ↔ A-02</code> 走地 11.5–14.7m / 走顶 14.0–17.2m（淘汰 10m），选 <strong>15m 或 20m 认证光纤 HDMI 2.1 AOC</strong>，埋 Φ32–40mm 顺水管并多穿 1 根 Cat6A 备份。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: 6-Plate Lightbox Gallery (Right up top!) -->
     <section class="section">
       <div class="section-head">
-        <div>
-          <span class="section-num">SECTION 01 · CABLING SCHEDULE</span>
-          <h2>线路编号与新房落位明细</h2>
+        <div class="section-title-wrap">
+          <span class="section-num">01 · 图纸画廊</span>
+          <h2>拓扑与 Wi-Fi 7 / 蓝牙覆盖热力图（6 张）</h2>
         </div>
-        <span class="section-sub">区分「局域网回核心」与「独立直连不经交换机」两类线型</span>
+        <span class="section-sub">点击任意图纸放大看原图 · 支持键盘 ← / → / ESC 切换</span>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="figure-card" data-lightbox-src="../assets/network/wifi7-rssi.png" data-lightbox-title="东户 Wi-Fi 7 5GHz 信号强度预测热力图">
+          <div class="figure-img-wrap">
+            <img src="../assets/network/wifi7-rssi.png" alt="东户 Wi-Fi 7 5GHz 信号强度预测热力图">
+            <span class="zoom-pill">放大查看</span>
+          </div>
+          <figcaption class="figure-caption">
+            <h3>Wi-Fi 7 5GHz 信号强度热力图</h3>
+            <p>剪力墙 -20dB / 轻质墙 -4.5dB 建模，呈现西墙遮挡与补盲后的全屋 dBm 分布。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card" data-lightbox-src="../assets/network/wifi7-speed.png" data-lightbox-title="东户 Wi-Fi 7 无线速率预测热力图">
+          <div class="figure-img-wrap">
+            <img src="../assets/network/wifi7-speed.png" alt="东户 Wi-Fi 7 无线速率预测热力图">
+            <span class="zoom-pill">放大查看</span>
+          </div>
+          <figcaption class="figure-caption">
+            <h3>Wi-Fi 7 无线速率预测热力图</h3>
+            <p>全 2.5G 有线回程速率分布，校验 300M 宽带满速与内网超千兆访问 NAS 区域。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card" data-lightbox-src="../assets/network/ble-coverage.png" data-lightbox-title="东户米家蓝牙中枢网关覆盖预测热力图">
+          <div class="figure-img-wrap">
+            <img src="../assets/network/ble-coverage.png" alt="东户米家蓝牙中枢网关覆盖预测热力图">
+            <span class="zoom-pill">放大查看</span>
+          </div>
+          <figcaption class="figure-caption">
+            <h3>米家蓝牙中枢覆盖预测热力图</h3>
+            <p>收敛为玄关开放格 1 台小米中枢网关 + 全屋零火智能开关自带 Mesh 中继。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card" data-lightbox-src="../assets/network/ble-compare.png" data-lightbox-title="蓝牙网关候选点位对比热力图">
+          <div class="figure-img-wrap">
+            <img src="../assets/network/ble-compare.png" alt="蓝牙网关候选点位对比热力图">
+            <span class="zoom-pill">放大查看</span>
+          </div>
+          <figcaption class="figure-caption">
+            <h3>蓝牙网关候选点位对比图</h3>
+            <p>验证玄关开放格直连叠加零火开关中继后，无需额外购买从网关与小爱音箱。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card" data-lightbox-src="../assets/network/wifi.png" data-lightbox-title="天琴海无线点位建议 · Wi-Fi 7 AP 覆盖参考">
+          <div class="figure-img-wrap">
+            <img src="../assets/network/wifi.png" alt="天琴海无线点位建议">
+            <span class="zoom-pill">放大查看</span>
+          </div>
+          <figcaption class="figure-caption">
+            <h3>无线 AP 点位建议图</h3>
+            <p>对应 L-03、L-04 候选点位示意，结合收房既有 RJ45 实测最终落位。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card" data-lightbox-src="../assets/network/switch.png" data-lightbox-title="家庭核心交换机端口规划图 · 2.5G 接入">
+          <div class="figure-img-wrap">
+            <img src="../assets/network/switch.png" alt="家庭核心交换机端口规划图">
+            <span class="zoom-pill">放大查看</span>
+          </div>
+          <figcaption class="figure-caption">
+            <h3>核心交换机端口规划图</h3>
+            <p>路由上联 + 绿联 NAS 2.5G + 房间/AP 永久链路分配（A-01↔A-02 独立直连）。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 02: Cabling Schedule -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-num">02 · 线路编号</span>
+          <h2>点位明细与零改线复用策略</h2>
+        </div>
+        <span class="section-sub">区分「局域网回核心」与「独立直连不经交换机」</span>
       </div>
 
       <div class="card">
@@ -1131,265 +889,125 @@
           <table>
             <thead>
               <tr>
-                <th style="width: 120px;">编号</th>
-                <th style="width: 175px;">走线属性</th>
-                <th style="width: 32%;">规划用途与走线</th>
-                <th>结合新房的落位建议</th>
+                <th style="width: 112px;">编号</th>
+                <th style="width: 162px;">走线属性</th>
+                <th style="width: 30%;">用途与落位</th>
+                <th>施工与复用要点</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><span class="code-id">L-01</span></td>
-                <td><span class="badge badge-lan"><span class="dot dot-lan"></span>复用既有 RJ45 · 2.5G</span></td>
-                <td>书房 C Mac mini 有线回核心 2.5G 交换机</td>
-                <td>优先复用书房 C 既有墙面 RJ45（收房实测线材印字与 8 芯通断），和 <code>A-01</code> 分开标识，插拔时无需移动柜床。</td>
+                <td><span class="badge badge-lan"><span class="dot dot-lan"></span>复用 RJ45 · 2.5G</span></td>
+                <td>书房 C Mac mini 回核心 2.5G 交换机</td>
+                <td>优先复用书房 C 既有墙面 RJ45（测印字与 8 芯通断），与 <code>A-01</code> 分开标识。</td>
               </tr>
               <tr>
                 <td><span class="code-id">L-02</span></td>
-                <td><span class="badge badge-lan"><span class="dot dot-lan"></span>复用既有 RJ45 · 千兆</span></td>
-                <td>客厅电视有线访问 NAS（接主路由 LAN2）</td>
-                <td>优先复用客厅电视柜既有 RJ45，与 <code>A-02</code> 一起核对内凹藏线盒、电视支架与柜体背板开孔；PS5/Switch 可在电视柜加 ¥40 五口千兆小交换机。</td>
+                <td><span class="badge badge-lan"><span class="dot dot-lan"></span>复用 RJ45 · 千兆</span></td>
+                <td>客厅西墙电视访问 NAS（接主路由 LAN2）</td>
+                <td>复用电视柜既有 RJ45，与 <code>A-02</code> 共核内凹藏线盒；PS5/Switch 可加 ¥40 五口千兆小交换机。</td>
               </tr>
               <tr>
-                <td><span class="code-id">L-03（主 AP）</span></td>
+                <td><span class="code-id">L-03 主 AP</span></td>
                 <td><span class="badge badge-lan"><span class="dot dot-lan"></span>零改线核心 · 2.5G</span></td>
-                <td><strong>单 AP 首测位：玄关柜开放格</strong>（短跳线穿孔直连 2.5G 交换机）</td>
-                <td><strong>免拉墙线、零开槽！</strong>紧邻弱电箱外置透气格，推演单 AP 即可覆盖全屋 <strong>98.3% 日常流畅（≥100M）</strong>、<strong>93.7% 300M 宽带满速</strong>，兼顾客厅/餐厨/正南封闭阳台扫地机与入户门锁。</td>
+                <td><strong>单 AP 首测位：玄关柜开放格</strong></td>
+                <td>免拉墙线、短跳穿孔直连 2.5G 交换机；单机 <strong>98.3% 流畅</strong>、兼顾封闭阳台扫地机与入户门锁。</td>
               </tr>
               <tr>
-                <td><span class="code-id">L-04（副 AP）</span></td>
-                <td><span class="badge badge-lan"><span class="dot dot-lan"></span>复用既有 RJ45 · 2.5G</span></td>
-                <td><strong>双 AP 最稳组合：主卧 A 既有 RJ45</strong>（2.5G 有线回程）</td>
-                <td>单 AP 实测若主卧 A / 主卫受 200mm 剪力墙衰减影响，直接复用<strong>主卧 A 既有墙面 RJ45</strong> 补第二台 AP，全屋 300M 满速升至 <strong>97.7%</strong>（备选：卧室 B 既有 RJ45 冲 80.9% 超千兆，或客厅北侧空调边吊顶 96.8%）。</td>
+                <td><span class="code-id">L-04 副 AP</span></td>
+                <td><span class="badge badge-lan"><span class="dot dot-lan"></span>复用 RJ45 · 2.5G</span></td>
+                <td><strong>双 AP 升级位：主卧 A 既有 RJ45</strong></td>
+                <td>单 AP 实测若主卧 A/主卫偏弱，直接启用主卧 A 既有网口补盲（300M+ 97.7%；备选次卧 B 或客厅北侧边吊顶）。</td>
               </tr>
               <tr>
                 <td><span class="code-id">GW-01</span></td>
                 <td><span class="badge badge-lan"><span class="dot dot-lan"></span>有线直连 LAN3</span></td>
-                <td><strong>米家蓝牙中枢网关（全屋仅买 1 台）</strong></td>
-                <td>摆放在<strong>玄关柜开放格</strong>（严禁塞入铁皮弱电箱），有线直插中兴星云 <strong>LAN3</strong>；全屋<strong>零火版智能开关免费自带蓝牙 Mesh 中继</strong>，<strong>无需额外购买从网关或小爱音箱</strong>。</td>
+                <td><strong>米家蓝牙中枢（全屋仅 1 台）</strong></td>
+                <td>放玄关柜开放格（严禁塞铁箱）直连中兴 LAN3；零火智能开关自带中继，免买从网关/小爱。</td>
               </tr>
               <tr>
-                <td><span class="code-id av">A-01 ↔ A-02</span></td>
-                <td><span class="badge badge-av"><span class="dot dot-av"></span>独立直连 · 不经交换机</span></td>
-                <td>C 房 Mac mini 输出画面至客厅电视，两端共用一条直连专线</td>
-                <td>按 CAD 实算走地 <strong>11.5–14.7 m</strong> / 走顶 <strong>14.0–17.2 m</strong>（淘汰 10m 线），直接按路径选 <strong>15m 或 20m 认证光纤 HDMI 2.1 AOC</strong>，预埋 <strong>Φ32–40mm 顺水管</strong>并多穿 1 根 Cat6A 备份，均不接交换机。</td>
+                <td><span class="code-id av">A-01↔A-02</span></td>
+                <td><span class="badge badge-av"><span class="dot dot-av"></span>独立直连 · 不进交换机</span></td>
+                <td>书房 C Mac mini 直连客厅西墙电视</td>
+                <td>走地 11.5–14.7m / 走顶 14.0–17.2m，选 <strong>15m/20m 光纤 HDMI 2.1 AOC</strong>，Φ32–40mm 顺水管同穿 1 根 Cat6A 备份。</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="callout-strip">
-        <div class="callout-box">
-          <h3 class="callout-title">零改线优先级说明</h3>
-          空房视频实拍已确认<strong>客厅电视柜、主卧 A、卧室 B、书房 C 均已有开发商预埋 RJ45 墙面网口</strong>。收房先实测既有网线印字与 8 芯通断：只要实测可稳跑 2.5G，全部零改线直接复用，无需对精装硬装开槽拉新网线；仅需重点核验玄关柜开放格穿孔与书房→电视墙独立影音管。
+      <details class="fold">
+        <summary>展开：CAD 墙体衰减参数、西北电井路径与既有网口复用边界</summary>
+        <div class="fold-body">
+          <p><strong>1. CAD 墙体衰减：</strong>客厅西墙（电视墙/背靠主卧 A，含 <code>H101</code>）为 <strong>200mm 钢筋混凝土剪力墙</strong>（5GHz 穿墙衰减 15–25 dB，严禁开深横槽）；客厅东墙（沙发墙/背靠卧室 B）为 <strong>100mm 轻质隔墙</strong>（衰减仅 3–6 dB）。</p>
+          <p><strong>2. 电井与开放格中枢：</strong>楼层电井在合用前室西北角（距入户门约 6.7m），光纤入玄关弱电箱；箱内仅留低功耗纯有线件（总功耗 &lt;15W），绿联 NAS / AP1 / 小米中枢统一外置紧邻的玄关柜开放格，免拉墙线且无铁盒屏蔽。</p>
+          <p><strong>3. 既有网线优先级：</strong>空房实拍确认客厅、主卧 A、次卧 B、书房 C 均已有开发商预埋 RJ45 面板；收房先测线皮印字与 8 芯通断，稳跑 2.5G 即可零改线直接复用。</p>
         </div>
-        <div class="callout-box gold">
-          <h3 class="callout-title">单 AP → 双 AP 渐进落地 + 蓝牙极简收敛</h3>
-          先只买 <strong>1 台主无线 AP 摆玄关柜开放格</strong>收房实测（98.3% 流畅）；若主卧 A / 主卫关门测速未达预期，再加第 2 台 AP 直插<strong>主卧 A 既有 RJ45</strong> 一步到位。蓝牙侧彻底收敛为<strong>只买 1 台小米中枢网关接星云 LAN3</strong>，靠全屋零火开关免费做 Mesh 中继，零冗余支出。
-        </div>
-      </div>
-
-      <div class="callout-box" style="margin-top: 16px;">
-        <h3 class="callout-title">施工图 CAD 墙体、西北电井与零改线精准指引</h3>
-        依据原始施工图（东户 <code>98户型-标准层-平面_M（A反）</code> + <code>eryruu</code> 剪力墙结构层）：<strong>客厅西墙（电视墙/背靠主卧 A，含 H101）为 200 mm 钢筋混凝土剪力墙（5GHz 穿墙衰减 15–25 dB，严禁开深横槽）</strong>，而<strong>客厅东墙（沙发墙/背靠卧室 B）为 100 mm 轻质隔墙（衰减仅 3–6 dB）</strong>。据此明确三大核心落位：<br>
-        ① <strong>西北电井与玄关柜开放格黄金中枢：</strong><code>电井</code> 位于合用前室西北角（距入户门直线约 <strong>6.7 m</strong>），光纤经合用前室入玄关弱电箱；弱电箱内仅留低功耗纯有线件（光猫桥接 + 中兴星云千兆版 + 5 口 2.5G 交换机），将<strong>绿联 NAS、首测主 AP1 与 1 台小米中枢网关</strong>统一外置到紧邻的<strong>玄关柜开放格</strong>，既零改线又杜绝铁皮箱屏蔽与闷热。<br>
-        ② <strong>单/双 AP 零改线覆盖与蓝牙 Mesh 中继：</strong>玄关开放格主 AP 避开铁盒遮挡，单机即达全屋 <strong>98.3% 日常流畅（300M+ 93.7%）</strong>，轻松穿玻璃推拉门覆及封闭阳台扫地机（<strong>2.4GHz ≥ -65 dBm</strong>）；叠加<strong>主卧 A 既有 RJ45</strong> 副 AP 后，彻底绕开西墙 200mm 剪力墙衰减，全屋 300M 满速飙升至 <strong>97.7%</strong>。蓝牙方面 1 台小米中枢有线接星云 LAN3 + 全屋零火智能开关自动多跳中继，无需任何从网关或小爱音箱。<br>
-        ③ <strong>影音直连 <code>A-01 ↔ A-02</code> 线长与穿管：</strong>书房 C 北桌至客厅西电视墙走管实算为<strong>走地 11.5–14.7 m / 走顶 14.0–17.2 m</strong>，直接淘汰 10m 线，按实际走向选 <strong>15m 或 20m 认证光纤 HDMI 2.1 AOC</strong>；务必预埋 <strong>Φ32–40mm 独立顺水管</strong>（缓弯不死折）并同管多穿 <strong>1 根 Cat6A 备份</strong>。
-      </div>
+      </details>
     </section>
 
-    <!-- Section 2: Reference Diagrams -->
+    <!-- Section 03: Proxy, Thermal & Space Coordination (Tight Cards + Collapsible Technical Details) -->
     <section class="section">
       <div class="section-head">
-        <div>
-          <span class="section-num">SECTION 02 · VISUAL REFERENCE</span>
-          <h2>拓扑与点位可视化参考图</h2>
+        <div class="section-title-wrap">
+          <span class="section-num">03 · 服务与协调</span>
+          <h2>NAS 旁路、厦门防潮散热与家具协调</h2>
         </div>
-        <span class="section-sub">点击任意图纸可放大查看全图细节</span>
-      </div>
-
-      <div class="gallery-grid">
-        <figure class="figure-card" data-lightbox-src="../assets/network/wifi7-rssi.png" data-lightbox-title="东户 Wi-Fi 7 5GHz 信号强度预测热力图（2026-12-23）">
-          <div class="figure-img-wrap">
-            <img src="../assets/network/wifi7-rssi.png" alt="东户 Wi-Fi 7 5GHz 信号强度预测热力图">
-            <span class="zoom-pill">点击查看大图</span>
-          </div>
-          <figcaption class="figure-caption">
-            <h3>东户 Wi-Fi 7 5GHz 信号强度预测热力图</h3>
-            <p>基于东户 CAD 剪力墙（-20dB）与轻质隔墙（-4.5dB）建模，直观呈现客厅西墙遮挡与双 AP 补盲后的全屋 dBm 分布。</p>
-          </figcaption>
-        </figure>
-
-        <figure class="figure-card" data-lightbox-src="../assets/network/wifi7-speed.png" data-lightbox-title="东户 Wi-Fi 7 无线速率预测热力图（2026-12-23）">
-          <div class="figure-img-wrap">
-            <img src="../assets/network/wifi7-speed.png" alt="东户 Wi-Fi 7 无线速率预测热力图">
-            <span class="zoom-pill">点击查看大图</span>
-          </div>
-          <figcaption class="figure-caption">
-            <h3>东户 Wi-Fi 7 无线速率预测热力图</h3>
-            <p>对应双 AP 全 2.5G 有线回程下的实测速率预期，校验 300M 宽带满速覆盖率与内网超千兆（≥1G）访问 NAS 区域。</p>
-          </figcaption>
-        </figure>
-
-        <figure class="figure-card" data-lightbox-src="../assets/network/ble-coverage.png" data-lightbox-title="东户米家蓝牙中枢网关覆盖预测热力图（2026-12-29）">
-          <div class="figure-img-wrap">
-            <img src="../assets/network/ble-coverage.png" alt="东户米家蓝牙中枢网关覆盖预测热力图">
-            <span class="zoom-pill">点击查看大图</span>
-          </div>
-          <figcaption class="figure-caption">
-            <h3>东户米家蓝牙中枢网关覆盖预测热力图</h3>
-            <p>基于东户 CAD 墙体衰减建模；最终定案已收敛为玄关开放格 1 台小米中枢网关 + 全屋零火智能开关自带中继（详见上方实时模拟器）。</p>
-          </figcaption>
-        </figure>
-
-        <figure class="figure-card" data-lightbox-src="../assets/network/ble-compare.png" data-lightbox-title="蓝牙网关单独对比热力图（2026-12-29）">
-          <div class="figure-img-wrap">
-            <img src="../assets/network/ble-compare.png" alt="蓝牙网关单独对比热力图">
-            <span class="zoom-pill">点击查看大图</span>
-          </div>
-          <figcaption class="figure-caption">
-            <h3>蓝牙网关单独对比热力图</h3>
-            <p>横向对比不同候选点位下蓝牙中枢单点直连衰减差异，验证玄关开放格摆位搭配全屋零火开关中继即可免买从网关与小爱音箱。</p>
-          </figcaption>
-        </figure>
-
-        <figure class="figure-card" data-lightbox-src="../assets/network/wifi.png" data-lightbox-title="天琴海无线点位建议 · Wi-Fi 7 AP 覆盖与弱电参考">
-          <div class="figure-img-wrap">
-            <img src="../assets/network/wifi.png" alt="天琴海无线点位建议">
-            <span class="zoom-pill">点击查看大图</span>
-          </div>
-          <figcaption class="figure-caption">
-            <h3>天琴海无线点位建议</h3>
-            <p>对应 L-03、L-04 两台 Wi-Fi 7 AP 候选落位，需结合客餐厅与卧室墙体及吊顶实况最终定稿。</p>
-          </figcaption>
-        </figure>
-
-        <figure class="figure-card" data-lightbox-src="../assets/network/switch.png" data-lightbox-title="家庭核心交换机端口规划图 · 7 口占用 / 2.5G 接入 10G 预留">
-          <div class="figure-img-wrap">
-            <img src="../assets/network/switch.png" alt="家庭核心交换机端口规划图">
-            <span class="zoom-pill">点击查看大图</span>
-          </div>
-          <figcaption class="figure-caption">
-            <h3>家庭核心交换机端口规划图</h3>
-            <p>7 口占用结构：路由上联 1 + 绿联 NAS 双 2.5G 短跳 2 + 房间与 AP 永久链路 4（A-01↔A-02 独立直连）。</p>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Section 3: Core Hardware, NAS Proxy/Monitoring & Thermal -->
-    <section class="section">
-      <div class="section-head">
-        <div>
-          <span class="section-num">SECTION 03 · HARDWARE, PROXY &amp; THERMAL</span>
-          <h2>核心硬件架构（¥245 定案）、NAS 代理监控与厦门防潮散热</h2>
-        </div>
-        <span class="section-sub">低功耗弱电箱 + 全 2.5G 内网回程 + 双重防崩 + 厦门高湿散热降噪</span>
-      </div>
-
-      <pre class="topo-pre">楼层电井（合用前室西北角，距入户门 FDM1124乙 约 6.7m）
-  └─► 光猫（桥接模式，玄关弱电箱）
-        └─► <strong>中兴星云千兆版（主路由约 ¥125，5×千兆，纯有线塞弱电箱）</strong>
-              ├─ LAN 1 ──► <strong>5 口 2.5G 交换机（约 ¥120，内网互传直走二层不经主路由）</strong>
-              │              ├─ 绿联 NAS（2.5G，外置玄关开放格，v2rayA 透明代理 + ntopng 分设备监控）
-              │              ├─ <strong>AP1 玄关柜开放格（L-03 首测主 AP，2.5G 有线回程 · 单机 98.3% 流畅）</strong>
-              │              ├─ <strong>AP2 主卧 A 既有 RJ45（L-04 零改线最稳升级，2.5G 有线回程 · 300M+ 97.7%）</strong>
-              │              └─ 书房 C Mac mini（L-01 复用既有 RJ45，2.5G 有线）
-              ├─ LAN 2 ──► 客厅西墙电视（L-02 复用既有 RJ45，千兆；PS5/Switch 可在电视柜加 ¥40 五口千兆小交换机）
-              ├─ LAN 3 ──► <strong>小米中枢网关（全屋仅买 1 台，放玄关开放格有线直连 · 全屋零火开关免费自带 Mesh 中继）</strong>
-              └─ LAN 4 ──► 空余千兆备用口（<strong>直接淘汰开发商自带交换机</strong>）</pre>
-
-      <div class="coord-grid">
-        <article class="coord-card">
-          <span class="coord-tag">核心架构 · 新增预算约 ¥245</span>
-          <h3>零改线复用 RJ45 + 2.5G 全回程 + 单中枢极简蓝牙</h3>
-          <ul class="arch-list">
-            <li><strong>主路由与交换机定案：</strong>光猫改桥接，由<strong>中兴星云千兆版（约 ¥125，纯有线塞弱电箱）</strong>负责拨号与 DHCP；下挂<strong>5 口 2.5G 交换机（约 ¥120）</strong>，直接淘汰开发商自带交换机。</li>
-            <li><strong>零改线单/双 AP 渐进部署：</strong>绿联 NAS、书房 C Mac mini（既有 RJ45）与 Wi-Fi 7 AP 全部走 2.5G 交换机回程；先只放 <strong>1 台主 AP 在玄关柜开放格</strong>实测（全屋 <span class="highlight-num">98.3%</span> 流畅），需要时再插 <strong>主卧 A 既有 RJ45</strong> 组成最稳双 AP。</li>
-            <li><strong>蓝牙零冗余收敛：</strong>星云 <strong>LAN3</strong> 有线直连 <strong>1 台小米中枢网关</strong>（摆玄关柜开放格），全屋零火智能开关自带蓝牙 Mesh 中继，<strong>免买从网关和小爱音箱</strong>。</li>
-          </ul>
-        </article>
-
-        <article class="coord-card">
-          <span class="coord-tag">NAS 旁路服务 · 双重防崩兜底</span>
-          <h3>v2rayA 透明代理、ntopng 监控与冷备方案</h3>
-          <ul class="arch-list">
-            <li><strong>全局透明代理（<code>v2rayA</code>）：</strong>中兴主路由 DHCP 下发绿联 NAS 为默认网关与 DNS，绿联 NAS 跑 <code>v2rayA</code>（<code>host</code> 网络 + 宿主机 IP 转发，主力 VLESS+REALITY），<strong>米家与全屋 IoT 按规则直连</strong>。</li>
-            <li><strong>分设备流量监控（<code>ntopng</code>）：</strong>绿联 NAS 部署 <code>ntopng</code> 社区版监听网卡，按每台设备 IP/MAC 统计实时与历史详细流量。</li>
-            <li><strong>双重防崩与解耦备选：</strong>NAS 关机或代理异常时，中兴 App <strong>30 秒一键切回默认网关</strong>恢复直连；抽屉冷备已刷 OpenWrt 的 <strong>Redmi AC2100</strong>。若未来希望路由与 NAS 彻底解耦，备选闲鱼二手 <strong>磊科 N60 Pro（约 ¥280–310）</strong>放玄关柜。</li>
-          </ul>
-        </article>
-
-        <article class="coord-card">
-          <span class="coord-tag">厦门高湿气候 · 散热与降噪</span>
-          <h3>弱电箱百叶透气 + NAS 外置保留玄关柜</h3>
-          <ul class="arch-list">
-            <li><strong>弱电箱瘦身降热：</strong>箱内仅留低发热纯有线件（光猫 + 中兴星云千兆版 + 5 口 2.5G 交换机，总功耗 <strong>&lt;15W</strong>），箱门改换<strong>百叶/网孔透气门</strong>，避免小铁盒闷烧。</li>
-            <li><strong>NAS 外置与对流减震：</strong>绿联 NAS 不塞铁箱，外置至紧邻的<strong>保留玄关柜独立设备格</strong>（短 2.5G 跳线穿孔直连，与各卧室隔着客餐厅/过道天然降噪）；采用<strong>下进上出对流</strong>（百叶/透气孔，必要时配 5V USB 静音温控风扇）+ 底部<strong>硅胶减震垫</strong>消除共振。</li>
-            <li><strong>防尘与回南天防潮：</strong>入风口加<strong>磁吸防尘网</strong>便于清灰，避开厨卫湿墙；梅雨/回南天配合客厅空调除湿并保持 NAS 7×24 恒温运行防结露。</li>
-          </ul>
-        </article>
-
-        <article class="coord-card">
-          <span class="coord-tag">施工红线与收房实测 · 离线工具</span>
-          <h3>西墙贴墙电视内凹藏线盒 &amp; 离线测速指引</h3>
-          <ul class="arch-list">
-            <li><strong>超薄贴墙电视内凹藏线盒：</strong>客厅西墙（含 H101）为 <strong>200mm 剪力墙</strong>（避开主筋、严禁暴力横槽）；超薄电视机背贴墙仅约一指间隙，必须在电视后方预留<strong>嵌入式内凹藏线盒</strong>（避让挂架承重孔实现真贴墙），统一收纳电源插头、<code>L-02</code>、<code>A-02</code> 光纤 HDMI 弯头与备用 Cat6A。</li>
-            <li><strong>收房离线测速装备：</strong>携带 <strong>MacBook Air M4 + Type-C 2.5G 网卡 + iPhone 17 Pro Max</strong>，运行离线测速工具包（<code>天琴海_Mac离线测速交接包_2026-12-22.zip</code>），关闭双频合一关门跑完 5GHz/2.4GHz 多点热力图。</li>
-            <li><strong>现场达标核验：</strong>封闭阳台扫地机与洗烘位 <strong>2.4GHz ≥ -65 dBm</strong>；主卧 A 床头与主卫 <strong>5GHz ≥ -65 dBm、≥ 300 Mbps、0 丢包</strong>；同步核对既有墙线印字与 8 芯通断。</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- Section 4: Furniture & Power Coordination -->
-    <section class="section">
-      <div class="section-head">
-        <div>
-          <span class="section-num">SECTION 04 · COORDINATION</span>
-          <h2>家具布局与供电协调要点</h2>
-        </div>
-        <span class="section-sub">与家具平面、柜体立面、强电插座同步核对</span>
+        <span class="section-sub">双重防崩兜底 · 弱电箱瘦身 · 书房与电视墙干涉控制</span>
       </div>
 
       <div class="coord-grid">
         <article class="coord-card">
-          <span class="coord-tag">卧室 A / B · 既有 RJ45 零改线复用</span>
-          <h3>收房优先核验既有 RJ45 通断与 2.5G 协商</h3>
-          <p>空房实拍视频已确认主卧 A、卧室 B、客厅电视墙及书房 C 均预埋有墙面 RJ45 网口。收房重点不再是大面积新开槽，而是用测线仪核验各房间既有网线的<strong>线皮印字（Cat5e/Cat6）与 8 芯通断</strong>：其中<strong>主卧 A 既有 RJ45</strong> 直接作为双 AP 最稳副节点，<strong>卧室 B 既有 RJ45</strong> 作为超千兆备选或未来工位有线口。</p>
+          <span class="coord-tag">NAS 旁路 · 双重防崩</span>
+          <h3>v2rayA 透明代理与 ntopng 流量监控</h3>
+          <ul class="arch-list">
+            <li><strong>透明代理：</strong>主路由 DHCP 下发绿联 NAS 为网关/DNS，NAS 跑 <code>v2rayA</code>（VLESS+REALITY），<strong>米家与全屋 IoT 规则直连</strong>。</li>
+            <li><strong>分设备监控：</strong>NAS 部署 <code>ntopng</code> 社区版按 IP/MAC 统计实时与历史流量。</li>
+            <li><strong>30 秒兜底：</strong>NAS 关机时中兴 App 30 秒一键切回直连；抽屉冷备 OpenWrt <strong>Redmi AC2100</strong>（远期解耦备选二手磊科 N60 Pro ¥280–310）。</li>
+          </ul>
         </article>
 
         <article class="coord-card">
-          <span class="coord-tag">C 房书房 · 重点复尺</span>
-          <h3>1.2 × 0.6m 书桌与下翻床间距核对</h3>
-          <p>C 房用作书房。当前布局方案试摆北侧 <span class="highlight-num">1.2 × 0.6 m</span> 书桌，东侧可选下翻床。床体放下后，床尾与桌边模拟间距仅约 <span class="highlight-num">14 cm</span>，现场必须复尺并检查座椅收纳、L-01 / A-01 线缆弯折与插头空间。同时保留无床方案。</p>
+          <span class="coord-tag">厦门高湿 · 散热降噪</span>
+          <h3>弱电箱百叶透气 + 玄关开放格外置</h3>
+          <ul class="arch-list">
+            <li><strong>弱电箱瘦身：</strong>箱内仅放光猫 + 中兴星云 + 5 口 2.5G 交换机（总功耗 &lt;15W），换<strong>百叶/网孔门</strong>防闷烧。</li>
+            <li><strong>NAS 外置降噪：</strong>放保留玄关柜独立格，短跳线直连；下进上出透气（按需配 5V 静音风扇）+ <strong>硅胶减震垫</strong>。</li>
+            <li><strong>防潮防尘：</strong>入风口加磁吸防尘网，避开厨卫湿墙，回南天配空调除湿并保持 NAS 恒温运行防结露。</li>
+          </ul>
         </article>
 
         <article class="coord-card">
-          <span class="coord-tag">核心汇聚区 · 玄关柜开放格黄金中枢</span>
-          <h3>弱电箱纯有线 + 玄关开放格集中承载 NAS / AP1 / 小米中枢</h3>
-          <p>东户 CAD 明确<code>电井</code>位于<strong>合用前室西北角（距入户门直线约 6.7 m）</strong>，光纤经前室入玄关弱电箱。铁皮弱电箱内仅留光猫桥接、中兴星云千兆版与 5 口 2.5G 交换机；紧邻的<strong>玄关柜开放格</strong>统一摆放<strong>绿联 NAS + 首测主 AP1 + 1 台小米中枢网关（有线接星云 LAN3）</strong>，免拉墙线且无金属屏蔽，同时复核电源插孔、透气散热与 NAS 减震静音。</p>
+          <span class="coord-tag">西墙电视与书房 C · 空间协同</span>
+          <h3>内凹藏线盒与下翻床 14 cm 间距复尺</h3>
+          <ul class="arch-list">
+            <li><strong>西墙内凹盒：</strong><code>H101</code> 200mm 剪力墙禁深横槽；超薄贴墙电视后方须预留<strong>嵌入式内凹藏线盒</strong>（避让挂架孔），收电源、<code>L-02</code>、<code>A-02</code> 与备份 Cat6A。</li>
+            <li><strong>书房 C 复尺：</strong>北侧 <span class="highlight-num">1.2×0.6m</span> 书桌对东侧可选下翻床，展开床尾距桌边仅模拟 <span class="highlight-num">14 cm</span>，现场核座椅收纳与 <code>L-01/A-01</code> 弯折空间（保留无床方案）。</li>
+          </ul>
         </article>
 
         <article class="coord-card">
-          <span class="coord-tag">客厅影音与安防 · 终端供电</span>
-          <h3>收发器、PS5 / Switch 与摄像头</h3>
-          <p>书桌端与电视墙端分别核对影音端供电。客厅电视 <strong>75″/85″ 待定（西墙 200mm 剪力墙，禁开深横槽）</strong>，电视旁 <strong>PS5、Switch</strong> 采用短 HDMI 线直连与 Wi-Fi 接入，预留足够插座和电视 HDMI 输入口。无线摄像头本地录像至 NAS，具体位置、数量和供电方式待确认。</p>
+          <span class="coord-tag">收房实测红线 · 离线测速</span>
+          <h3>达标门限与离线测速装备清单</h3>
+          <ul class="arch-list">
+            <li><strong>实测装备：</strong>MacBook Air M4 + Type-C 2.5G 网卡 + iPhone 17 Pro Max + 离线测速包（关双频合一、关门多点测）。</li>
+            <li><strong>通过红线：</strong>正南封闭阳台扫地机/洗烘位 <strong>2.4GHz ≥ -65 dBm</strong>；主卧 A 床头与主卫 <strong>5GHz ≥ -65 dBm、≥300 Mbps、0 丢包</strong>；核全屋既有 RJ45 印字与 8 芯通断。</li>
+          </ul>
         </article>
       </div>
     </section>
 
-    <!-- Section 5: Interactive Checklist -->
+    <!-- Section 04: Interactive 9-item Checklist (tqh-network-v1) -->
     <section class="section">
       <div class="section-head">
-        <div>
-          <span class="section-num">SECTION 05 · PRE-CONSTRUCTION CHECKLIST</span>
-          <h2>出图与封墙前核对清单</h2>
+        <div class="section-title-wrap">
+          <span class="section-num">04 · 封墙核对</span>
+          <h2>出图与收房验收清单（9 项）</h2>
         </div>
         <div class="no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <span class="save-status" id="saveStatus">自动保存已就绪</span>
-          <button class="btn btn-ghost" type="button" id="resetChecksBtn">清空勾选</button>
+          <button class="btn" type="button" id="resetChecksBtn">清空勾选</button>
           <button class="btn btn-accent" type="button" onclick="window.print()">打印核对单</button>
         </div>
       </div>
@@ -1397,9 +1015,9 @@
       <div class="checklist-card">
         <div class="progress-header">
           <div class="progress-stats">
-            当前核对进度：<span id="checkCount">0 / 9</span> 项已完成（<span id="checkPct">0%</span>）
+            核对进度：<span id="checkCount">0 / 9</span> 项已完成（<span id="checkPct">0%</span>）
           </div>
-          <div style="font-size:12.5px;color:var(--ink-muted);">勾选状态自动保存至本机浏览器</div>
+          <span style="font-size:12px;color:var(--tqh-muted);">状态自动保存至本机浏览器</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progressFill"></div>
@@ -1455,18 +1073,22 @@
       </div>
     </section>
 
-    <footer class="doc-footer">
-      <div>说明：本表整合家庭网络逻辑拓扑与当前家具布局试摆；各点位最终落位仍需结合现场实测核实。</div>
-      <div><a href="checklist.html" style="color:var(--primary);font-weight:600;text-decoration:none;">前往：现场复尺与家电预留移交单 →</a></div>
+    <footer class="doc-footer tqh-embed-hide">
+      <span>各点位最终落位以收房现场测线与实测信号为准。</span>
+      <a href="checklist.html" style="color:var(--tqh-primary);font-weight:600;text-decoration:none;">前往：现场复尺与家电预留单 →</a>
     </footer>
   </main>
 
-  <!-- Lightbox -->
+  <!-- Lightbox Modal with Prev/Next -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大查看">
     <div class="lightbox-inner">
       <div class="lightbox-bar">
         <span class="lightbox-caption" id="lightboxCaption"></span>
-        <button class="lightbox-close" type="button" id="lightboxClose">关闭 (ESC)</button>
+        <div class="lightbox-actions">
+          <button class="lightbox-btn" type="button" id="lightboxPrev" aria-label="上一张">← 上一张</button>
+          <button class="lightbox-btn" type="button" id="lightboxNext" aria-label="下一张">下一张 →</button>
+          <button class="lightbox-btn" type="button" id="lightboxClose">关闭 (ESC)</button>
+        </div>
       </div>
       <img id="lightboxImg" src="" alt="">
     </div>
@@ -1551,32 +1173,47 @@
         });
       }
 
-      // Lightbox
+      // Lightbox with Prev / Next / ESC
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightboxImg');
       const lightboxCaption = document.getElementById('lightboxCaption');
       const lightboxClose = document.getElementById('lightboxClose');
+      const lightboxPrev = document.getElementById('lightboxPrev');
+      const lightboxNext = document.getElementById('lightboxNext');
+      const galleryCards = Array.from(document.querySelectorAll('[data-lightbox-src]'));
+      let currentIdx = -1;
 
-      document.querySelectorAll('[data-lightbox-src]').forEach(card => {
-        card.addEventListener('click', () => {
-          lightboxImg.src = card.dataset.lightboxSrc;
-          lightboxImg.alt = card.dataset.lightboxTitle || '';
-          lightboxCaption.textContent = card.dataset.lightboxTitle || '';
-          lightbox.classList.add('open');
-        });
+      function openLightboxAt(idx) {
+        if (!galleryCards.length) return;
+        currentIdx = (idx + galleryCards.length) % galleryCards.length;
+        const card = galleryCards[currentIdx];
+        lightboxImg.src = card.dataset.lightboxSrc;
+        lightboxImg.alt = card.dataset.lightboxTitle || '';
+        lightboxCaption.textContent = (currentIdx + 1) + ' / ' + galleryCards.length + ' · ' + (card.dataset.lightboxTitle || '');
+        lightbox.classList.add('open');
+      }
+
+      galleryCards.forEach((card, idx) => {
+        card.addEventListener('click', () => openLightboxAt(idx));
       });
 
       function closeLightbox() {
         lightbox.classList.remove('open');
         lightboxImg.src = '';
+        currentIdx = -1;
       }
 
+      lightboxPrev.addEventListener('click', () => openLightboxAt(currentIdx - 1));
+      lightboxNext.addEventListener('click', () => openLightboxAt(currentIdx + 1));
       lightboxClose.addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) closeLightbox();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') openLightboxAt(currentIdx - 1);
+        else if (e.key === 'ArrowRight') openLightboxAt(currentIdx + 1);
       });
     })();
   </script>

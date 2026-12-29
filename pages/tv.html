@@ -3,472 +3,1122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>天琴海 · 客厅电视选购手册</title>
+<title>客厅电视选购与西墙视距方案 · 天琴海</title>
+<link rel="stylesheet" href="../assets/tqh-theme.css">
+<script src="../assets/tqh-embed.js"></script>
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:#f7f6f1;color:#1a3432;font:16px/1.75 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-main,header,nav>div{width:min(1160px,92%);margin:auto}
-header,nav>div,.row{display:flex;align-items:center;gap:15px}
-header,.row{justify-content:space-between}
-header{padding:22px 0}
-header b{letter-spacing:2px}
-small,.sub,figcaption{color:#546967;font-size:14px}
-nav{position:sticky;top:0;background:#f7f6f1fa;border-bottom:1px solid #d6dcd4;z-index:10;backdrop-filter:blur(6px)}
-nav>div{overflow:auto;white-space:nowrap;gap:22px;padding:13px 0}
-nav a{text-decoration:none;color:#223f3b;font-size:14px;font-weight:500}
-a{color:#087469;text-underline-offset:4px}
-a:hover{color:#b04e23}
-section{padding:38px 0;border-bottom:1px solid #d2d9d3}
-h1,h2,h3,p,figure{margin:0}
-h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.35}
-h1{font-size:clamp(30px,3.8vw,48px);margin:14px 0}
-h2{font-size:clamp(24px,2.8vw,34px);margin:5px 0 16px}
-h3{font-size:18.5px;margin:14px 0 8px}
-p{margin:9px 0}
-strong{color:#006c5f}
-code{background:#e9efea;color:#154740;padding:1px 6px;border-radius:5px;font-size:13.5px}
-.hero{display:grid;grid-template-columns:48% 52%;background:#143c38;color:white;border-radius:20px;overflow:hidden;margin-top:24px}
-.hero>div{padding:clamp(22px,3.4vw,44px)}
-.hero img{height:100%;object-fit:cover;border-radius:0}
-.hero p{color:#e4eee9}
-.hero em,.tag{font:600 12px/1.6 sans-serif;letter-spacing:2px;color:#ad582f}
-.hero em{color:#eed2a6}
-.hero a{display:inline-block;background:#f9e2be;color:#233f39;border-radius:30px;padding:9px 20px;text-decoration:none;margin-top:15px;font-weight:600}
-.grid2,.grid3,.grid4{display:grid;gap:16px;margin:18px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
-.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
-article{border:1px solid #e1e4dc;background:white;border-radius:16px;padding:20px}
-article h3:first-child{margin-top:0}
-article p{font-size:15px}
-.big{display:block;font:bold 29px/1.45 sans-serif;letter-spacing:-1px;color:#07685e}
-img{display:block;width:100%;border-radius:13px}
-figcaption{margin:9px 0}
-button,input,select{font:inherit;accent-color:#11756a}
-button,select,input[type=number]{border:1px solid #bdcec5;border-radius:9px;padding:7px 12px;background:white;color:#163f39;max-width:100%}
-button{cursor:pointer}
-button[aria-pressed=true],button:hover{background:#14574e;color:white}
-input[type=range]{width:100%;margin:15px 0;cursor:ew-resize}
-.wrap{overflow-x:auto;border:1px solid #dfe4da;border-radius:13px;margin:15px 0}
-table{width:100%;border-collapse:collapse;font-size:14px;background:white;min-width:680px}
-th,td{padding:11px 13px;border-bottom:1px solid #e8ece7;text-align:left;vertical-align:top}
-th{background:#204740;color:white;font-weight:500}
-td:first-child{font-weight:bold;color:#30524a;min-width:110px}
-tr:last-child td{border:none}
-.spec td:nth-child(4),.pick,tbody tr:hover{background:#e4f2ea}
-.spec td{white-space:nowrap}
-.note{background:#f4eada;border-left:4px solid #c48850;padding:14px 19px;margin:15px 0;color:#704b26;border-radius:6px}
-.note.ok{background:#e3f2ec;border-left-color:#0b7367;color:#16453f}
-.note.alert{background:#fdeceb;border-left-color:#c63e34;color:#7c241d}
-.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:#e3f1eb;color:#085750;margin-right:6px}
-.badge.warn{background:#fae5cc;color:#854410}
-.controls{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.compare{position:relative;overflow:hidden;border-radius:13px}
-.compare img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
-.compare:after{content:"左 6.4 cm　│　右 5.2 cm";position:absolute;right:10px;bottom:8px;background:#153830dd;color:white;padding:3px 9px;font-size:12px;border-radius:5px;pointer-events:none}
-.compare:has(input[data-end])::after{display:none}
-.compare i{position:absolute;left:var(--pos,50%);height:100%;width:2px;background:white;top:0;box-shadow:0 0 3px #333}
-.compare i:after{content:'↔';position:absolute;top:48%;left:-18px;background:white;border-radius:50%;width:38px;line-height:38px;text-align:center;font-style:normal}
-.compare input{position:absolute;inset:0;opacity:0;height:100%;margin:0}
-.compare:focus-within{outline:3px solid teal}
-.bar{height:8px;background:#e7e9e2;border-radius:8px;margin-top:5px;min-width:80px}
-.bar i{display:block;height:100%;border-radius:8px;background:#559a8e}
-.pick i{background:#bf733c}
-label{display:block;margin-bottom:10px}
-label input[type=number],select{display:block;width:100%;margin-top:4px}
-.dark{background:#143c38;color:white}
-.dark .big,.dark small{color:#ffdfab}
-summary{cursor:pointer;font-weight:bold;padding:12px 0}
-details{border-bottom:1px solid #ccd7ce;padding:3px 0}
-footer{padding:30px 0 70px}
-.check{display:flex;align-items:flex-start;gap:9px;font-size:14.5px}
-.check input{width:18px;height:18px;flex-shrink:0;margin-top:3px}
-.check:has(:checked){color:#72918c;text-decoration:line-through}
-.tight{margin:0}
-.sources a{display:inline-block;margin:4px 12px 3px 0;font-size:14px}
-.source{font-size:13px}
-#screen{background:#204740;box-shadow:0 8px 14px #0003;border:3px solid #182a29;display:grid;place-items:center;color:white;margin:auto;aspect-ratio:16/9;font-size:21px;max-width:96%}
-.wall{background:#e5ddd0;padding:24px 0 0;border-radius:12px;margin:16px 0}
-.cab{margin:14px auto 0;background:#c39c73;text-align:center;font-size:13px;width:85%;color:#382d22;padding:3px}
-ul{padding-left:20px;margin:8px 0}
-li{margin-bottom:6px;font-size:14.5px}
-@media(max-width:800px){
-  .hero,.grid2,.grid3{grid-template-columns:1fr}
-  .hero img{max-height:320px}
-  .grid4{grid-template-columns:1fr 1fr}
-  .grid4 article{padding:13px}
-  .big{font-size:24px}
-  section{padding:28px 0}
-  nav>div{gap:16px}
-  header{font-size:13px}
-  header small{display:none}
-  article{padding:16px}
-  .row{flex-wrap:wrap}
-  td,th{padding:9px}
-  body{font-size:15px}
-}
-@media print{
-  nav,button,.hero a{display:none}
-  body{font-size:11pt}
-  .hero{grid-template-columns:1fr 1fr}
-  article,figure,tr{break-inside:avoid}
-  .wrap{overflow:visible}
-  table{font-size:10px;min-width:0}
-  td,th{padding:5px}
-  *{print-color-adjust:exact}
-  section{padding:16px 0}
-}
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    margin: 0;
+    background: var(--tqh-bg);
+    color: var(--tqh-ink);
+    font: 15px/1.7 var(--tqh-font-sans);
+  }
+
+  /* Standalone topbar (hidden in portal iframe) */
+  .topbar {
+    background: rgba(246, 245, 240, 0.94);
+    border-bottom: 1px solid var(--tqh-border);
+  }
+  .topbar-inner {
+    max-width: var(--tqh-container);
+    margin: 0 auto;
+    padding: 11px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-title {
+    font-family: var(--tqh-font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--tqh-primary);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Sticky section jump bar */
+  .subnav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(246, 245, 240, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--tqh-border);
+  }
+  .subnav-inner {
+    max-width: var(--tqh-container);
+    margin: 0 auto;
+    padding: 8px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .subnav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .subnav-links::-webkit-scrollbar { display: none; }
+  .subnav-links a {
+    text-decoration: none;
+    color: var(--tqh-muted);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+  }
+  .subnav-links a:hover {
+    color: var(--tqh-primary);
+    background: var(--tqh-primary-soft);
+  }
+
+  /* Layout container */
+  main {
+    max-width: var(--tqh-container);
+    margin: 0 auto;
+    padding: 20px 22px 56px;
+  }
+  html.tqh-embedded main {
+    padding-top: 14px;
+    padding-bottom: 36px;
+  }
+
+  /* Typography */
+  h1, h2, h3, p, figure { margin: 0; }
+  h1 {
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.25;
+    color: var(--tqh-primary);
+    font-weight: 700;
+  }
+  h2 {
+    font-size: clamp(20px, 2.3vw, 25px);
+    line-height: 1.3;
+    color: var(--tqh-primary);
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 16.5px;
+    line-height: 1.4;
+    color: var(--tqh-primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  p { margin: 7px 0; }
+  a { color: var(--tqh-primary); text-underline-offset: 3px; }
+  a:hover { color: var(--tqh-accent); }
+  strong { color: var(--tqh-primary); }
+  small, .sub, figcaption { color: var(--tqh-muted); font-size: 13px; line-height: 1.55; }
+  code {
+    background: var(--tqh-surface-soft);
+    color: var(--tqh-primary);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 12.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  ul { padding-left: 18px; margin: 6px 0; }
+  li { margin-bottom: 6px; font-size: 14px; color: var(--tqh-ink); }
+  li:last-child { margin-bottom: 0; }
+
+  /* Buttons & form inputs */
+  button, input, select { font: inherit; accent-color: var(--tqh-primary); }
+  button, select, input[type=number] {
+    border: 1px solid var(--tqh-border-strong);
+    border-radius: var(--tqh-radius-sm);
+    padding: 7px 12px;
+    background: var(--tqh-surface);
+    color: var(--tqh-ink);
+    max-width: 100%;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  button { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--tqh-primary); }
+  button:hover, button[aria-pressed=true] {
+    background: var(--tqh-primary);
+    border-color: var(--tqh-primary);
+    color: #fff;
+  }
+  .btn-slim {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
+  input[type=range] { width: 100%; margin: 12px 0; cursor: ew-resize; }
+  label { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--tqh-muted); }
+  label input[type=number], label select {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    font-weight: 500;
+    color: var(--tqh-ink);
+    background: #fcfbf8;
+  }
+
+  /* Editorial Masthead */
+  .masthead {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--tqh-border);
+    margin-bottom: 20px;
+  }
+  .masthead-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .masthead-lead {
+    font-size: 14px;
+    color: var(--tqh-muted);
+    max-width: 820px;
+    margin: 4px 0 0;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .kpi-card {
+    background: var(--tqh-surface);
+    border: 1px solid var(--tqh-border);
+    border-radius: var(--tqh-radius);
+    padding: 13px 16px;
+    box-shadow: var(--tqh-shadow);
+    position: relative;
+  }
+  .kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 14px; right: 14px;
+    height: 2.5px;
+    background: var(--tqh-primary);
+    border-radius: 0 0 4px 4px;
+  }
+  .kpi-card.accent::before { background: var(--tqh-accent); }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--tqh-muted);
+    font-weight: 600;
+  }
+  .kpi-val {
+    display: block;
+    font-family: var(--tqh-font-serif);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--tqh-primary);
+    margin: 2px 0;
+  }
+  .kpi-card.accent .kpi-val { color: var(--tqh-accent); }
+  .kpi-sub { font-size: 12px; color: var(--tqh-muted); display: block; }
+
+  /* Sections */
+  section {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--tqh-border);
+  }
+  section:last-of-type { border-bottom: none; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .sec-num {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--tqh-accent);
+    text-transform: uppercase;
+    margin-right: 10px;
+  }
+  .sec-title-wrap {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  /* Grids & Cards */
+  .grid2, .grid3 {
+    display: grid;
+    gap: 16px;
+    margin: 14px 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card {
+    background: var(--tqh-surface);
+    border: 1px solid var(--tqh-border);
+    border-radius: var(--tqh-radius);
+    padding: 18px 20px;
+    box-shadow: var(--tqh-shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-top-green { border-top: 3px solid var(--tqh-primary); }
+  .card-top-accent { border-top: 3px solid var(--tqh-accent); }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .tight { margin: 0; gap: 12px; }
+  .big {
+    display: block;
+    font-family: var(--tqh-font-serif);
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--tqh-primary);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--tqh-primary-soft);
+    color: var(--tqh-primary);
+    margin-bottom: 8px;
+  }
+  .badge.warn {
+    background: var(--tqh-accent-soft);
+    color: var(--tqh-accent-hover);
+  }
+
+  /* First-screen simulator + visual plates */
+  .photo-stack {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .plate {
+    background: var(--tqh-surface);
+    border: 1px solid var(--tqh-border);
+    border-radius: var(--tqh-radius);
+    overflow: hidden;
+    box-shadow: var(--tqh-shadow);
+  }
+  .plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    cursor: zoom-in;
+  }
+  .plate figcaption {
+    padding: 9px 14px;
+    border-top: 1px solid var(--tqh-border);
+    font-size: 12.5px;
+  }
+  .plate-secondary img {
+    max-height: 225px;
+    object-fit: cover;
+  }
+
+  /* Viewing distance wall diagram */
+  .controls { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 12px; }
+  .wall {
+    background: #ebe4d7;
+    padding: 22px 0 0;
+    border-radius: var(--tqh-radius-sm);
+    margin: 12px 0;
+    border: 1px solid var(--tqh-border);
+  }
+  #screen {
+    background: var(--tqh-primary);
+    box-shadow: 0 8px 16px rgba(21, 62, 56, 0.22);
+    border: 3px solid #122926;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    margin: auto;
+    aspect-ratio: 16/9;
+    font-size: 18px;
+    font-weight: 600;
+    max-width: 96%;
+    transition: width 0.2s ease;
+  }
+  .cab {
+    margin: 14px auto 0;
+    background: #c6a17c;
+    text-align: center;
+    font-size: 12px;
+    width: 85%;
+    color: #3a2d1f;
+    padding: 4px 8px;
+    border-radius: 4px 4px 0 0;
+  }
+
+  /* Single-line slim tool strip */
+  .tool-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--tqh-surface);
+    border: 1px solid var(--tqh-border);
+    border-left: 3px solid var(--tqh-accent);
+    border-radius: var(--tqh-radius-sm);
+    padding: 10px 16px;
+    margin-top: 14px;
+    font-size: 13.5px;
+  }
+  .tool-strip-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .tool-strip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--tqh-primary);
+    color: #fff !important;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .tool-strip-btn:hover { background: var(--tqh-accent); }
+  .tool-strip-ext {
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--tqh-muted);
+  }
+
+  /* Thickness compare slider */
+  .compare {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--tqh-radius);
+    border: 1px solid var(--tqh-border);
+  }
+  .compare img { display: block; width: 100%; border-radius: 0; }
+  .compare img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos, 50%)); }
+  .compare:after {
+    content: "左 6.4 cm │ 右 5.2 cm";
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    background: rgba(21, 62, 56, 0.88);
+    color: #fff;
+    padding: 3px 9px;
+    font-size: 12px;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .compare:has(input[data-end])::after { display: none; }
+  .compare i {
+    position: absolute;
+    left: var(--pos, 50%);
+    height: 100%;
+    width: 2px;
+    background: #fff;
+    top: 0;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.35);
+  }
+  .compare i:after {
+    content: '↔';
+    position: absolute;
+    top: 46%;
+    left: -17px;
+    background: #fff;
+    color: var(--tqh-primary);
+    border-radius: 50%;
+    width: 34px;
+    line-height: 34px;
+    text-align: center;
+    font-style: normal;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  }
+  .compare input { position: absolute; inset: 0; opacity: 0; height: 100%; margin: 0; cursor: ew-resize; }
+
+  /* Progress & spec bars */
+  .bar { height: 7px; background: #e8e5dc; border-radius: 8px; margin-top: 5px; min-width: 72px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 8px; background: #3b7d72; }
+  .pick .bar i { background: var(--tqh-accent); }
+
+  /* Tables */
+  .wrap {
+    overflow-x: auto;
+    border: 1px solid var(--tqh-border);
+    border-radius: var(--tqh-radius);
+    margin: 12px 0;
+    background: var(--tqh-surface);
+    box-shadow: var(--tqh-shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--tqh-surface); min-width: 640px; }
+  th, td { padding: 10px 13px; border-bottom: 1px solid var(--tqh-border); text-align: left; vertical-align: top; }
+  th { background: var(--tqh-primary); color: #f6f5f0; font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+  td:first-child { font-weight: 700; color: var(--tqh-primary); min-width: 112px; }
+  tr:last-child td { border-bottom: none; }
+  .spec td:nth-child(4), .pick, tbody tr:hover { background: var(--tqh-primary-soft); }
+  .spec td { white-space: nowrap; }
+
+  /* Notes & Callouts */
+  .note {
+    background: var(--tqh-accent-soft);
+    border: 1px solid rgba(168, 111, 68, 0.25);
+    border-left: 3.5px solid var(--tqh-accent);
+    padding: 12px 16px;
+    margin: 12px 0;
+    color: #5e3d21;
+    border-radius: var(--tqh-radius-sm);
+    font-size: 13.8px;
+  }
+  .note.ok {
+    background: var(--tqh-ok-soft);
+    border-color: rgba(31, 109, 82, 0.22);
+    border-left-color: var(--tqh-ok);
+    color: #164839;
+  }
+  .note.alert {
+    background: var(--tqh-bad-soft);
+    border-color: rgba(181, 63, 52, 0.25);
+    border-left-color: var(--tqh-bad);
+    color: #7c241d;
+  }
+
+  /* Dark calculator summary panel */
+  .dark {
+    background: linear-gradient(150deg, #153e38 0%, #0f2f2b 100%);
+    color: #f6f5f0;
+    border-color: #153e38;
+  }
+  .dark .big, .dark small, .dark h3 { color: #f2d3a6; }
+  .dark strong { color: #f2d3a6; }
+  .dark hr { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); margin: 14px 0; }
+
+  /* Collapsible disclosures */
+  details.fold {
+    background: var(--tqh-surface);
+    border: 1px solid var(--tqh-border);
+    border-radius: var(--tqh-radius-sm);
+    padding: 0 16px;
+    margin: 10px 0;
+  }
+  details.fold summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--tqh-primary);
+    padding: 11px 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.fold summary::-webkit-details-marker { display: none; }
+  details.fold summary::after {
+    content: "展开 ▾";
+    font-size: 12px;
+    color: var(--tqh-accent);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  details.fold[open] summary::after { content: "收起 ▴"; }
+  details.fold .fold-body {
+    padding: 2px 0 14px;
+    border-top: 1px dashed var(--tqh-border);
+    font-size: 13.8px;
+    color: var(--tqh-ink);
+  }
+
+  /* Checklist */
+  .check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.8px;
+    font-weight: 400;
+    color: var(--tqh-ink);
+    background: var(--tqh-surface);
+    border: 1px solid var(--tqh-border);
+    border-radius: var(--tqh-radius-sm);
+    padding: 11px 14px;
+    margin: 0;
+    cursor: pointer;
+  }
+  .check input { width: 17px; height: 17px; flex-shrink: 0; margin-top: 3px; }
+  .check:has(:checked) {
+    color: var(--tqh-muted);
+    background: #faf9f5;
+    text-decoration: line-through;
+    border-color: rgba(31, 109, 82, 0.3);
+  }
+
+  .sources a { display: inline-block; margin: 4px 12px 4px 0; font-size: 13.5px; }
+
+  .doc-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--tqh-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--tqh-muted);
+  }
+
+  /* Lightbox for clicking photos */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 32, 29, 0.88);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    max-width: 92vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lightbox-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #f6f5f0;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .lightbox-inner img {
+    max-width: 90vw;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  @media (max-width: 860px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    main { padding: 14px 14px 40px; }
+    .subnav-inner { padding: 8px 14px; }
+    section { padding: 20px 0; }
+    .card { padding: 15px 16px; }
+    .kpi-val { font-size: 22px; }
+    .big { font-size: 23px; }
+  }
+  @media print {
+    .topbar, .subnav, button, .tool-strip, .lightbox { display: none !important; }
+    body { background: #fff; font-size: 10.5pt; }
+    main { padding: 0; max-width: none; }
+    .card, figure, tr { break-inside: avoid; }
+    .wrap { overflow: visible; box-shadow: none; }
+    table { font-size: 10px; min-width: 0; }
+    td, th { padding: 5px; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <b>天琴海　/　家装规划</b>
-  <small>厦门 28F 东户　·　客厅西墙影音　/　2026.12 东户 CAD 实证版</small>
-  <button onclick="window.print()">打印 / PDF</button>
-</header>
-<nav>
-  <div>
-    <a href="#home">选购结论</a>
-    <a href="#view">75″ vs 85″ 视距</a>
-    <a href="#screen-tech">低反镜面 vs 雾面</a>
-    <a href="#gaming">主机游戏与护眼</a>
-    <a href="#depth">壁挂与厚度</a>
-    <a href="#cost">报价与预算</a>
-    <a href="#spec">硬件对比</a>
-    <a href="#eco">智能联动</a>
-    <a href="#review">网络评价</a>
-    <a href="#install">西墙施工与验收</a>
-    <a href="#links">资料库</a>
-  </div>
-</nav>
-
-<main id="home">
-  <div class="hero">
-    <div>
-      <em>天琴海 28F 东户　/　客厅西墙 H101 剪力墙</em>
-      <h1>75″ 还是 85″？<br>低反镜面屏怎么选</h1>
-      <p>东户 CAD 实证：<strong>电视墙在客厅西墙（背靠主卧 A，<code>H101</code> 200mm 钢筋混凝土剪力墙），沙发靠客厅东墙（背靠卧室 B，100mm 轻质隔墙）</strong>。客厅净开间 <strong>3175 mm</strong>、电视墙净宽 <strong>2640 mm</strong>，实算观影视距 <strong>2.70–2.75 m</strong>。</p>
-      <p><strong>75″（占墙宽 63%，建议优先试看）</strong>与 <strong>85″（占墙宽 72%，保留对比）</strong>均待现场同机位、同墙宽体验后再定，不预先锁死尺寸；当前已拍板<strong>暂定按 75″ 小米与 85″ 小米两个档位分别保留方案</strong>（保留创维壁纸 75Q7K、海信 U6S Pro 等品牌对照），面对正南大采光面优先选择<strong>高通透低反镜面屏（LR/AR）</strong>；同时<strong>明确不加装独立回音壁</strong>，HDMI 2.1 专供 PS5 / Switch / PC 专线，并统筹主机隐蔽收纳散热与护眼调光。</p>
-      <a href="#cost">输入报价，算落地价　↓</a>
-    </div>
-    <img src="../assets/tv/tv-1.png" alt="沙发靠阳台一侧斜看电视效果">
-  </div>
-
-  <div class="grid4">
-    <article>暂定双档保留<b class="big">75″ / 85″</b><small>小米双档分别保留 · 不加装独立回音壁</small></article>
-    <article>CAD 实算视距<b class="big">2.72 m</b><small>开间 3175mm · 区间 2.70–2.75m</small></article>
-    <article>裸机参考目标<b class="big">¥5,000</b><small>2026 国补 15% 单件封顶 ¥1,500</small></article>
-    <article>含安装目标<b class="big">¥5,500</b><small>升级上限 ¥6,500 · 核挂架费</small></article>
-  </div>
-
-  <section id="view">
-    <div class="tag">01　/　空间与尺寸决策</div>
-    <h2>2.72 米视距 × 2640 mm 西墙：优先试 75″，保留 85″ 同机位对比</h2>
-    <div class="grid2">
-      <figure>
-        <img src="../assets/tv/tv-2.png" alt="同机位上图75英寸，下图85英寸">
-        <figcaption>沙发正中看向电视墙。上图 75 英寸，下图 85 英寸；封面为靠南阳台一侧的斜视效果。</figcaption>
-      </figure>
-      <article>
-        <h3>用东户 CAD 实测尺寸试算</h3>
-        <p>校准平面图确认：客厅两墙净开间 <strong>3175 mm</strong>（电视柜深 300 + 前方通道 1050 + 茶几 700 + 缝隙 225 + 沙发深 900），西墙电视墙净宽 <strong>2640 mm</strong>，东墙沙发区 <strong>2350 + 660 = 3010 mm</strong>。扣掉人眼离东墙与屏幕离西墙后，实算观影视距为 <strong>2.70–2.75 m</strong>（默认取 <strong>2.72 m</strong>）。</p>
-        <div class="controls" id="sizes"></div>
-        <div class="row"><b>眼睛至屏幕</b><strong id="distance"></strong></div>
-        <input id="dist" aria-label="视距，米" type="range" min="1.8" max="4" value="2.72" step=".01">
-        <div class="wall">
-          <div id="screen"></div>
-          <div class="cab">西墙净宽 2.64 米 · 电视柜约 2.20–2.40 米</div>
-        </div>
-        <div class="row"><span id="dims"></span><b class="big" id="angle"></b></div>
-        <p id="feel"></p>
-        <small>正立面严格按西墙 <strong>2.64 米</strong> 净宽比例绘制，可直观看到 75″（63%）与 85″（72%）的留白差距。<a href="https://www.rtings.com/tv/reviews/by-size/size-to-distance-relationship">RTINGS</a> 将 30° 与 40° 分别作为综合观看与沉浸观影参考。</small>
-      </article>
-    </div>
-    <div class="grid2">
-      <article>
-        <span class="badge">建议优先试看 · 视觉和谐</span>
-        <h3>75 英寸（宽约 1.67 m · 占西墙 63%）</h3>
-        <p>在 <strong>2.72 m</strong> 视距下水平视角约 <strong>33.6°</strong>，落入 RTINGS 综合观看舒适区。两侧各有近 <strong>48 cm</strong> 留白，轻松避让右侧高低面板开关，长时间看综艺、新闻、日常刷剧与开灯观影不压迫；建议现场体验先从 75″ 试起，且该档位（如创维壁纸 75Q7K、小米 S Pro 75）国补后更易控制在 ¥4,300–5,000。</p>
-      </article>
-      <article>
-        <span class="badge warn">保留对比 · 现场同机位复核</span>
-        <h3>85 英寸（宽约 1.89 m · 占西墙 72%）</h3>
-        <p>在 <strong>2.72 m</strong> 视距下水平视角约 <strong>37.8°</strong>，逼近 40° 家庭影院黄金线，看 NAS 4K 电影与玩 PS / Switch 主机游戏沉浸感更强。左右各剩约 <strong>37 cm</strong> 留白，<strong>收房务必同机位用纸胶带贴出 75″ 与 85″ 外框对比</strong>，核实右墙高低面板避让及连看两小时字幕的眼部舒适度后再定。</p>
-      </article>
-    </div>
-    <div class="note">
-      <strong>尺寸决策口径：</strong>当前拍板<strong>暂定按 75″ 小米与 85″ 小米两个档位分别保留方案</strong>（同步保留海信、创维、TCL 等品牌对照）。75″ 与 85″ 均待收房后在客厅西墙（净宽 2640 mm）贴纸胶带、同机位同墙宽实坐体验后再最终定夺，不预先锁死 85″；建议优先体验 75″ 的比例与长时间观影舒适度，再对照 85″ 的影院沉浸感与面板避让余量。
-    </div>
-  </section>
-
-  <section id="screen-tech">
-    <div class="tag">02　/　抗反光科学辟谣</div>
-    <h2>低反镜面屏（LR/AR）vs 磨砂雾面屏（AG）：南向采光怎么选？</h2>
-    <p>天琴海 28F 客厅正南紧邻 <strong><code>TM2225</code>（2200×2500 mm 推拉门）</strong> 与封闭阳台外窗 <strong><code>C2122b</code>（2100×2200 mm）</strong>，白天南向侧光极强。线下导购常把“雾面磨砂屏”宣传成“绝对零反光神器”，结合 <strong>海信 U6S Pro 卖场实拍</strong> 与光学原理，先把两类路线拆清：</p>
-    <div class="grid2">
-      <article>
-        <span class="badge">本户首选 · 高通透深黑位</span>
-        <h3>低反镜面屏（LR / AR 减反镀膜）</h3>
-        <ul>
-          <li><strong>原理</strong>：通过多层光学减反膜（AR）或低反偏光片（LR），把原本 4–5% 的屏幕反射率压低到 <strong>1.8%–2.2%</strong>，反射光大幅变暗。</li>
-          <li><strong>真实观感</strong>：画面极其通透锐利、暗场黑位深邃、色彩饱和度无损；面对强点光源时仍会看到极暗的轮廓影子，但不会在整块屏幕上糊成一片白雾。</li>
-          <li><strong>适配天琴海</strong>：客厅已规划 <code>TM2225</code> 双层布纱帘（高密纱帘即可打散刺眼直射光），<strong>LR/AR 低反镜面屏是兼顾白天不刺眼与夜晚影院级黑位的最优解</strong>（代表：小米 S Pro 2026 低反屏、海信黑曜/墨晶低反系、创维黑广角低反）。</li>
-        </ul>
-      </article>
-      <article>
-        <span class="badge warn">警惕营销话术 · 易泛白发灰</span>
-        <h3>磨砂雾面屏（AG 防眩光 / 柔光哑光屏）</h3>
-        <ul>
-          <li><strong>原理</strong>：表面做微米级蚀刻磨砂，将点光源打散成大面积漫反射，让人看不清具体的窗户或人影轮廓。</li>
-          <li><strong>真实代价（辟谣重点）</strong>：漫反射并没有消灭环境光，而是把光均匀铺在屏幕上！白天受 <code>TM2225</code>/<code>C2122b</code> 强侧光斜照时，<strong>屏幕整体黑位会被抬高，暗场明显发灰泛白、通透感与锐度下降</strong>，类似老式雾面显示器。</li>
-          <li><strong>适用边界</strong>：仅适合“完全不拉纱帘、正对强顶灯且只看明亮图文/综艺”的场景；若买来做客厅影音与主机游戏主力屏，<strong>切勿盲目迷信“雾面无倒影”</strong>。</li>
-        </ul>
-      </article>
-    </div>
-    <div class="note ok">
-      <strong>卖场实拍验屏 3 步法（对标海信 U6S Pro 与同店样机）：</strong>
-      ① <strong>手机手电筒斜照法</strong>：打开手机闪光灯呈 45° 斜照黑屏，看反光是一小团极暗的深紫/深灰光斑（优质 LR/AR 低反），还是一大片扩散的灰白色光晕（高雾度磨砂）或刺眼白光（普通无镀膜屏）；
-      ② <strong>开灯看暗场字幕</strong>：播放星空/夜景黑底白字幕，观察黑色背景是否依然扎实不泛白、字幕周围光晕是否干净；
-      ③ <strong>阳台位斜看</strong>：走到距离屏幕中心 35°–45° 的侧面（模拟从餐厅或靠阳台侧沙发观看），确认无明显泛白偏色。
-    </div>
-  </section>
-
-  <section id="gaming">
-    <div class="tag">03　/　主机游戏、隐蔽收纳散热与护眼</div>
-    <h2>PS5 + Switch 主机游戏、隐蔽散热收纳与护眼调光</h2>
-    <p>客厅已明确拍板<strong>不加装独立回音壁</strong>（去掉 eARC 回音壁通道硬性占用），HDMI 2.1 全部留给 <strong>PS5 + Switch + 影音盒 / PC 专线（A-02）</strong>三路直连。选型与柜体落地时，同步核对接口余量、游戏模式稳定性、低亮度护眼调光，以及主机隐蔽收纳、扫地机清扫便利性与散热风道。</p>
-    <div class="grid2">
-      <article>
-        <span class="badge">接口余量 · 不加装回音壁</span>
-        <h3>1. 满血 HDMI 2.1 专供主机与 PC 专线</h3>
-        <ul>
-          <li><strong>不加装独立回音壁</strong>：已明确取消独立回音壁配置，不再硬性预留或占用 eARC 回音壁通道，直接依赖电视自带 2.1.2 音响满足日常观影与游戏。</li>
-          <li><strong>三路直连不抢口</strong>：仅保留 HDMI 2.1 服务 <strong>PS5 + Switch + 影音盒 / PC 专线（A-02）</strong>三路核心信号源；3 口机型（如小米 S Pro 2026）即可轻松全直连免插拔，无需额外加购切换器。</li>
-        </ul>
-      </article>
-      <article>
-        <span class="badge">主机体验 · 稳定低延迟</span>
-        <h3>2. 游戏模式稳定性（ALLM / VRR / 低输入延迟）</h3>
-        <ul>
-          <li><strong>ALLM 自动低延迟</strong>：实测 PS5 或 Switch 切入信号源时能否自动进入低延迟游戏模式，退出切回影视应用后能否稳定恢复正常画质模式。</li>
-          <li><strong>VRR 与画质稳定</strong>：核对开启 VRR（可变刷新率）后是否存在暗场亮度闪烁、控光分区降级或画面撕裂，同时兼顾 Switch 画面缩放与文字清晰度。</li>
-        </ul>
-      </article>
-      <article>
-        <span class="badge">夜间护眼 · 亮度易调</span>
-        <h3>3. 亮度易调性与低亮度频闪表现</h3>
-        <ul>
-          <li><strong>调光顺手度</strong>：确认遥控器快捷菜单能否一键调整背光亮度，并支持影视、主机游戏、夜间等不同信号源独立记忆亮度预设，避免白天刺眼、夜间过亮。</li>
-          <li><strong>低亮度频闪核验</strong>：优先选择<strong>高频 PWM 调光或类 DC 调光</strong>机型，兼顾夜间观影与长时间主机游戏护眼；观影和游戏时同步配合客厅柔和漫反射背景光，降低屏幕与墙面的明暗反差。</li>
-        </ul>
-      </article>
-      <article>
-        <span class="badge">收纳散热 · 扫地机友好</span>
-        <h3>4. PS5 / Switch 隐蔽收纳、扫地机清扫便利性与散热风道</h3>
-        <ul>
-          <li><strong>扫地机刚需一票否决</strong>：电视柜优先悬空设计，底部净高须达 <strong>≥120–140 mm</strong> 供扫地机自由通扫（若改落地柜须零缝密闭封底，严禁留积灰矮脚）；PS5 / Switch 与电源适配器隐蔽入柜、不堆台面。</li>
-          <li><strong>主动/对流散热风道</strong>：PS5 满载发热大，严禁塞入密闭木格；悬空柜须做<strong>下进风 + 顶/背出风烟囱对流</strong>，落地柜须配<strong>温控静音主动排风</strong>，西墙（<code>H101</code> 剪力墙）配合内凹藏线盒暗埋穿线不顶背板。</li>
-        </ul>
-        <div class="controls" style="margin-top:12px">
-          <a href="tv-cooling.html" style="display:inline-block;background:#143c38;color:#fff;padding:7px 14px;border-radius:9px;text-decoration:none;font-size:13.5px;font-weight:600">同框查看主机散热与西墙正立面方案 →</a>
-          <a href="tv-cooling.html" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#e9efea;color:#143c38;border:1px solid #bdcec5;padding:7px 14px;border-radius:9px;text-decoration:none;font-size:13.5px;font-weight:600">新窗口打开 ↗</a>
-        </div>
-        <small>查看悬空柜烟囱对流 / 落地柜主动排风 / 2.64m 西墙正立面可视化方案</small>
-      </article>
-    </div>
-    <div class="note ok">
-      <strong>接口、收纳与护眼快速核对口诀：</strong>已拍板不加装独立回音壁，3 口 HDMI 2.1 专供 <strong>PS5 + Switch + 影音盒/PC</strong> 不抢口 → 实测 ALLM/VRR 切口稳不稳 → 夜间低亮度测频闪与暗场细节 → 落回电视柜 ≥120–140 mm 扫地机通扫净空与主机散热风道（详见 <a href="tv-cooling.html">主机散热与西墙方案</a>）。
-    </div>
-  </section>
-
-  <section id="depth">
-    <div class="tag">04　/　外观与贴墙</div>
-    <h2>从餐厅侧看西墙，薄 12 毫米值多少钱？</h2>
-    <div class="grid2">
-      <div>
-        <div class="compare">
-          <img src="../assets/tv/tv-3.png" alt="2026款侧面6.4厘米">
-          <img src="../assets/tv/tv-4.png" alt="2027款侧面5.2厘米">
-          <i></i>
-          <input id="slide" aria-label="拖动分界线对比厚度" type="range" min="0" max="100" value="50">
-        </div>
-        <div class="controls">
-          <button onclick="split(100)">6.4 cm 旧款</button>
-          <button onclick="split(14)">对齐侧边</button>
-          <button onclick="split(0)">5.2 cm 新款</button>
-        </div>
-        <small>拖动白线，左边为 2026 款，右边为 2027 款。注意左侧黑色机身厚度差异；若选创维壁纸 75Q7K 等超薄贴墙款，还需额外核实挂架与内凹藏线盒深度。</small>
+  <header class="topbar tqh-embed-hide">
+    <div class="topbar-inner">
+      <a class="brand-title" href="../index.html">客厅电视选购与西墙视距方案</a>
+      <div class="topbar-actions">
+        <a href="tv-cooling.html" style="font-size:13px;text-decoration:none;">主机散热方案 →</a>
+        <button class="btn-slim" type="button" onclick="window.print()">打印 / PDF</button>
       </div>
-      <figure>
-        <img src="../assets/tv/tv-5.png" alt="上图餐厅看阳台，下图阳台看餐厅">
-        <figcaption>上图从餐厅看向正南阳台，电视在右侧西墙概念示意（早期效果图仅看空间尺度，最终方向以东户 CAD 西墙电视、东墙沙发与正南封闭阳台为准）。</figcaption>
-      </figure>
     </div>
-    <article>
-      <div class="row"><h3>实际凸出西墙墙面多少？</h3><strong id="gaptext"></strong></div>
-      <input aria-label="挂架和走线净空，毫米" type="range" min="5" max="80" value="10" id="gap">
-      <div id="depthbars"></div>
-      <p class="sub">总厚度按最厚处加背后净空估算。两款挂架和线材净空相同时只差 12 毫米；插头或未内凹的插座多占 12 毫米就会直接抵消超薄优势。西墙优先白墙配低柜，建议预留 50mm 穿线管或内凹 86 藏线盒，不按特定机型死做嵌入凹槽。</p>
-    </article>
-  </section>
+  </header>
 
-  <section id="cost">
-    <div class="tag">05　/　采购与比价</div>
-    <h2>同档比价，再算送装落地价</h2>
-    <p>下表整合 2026 年市场活动与苏宁线下采风记录（2026 1 级能效国补按 15% 立减、<strong>单件封顶 ¥1,500</strong>）。不同日期、地区和门店政策不可直接等同，临近入住时按厦门实际结算页与书面报价复核。</p>
-    <div id="prices"></div>
-    <div class="note warn">
-      <strong>⚠️ 创维壁纸 75Q7K 苏宁国补 ~¥5,000 专项核查清单：</strong>
-      ① <strong>严防样机/展机</strong>：合同与发票注明“全新未拆封正品”，到货进工程模式核验通电时长；
-      ② <strong>挂架与安装费</strong>：壁纸电视专用无缝贴墙挂架及超薄安装常另收 ¥300–600，谈价时必须写进落地总价；
-      ③ <strong>主机形态与走线</strong>：核实该型号为<strong>一体超薄机身</strong>还是<strong>分体主机盒</strong>（分体需预埋专用扁线或确认电视柜放置位，一体机则须保证西墙插座内凹不顶背板）。
+  <nav class="subnav" aria-label="本页章节">
+    <div class="subnav-inner">
+      <div class="subnav-links">
+        <a href="#view">视距试算</a>
+        <a href="#screen-tech">低反 vs 雾面</a>
+        <a href="#gaming">主机与散热</a>
+        <a href="#depth">贴墙厚度</a>
+        <a href="#cost">比价试算</a>
+        <a href="#spec">硬件对比</a>
+        <a href="#eco">联动与口碑</a>
+        <a href="#install">西墙施工验收</a>
+      </div>
+      <button class="btn-slim" type="button" onclick="window.print()">打印</button>
     </div>
-    <div class="grid2">
-      <article>
-        <h3>填入实际报价</h3>
-        <label>当前方案<select id="model"></select></label>
-        <div class="grid2 tight">
-          <label>2026 款裸机（元）<input id="q1" type="number" min="0" value="5034"></label>
-          <label>2027 款裸机（元）<input id="q2" type="number" min="0" value="7479"></label>
+  </nav>
+
+  <main id="home">
+    <!-- Compact Editorial Masthead + 4 KPI Cards -->
+    <div class="masthead">
+      <div class="masthead-top">
+        <div>
+          <h1>75″ 还是 85″？客厅西墙低反屏选购手册</h1>
+          <p class="masthead-lead">东户 CAD 实证：<strong>西墙电视（<code>H101</code> 200mm 剪力墙，净宽 2640mm）</strong>、东墙沙发（净开间 3175mm，视距 <strong>2.70–2.75 m</strong>）。暂定 <strong>75″ / 85″ 小米双档保留</strong>，优先 <strong>LR/AR 低反镜面屏</strong>，<strong>不加装独立回音壁</strong>。</p>
         </div>
-        <label id="altlabel" hidden>其他机型裸机（元）<input id="alt" type="number" min="0"></label>
-        <div class="grid2 tight">
-          <label>挂架与安装<input id="mount" type="number" min="0" value="400"></label>
-          <label>搬运及线材<input id="extras" type="number" min="0" value="0"></label>
-          <label>自选配件 / 联动<input id="addon" type="number" min="0" value="0"></label>
-          <label>目标总额<input id="budget" type="number" min="0" value="5500"></label>
+        <a class="tool-strip-btn" href="#cost">算落地总价 ↓</a>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <span class="kpi-label">尺寸保留策略</span>
+          <b class="kpi-val">75″ / 85″</b>
+          <span class="kpi-sub">小米双档分别保留 · 现场贴框定夺</span>
         </div>
-        <button id="reset">恢复历史示例</button>
-        <p class="sub">示例按挂架送装 300～500 元的中间值估算，商家已含则填 0。已拍板不加装独立回音壁，无需计入回音壁预算；搬运、线材、HA 主机等按实际增购填写。</p>
-      </article>
-      <article class="dark" aria-live="polite">
-        <small id="chosen"></small>
-        <b class="big" id="total"></b>
-        <div id="remaining"></div>
-        <div class="bar"><i id="meter"></i></div>
-        <p id="breakdown"></p>
-        <hr>
-        <h3 id="spread"></h3>
-        <p id="advice"></p>
-        <small>两代按同一附加费比较。差价 ≤500 元优先新款，501～800 元看第四个接口，801～1200 元倾向旧款，再高就选旧款。差价原则服从总预算。</small>
-        <p id="cap"></p>
-      </article>
+        <div class="kpi-card">
+          <span class="kpi-label">CAD 实算视距</span>
+          <b class="kpi-val">2.72 m</b>
+          <span class="kpi-sub">净开间 3175mm · 区间 2.70–2.75m</span>
+        </div>
+        <div class="kpi-card accent">
+          <span class="kpi-label">裸机参考目标</span>
+          <b class="kpi-val">¥5,000</b>
+          <span class="kpi-sub">国补 15% 单件封顶 ¥1,500</span>
+        </div>
+        <div class="kpi-card accent">
+          <span class="kpi-label">含安装预算</span>
+          <b class="kpi-val">¥5,500</b>
+          <span class="kpi-sub">升级上限 ¥6,500 · 免独立回音壁</span>
+        </div>
+      </div>
     </div>
-    <p>相同条件优先小米（保留米家与现有影视会员）。创维壁纸 75Q7K 胜在超薄贴墙颜值与 75″ 黄金比例，海信 U6S Pro 胜在低反实拍质感；跨品牌选择前请同步核算会员迁移与挂架安装总价。</p>
-  </section>
 
-  <section id="spec">
-    <div class="tag">06　/　硬件对比</div>
-    <h2>从 EA55、ES75 升级，差别在哪里？</h2>
-    <p>旧机按 2022 款标准版整理。既有电视使用四年仍觉得流畅，因此无需单为处理器购买 RGB 款；把预算集中在 <strong>LR/AR 低反屏、Mini LED 控光分区与足额 HDMI 2.1</strong>。</p>
-    <table class="spec">
-      <thead><tr><th>规格</th><th>EA55 · 2022</th><th>ES75 · 2022</th><th>S Pro 85 · 2026</th><th>S Pro 85 RGB · 2027</th></tr></thead>
-      <tbody id="hardware"></tbody>
-    </table>
-    <p class="sub">2026 款分区按 85 英寸实测 2880 个（75 英寸分区数按实机规格表核对）；2027 款按品牌控色口径列示，不能与传统控光数量直接比较。两款均按标准版，未混入至尊版。</p>
-    <div class="grid3">
-      <article><h3>日常响应</h3>主频从 ES75 的 1.5 到 1.8 GHz，运行内存翻倍。4 GB 作为采购下限，64 GB 已够常用应用。画质芯片不决定菜单快慢。</article>
-      <article><h3>看电影和字幕</h3>从 60 到 2880 个分区，控光颗粒更细。实看黑底白字幕是否发灰、夜景是否丢暗部，留意杜比视界、HDR10 与低码率画面。</article>
-      <article><h3>主机与电脑</h3>优先 4K 120Hz、VRR 可变刷新率与 ALLM 自动低延迟。PS 主机在兼容游戏使用高帧率与 VRR，Switch 关注画面缩放与文字锐度；165/180Hz 更多留给电脑。</article>
-    </div>
-    <details open>
-      <summary>哪些功能值得加钱？</summary>
-      <p><strong>优先</strong>　低反镜面屏（LR/AR）、实测亮度、暗场控光、操作跟手以及够用的 HDMI。正南封闭阳台侧光强，务必白天从沙发两端试看。</p>
-      <p><strong>按需</strong>　超薄贴墙（如壁纸系）、广色域、可调 MEMC、机身 2.1.2 音响清晰度、USB 3.0 与 Wi-Fi 6。已拍板不加装独立回音壁，现场试听机身自带对白清晰度即可。</p>
-      <p><strong>不单独加钱</strong>　8K、倍频电竞模式、极限瞬时亮度、超大存储、AI 标签、摄像头和音响联名。手头已有 NAS，电视主要承担播放与显示。</p>
-    </details>
-    <details>
-      <summary>Mini LED、RGB、OLED 和 QLED 怎么理解？</summary>
-      <p>Mini LED 通过更多小型背光源调节局部亮暗，仍可能有轻微光晕；RGB 系列增加分色控制；QLED 为量子点广色域技术，可与 Mini LED 同时出现；OLED 像素自发光、暗室纯黑极佳，但 75″/85″ 大尺寸成本高且白天强侧光亮度不及 Mini LED。结合天琴海正南大采光面与预算，优先看低反 Mini LED。</p>
-    </details>
-  </section>
+    <!-- Section 01: Interactive Viewing Distance Simulator (First Screen!) -->
+    <section id="view" style="padding-top: 6px;">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">01 · 空间与尺寸</span>
+          <h2>2.72 m 视距 × 2640 mm 西墙实时试算</h2>
+        </div>
+        <small>优先试看 75″（占墙 63%），保留 85″（占墙 72%）同机位对比</small>
+      </div>
 
-  <section id="eco">
-    <div class="tag">07　/　生态联动</div>
-    <h2>智能家居联动</h2>
-    <p>小米两款可直接纳入米家；若最终选用海信或创维，日常影视播放完全不受影响，只需在米家/HA 中用手动「观影模式」按键联动灯光与 <code>TM2225</code> 遮光帘即可，无需为电视单独强绑跨品牌开关机触发。</p>
-    <div class="grid3">
-      <article><h3>米家优先</h3><p>电视和手机米家使用同一中国大陆区小米账号。2026 款支持电视端米家与摄像机画中画，兼容范围需现场核对家中设备型号。</p></article>
-      <article><h3>苹果家庭</h3><p>2026 款支持 AirPlay 投屏。大陆版未查到原生 HomeKit 认证，AirPlay 仅用于投屏，不等同于在家庭 App 中直接控机。</p></article>
-      <article><h3>Home Assistant</h3><p>小米官方 Xiaomi Home 集成可导入支持的米家设备，具体实体需实测；HA 传统 Xiaomi TV 集成仅限 MIUI，不保证澎湃 OS 可用。</p></article>
-    </div>
-    <h3>接入与场景</h3>
-    <table>
-      <thead><tr><th>场景</th><th>配置方法</th><th>边界</th></tr></thead>
-      <tbody>
-        <tr><td>观影调光</td><td>在米家创建手动观影场景，收拢 <code>TM2225</code> 遮光布帘至 25% 或全闭、关客厅主灯。</td><td>按键触发最稳妥，跨品牌电视均适用。</td></tr>
-        <tr><td>查看门口</td><td>小米电视端米家打开摄像机直播，支持时切换画中画。</td><td>先核对摄像机型号与直播权限。</td></tr>
-        <tr><td>苹果语音控制</td><td>在 HA 添加 HomeKit Bridge，发布已验证的观影场景或电视实体。</td><td>电视类实体需按文档使用独立配件模式，关机后唤醒需实测。</td></tr>
-      </tbody>
-    </table>
-    <div class="note">已有小米影视会员先登录验证片库与并发限制（激活码型同一时间限一台）。暂不把 Apple TV、独立电视盒列为必购。<a href="https://h5.tv.mi.com/store/card/faq">会员说明</a></div>
-  </section>
+      <div class="grid2">
+        <article class="card">
+          <h3>东户 CAD 实测比例试算器</h3>
+          <small>客厅两墙净开间 3175 mm，西墙净宽 2640 mm，默认人眼至屏幕 2.72 m。</small>
+          <div class="controls" id="sizes"></div>
+          <div class="row"><b>眼睛至屏幕</b><strong id="distance"></strong></div>
+          <input id="dist" aria-label="视距，米" type="range" min="1.8" max="4" value="2.72" step=".01">
+          <div class="wall">
+            <div id="screen"></div>
+            <div class="cab">西墙净宽 2.64 m · 悬空电视柜约 2.20–2.40 m</div>
+          </div>
+          <div class="row"><span id="dims" style="font-size:13.5px;color:var(--tqh-muted);"></span><b class="big" id="angle"></b></div>
+          <p id="feel" style="font-size:14px;"></p>
+          <small>正立面按西墙 <strong>2.64 m</strong> 等比绘制；<a href="https://www.rtings.com/tv/reviews/by-size/size-to-distance-relationship">RTINGS</a> 将 30° / 40° 分别作为综合观看与影院沉浸参考。</small>
+        </article>
 
-  <section id="review">
-    <div class="tag">08　/　证据与实拍</div>
-    <h2>网络评价与实测参考</h2>
-    <div class="grid2">
-      <article>
-        <h3>小米 S Pro 85 Mini LED 2026</h3>
-        <p>公开实测优势集中在高亮、低反和游戏响应：tvlabs 实测 25% 窗口峰值约 3400 尼特，反射率约 2.0%，95.3% DCI-P3，85 英寸 2880 分区，4K 60Hz 输入延迟 13.4ms，支持 VRR/ALLM。取舍在于百兆有线网口对极高码率 NAS 原盘不算宽裕（建议实测 Wi-Fi 6 或 Mac mini 直出）。</p>
-        <p><a href="https://tvlabs.cn/post/276">tvlabs 2026 实测 ↗</a>　<a href="https://post.smzdm.com/p/a65r8lee/">什么值得买实测 ↗</a></p>
+        <div class="photo-stack">
+          <figure class="plate">
+            <img src="../assets/tv/tv-2.png" alt="同机位上图75英寸，下图85英寸" data-zoom="沙发正中同机位：上 75 英寸 vs 下 85 英寸">
+            <figcaption>沙发正中同机位对比：上 <strong>75″</strong>（左右留白 48cm）vs 下 <strong>85″</strong>（左右留白 37cm）。点击查看大图。</figcaption>
+          </figure>
+          <figure class="plate plate-secondary">
+            <img src="../assets/tv/tv-1.png" alt="沙发靠阳台一侧斜看电视效果" data-zoom="靠南阳台侧沙发斜看西墙电视效果">
+            <figcaption>靠南阳台侧斜看视角：核验白天正南侧光抗反与大视角偏色。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <article class="card card-top-green">
+          <span class="badge">建议优先试看 · 视觉和谐</span>
+          <h3>75 英寸（宽 1.67 m · 占西墙 63%）</h3>
+          <p>2.72 m 视距水平视角 <strong>33.6°</strong>，两侧各有 <strong>48 cm</strong> 留白，轻松避让右侧高低面板，日常刷剧与开灯观影无压迫；小米 S Pro 75、创维壁纸 75Q7K 国补后易落在 ¥4,300–5,000。</p>
+        </article>
+        <article class="card card-top-accent">
+          <span class="badge warn">保留对比 · 收房贴框复核</span>
+          <h3>85 英寸（宽 1.89 m · 占西墙 72%）</h3>
+          <p>2.72 m 视距水平视角 <strong>37.8°</strong>，逼近 40° 影院线，NAS 4K 电影与 PS5 / Switch 沉浸感更强；左右余 <strong>37 cm</strong>，收房务必贴纸胶带实坐复核面板避让与字幕舒适度后再定。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 02: Anti-reflection science -->
+    <section id="screen-tech">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">02 · 抗反光辟谣</span>
+          <h2>低反镜面屏（LR/AR）vs 磨砂雾面屏（AG）</h2>
+        </div>
+        <small>正南大采光（TM2225 推拉门 + C2122b 外窗）· 结合海信 U6S Pro 卖场实拍</small>
+      </div>
+
+      <div class="grid2">
+        <article class="card card-top-green">
+          <span class="badge">本户首选 · 高通透深黑位</span>
+          <h3>低反镜面屏（LR / AR 减反镀膜）</h3>
+          <ul>
+            <li><strong>光学表现</strong>：反射率由 4–5% 压低至 <strong>1.8%–2.2%</strong>，仅留极暗轮廓而不糊成白雾。</li>
+            <li><strong>画面优势</strong>：暗场黑位深邃、锐度与饱和度无损；搭配 <code>TM2225</code> 高密纱帘即可化解白天直射光。</li>
+            <li><strong>代表对照</strong>：小米 S Pro 2026 低反屏、海信 U6S Pro / 墨晶低反、创维黑广角低反。</li>
+          </ul>
+        </article>
+        <article class="card card-top-accent">
+          <span class="badge warn">警惕营销话术 · 侧光易泛灰</span>
+          <h3>磨砂雾面屏（AG 防眩 / 柔光哑光）</h3>
+          <ul>
+            <li><strong>辟谣重点</strong>：微蚀刻漫反射并未消灭环境光，而是把强光均匀摊平在整块屏幕上。</li>
+            <li><strong>真实代价</strong>：白天受正南强侧光斜照时<strong>整体黑位被抬高、暗场发灰发白</strong>，锐度下降。</li>
+            <li><strong>适用边界</strong>：仅适合不拉纱帘且只看明亮综艺的工况，不作为客厅影音主力屏盲目迷信。</li>
+          </ul>
+        </article>
+      </div>
+
+      <details class="fold">
+        <summary>卖场实拍验屏 3 步法（对标海信 U6S Pro 与小米样机）</summary>
+        <div class="fold-body">
+          <ul>
+            <li><strong>① 手机手电筒 45° 斜照黑屏</strong>：优质 LR/AR 仅呈极暗深紫/深灰小光斑；高雾度磨砂会扩散为大片灰白光晕；无镀膜普通屏则刺眼反白。</li>
+            <li><strong>② 开灯看星空/夜景黑底白字幕</strong>：确认暗场黑位扎实不发灰、字幕周围无明显光晕溢出。</li>
+            <li><strong>③ 35°–45° 侧面斜看</strong>：模拟餐厅与靠阳台侧沙发观看，确认无明显泛白偏色。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section 03: Gaming, Cooling & Eye Care -->
+    <section id="gaming">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">03 · 主机与收纳散热</span>
+          <h2>PS5 / Switch、隐蔽散热风道与夜间护眼</h2>
+        </div>
+        <small>不加装独立回音壁 · 3 口 HDMI 2.1 全直连不抢口</small>
+      </div>
+
+      <div class="grid2">
+        <article class="card">
+          <span class="badge">接口余量 · 免独立回音壁</span>
+          <h3>1. HDMI 2.1 三路直连专供</h3>
+          <ul>
+            <li>已明确<strong>不加装独立回音壁</strong>，不再占用 eARC 通道，日常观影直接依靠电视 2.1.2 音响。</li>
+            <li>3 口满血机型（如小米 S Pro 2026）正好全直连 <strong>PS5 + Switch + 影音盒 / PC 专线（A-02）</strong>，免插拔免买切换器。</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="badge">主机体验 · 稳定低延迟</span>
+          <h3>2. ALLM / VRR 切换稳定性</h3>
+          <ul>
+            <li>实测 PS5 / Switch 切入时自动进入低延迟游戏模式，退回影视应用后稳定恢复正常画质模式。</li>
+            <li>核对开启 VRR 后暗场是否闪烁、控光分区是否降级，并检查 Switch 画面缩放与字体锐度。</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="badge">夜间护眼 · 亮度易调</span>
+          <h3>3. 独立亮度记忆与低亮度频闪</h3>
+          <ul>
+            <li>确认遥控器快捷菜单可一键调背光，并支持影视 / 主机 / 夜间信号源独立记忆亮度。</li>
+            <li>优先<strong>高频 PWM 或类 DC 调光</strong>机型，配合柔和墙面漫反射背景光降低明暗反差。</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="badge warn">收纳散热 · 扫地机刚需</span>
+          <h3>4. 离地 16cm 悬空柜与主机排热风道</h3>
+          <ul>
+            <li><strong>扫地机刚需一票否决</strong>：悬空电视柜统一离地 <strong>160 mm</strong>（下限 ≥120–140 mm，外深 40cm / 内深 ≥35cm），主机与适配器隐蔽入柜不堆台面。</li>
+            <li>PS5 严禁闷入密闭木格：悬空柜做<strong>下进风 + 顶/背 3cm 排热缝烟囱对流</strong>，落地柜须配温控静音主动排风，配合西墙内凹藏线盒不顶背板。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Compact single-line tool link strip -->
+      <div class="tool-strip">
+        <span><strong>主机散热风道与 2.64m 西墙正立面交互图解</strong> · 对比悬空柜烟囱对流 / 落地柜主动排风 / 西墙尺寸关系</span>
+        <div class="tool-strip-links">
+          <a class="tool-strip-btn" href="tv-cooling.html">查看散热方案 →</a>
+          <a class="tool-strip-ext tqh-embed-hide" href="tv-cooling.html" target="_blank" rel="noopener noreferrer">新窗口 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Wall depth & visual slider -->
+    <section id="depth">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">04 · 贴墙厚度</span>
+          <h2>餐厅侧看西墙：薄 12 mm 值多少钱？</h2>
+        </div>
+        <small>拖动白线对比 6.4 cm（2026 款）vs 5.2 cm（2027 款）</small>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="compare">
+            <img src="../assets/tv/tv-3.png" alt="2026款侧面6.4厘米">
+            <img src="../assets/tv/tv-4.png" alt="2027款侧面5.2厘米">
+            <i></i>
+            <input id="slide" aria-label="拖动分界线对比厚度" type="range" min="0" max="100" value="50">
+          </div>
+          <div class="controls" style="margin-top:10px;margin-bottom:6px;">
+            <button type="button" onclick="split(100)">6.4 cm (2026 款)</button>
+            <button type="button" onclick="split(14)">对齐侧边</button>
+            <button type="button" onclick="split(0)">5.2 cm (2027 款)</button>
+          </div>
+          <small>左为 2026 款、右为 2027 款。若考虑创维壁纸 75Q7K 等超薄贴墙款，须额外核实专用挂架与内凹藏线盒深度。</small>
+        </div>
+
+        <figure class="plate">
+          <img src="../assets/tv/tv-5.png" alt="上图餐厅看阳台，下图阳台看餐厅" data-zoom="餐厅与南阳台双向透视概念示意">
+          <figcaption>餐厅与南阳台双向空间尺度示意（最终方向以东户 CAD 西墙电视、东墙沙发与正南封闭阳台为准）。点击查看大图。</figcaption>
+        </figure>
+      </div>
+
+      <article class="card" style="margin-top:14px;">
+        <div class="row"><h3 style="margin:0;">实际凸出西墙墙面估算</h3><strong id="gaptext"></strong></div>
+        <input aria-label="挂架和走线净空，毫米" type="range" min="5" max="80" value="10" id="gap">
+        <div id="depthbars"></div>
+        <small>总厚度按最厚处加背后净空估算。插头或未内凹插座多占 12 mm 就会抵消机身超薄优势；西墙优先白墙 + 50mm 穿线管 / 内凹 86 藏线盒，不按特定机型死做嵌入凹槽。</small>
       </article>
-      <article>
-        <h3>小米 S Pro RGB 2027 / 海信 U6S Pro / 创维 75Q7K</h3>
-        <p>小米 2027 RGB 款实测高亮度与色域亮眼（注意 tvlabs 评测样机为 75″，不可直接套 85″）。线下采风中，<strong>海信 U6S Pro</strong> 低反抗炫表现扎实，适合与小米同场盲测暗场黑位；<strong>创维壁纸 75Q7K</strong> 贴墙颜值高、苏宁国补落地约 ¥5,000 极具吸引力，但务必现场核实控光分区、挂架费用与非样机条款。</p>
-        <p><a href="https://tvlabs.cn/post/295">tvlabs 2027 评测 ↗</a>　<a href="https://www.mi.com/shop/comment/25234.html">小米商城评价页 ↗</a></p>
-      </article>
-    </div>
-    <div class="note">主机输入延迟衡量画面跟手程度，不能代表遥控器流畅度。请把下方的操作测试与低反手电筒验屏作为验机重点。</div>
-  </section>
+    </section>
 
-  <section id="install">
-    <div class="tag">09　/　西墙施工与验收</div>
-    <h2>给设计师和安装师傅的 CAD 落地清单</h2>
-    <div class="note alert">
-      <strong>🚨 东户 CAD 方向铁律（已纠正早期镜像误判）：</strong>
-      <strong>电视墙在客厅西墙（背靠主卧 A，含结构块 <code>H101</code> 200mm 钢筋混凝土剪力墙）</strong>；<strong>沙发墙在客厅东墙（背靠卧室 B，100mm 轻质隔墙）</strong>。切勿再按错误方向排布弱电与插座！
-    </div>
-    <div class="grid2">
-      <article>
-        <h3>西墙（H101 剪力墙）挂装与尺寸预留</h3>
-        <ul>
-          <li><strong>墙体与紧固件（重中之重）</strong>：西墙 <code>H101</code> 为 <strong>200 mm 钢筋混凝土剪力墙</strong>，结构承重极佳；但施工图标注局部表面含<strong>石膏隔音板饰面层</strong>，挂装 75″/85″ 大电视时<strong>必须确认膨胀螺丝穿透石膏饰面层、实打实锚入混凝土结构层</strong>，严禁仅靠石膏板锚栓受力！</li>
-          <li><strong>剪力墙禁深横槽</strong>：<code>H101</code> 剪力墙<strong>严禁暴力开深横槽伤主筋</strong>；预埋 50mm 穿线管或藏线盒须用浅槽、墙面微找平或定制护墙薄基层处理。</li>
-          <li><strong>尺寸与居中高度</strong>：西墙净宽 <strong>2640 mm</strong>，电视柜深约 300 mm、长 2200–2400 mm、高 300–400 mm。坐姿眼高约 105 cm，85″（高约 108 cm）下沿离地约 51 cm、75″（高约 96 cm）下沿离地约 57 cm。<strong>收房用纸胶带分别贴出 75″（167×96 cm）与 85″（189×109 cm）外框</strong>，并重点复核<strong>右墙高低面板避让</strong>。</li>
-        </ul>
-      </article>
-      <article>
-        <h3>布线端口与 28F 大件入户通道</h3>
-        <ul>
-          <li><strong>L-02 网络</strong>：西墙电视位独立 Cat6A 网线回玄关核心交换机。高码率 NAS 原盘实测拖动，若电视百兆口受限，优先用客厅南侧 <code>L-03</code> AP 的 5GHz/Wi-Fi 6 或 Mac mini 直出。</li>
-          <li><strong>A-02 影音管</strong>：东北书房 C 至客厅西墙留可换线管，选光纤 HDMI 或匹配规格 HDBaseT，核对两端供电与 4K 60/120Hz 传输。</li>
-          <li><strong>电源与内凹盒</strong>：电视区上下合计 6–8 个电源位，上排插座用内凹藏线盒并避开挂板孔位，确保超薄贴墙不顶插头。</li>
-          <li><strong>28F 入户利好</strong>：CAD 确认公区配 <strong><code>DT2</code> 担架梯（前室 <code>21.79㎡</code>）+ 入户门 <code>FDM1124乙</code>（洞口 <code>1100×2400 mm</code>）</strong>，75″/85″ 整箱进梯进户无结构性瓶颈；收房仅复核户内玄关 <strong>860 mm</strong> 通道转弯余量。</li>
-        </ul>
-      </article>
-    </div>
-    <table>
-      <tr><th>设备</th><th>3 口 HDMI 示例（如小米 S Pro 2026）</th><th>4 口 HDMI 示例（如 RGB 2027 / TCL）</th></tr>
-      <tr><td>PS5 主机</td><td>直连满血 4K 120Hz 口（实测 ALLM / VRR）</td><td>独立满血 4K 120Hz 口，实测 VRR 与 HDR</td></tr>
-      <tr><td>影音盒 / PC 专线（A-02）</td><td>A-02 直连，试 4K 60Hz 小字清晰度</td><td>独立输入，不与主机抢口</td></tr>
-      <tr><td>Switch</td><td>直连第 3 口，免插拔随时切换</td><td>独立输入，随时免插拔切换</td></tr>
-      <tr><td>独立回音壁（已拍板不加装）</td><td>不加装回音壁，不占用 eARC 口，3 口正好全直连</td><td>不加装回音壁，余口作为未来设备扩展备用</td></tr>
-    </table>
-    <div class="row"><h3>采购与验收进度　<span id="progress"></span></h3><button id="clear">清空勾选</button></div>
-    <div id="checks" class="grid2"></div>
-    <small id="saved">报价和勾选保存在当前浏览器，换设备不会同步，可打印留档。</small>
-  </section>
+    <!-- Section 05: Price comparison & Total landing cost calculator -->
+    <section id="cost">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">05 · 采购与比价</span>
+          <h2>同档候选比价与送装落地试算</h2>
+        </div>
+        <small>2026 一级能效国补 15% · 单件封顶 ¥1,500 · 自动保存至本机</small>
+      </div>
 
-  <section id="links">
-    <div class="tag">10　/　查证与来源</div>
-    <h2>规格、会员与参考依据</h2>
-    <div class="sources" id="sources"></div>
-    <p class="sub">户型与结构参数依据东户 CAD 施工图（<code>3#28F98㎡户型_t3.dwg</code>）与校准尺寸档案（<code>08_portal/data/dimensions_calibrated.json</code>）。所有图纸数据仅作方案推演，定制下单与挂装打孔须以收房现场激光复尺为准。页面图片与计算器可完全离线运行。</p>
-  </section>
+      <div id="prices"></div>
 
-  <footer>天琴海 28F 东户　·　客厅西墙影音选购手册　<a href="#home">回到顶部 ↑</a></footer>
-</main>
+      <details class="fold">
+        <summary>⚠️ 创维壁纸 75Q7K（苏宁国补 ~¥5,000）专项核查 3 条红线</summary>
+        <div class="fold-body">
+          <ul>
+            <li><strong>① 严防样机/展机</strong>：合同与发票注明“全新未拆封正品”，到货进工程模式核验通电时长。</li>
+            <li><strong>② 挂架与安装费</strong>：专用无缝贴墙挂架及安装常另收 ¥300–600，谈价务必计入落地总价。</li>
+            <li><strong>③ 主机形态与走线</strong>：核实是一体超薄机身还是分体主机盒（分体需预埋专用扁线，一体须确保西墙插座内凹）。</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="grid2" style="margin-top:14px;">
+        <article class="card">
+          <h3>填入实际报价</h3>
+          <label>当前方案<select id="model"></select></label>
+          <div class="grid2 tight">
+            <label>2026 款裸机（元）<input id="q1" type="number" min="0" value="5034"></label>
+            <label>2027 款裸机（元）<input id="q2" type="number" min="0" value="7479"></label>
+          </div>
+          <label id="altlabel" hidden>其他机型裸机（元）<input id="alt" type="number" min="0"></label>
+          <div class="grid2 tight">
+            <label>挂架与安装<input id="mount" type="number" min="0" value="400"></label>
+            <label>搬运及线材<input id="extras" type="number" min="0" value="0"></label>
+            <label>自选配件 / 联动<input id="addon" type="number" min="0" value="0"></label>
+            <label>目标总额<input id="budget" type="number" min="0" value="5500"></label>
+          </div>
+          <div class="row" style="margin-top:6px;">
+            <button id="reset" type="button">恢复参考示例</button>
+            <small>商家已含挂架则填 0 · 不计回音壁</small>
+          </div>
+        </article>
+
+        <article class="card dark" aria-live="polite">
+          <small id="chosen"></small>
+          <b class="big" id="total" style="font-size:32px;margin:4px 0;"></b>
+          <div id="remaining" style="font-size:14px;"></div>
+          <div class="bar" style="background:rgba(255,255,255,0.16);"><i id="meter"></i></div>
+          <p id="breakdown" style="font-size:14px;margin-top:10px;"></p>
+          <hr>
+          <h3 id="spread" style="margin:0 0 6px;"></h3>
+          <p id="advice" style="font-size:14px;color:#e9f1ee;"></p>
+          <small>差价 ≤500 元选新款，501–800 元看第 4 个接口，801–1200 元倾向 2026 款，再高选 2026 款（服从总预算）。</small>
+          <p id="cap" style="font-size:13.5px;color:#f2d3a6;margin-top:8px;"></p>
+        </article>
+      </div>
+      <small>相同条件优先小米（沿用米家与既有影视会员）；跨品牌选择创维 75Q7K 或海信 U6S Pro 前，请同步核算挂架费与会员迁移成本。</small>
+    </section>
+
+    <!-- Section 06: Hardware comparison -->
+    <section id="spec">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">06 · 硬件对比</span>
+          <h2>从 EA55 / ES75 升级的核心差异</h2>
+        </div>
+        <small>预算聚焦 LR/AR 低反屏、Mini LED 控光分区与足额 HDMI 2.1</small>
+      </div>
+
+      <table class="spec">
+        <thead><tr><th>规格</th><th>EA55 · 2022</th><th>ES75 · 2022</th><th>S Pro 85 · 2026</th><th>S Pro 85 RGB · 2027</th></tr></thead>
+        <tbody id="hardware"></tbody>
+      </table>
+      <small>2026 款分区按 85″ 2880 个列示（75″ 按实机规格核对）；2027 款按品牌控色口径列示，均按标准版整理。</small>
+
+      <div class="grid3">
+        <article class="card"><h3>日常流畅度</h3><p style="font-size:13.8px;">A73 1.8GHz + 4GB 内存作为采购下限，64GB 存储够用；画质芯片不决定菜单跟手度。</p></article>
+        <article class="card"><h3>电影与暗场字幕</h3><p style="font-size:13.8px;">由 60 跃升至 2880 分区，现场重点验黑底白字幕光晕、杜比视界与夜景暗部细节。</p></article>
+        <article class="card"><h3>主机与 PC 专线</h3><p style="font-size:13.8px;">优先 4K 120Hz、VRR 与 ALLM；Switch 看缩放锐度，165/180Hz 更多留给 PC 专线。</p></article>
+      </div>
+
+      <details class="fold">
+        <summary>配置取舍：哪些值得加钱？Mini LED / RGB / OLED / QLED 怎么分？</summary>
+        <div class="fold-body">
+          <p><strong>优先加钱：</strong>LR/AR 低反镜面屏、实测控光与亮度、遥控操作跟手、足额 HDMI 2.1。</p>
+          <p><strong>按需考虑：</strong>超薄贴墙、广色域、可调 MEMC、机身 2.1.2 对白清晰度、USB 3.0 与 Wi-Fi 6。</p>
+          <p><strong>不单独加钱：</strong>8K、极限瞬时亮度、超大存储、AI 噱头、摄像头与联名音响（已有 NAS 承担片源）。</p>
+          <p><strong>面板速记：</strong>Mini LED 高亮抗侧光适合本户正南大采光；RGB 增加分色控光；QLED 属量子点广色域可叠加；OLED 暗室黑位极佳但 75″/85″ 高价且强侧光亮度不及 Mini LED。</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section 07: Smart Home Eco & Real-world Reviews -->
+    <section id="eco">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">07 · 生态与实测</span>
+          <h2>智能联动边界与公开评测参考</h2>
+        </div>
+        <small>按键触发「观影模式」联动遮光帘与灯光，跨品牌同样顺手</small>
+      </div>
+
+      <div class="grid3">
+        <article class="card"><h3>米家生态</h3><p style="font-size:13.8px;">同一大陆区小米账号登录；2026 款支持电视端米家与摄像机画中画（以实机兼容为准）。</p></article>
+        <article class="card"><h3>Apple 家庭</h3><p style="font-size:13.8px;">支持 AirPlay 投屏，无原生 HomeKit 认证；如需语音控制可通过 HA HomeKit Bridge 发布观影场景。</p></article>
+        <article class="card"><h3>Home Assistant</h3><p style="font-size:13.8px;">通过官方 Xiaomi Home 集成导入并实测实体；暂不把 Apple TV 或独立电视盒列为必购。</p></article>
+      </div>
+
+      <div id="review" class="grid2">
+        <article class="card">
+          <h3>小米 S Pro 85 Mini LED 2026</h3>
+          <p style="font-size:13.8px;">tvlabs 实测 25% 窗口峰值约 3400 nit、反射率约 2%、95.3% DCI-P3、2880 分区、4K 60Hz 输入延迟 13.4ms、支持 VRR/ALLM。短板在百兆有线口，高码率 NAS 原盘建议实测 Wi-Fi 6 或 Mac mini 直出。</p>
+          <p><a href="https://tvlabs.cn/post/276">tvlabs 2026 实测 ↗</a>　<a href="https://post.smzdm.com/p/a65r8lee/">什么值得买实测 ↗</a></p>
+        </article>
+        <article class="card">
+          <h3>S Pro RGB 2027 / 海信 U6S Pro / 创维 75Q7K</h3>
+          <p style="font-size:13.8px;">2027 RGB 款评测样机为 75″ 不可直套 85″；<strong>海信 U6S Pro</strong> 低反抗炫扎实适合同场盲测黑位；<strong>创维壁纸 75Q7K</strong> 贴墙颜值与 ~¥5,000 国补价突出，务必核控光分区、挂架费及全新未拆封条款。</p>
+          <p><a href="https://tvlabs.cn/post/295">tvlabs 2027 评测 ↗</a>　<a href="https://www.mi.com/shop/comment/25234.html">小米商城评价页 ↗</a></p>
+        </article>
+      </div>
+
+      <details class="fold">
+        <summary>查看智能联动场景表与小米影视会员说明</summary>
+        <div class="fold-body">
+          <table>
+            <thead><tr><th>场景</th><th>配置方式</th><th>边界说明</th></tr></thead>
+            <tbody>
+              <tr><td>观影调光</td><td>米家创建手动观影场景，收拢 <code>TM2225</code> 遮光帘至 25% 或全闭、关主灯</td><td>按键触发最稳，跨品牌电视通用</td></tr>
+              <tr><td>查看门口</td><td>电视端米家调起摄像机直播或画中画</td><td>核对摄像机型号与直播权限</td></tr>
+              <tr><td>苹果语音</td><td>HA 经 HomeKit Bridge 发布观影场景或电视独立配件</td><td>关机唤醒能力需现场实测</td></tr>
+            </tbody>
+          </table>
+          <p class="sub">已有小米影视会员请先登录核验并发限制（激活码型同一时间限一台）。<a href="https://h5.tv.mi.com/store/card/faq">会员官方说明 ↗</a></p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section 08: West Wall Construction & 13-item Checklist -->
+    <section id="install">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">08 · 施工与验收</span>
+          <h2>西墙 H101 剪力墙落地清单与验收进度</h2>
+        </div>
+        <small>核对状态自动保存至本机浏览器</small>
+      </div>
+
+      <div class="note alert">
+        <strong>🚨 东户 CAD 方向铁律：</strong><strong>电视墙在客厅西墙（背靠主卧 A，<code>H101</code> 200mm 钢筋混凝土剪力墙）</strong>；<strong>沙发墙在客厅东墙（背靠卧室 B，100mm 轻质隔墙）</strong>。严禁剪力墙开深横槽，且挂装膨胀螺丝必须穿透表面石膏隔音板锚入混凝土结构层！
+      </div>
+
+      <div class="grid2">
+        <article class="card">
+          <h3>西墙挂装与高度预留</h3>
+          <ul>
+            <li><strong>承重紧固</strong>：膨胀螺丝穿透石膏饰面实打锚入 <code>H101</code> 200mm 混凝土结构层，禁浅锚、禁暴力开深横槽。</li>
+            <li><strong>中心高度</strong>：西墙净宽 <strong>2640 mm</strong>，坐姿眼高约 105cm；85″ 下沿离地约 51cm、75″ 约 57cm（避让离地 16cm 悬空电视柜）。</li>
+            <li><strong>收房贴框</strong>：纸胶带贴出 75″（167×96cm）与 85″（189×109cm）外框，重点复核右墙高低面板避让。</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>布线端口与 28F 搬运通道</h3>
+          <ul>
+            <li><strong>L-02 &amp; A-02</strong>：复用西墙既有网口回核心交换机；书房 C 至西墙留可换影音管（15/20m 光纤 HDMI 2.1 AOC），上下留 6–8 电源位 + 内凹 86 藏线盒避开挂板孔。</li>
+            <li><strong>大件入户</strong>：公区 <strong><code>DT2</code> 担架梯（前室 21.79㎡）+ 入户门 <code>FDM1124乙</code>（1100×2400mm）</strong>无结构瓶颈，仅核户内玄关 860mm 转弯余量。</li>
+          </ul>
+        </article>
+      </div>
+
+      <details class="fold">
+        <summary>查看 3 口 vs 4 口 HDMI 分配示意表（已定不加装独立回音壁）</summary>
+        <div class="fold-body">
+          <table>
+            <thead><tr><th>设备</th><th>3 口 HDMI（如小米 S Pro 2026）</th><th>4 口 HDMI（如 RGB 2027 / TCL）</th></tr></thead>
+            <tbody>
+              <tr><td>PS5 主机</td><td>满血 4K 120Hz 口（实测 ALLM / VRR）</td><td>独立满血 4K 120Hz 口</td></tr>
+              <tr><td>影音盒 / PC 专线（A-02）</td><td>A-02 直连，核 4K 60Hz 小字锐度</td><td>独立输入，不与主机抢口</td></tr>
+              <tr><td>Switch</td><td>直连第 3 口，免插拔随时切换</td><td>独立输入，随时切换</td></tr>
+              <tr><td>独立回音壁（不加装）</td><td>不占 eARC，3 口正好全直连</td><td>不加装，余口留给未来扩展</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="row" style="margin:18px 0 10px;">
+        <h3 style="margin:0;">采购与现场验收清单　<span id="progress" style="color:var(--tqh-accent);font-family:var(--tqh-font-sans);"></span></h3>
+        <button id="clear" class="btn-slim" type="button">清空勾选</button>
+      </div>
+      <div id="checks" class="grid2" style="margin-top:8px;"></div>
+      <small id="saved" style="display:block;margin-top:8px;">报价和勾选保存在当前浏览器，支持打印留档。</small>
+
+      <details class="fold" id="links" style="margin-top:18px;">
+        <summary>参考规格链接与图纸口径依据</summary>
+        <div class="fold-body">
+          <div class="sources" id="sources"></div>
+          <p class="sub" style="margin-top:8px;">结构参数依据东户 CAD（<code>3#28F98㎡户型_t3.dwg</code>）与校准尺寸档案；定制下单与挂装打孔均以收房现场激光复尺为准。</p>
+        </div>
+      </details>
+    </section>
+
+    <footer class="doc-footer tqh-embed-hide">
+      <span>客厅西墙影音选购手册 · 离线可运行</span>
+      <a href="#home">回到顶部 ↑</a>
+    </footer>
+  </main>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="tvLightbox" role="dialog" aria-modal="true" aria-label="查看大图">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="tvLightboxCap"></span>
+        <button type="button" class="btn-slim" id="tvLightboxClose">关闭 (ESC)</button>
+      </div>
+      <img id="tvLightboxImg" src="" alt="">
+    </div>
+  </div>
 
 <script>
 const $=id=>document.getElementById(id),money=n=>'¥'+n.toLocaleString('zh-CN',{maximumFractionDigits:2}),v=id=>Math.max(0,+$(id).value||0);
@@ -483,7 +1133,7 @@ function view(){
   $('feel').textContent=a<30?'画面偏小，字幕和游戏小字要坐近确认。':a<35.5?'视觉和谐、留白充裕，适合日常追剧、综艺与长时间综合观看（75″ 区间）。':a<=40.5?'接近影院级沉浸视角，适合 4K 电影与主机游戏；请重点核对右墙面板避让（85″ 区间）。':'画面占比极大，易接近或超出西墙舒适留白，务必先贴纸胶带实坐测试。';
   document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',b.value==size));
 }
-for(let x of [55,65,75,85,98,100]){let b=document.createElement('button');b.value=x;b.textContent=x+'″';b.onclick=()=>{size=x;view()};$('sizes').append(b)}
+for(let x of [55,65,75,85,98,100]){let b=document.createElement('button');b.type='button';b.value=x;b.textContent=x+'″';b.onclick=()=>{size=x;view()};$('sizes').append(b)}
 $('dist').oninput=view;view();
 
 function split(x){$('slide').toggleAttribute('data-end',+x===0||+x===100);$('slide').value=x;$('slide').parentNode.style.setProperty('--pos',x+'%')}
@@ -492,9 +1142,9 @@ $('slide').oninput=e=>split(e.target.value);split(14);
 function thickness(){
   let g=v('gap');
   $('gaptext').textContent='背后净空 '+g+' mm';
-  $('depthbars').innerHTML=['EA55 (旧)','ES75 (旧)','S Pro 2026','S Pro RGB 2027','创维壁纸 75Q7K (参考超薄)'].map((n,i)=>{
+  $('depthbars').innerHTML=['EA55 (现有)','ES75 (现有)','S Pro 2026','S Pro RGB 2027','创维壁纸 75Q7K (参考超薄)'].map((n,i)=>{
     let t=[79.4,78.8,64,52,32][i];
-    return '<div class="row"><span>'+n+'</span><b>'+t+' + '+g+' = '+(t+g).toFixed(1)+' mm</b></div><div class="bar" style="margin-bottom:10px"><i style="width:'+Math.min((t+g)/1.6,100)+'%"></i></div>';
+    return '<div class="row" style="font-size:13.5px;"><span>'+n+'</span><b>'+t+' + '+g+' = '+(t+g).toFixed(1)+' mm</b></div><div class="bar" style="margin-bottom:9px"><i style="width:'+Math.min((t+g)/1.6,100)+'%"></i></div>';
   }).join('');
 }
 $('gap').oninput=thickness;thickness();
@@ -511,7 +1161,7 @@ let models=[
   ['海信 U6S Pro（低反实拍对照）',4999,6499,'线下采风对照','local','低反镜面屏实拍标杆，与小米 S Pro 2026 同场对比白天抗炫与暗场黑位']
 ];
 
-$('prices').innerHTML='<table><thead><tr><th>候选机型</th><th>75″ 参考价</th><th>85″ 参考价</th><th>85″ 较基准</th><th>天琴海关注点</th><th>来源</th></tr></thead><tbody>'+models.map(([n,p,q,d,u,r],i)=>{
+$('prices').innerHTML='<table><thead><tr><th>候选机型</th><th>75″ 参考价</th><th>85″ 参考价</th><th>85″ 较基准</th><th>核心关注点</th><th>来源</th></tr></thead><tbody>'+models.map(([n,p,q,d,u,r],i)=>{
   let price85=q?money(q)+'<div class="bar"><i style="width:'+Math.min(q/86.21,100)+'%"></i></div>':'<small>主看 75″ 档</small>';
   let diff=q?(q===5034?'基准':(q>5034?'+':'')+(q-5034)):'—';
   let src=u==='local'?'<small>'+d+'</small>':'<a href="'+u+'">'+d+' ↗</a>';
@@ -564,13 +1214,13 @@ let tasks=[
   '确认 L-02 网线、A-02 书房至客厅可换影音管及内凹 86 藏线盒位置，避开挂架孔位',
   '待机唤醒后连续翻菜单、来回切常用应用，实测播放 NAS 高码率 4K 原盘字幕与拖动流畅度',
   'PS5 实测 4K 120Hz、VRR 与 ALLM 稳定性，切换 Switch 与影音盒/PC 专线核对 4K 小字清晰度及 3 口直连不抢口（已确认不加装独立回音壁）',
-  '核对 2026 1 级国补 15%（单件封顶 ¥1,500）、标准版型号、发票保修及送装总价',
+  '核对 2026 一级国补 15%（单件封顶 ¥1,500）、标准版型号、发票保修及送装总价',
   '登录已有小米影视会员核并发限制，实测米家/AirPlay 投屏及客厅 TM2225 遮光帘观影联动',
   '如使用 Home Assistant，验证可用实体后再按需经 HomeKit Bridge 桥接到 Apple 家庭',
-  '夜间低亮度实测背光调节便捷度与频闪表现（优先高频 PWM 或类 DC 调光），并复核电视柜底部 ≥120–140mm 扫地机净空与 PS5/Switch 隐蔽散热风道（见 tv-cooling.html）'
+  '夜间低亮度实测背光调节便捷度与频闪表现（优先高频 PWM 或类 DC 调光），并复核电视柜离地 160mm 扫地机净空与 PS5/Switch 隐蔽散热风道'
 ];
 
-$('checks').innerHTML=tasks.map((t,i)=>'<label class="check"><input type="checkbox" '+(data.done?.[i]?'checked':'')+'>'+t+'</label>').join('');
+$('checks').innerHTML=tasks.map((t,i)=>'<label class="check"><input type="checkbox" '+(data.done?.[i]?'checked':'')+'><span>'+t+'</span></label>').join('');
 
 function save(){
   calc();
@@ -597,8 +1247,18 @@ $('sources').innerHTML=Object.entries({
   'PlayStation 4K 输出说明':'www.playstation.com/zh-hans-cn/support/hardware/ps5-4k-resolution-guide/'
 }).map(([n,u])=>'<a href="https://'+u+'">'+n+' ↗</a>').join('');
 
-document.querySelectorAll('table').forEach(t=>{let w=document.createElement('div');w.className='wrap';t.before(w);w.append(t)});
+document.querySelectorAll('table').forEach(t=>{if(!t.parentElement.classList.contains('wrap')){let w=document.createElement('div');w.className='wrap';t.before(w);w.append(t)}});
 document.querySelectorAll('a[href^="https"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+
+// Lightbox for editorial plates
+const lb=$('tvLightbox'),lbImg=$('tvLightboxImg'),lbCap=$('tvLightboxCap');
+document.querySelectorAll('img[data-zoom]').forEach(img=>{
+  img.addEventListener('click',()=>{lbImg.src=img.src;lbImg.alt=img.alt;lbCap.textContent=img.dataset.zoom;lb.classList.add('open');});
+});
+const closeLb=()=>{lb.classList.remove('open');lbImg.src='';};
+$('tvLightboxClose').onclick=closeLb;
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb();});
 </script>
 </body>
 </html>

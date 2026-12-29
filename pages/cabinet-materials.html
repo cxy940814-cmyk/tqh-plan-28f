@@ -4,36 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>全屋定制柜材料、母婴控味与品牌溢价可视化指南 · 天琴海 28F</title>
+  <link rel="stylesheet" href="../assets/tqh-theme.css" />
+  <script src="../assets/tqh-embed.js"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
-      --background: #f5f5ef;
-      --card: #ffffff;
-      --content: #faf9f4;
-      --border: #e2dfd5;
-      --card-border: #ece9e0;
-      --foreground: #17332f;
-      --muted-foreground: #586f6a;
-      --primary: #0d7a6f;
+      --background: var(--tqh-bg, #f6f5f0);
+      --card: var(--tqh-surface, #ffffff);
+      --content: var(--tqh-surface-soft, #f2f0e8);
+      --border: var(--tqh-border, #e3dfd5);
+      --card-border: #ebe7de;
+      --foreground: var(--tqh-ink, #1e2a27);
+      --muted-foreground: var(--tqh-muted, #616d68);
+      --primary: var(--tqh-primary, #153e38);
       --primary-foreground: #ffffff;
-      --secondary: #e8f2ee;
-      --secondary-foreground: #123d38;
-      --success: #16a34a;
-      --warning: #d97706;
-      --error: #dc2626;
-      --chart-1: #0d7a6f;
-      --chart-2: #2563eb;
-      --chart-3: #7c3aed;
-      --chart-4: #d97706;
-      --chart-5: #dc2626;
+      --secondary: var(--tqh-primary-soft, #e8f0ed);
+      --secondary-foreground: var(--tqh-primary, #153e38);
+      --accent: var(--tqh-accent, #a86f44);
+      --accent-soft: var(--tqh-accent-soft, #f6ede4);
+      --success: var(--tqh-ok, #1f6d52);
+      --warning: var(--tqh-warn, #b06e26);
+      --error: var(--tqh-bad, #b53f34);
+      --chart-1: #153e38;
+      --chart-2: #3b6b63;
+      --chart-3: #7d6b5d;
+      --chart-4: #a86f44;
+      --chart-5: #b53f34;
     }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-family: var(--tqh-font-sans);
+      background: var(--background);
+      color: var(--foreground);
+    }
+    h1, h2, h3 {
+      font-family: var(--tqh-font-serif);
+      letter-spacing: 0.015em;
+    }
+    header, section > div[class*="rounded-2xl"], section[class*="rounded-2xl"] {
+      border-radius: var(--tqh-radius) !important;
+      box-shadow: var(--tqh-shadow);
+    }
+    .tab-btn:hover:not([aria-selected="true"]) {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
     .tab-btn[aria-selected="true"] {
       background: var(--primary);
       color: var(--primary-foreground);
       border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(21, 62, 56, 0.2);
     }
     .pill-active {
       background: var(--primary);
@@ -46,10 +66,16 @@
     svg text {
       font-size: 12px;
     }
+    html.tqh-embedded header {
+      padding: 16px 20px !important;
+    }
+    @media (max-width: 768px) {
+      header { padding: 14px !important; }
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+  <div class="max-w-[1120px] mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-5 min-w-0 tqh-embed-compact-pad">
 
     <!-- Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-3">
@@ -61,8 +87,8 @@
               <span>·</span>
               <span>母婴安全 · 低味防潮 · 溢价透视</span>
             </div>
-            <button type="button" onclick="window.parent&&window.parent!==window?window.parent.postMessage({type:'navigate',tab:'cabinets'},'*'):(location.href='cabinets.html')" class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer transition">← 返回全屋定制柜</button>
-            <button type="button" onclick="window.parent&&window.parent!==window?window.parent.postMessage({type:'navigate',tab:'board_anatomy'},'*'):(location.href='board-anatomy.html')" class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--primary)] hover:border-[var(--primary)] cursor-pointer transition">🧱 七大板材剖面科普 →</button>
+            <button type="button" onclick="window.parent&&window.parent!==window?window.parent.postMessage({type:'navigate',tab:'cabinets'},'*'):(location.href='cabinets.html')" class="tqh-embed-hide inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer transition">← 返回全屋定制柜</button>
+            <button type="button" onclick="window.parent&&window.parent!==window?window.parent.postMessage({type:'navigate',tab:'board_anatomy'},'*'):(location.href='board-anatomy.html')" class="tqh-embed-hide inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--accent-soft)] text-[var(--accent)] hover:border-[var(--accent)] cursor-pointer transition">🧱 七大板材剖面科普 →</button>
           </div>
           <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
             全屋定制柜材料、单价与国产/进口溢价可视化指南

@@ -1,0 +1,165 @@
+/* ============================================================================
+ * 国贸天琴海 28F · 建筑杂志风全站统一设计系统 (tqh-theme.css)
+ * 色板基调：暖米白纸感 (#f6f5f0) + 深墨绿 (#153e38) + 暖木陶土棕 (#a86f44)
+ * ============================================================================ */
+
+:root {
+  /* 核心纸感与版面色板 */
+  --tqh-bg: #f6f5f0;
+  --tqh-surface: #ffffff;
+  --tqh-surface-soft: #f2f0e8;
+
+  /* 品牌主色：深墨绿 */
+  --tqh-primary: #153e38;
+  --tqh-primary-hover: #1e544c;
+  --tqh-primary-soft: #e8f0ed;
+
+  /* 点缀强调：暖木陶土棕 */
+  --tqh-accent: #a86f44;
+  --tqh-accent-hover: #8f5c36;
+  --tqh-accent-soft: #f6ede4;
+
+  /* 文字与边界 */
+  --tqh-ink: #1e2a27;
+  --tqh-muted: #616d68;
+  --tqh-border: #e3dfd5;
+  --tqh-border-strong: #cfc9bc;
+
+  /* 克制语义状态色 */
+  --tqh-ok: #1f6d52;
+  --tqh-ok-soft: #e6f3ec;
+  --tqh-warn: #b06e26;
+  --tqh-warn-soft: #fbf1e2;
+  --tqh-bad: #b53f34;
+  --tqh-bad-soft: #faeae7;
+
+  /* 几何圆角与柔阴影 */
+  --tqh-radius: 14px;
+  --tqh-radius-sm: 10px;
+  --tqh-shadow: 0 4px 18px rgba(21, 62, 56, 0.045);
+  --tqh-shadow-md: 0 10px 28px rgba(21, 62, 56, 0.08);
+
+  /* 杂志字体栈 */
+  --tqh-font-serif: "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+  --tqh-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* 统一版心 */
+  --tqh-container: 1120px;
+}
+
+/* 基础字体与纸感渲染 */
+html {
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--tqh-bg);
+  color: var(--tqh-ink);
+  font-family: var(--tqh-font-sans);
+}
+
+/* 建筑杂志风标题：统一宋体书卷气 */
+h1,
+h2,
+.tqh-serif {
+  font-family: var(--tqh-font-serif);
+  letter-spacing: 0.015em;
+}
+
+/* 统一焦点高亮（键盘无障碍友好） */
+:where(button, a, select, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--tqh-accent);
+  outline-offset: 2px;
+}
+
+/* 统一细质感滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 62, 56, 0.22) transparent;
+}
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(21, 62, 56, 0.2);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(21, 62, 56, 0.36);
+}
+
+/* 建筑杂志卡片、表格与徽章基础润色 */
+.tqh-card {
+  background: var(--tqh-surface);
+  border: 1px solid var(--tqh-border);
+  border-radius: var(--tqh-radius);
+  box-shadow: var(--tqh-shadow);
+}
+
+.tqh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--tqh-primary-soft);
+  color: var(--tqh-primary);
+  border: 1px solid rgba(21, 62, 56, 0.14);
+}
+
+.tqh-pill-accent {
+  background: var(--tqh-accent-soft);
+  color: var(--tqh-accent);
+  border-color: rgba(168, 111, 68, 0.25);
+}
+
+table {
+  border-color: var(--tqh-border);
+}
+
+/* ============================================================================
+ * 嵌入式去套娃净化规则（由 tqh-embed.js 在 iframe 中自动注入 html.tqh-embedded）
+ * ============================================================================ */
+html.tqh-embedded .tqh-embed-hide,
+html.tqh-embedded #backNetBtn,
+html.tqh-embedded #backBtn {
+  display: none !important;
+}
+
+html.tqh-embedded .tqh-embed-compact-pad {
+  padding-top: 10px !important;
+  padding-bottom: 18px !important;
+}
+
+html.tqh-embedded .tqh-embed-slim-header {
+  padding-top: 9px !important;
+  padding-bottom: 9px !important;
+}
+
+/* ============================================================================
+ * 移动端自适应（≤768px 自动单栏宽松留白、不挤不爆宽）
+ * ============================================================================ */
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  .tqh-mobile-stack {
+    grid-template-columns: 1fr !important;
+  }
+
+  .tqh-mobile-pad {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+}

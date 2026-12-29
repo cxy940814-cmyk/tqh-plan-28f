@@ -3,57 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>全屋总预算与软装家具工作台 · 厦门国贸天琴海 28F</title>
+  <title>全屋总预算与软装家具工作台</title>
+  <link rel="stylesheet" href="../assets/tqh-theme.css">
+  <script src="../assets/tqh-embed.js"></script>
   <style>
     :root {
-      --bg: #f5f5ef;
-      --surface: #ffffff;
-      --surface-soft: #faf9f4;
-      --primary: #123d38;
-      --primary-deep: #0b2925;
-      --primary-mid: #1a544d;
-      --primary-tint: rgba(18, 61, 56, 0.08);
-      --accent: #c48850;
-      --accent-soft: #e8c996;
-      --accent-dark: #9c6532;
-      --accent-tint: rgba(196, 136, 80, 0.14);
-      --ink: #1c2422;
-      --ink-secondary: #4d5b57;
-      --ink-muted: #768580;
-      --border: #e2dfd5;
-      --border-strong: #cbc6b8;
-      --success: #1d6b57;
-      --success-tint: rgba(29, 107, 87, 0.11);
-      --warn: #b45309;
-      --warn-tint: rgba(180, 83, 9, 0.12);
-      --danger: #b42318;
-      --danger-tint: rgba(180, 35, 24, 0.11);
-      --info: #2b6777;
-      --info-tint: rgba(43, 103, 119, 0.11);
-      --radius-lg: 18px;
-      --radius-md: 12px;
+      --bg: var(--tqh-bg, #f6f5f0);
+      --surface: var(--tqh-surface, #ffffff);
+      --surface-soft: var(--tqh-surface-soft, #f2f0e8);
+      --primary: var(--tqh-primary, #153e38);
+      --primary-deep: #0e2c27;
+      --primary-mid: var(--tqh-primary-hover, #1e544c);
+      --primary-tint: var(--tqh-primary-soft, #e8f0ed);
+      --accent: var(--tqh-accent, #a86f44);
+      --accent-soft: #f0d5b4;
+      --accent-dark: var(--tqh-accent-hover, #8f5c36);
+      --accent-tint: var(--tqh-accent-soft, #f6ede4);
+      --ink: var(--tqh-ink, #1e2a27);
+      --ink-secondary: #485652;
+      --ink-muted: var(--tqh-muted, #616d68);
+      --border: var(--tqh-border, #e3dfd5);
+      --border-strong: var(--tqh-border-strong, #cfc9bc);
+      --success: var(--tqh-ok, #1f6d52);
+      --success-tint: var(--tqh-ok-soft, #e6f3ec);
+      --warn: var(--tqh-warn, #b06e26);
+      --warn-tint: var(--tqh-warn-soft, #fbf1e2);
+      --danger: var(--tqh-bad, #b53f34);
+      --danger-tint: var(--tqh-bad-soft, #faeae7);
+      --info: #2f6573;
+      --info-tint: rgba(47, 101, 115, 0.11);
+      --radius-lg: var(--tqh-radius, 14px);
+      --radius-md: var(--tqh-radius-sm, 10px);
       --radius-sm: 8px;
-      --shadow-sm: 0 2px 10px rgba(18, 61, 56, 0.05);
-      --shadow-md: 0 12px 32px rgba(18, 61, 56, 0.09);
-      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --shadow-sm: var(--tqh-shadow, 0 4px 18px rgba(21, 62, 56, 0.045));
+      --shadow-md: var(--tqh-shadow-md, 0 10px 28px rgba(21, 62, 56, 0.08));
+      --font-serif: var(--tqh-font-serif, "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif);
+      --font-sans: var(--tqh-font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif);
       --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
 
-      --cat-1: #123d38;
-      --cat-2: #c48850;
-      --cat-3: #a85d46;
-      --cat-4: #2b6777;
-      --cat-5: #3f5878;
-      --cat-6: #6c7559;
+      --cat-1: #153e38;
+      --cat-2: #a86f44;
+      --cat-3: #9e5a47;
+      --cat-4: #2f6573;
+      --cat-5: #435c75;
+      --cat-6: #6b755b;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -61,8 +59,7 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 14px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.58;
     }
 
     /* Topbar */
@@ -70,64 +67,61 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(245, 245, 239, 0.94);
+      background: rgba(246, 245, 240, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
-      max-width: 1280px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 11px 24px;
+      padding: 9px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
+    }
+
+    html.tqh-embedded .topbar-inner {
+      padding: 6px 16px;
+      justify-content: flex-end;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 9px;
       text-decoration: none;
       color: var(--primary);
     }
 
     .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: var(--primary);
-      color: #f5f5ef;
+      color: #f6f5f0;
       display: grid;
       place-items: center;
       font-family: var(--font-serif);
       font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 0;
+      font-size: 14px;
     }
 
     .brand-text {
       font-family: var(--font-serif);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       display: block;
       line-height: 1.25;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--ink-muted);
-      letter-spacing: 0.06em;
-      display: block;
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -135,32 +129,31 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 6px 13px;
       font: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
       white-space: nowrap;
     }
 
     .btn:hover {
       border-color: var(--primary);
       color: var(--primary);
-      transform: translateY(-1px);
       box-shadow: var(--shadow-sm);
     }
 
     .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
-      color: #f5f5ef;
+      color: #ffffff;
     }
 
     .btn-primary:hover {
@@ -169,22 +162,10 @@
       color: #ffffff;
     }
 
-    .btn-gold {
-      background: var(--accent-soft);
-      border-color: var(--accent-soft);
-      color: #1c2e2a;
-    }
-
-    .btn-gold:hover {
-      background: #f0d7ac;
-      border-color: #f0d7ac;
-      color: #122420;
-    }
-
     .btn-danger-ghost {
       color: var(--danger);
-      border-color: rgba(180, 35, 24, 0.25);
-      background: rgba(180, 35, 24, 0.04);
+      border-color: rgba(181, 63, 52, 0.28);
+      background: rgba(181, 63, 52, 0.04);
     }
 
     .btn-danger-ghost:hover {
@@ -194,103 +175,72 @@
     }
 
     .btn-sm {
-      padding: 5px 11px;
+      padding: 4px 11px;
       font-size: 12px;
     }
 
     /* Main container */
     .wrap {
-      max-width: 1280px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 24px 24px 64px;
+      padding: 16px 18px 48px;
     }
 
-    /* Hero Dashboard */
+    html.tqh-embedded .wrap {
+      padding: 11px 16px 34px;
+    }
+
+    /* Compact Magazine Hero Dashboard */
     .hero-dashboard {
-      background: radial-gradient(circle at 86% 16%, rgba(232, 201, 150, 0.18), transparent 44%),
-                  linear-gradient(135deg, var(--primary) 0%, #174c45 100%);
+      background: var(--primary);
       color: #ffffff;
-      border-radius: 22px;
-      padding: 28px 30px;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
       box-shadow: var(--shadow-md);
       display: grid;
       grid-template-columns: 1.15fr 1fr;
-      gap: 28px;
-      align-items: stretch;
-      margin-bottom: 20px;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 12px;
     }
 
-    .hero-kicker {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--accent-soft);
-      text-transform: uppercase;
-      margin-bottom: 8px;
+    html.tqh-embedded .hero-dashboard {
+      padding: 14px 18px;
+      gap: 14px;
     }
 
-    .hero-title {
-      margin: 0 0 10px;
-      font-family: var(--font-serif);
-      font-size: clamp(24px, 3vw, 34px);
-      line-height: 1.24;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-    }
-
-    .hero-desc {
-      margin: 0 0 16px;
-      color: rgba(235, 244, 240, 0.88);
-      font-size: 13.5px;
-      line-height: 1.65;
-    }
-
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 18px;
-    }
-
-    .hero-tag {
-      font-size: 12px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #eef6f3;
-    }
-
-    /* Preset Switcher */
-    .preset-box {
-      background: rgba(11, 41, 37, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 13px 14px;
-    }
-
-    .preset-header {
+    .hero-head-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      color: rgba(235, 244, 240, 0.82);
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 11px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 2.2vw, 24px);
+      line-height: 1.25;
+      font-weight: 700;
+      color: #ffffff;
     }
 
     .preset-badge {
-      font-size: 11px;
-      padding: 2px 8px;
+      font-size: 11.5px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(232, 201, 150, 0.22);
+      background: rgba(240, 213, 180, 0.2);
       color: var(--accent-soft);
       font-weight: 600;
+      white-space: nowrap;
     }
 
+    /* Compact 3-Tier Preset Switcher */
     .preset-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -299,23 +249,22 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
-      border-radius: 11px;
-      padding: 10px 11px;
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
       font-family: inherit;
     }
 
     .preset-btn:hover {
       background: rgba(255, 255, 255, 0.16);
-      transform: translateY(-1px);
     }
 
     .preset-btn.active {
       background: var(--accent-soft);
       border-color: var(--accent-soft);
-      color: #162a26;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      color: #162925;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     }
 
     .preset-name {
@@ -328,44 +277,35 @@
     .preset-sub {
       display: block;
       font-size: 11px;
-      opacity: 0.85;
+      opacity: 0.88;
       line-height: 1.35;
     }
 
-    /* Right Budget Panel */
+    /* Right Live Total Panel */
     .budget-panel {
-      background: rgba(255, 255, 255, 0.97);
+      background: var(--surface);
       color: var(--ink);
-      border-radius: 16px;
-      padding: 20px 22px;
+      border-radius: 12px;
+      padding: 13px 16px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      gap: 10px;
     }
 
     .cap-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
+      gap: 10px;
+      padding-bottom: 9px;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
 
     .cap-label {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--primary);
-    }
-
-    .cap-hint {
-      display: block;
-      font-size: 11px;
-      color: var(--ink-muted);
-      font-weight: 400;
     }
 
     .cap-input-wrap {
@@ -373,10 +313,9 @@
       align-items: center;
       gap: 4px;
       background: var(--surface-soft);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 5px 11px;
-      transition: border-color 0.15s;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 3px 9px;
     }
 
     .cap-input-wrap:focus-within {
@@ -387,82 +326,83 @@
     .cap-currency {
       font-family: var(--font-mono);
       font-weight: 700;
-      color: var(--accent-dark);
-      font-size: 15px;
+      color: var(--accent);
+      font-size: 14px;
     }
 
     .cap-input {
       border: 0;
       background: transparent;
       font-family: var(--font-mono);
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 750;
       color: var(--primary);
-      width: 108px;
+      width: 96px;
       text-align: right;
       outline: none;
     }
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
     }
 
     .kpi-card {
-      background: var(--surface-soft);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
     }
 
     .kpi-label {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-muted);
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .kpi-value {
       font-family: var(--font-mono);
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--primary);
-      line-height: 1.15;
+      line-height: 1.18;
     }
 
     .kpi-sub {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-secondary);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .kpi-card.is-safe .kpi-value { color: var(--success); }
     .kpi-card.is-warn .kpi-value { color: var(--warn); }
     .kpi-card.is-over .kpi-value { color: var(--danger); }
 
-    /* Budget Progress Bar */
+    /* Progress Bar */
     .progress-wrap {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .progress-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
     }
 
@@ -471,7 +411,7 @@
     .status-pill.over { background: var(--danger-tint); color: var(--danger); }
 
     .progress-track {
-      height: 10px;
+      height: 8px;
       background: #e9e6dc;
       border-radius: 999px;
       overflow: hidden;
@@ -480,82 +420,127 @@
     .progress-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.25s ease, background-color 0.25s ease;
+      transition: width 0.22s ease, background-color 0.22s ease;
     }
 
-    .progress-fill.safe { background: linear-gradient(90deg, #1d6b57, #2c8f75); }
-    .progress-fill.warn { background: linear-gradient(90deg, #c48850, #d97706); }
-    .progress-fill.over { background: linear-gradient(90deg, #dc2626, #b42318); }
+    .progress-fill.safe { background: linear-gradient(90deg, #1f6d52, #2e8b6a); }
+    .progress-fill.warn { background: linear-gradient(90deg, #a86f44, #cc7a27); }
+    .progress-fill.over { background: linear-gradient(90deg, #d1493f, #b53f34); }
 
-    /* Category Breakdown Bar & Cards */
+    /* Collapsible Fold */
+    details.tqh-fold {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    details.tqh-fold summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--primary);
+      user-select: none;
+    }
+
+    details.tqh-fold summary::-webkit-details-marker { display: none; }
+    details.tqh-fold summary:hover { background: var(--surface-soft); }
+
+    details.tqh-fold summary::after {
+      content: "展开 ▾";
+      font-size: 12px;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    details.tqh-fold[open] summary::after { content: "收起 ▴"; }
+    details.tqh-fold[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: #faf9f4;
+    }
+
+    .tqh-fold-body {
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* Category Breakdown */
     .breakdown-section {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 20px 22px;
+      padding: 15px 18px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .section-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 11px;
     }
 
     .section-title {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--primary);
     }
 
     .section-sub {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-muted);
     }
 
     .stacked-bar {
-      height: 16px;
+      height: 13px;
       border-radius: 999px;
       overflow: hidden;
       display: flex;
       background: #eae7dd;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       gap: 2px;
     }
 
     .stacked-seg {
       height: 100%;
-      transition: width 0.28s ease;
+      transition: width 0.25s ease;
       cursor: pointer;
-      position: relative;
     }
 
-    .stacked-seg:hover {
-      filter: brightness(1.12);
-    }
+    .stacked-seg:hover { filter: brightness(1.1); }
 
     .cat-cards {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 9px;
     }
 
     .cat-card {
-      background: var(--surface-soft);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       text-align: left;
       font-family: inherit;
     }
@@ -563,7 +548,7 @@
     .cat-card:hover {
       border-color: var(--primary);
       background: #ffffff;
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       box-shadow: var(--shadow-sm);
     }
 
@@ -575,21 +560,21 @@
     }
 
     .cat-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
     .cat-pct {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--ink-muted);
     }
 
     .cat-name {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.3;
@@ -597,14 +582,14 @@
 
     .cat-amt {
       font-family: var(--font-mono);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--primary);
       margin-top: 2px;
     }
 
     .cat-count {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink-muted);
     }
 
@@ -612,13 +597,13 @@
     .toolbar {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 16px;
-      margin-bottom: 18px;
+      border-radius: var(--radius-lg);
+      padding: 11px 15px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       box-shadow: var(--shadow-sm);
     }
@@ -632,15 +617,15 @@
 
     .pill-btn {
       border: 1px solid var(--border);
-      background: var(--surface-soft);
+      background: var(--bg);
       color: var(--ink-secondary);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 4px 11px;
       font: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.14s;
     }
 
     .pill-btn:hover {
@@ -657,19 +642,19 @@
     .toolbar-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .search-input {
       border: 1px solid var(--border-strong);
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 5px 13px;
       font: inherit;
-      font-size: 13px;
-      background: var(--surface-soft);
+      font-size: 12.5px;
+      background: var(--bg);
       color: var(--ink);
-      width: 220px;
+      width: 210px;
       outline: none;
       transition: all 0.15s;
     }
@@ -677,7 +662,7 @@
     .search-input:focus {
       border-color: var(--primary);
       background: #ffffff;
-      width: 260px;
+      width: 245px;
     }
 
     /* Accordion Sections */
@@ -685,38 +670,36 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
 
     .cat-head {
-      padding: 15px 20px;
-      background: linear-gradient(90deg, var(--surface-soft), #ffffff);
+      padding: 13px 18px;
+      background: linear-gradient(90deg, #faf9f4, #ffffff);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       cursor: pointer;
       user-select: none;
     }
 
-    .cat-block.collapsed .cat-head {
-      border-bottom: 0;
-    }
+    .cat-block.collapsed .cat-head { border-bottom: 0; }
 
     .cat-head-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
     }
 
     .cat-bar-accent {
-      width: 5px;
-      height: 34px;
+      width: 4px;
+      height: 32px;
       border-radius: 999px;
       flex-shrink: 0;
     }
@@ -724,7 +707,7 @@
     .cat-head-title {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--primary);
       display: flex;
@@ -742,17 +725,15 @@
     .cat-head-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       flex-wrap: wrap;
     }
 
-    .cat-subtotal {
-      text-align: right;
-    }
+    .cat-subtotal { text-align: right; }
 
     .cat-subtotal-val {
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--primary);
       display: block;
@@ -760,13 +741,13 @@
     }
 
     .cat-subtotal-meta {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-muted);
     }
 
     .chevron {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: var(--primary-tint);
       color: var(--primary);
@@ -776,23 +757,31 @@
       transition: transform 0.2s ease;
     }
 
-    .cat-block.collapsed .chevron {
-      transform: rotate(-90deg);
-    }
+    .cat-block.collapsed .chevron { transform: rotate(-90deg); }
 
     .cat-body {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
     }
 
-    .cat-block.collapsed .cat-body {
+    .cat-block.collapsed .cat-body { display: none; }
+
+    .scroll-hint {
       display: none;
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      background: var(--accent-tint);
+      padding: 5px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
     }
 
     /* Table */
     .budget-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 880px;
+      min-width: 840px;
     }
 
     .budget-table th {
@@ -800,42 +789,40 @@
       font-size: 11.5px;
       font-weight: 700;
       color: var(--ink-muted);
-      background: #fbfaf6;
-      padding: 10px 12px;
+      background: #faf9f4;
+      padding: 9px 11px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
     .budget-table td {
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-bottom: 1px solid #efede5;
       vertical-align: top;
     }
 
-    .budget-table tr:last-child td {
-      border-bottom: 0;
-    }
+    .budget-table tr:last-child td { border-bottom: 0; }
 
     .budget-table tr.row-disabled {
-      background: #fafaf7;
+      background: #faf9f5;
       opacity: 0.62;
     }
 
     .budget-table tr.row-retained {
-      background: rgba(29, 107, 87, 0.03);
+      background: rgba(31, 109, 82, 0.035);
     }
 
     .col-check { width: 42px; text-align: center !important; }
-    .col-name { width: 27%; }
-    .col-status { width: 118px; }
-    .col-qty { width: 76px; }
-    .col-price { width: 118px; }
-    .col-sub { width: 110px; text-align: right !important; }
-    .col-note { width: auto; }
+    .col-name { width: 27%; min-width: 220px; }
+    .col-status { width: 112px; }
+    .col-qty { width: 72px; }
+    .col-price { width: 112px; }
+    .col-sub { width: 104px; text-align: right !important; }
+    .col-note { width: auto; min-width: 190px; }
 
     .row-checkbox {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       accent-color: var(--primary);
       cursor: pointer;
       margin-top: 4px;
@@ -901,7 +888,7 @@
 
     .mini-btn.del {
       color: var(--danger);
-      border-color: rgba(180, 35, 24, 0.28);
+      border-color: rgba(181, 63, 52, 0.28);
       background: transparent;
     }
 
@@ -923,10 +910,10 @@
       outline: none;
     }
 
-    .status-select.st-retained { background: var(--success-tint); color: var(--success); border-color: rgba(29, 107, 87, 0.25); }
-    .status-select.st-must { background: rgba(18, 61, 56, 0.12); color: var(--primary); border-color: rgba(18, 61, 56, 0.28); }
-    .status-select.st-planned { background: var(--info-tint); color: var(--info); border-color: rgba(43, 103, 119, 0.25); }
-    .status-select.st-optional { background: var(--accent-tint); color: var(--accent-dark); border-color: rgba(196, 136, 80, 0.35); }
+    .status-select.st-retained { background: var(--success-tint); color: var(--success); border-color: rgba(31, 109, 82, 0.25); }
+    .status-select.st-must { background: var(--primary-tint); color: var(--primary); border-color: rgba(21, 62, 56, 0.25); }
+    .status-select.st-planned { background: var(--info-tint); color: var(--info); border-color: rgba(47, 101, 115, 0.25); }
+    .status-select.st-optional { background: var(--accent-tint); color: var(--accent-dark); border-color: rgba(168, 111, 68, 0.32); }
     .status-select.st-bought { background: #e8f5e9; color: #1b5e20; border-color: #a5d6a7; }
 
     .num-input {
@@ -938,7 +925,7 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--ink);
-      background: var(--surface-soft);
+      background: var(--bg);
       text-align: right;
       outline: none;
     }
@@ -950,11 +937,11 @@
 
     .subtotal-cell {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--primary);
       text-align: right;
-      padding-top: 14px !important;
+      padding-top: 13px !important;
       white-space: nowrap;
     }
 
@@ -968,11 +955,11 @@
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 5px 9px;
+      padding: 5px 8px;
       font: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-secondary);
-      background: var(--surface-soft);
+      background: var(--bg);
       outline: none;
       resize: vertical;
       min-height: 32px;
@@ -986,8 +973,8 @@
     }
 
     .cat-foot {
-      padding: 10px 20px;
-      background: #fbfaf6;
+      padding: 9px 16px;
+      background: #faf9f4;
       border-top: 1px solid #efede5;
       display: flex;
       align-items: center;
@@ -997,84 +984,66 @@
     }
 
     .empty-filter {
-      padding: 24px;
+      padding: 20px;
       text-align: center;
       color: var(--ink-muted);
       font-size: 13px;
     }
 
-    /* Soft Furnishing Pitfall Cheat Sheet */
-    .guide-section {
-      margin-top: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px 26px;
-      box-shadow: var(--shadow-sm);
-    }
-
+    /* Soft Furnishing Pitfall Cheat Sheet (inside Fold) */
     .guide-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
     }
 
     .guide-card {
-      background: var(--surface-soft);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
       border-top: 3px solid var(--primary);
     }
 
     .guide-card.gold { border-top-color: var(--accent); }
-    .guide-card.terra { border-top-color: #a85d46; }
-    .guide-card.teal { border-top-color: #2b6777; }
+    .guide-card.terra { border-top-color: #9e5a47; }
+    .guide-card.teal { border-top-color: #2f6573; }
 
     .guide-card h3 {
-      margin: 0 0 8px;
+      margin: 0 0 7px;
       font-family: var(--font-serif);
-      font-size: 15.5px;
+      font-size: 15px;
       color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .guide-card ul {
       margin: 0;
-      padding-left: 18px;
+      padding-left: 17px;
       color: var(--ink-secondary);
-      font-size: 13px;
-      line-height: 1.65;
+      font-size: 12.5px;
+      line-height: 1.6;
     }
 
-    .guide-card li {
-      margin-bottom: 5px;
-    }
-
-    .guide-card strong {
-      color: var(--ink);
-    }
+    .guide-card li { margin-bottom: 4px; }
+    .guide-card strong { color: var(--ink); }
 
     /* Toast */
     .toast {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
+      right: 20px;
+      bottom: 20px;
       z-index: 99;
       background: var(--primary-deep);
       color: #ffffff;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
       font-weight: 600;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
       opacity: 0;
       transform: translateY(12px);
       pointer-events: none;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
     }
 
     .toast.show {
@@ -1084,92 +1053,65 @@
 
     /* Footer */
     .page-footer {
-      margin-top: 26px;
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       text-align: center;
       font-size: 12px;
       color: var(--ink-muted);
     }
 
     /* Responsive */
-    @media (max-width: 1080px) {
-      .hero-dashboard {
-        grid-template-columns: 1fr;
-      }
-      .cat-cards {
-        grid-template-columns: repeat(3, 1fr);
-      }
+    @media (max-width: 1024px) {
+      .hero-dashboard { grid-template-columns: 1fr; }
+      .cat-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 720px) {
-      .wrap {
-        padding: 16px 14px 48px;
-      }
-      .topbar-inner {
-        padding: 10px 14px;
-      }
-      .preset-grid {
-        grid-template-columns: 1fr;
-      }
-      .cat-cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .guide-grid {
-        grid-template-columns: 1fr;
-      }
-      .kpi-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 768px) {
+      .wrap { padding: 12px 12px 36px; }
+      .topbar-inner { padding: 7px 12px; }
+      .hero-dashboard { padding: 14px 14px; }
+      .preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .preset-btn { padding: 8px 8px; }
+      .preset-name { font-size: 12px; }
+      .preset-sub { font-size: 10px; }
+      .cat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .scroll-hint { display: block; }
+      .search-input, .search-input:focus { width: 100%; }
+      .toolbar-right { width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .preset-grid { grid-template-columns: 1fr; }
+      .kpi-value { font-size: 18px; }
     }
 
     /* Print Styles */
     @media print {
-      body {
-        background: #ffffff;
-        font-size: 11.5px;
-      }
-      .topbar, .toolbar, .preset-box, .cat-foot, .item-actions-inline, .chevron, .toast {
+      body { background: #ffffff; font-size: 11.5px; }
+      .topbar, .toolbar, .preset-grid, .cat-foot, .item-actions-inline, .chevron, .toast, .scroll-hint {
         display: none !important;
       }
-      .wrap {
-        max-width: 100%;
-        padding: 0;
-      }
+      .wrap { max-width: 100%; padding: 0; }
       .hero-dashboard {
         background: #ffffff !important;
-        color: #1c2422 !important;
-        border: 1.5px solid #123d38;
+        color: #1e2a27 !important;
+        border: 1.5px solid #153e38;
         box-shadow: none;
-        padding: 16px;
-        grid-template-columns: 1.1fr 1fr;
+        padding: 14px;
+        grid-template-columns: 1fr 1fr;
       }
-      .hero-desc, .hero-tag {
-        color: #333 !important;
-        border-color: #ccc !important;
-      }
-      .budget-panel {
-        box-shadow: none;
-        border: 1px solid #ddd;
-      }
-      .cat-block {
-        break-inside: avoid;
-        box-shadow: none;
-        border: 1px solid #ccc;
-      }
-      .cat-block.collapsed .cat-body {
-        display: block !important;
-      }
-      .budget-table {
-        min-width: 0;
-      }
+      .hero-title { color: #153e38 !important; }
+      .budget-panel { border: 1px solid #ddd; }
+      .cat-block { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+      .cat-block.collapsed .cat-body { display: block !important; }
+      .budget-table { min-width: 0; }
       .num-input, .note-input, .status-select, .item-name-input {
         border: 0 !important;
         background: transparent !important;
         padding: 0 !important;
         appearance: none;
-      }
-      .guide-section {
-        break-before: page;
-        box-shadow: none;
       }
     }
   </style>
@@ -1177,16 +1119,13 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../index.html">
-        <span class="brand-mark">琴</span>
-        <span>
-          <span class="brand-text">天琴海 28F · 全屋总预算工作台</span>
-          <span class="brand-sub">厦门湖里 · 产权 98㎡ / 套内 70㎡ · 预算与软装分部分项</span>
-        </span>
+      <a class="brand tqh-embed-hide" href="../index.html">
+        <span class="brand-mark">账</span>
+        <span class="brand-text">全屋总预算工作台</span>
       </a>
       <div class="topbar-actions">
-        <a class="btn btn-sm" href="overview.html">← 项目总览</a>
-        <a class="btn btn-sm" href="checklist.html">现场量房单</a>
+        <a class="btn btn-sm tqh-embed-hide" href="overview.html">← 项目总览</a>
+        <a class="btn btn-sm tqh-embed-hide" href="checklist.html">现场量房单</a>
         <button class="btn btn-sm btn-primary" id="btnExportCsv" type="button">导出 CSV</button>
         <button class="btn btn-sm" id="btnExportJson" type="button">导出 JSON</button>
         <button class="btn btn-sm" id="btnImportJson" type="button">导入 JSON</button>
@@ -1198,49 +1137,33 @@
   </header>
 
   <main class="wrap">
-    <!-- Hero Dashboard & Budget Redline -->
+    <!-- Compact Hero Dashboard & Budget Redline -->
     <section class="hero-dashboard" aria-label="全屋总预算总览">
       <div class="hero-left">
-        <div class="hero-kicker">TIANQINHAI 28F · TOTAL BUDGET &amp; FURNISHING WORKBENCH</div>
-        <h1 class="hero-title">全屋分部分项总预算与软装家具清单</h1>
-        <p class="hero-desc">
-          以交付实景为基准：清掉租户家具家电，保留固定玄关柜、厨房橱柜、两卫硬装及现有烟灶、洗碗机、净水器、空调、热水器（¥0 留用）。支持按三档策略一键切换，并逐项实时微调、自动保存。<strong>与 <code>05_guides</code> 家电表口径完全对齐</strong>：全屋家电汇总于分部四（含两卫智能马桶整机，2026 1 级能效国补按 15% 且单件封顶 ¥1,500 核算），智能家居三平台硬件单列于分部五（不重复计入分部四）。
-        </p>
-        <div class="hero-tags">
-          <span class="hero-tag">当前 2 人居 · 预留三大一小</span>
-          <span class="hero-tag">A 主卧 1.8m / B 次卧 1.5m / C 书房</span>
-          <span class="hero-tag">阳台 R1 石头 G30 + 870mm 洗手池</span>
-          <span class="hero-tag">米家单中枢 + Apple Home + HA</span>
+        <div class="hero-head-row">
+          <h1 class="hero-title">全屋分部分项总预算</h1>
+          <span class="preset-badge" id="presetStatusLabel">当前：均衡推荐档</span>
         </div>
 
-        <div class="preset-box">
-          <div class="preset-header">
-            <span>一键策略预设（切换后仍可自由增删改价）</span>
-            <span class="preset-badge" id="presetStatusLabel">当前：均衡推荐档</span>
-          </div>
-          <div class="preset-grid">
-            <button type="button" class="preset-btn" data-preset="lean">
-              <span class="preset-name">务实精简档</span>
-              <span class="preset-sub" id="presetSubLean">控制预算 · 高性价比必买</span>
-            </button>
-            <button type="button" class="preset-btn active" data-preset="balanced">
-              <span class="preset-name">均衡推荐档</span>
-              <span class="preset-sub" id="presetSubBalanced">默认 · 贴合各专项手册首选</span>
-            </button>
-            <button type="button" class="preset-btn" data-preset="upgrade">
-              <span class="preset-name">品质升级档</span>
-              <span class="preset-sub" id="presetSubUpgrade">进口板材 · 艺术漆 · 旗舰配置</span>
-            </button>
-          </div>
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" data-preset="lean">
+            <span class="preset-name">务实精简档</span>
+            <span class="preset-sub" id="presetSubLean">控制预算 · 必买精简</span>
+          </button>
+          <button type="button" class="preset-btn active" data-preset="balanced">
+            <span class="preset-name">均衡推荐档</span>
+            <span class="preset-sub" id="presetSubBalanced">默认 · 贴合专项首选</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="upgrade">
+            <span class="preset-name">品质升级档</span>
+            <span class="preset-sub" id="presetSubUpgrade">爱格 · 艺术漆 · 旗舰</span>
+          </button>
         </div>
       </div>
 
       <div class="budget-panel">
         <div class="cap-row">
-          <div>
-            <span class="cap-label">全屋总预算上限（红线）</span>
-            <span class="cap-hint">随时修改，实时重算余量与预警状态</span>
-          </div>
+          <span class="cap-label">全屋总预算上限（红线）</span>
           <label class="cap-input-wrap" aria-label="全屋总预算上限">
             <span class="cap-currency">¥</span>
             <input type="number" id="budgetCapInput" class="cap-input" min="0" step="1000" value="120000">
@@ -1272,11 +1195,18 @@
       </div>
     </section>
 
+    <details class="tqh-fold">
+      <summary>口径说明与留用原则（原房固定硬装与 6 项家电 ¥0 留用 · 国补 15% 单件封顶 ¥1,500）</summary>
+      <div class="tqh-fold-body">
+        以交付实景为基准：清掉租户家具家电，保留固定玄关柜、厨房橱柜、两卫硬装及现有烟灶、洗碗机、净水器、空调、热水器（¥0 留用）。支持按三档策略一键切换，并逐项实时微调、自动保存。<strong>与家电表口径完全对齐</strong>：全屋家电汇总于分部四（含两卫智能马桶整机，2026 1 级能效国补按 15% 且单件封顶 ¥1,500 核算），智能家居三平台硬件单列于分部五（不重复计入分部四）。当前 2 人居预留未来三大一小，A 主卧 1.8m / B 次卧 1.5m / C 书房，阳台 R1 石头 G30 + 870mm 洗手池，米家单中枢 + Apple Home + HA。
+      </div>
+    </details>
+
     <!-- Six Categories Stacked Bar & Cards -->
     <section class="breakdown-section" aria-label="六大分部占比">
       <div class="section-head">
         <h2 class="section-title">六大分部费用构成与占比</h2>
-        <span class="section-sub">点击下方任意分部卡片，快速定位并展开对应明细表</span>
+        <span class="section-sub">点击任意分部卡片快速定位并展开明细表</span>
       </div>
       <div class="stacked-bar" id="stackedBar"></div>
       <div class="cat-cards" id="catCards"></div>
@@ -1303,54 +1233,51 @@
     <!-- Six Category Accordions -->
     <div id="categoriesContainer"></div>
 
-    <!-- Soft Furnishing & Selection Pitfall Cheat Sheet -->
-    <section class="guide-section" aria-label="软装家具选型避坑速查卡">
-      <div class="section-head">
-        <h2 class="section-title">软装家具选型避坑速查卡（天琴海 28F 专属）</h2>
-        <span class="section-sub">结合本房交付实景格局与厦门气候条件整理</span>
+    <!-- Soft Furnishing & Selection Pitfall Cheat Sheet (Collapsible) -->
+    <details class="tqh-fold" style="margin-top:18px;">
+      <summary>软装家具选型避坑速查卡（扫地机底高 / 5 道硬闸门 / 28F 担架梯 / 厦门防潮防晒）</summary>
+      <div class="tqh-fold-body">
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>1. 扫地机通行底高与一票否决红线（石头 G30 79.8mm 超薄机身）</h3>
+            <ul>
+              <li><strong>刚需一票否决线：</strong>暂定石头 G30 国行超薄自动上下水版（机身厚 <strong>79.8mm</strong>）；客厅悬空电视柜统一对齐 <strong>离地 16cm（160mm）</strong>（外深 40cm / 内深 ≥35cm 兼容 PS5/Switch 隐蔽散热且不顶 85″ 电视下沿），其余活动家具统一严守 <strong>底部净高 ≥120–140mm</strong> 或 <strong>落地零缝密闭封底</strong>，严禁买 50–100mm 尴尬矮脚积灰死角。</li>
+              <li><strong>餐椅与茶几避卡困：</strong>餐椅四腿内侧净距需 ≥42cm 且无贴地横档；茶几避开 X 型斜撑与宽大矮底座，优先细腿或可移动组合几。</li>
+              <li><strong>软装防缠绕：</strong>窗帘下摆离地 1.5–2cm；书房桌下必配理线槽防排插线垂地；若铺地毯，禁选长毛与流苏边。</li>
+            </ul>
+          </article>
+
+          <article class="guide-card gold">
+            <h3>2. 严禁按租户家具定尺寸（以交付实景与 5 道硬闸门为准）</h3>
+            <ul>
+              <li><strong>模型不代替量房：</strong>所有家具、定制柜及冰箱必须以收房后清空现场的实测净尺为准，租户遗留旧家具尺寸全部作废。</li>
+              <li><strong>卧室 B 窗台细节：</strong>从室内看左宽右窄、黑框低窗台、右侧带横档与护栏，1.5m 床优先选 <strong>齐边薄床头</strong>，床垫厚度控在 20–24cm 避免挡窗。</li>
+              <li><strong>关键点位与东户 CAD 复核：</strong>① 冰箱硬闸门：餐边柜 <strong>600mm 深</strong> 齐平锁定的 <strong>海尔和悦 625L（BCD-625WLHTD2BW4U1 云肤白，机身 905×594×1900mm，官方最小留位 ≥913×600×≥1909mm）</strong>，不加围板玄关北墙扣门吸须 <strong>W ≥ 915mm</strong>（加两侧 18mm 围板须 ≥955mm；900–912mm 改东芝大白梨 639 / 美的熊墩墩 Pro 600L 892 宽；&lt;900mm 切回海尔 830mm 宽 550–560L）；② 蒸烤硬闸门：拍板 <strong>厨房灶下 50L–60L 纯蒸烤一体机 + 20L 独立微波炉</strong>（放弃微蒸烤一体机，餐边高柜兜底），收房必拆灶下抽屉核净高与燃气管位；③ 客厅西墙（2.64m，200mm 剪力墙 H101 禁横槽）配 <strong>离地 16cm 悬空电视柜（外深 40cm / 内深 ≥35cm）</strong>，东墙为 100mm 轻质隔墙（挂重物须专用锚固）；④ 正南阳台 <strong>1240mm 净深</strong> 走「北列 10kg 叠放 + 南列 R1 石头 G30 舱 + 870mm 浅盆洗手池 + H94 预留壁挂小机水电位（暂缓第 3 台小机）」+ <strong>防晒隔热包</strong>，必测 28F 静水压 <strong>0.1–0.4 MPa</strong> 与 Φ100 过水洞标高。</li>
+            </ul>
+          </article>
+
+          <article class="guide-card terra">
+            <h3>3. 28 楼担架梯搬运与超长板核验（CAD 利好更新）</h3>
+            <ul>
+              <li><strong>担架梯大幅减压：</strong>东户 CAD 确认 28F 配 <strong>DT2 客梯兼担架/消防/无障碍电梯</strong>（洞口 1100×2400mm）+ 21.79㎡ 合用前室 + 入户门 <strong>FDM1124乙（1100×2400mm）</strong>，1.8m 整床垫、2.35m 沙发、600L 零嵌冰箱进梯压力大减。</li>
+              <li><strong>仍须实测三尺：</strong>超 2.4m 一门到顶高门板、85″ 电视外箱（约 205×125cm）及 1.6m 岩板餐桌下单前，收房仍须实测 <strong>DT2 轿厢净高、净深、对角线与户内玄关转角净宽</strong>。</li>
+              <li><strong>防加价兜底：</strong>若超 2.4m 柜门受轿厢净高限制，提前与工厂确认门板分段或电梯斜放/直运方案，避免临时吊装费。</li>
+            </ul>
+          </article>
+
+          <article class="guide-card teal">
+            <h3>4. 厦门海风、回南天防潮与正南阳台防晒选材建议</h3>
+            <ul>
+              <li><strong>定制柜母婴甜点混搭档（21.53㎡，¥2.8–3.5 万）：</strong>干区首选 <strong>国产 HENF/ENF 欧松板 LSB（MDI 无醛胶）+ ≥9mm 背板</strong>，餐边下柜/嵌机位用 <strong>ENF 多层板</strong>，正南阳台 <strong>2.26㎡ 锁定全铝蜂窝板</strong>（加南侧遮光封板），全屋 <strong>PUR 封边</strong>（B 版客餐与双卧外露门板可选正品爱格 + 激光封边约 ¥3.3–3.5 万，A 版国产双饰面约 ¥2.9 万），配海蒂诗/DTC 高配阻尼五金；墙面标配 <strong>耐水腻子 + 防霉乳胶漆</strong>。</li>
+              <li><strong>正南阳台防晒隔热包（¥1,000–¥2,000）：</strong>浅色纳米陶瓷隔热膜 + 分幅铝箔电动蜂巢帘 + 全铝伴侣柜南侧遮光封板 + 米家温湿度/光照联动（≥33℃ 自动降帘、≥40℃ 推送石头 G30 锂电高温告警）。</li>
+              <li><strong>设备协同：</strong>保留既有空调先实测除湿效率，封闭阳台北列配置 <strong>10kg 独立热泵洗烘叠放</strong>，彻底解决梅雨季晾晒返潮问题。</li>
+            </ul>
+          </article>
+        </div>
       </div>
-      <div class="guide-grid">
-        <article class="guide-card">
-          <h3>1. 扫地机通行底高与一票否决红线（石头 G30 79.8mm 超薄机身）</h3>
-          <ul>
-            <li><strong>刚需一票否决线：</strong>暂定石头 G30 国行超薄自动上下水版（机身厚 <strong>79.8mm</strong>）；客厅悬空电视柜统一对齐 <strong>离地 16cm（160mm）</strong>（外深 40cm / 内深 ≥35cm 兼容 PS5/Switch 隐蔽散热且不顶 85″ 电视下沿），其余活动家具统一严守 <strong>底部净高 ≥120–140mm</strong> 或 <strong>落地零缝密闭封底</strong>，严禁买 50–100mm 尴尬矮脚积灰死角。</li>
-            <li><strong>餐椅与茶几避卡困：</strong>餐椅四腿内侧净距需 ≥42cm 且无贴地横档；茶几避开 X 型斜撑与宽大矮底座，优先细腿或可移动组合几。</li>
-            <li><strong>软装防缠绕：</strong>窗帘下摆离地 1.5–2cm；书房桌下必配理线槽防排插线垂地；若铺地毯，禁选长毛与流苏边。</li>
-          </ul>
-        </article>
+    </details>
 
-        <article class="guide-card gold">
-          <h3>2. 严禁按租户家具定尺寸（以交付实景与 5 道硬闸门为准）</h3>
-          <ul>
-            <li><strong>模型不代替量房：</strong>所有家具、定制柜及冰箱必须以收房后清空现场的实测净尺为准，租户遗留旧家具尺寸全部作废。</li>
-            <li><strong>卧室 B 窗台细节：</strong>从室内看左宽右窄、黑框低窗台、右侧带横档与护栏，1.5m 床优先选 <strong>齐边薄床头</strong>，床垫厚度控在 20–24cm 避免挡窗。</li>
-            <li><strong>关键点位与东户 CAD 复核（2026-12-29 拍板校准）：</strong>① 冰箱硬闸门：餐边柜 <strong>600mm 深</strong> 齐平锁定的 <strong>海尔和悦 625L（BCD-625WLHTD2BW4U1 云肤白，机身 905×594×1900mm，官方最小留位 ≥913×600×≥1909mm）</strong>，不加围板玄关北墙扣门吸须 <strong>W ≥ 915mm</strong>（加两侧 18mm 围板须 ≥955mm；900–912mm 改东芝大白梨 639 / 美的熊墩墩 Pro 600L 892 宽；&lt;900mm 切回海尔 830mm 宽 550–560L）；② 蒸烤硬闸门：正式拍板 <strong>厨房灶下 50L–60L 纯蒸烤一体机 + 20L 独立微波炉</strong>（放弃微蒸烤一体机，餐边高柜兜底），收房必拆灶下抽屉核净高与燃气管位；③ 客厅西墙（2.64m，200mm 剪力墙 H101 禁横槽）配 <strong>离地 16cm 悬空电视柜（外深 40cm / 内深 ≥35cm）</strong>，东墙为 100mm 轻质隔墙（挂重物须专用锚固）；④ 正南阳台 <strong>1240mm 净深</strong> 走「北列 10kg 叠放 + 南列 R1 石头 G30 舱 + 870mm 浅盆洗手池 + H94 预留壁挂小机水电位（暂缓第 3 台小机）」+ <strong>防晒隔热包</strong>，必测 28F 静水压 <strong>0.1–0.4 MPa</strong> 与 Φ100 过水洞标高。</li>
-          </ul>
-        </article>
-
-        <article class="guide-card terra">
-          <h3>3. 28 楼担架梯搬运与超长板核验（CAD 利好更新）</h3>
-          <ul>
-            <li><strong>担架梯大幅减压：</strong>东户 CAD 确认 28F 配 <strong>DT2 客梯兼担架/消防/无障碍电梯</strong>（洞口 1100×2400mm）+ 21.79㎡ 合用前室 + 入户门 <strong>FDM1124乙（1100×2400mm）</strong>，1.8m 整床垫、2.35m 沙发、600L 零嵌冰箱与海尔一机四筒进梯压力大减。</li>
-            <li><strong>仍须实测三尺：</strong>超 2.4m 一门到顶高门板、85″ 电视外箱（约 205×125cm）及 1.6m 岩板餐桌下单前，收房仍须实测 <strong>DT2 轿厢净高、净深、对角线与户内玄关转角净宽</strong>。</li>
-            <li><strong>防加价兜底：</strong>若超 2.4m 柜门受轿厢净高限制，提前与工厂确认门板分段或电梯斜放/直运方案，避免临时吊装费。</li>
-          </ul>
-        </article>
-
-        <article class="guide-card teal">
-          <h3>4. 厦门海风、回南天防潮与正南阳台防晒选材建议</h3>
-          <ul>
-            <li><strong>定制柜母婴甜点混搭档（21.53㎡，¥2.8–3.5 万）：</strong>干区首选 <strong>国产 HENF/ENF 欧松板 LSB（MDI 无醛胶）+ ≥9mm 背板</strong>，餐边下柜/嵌机位用 <strong>ENF 多层板</strong>，正南阳台 <strong>2.26㎡ 锁定全铝蜂窝板</strong>（加南侧遮光封板），全屋 <strong>PUR 封边</strong>（B 版客餐与双卧外露门板可选正品爱格 + 激光封边约 ¥3.3–3.5 万，A 版国产双饰面约 ¥2.9 万），配海蒂诗/DTC 高配阻尼五金；墙面标配 <strong>耐水腻子 + 防霉乳胶漆</strong>。</li>
-            <li><strong>正南阳台防晒隔热包（¥1,000–¥2,000）：</strong>浅色纳米陶瓷隔热膜 + 分幅铝箔电动蜂巢帘 + 全铝伴侣柜南侧遮光封板 + 米家温湿度/光照联动（≥33℃ 自动降帘、≥40℃ 推送石头 G30 锂电高温告警）。</li>
-            <li><strong>设备协同：</strong>保留既有空调先实测除湿效率，封闭阳台北列配置 <strong>10kg 独立热泵洗烘叠放</strong>，彻底解决梅雨季晾晒返潮问题。</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <footer class="page-footer">
-      数据自动保存于本机浏览器 · 视觉方案与采购预算独立维护 · 现场量房复尺后请同步更新报价
-    </footer>
+    <footer class="page-footer">数据自动保存于本机浏览器 · 视觉方案与采购预算独立维护 · 现场量房复尺后同步更新报价</footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1374,42 +1301,42 @@
           id: 'custom',
           title: '分部一 · 全屋定制柜',
           shortTitle: '全屋定制柜',
-          color: '#123d38',
+          color: '#153e38',
           desc: '玄关固定柜与厨房橱柜原房留用 ¥0；其余约 21.53㎡ 暂定「母婴甜点混搭档（¥2.8 万–3.5 万：干区国产 HENF/ENF 欧松板 LSB + ≥9mm 背板，餐边下柜 ENF 多层板，正南阳台 2.26㎡ 全铝蜂窝板，全屋 PUR 封边，海蒂诗/DTC 高配阻尼五金）」。'
         },
         {
           id: 'wall',
           title: '分部二 · 墙面涂刷、阳台防晒与局部改造',
           shortTitle: '墙面与防晒改造',
-          color: '#c48850',
+          color: '#a86f44',
           desc: '厦门高湿环境标配耐水腻子与防霉乳胶漆，单列正南阳台防晒隔热包（浅色陶瓷隔热膜 + 分幅铝箔电动蜂巢帘，¥1,000–¥2,000），做好留用橱柜、玄关柜与地面成品保护。'
         },
         {
           id: 'furniture',
           title: '分部三 · 活动家具与软装',
           shortTitle: '家具与软装',
-          color: '#a85d46',
+          color: '#9e5a47',
           desc: '主卧 1.8m 床、次卧 1.5m 床、书房 C、客餐厅家具及全屋窗帘灯具；所有家具须兼容石头 G30（机身 79.8mm）通过性（高脚 ≥120–140mm 或落地零缝），悬空电视柜统一离地 16cm。'
         },
         {
           id: 'appliances',
           title: '分部四 · 全屋家电',
           shortTitle: '全屋家电',
-          color: '#2b6777',
+          color: '#2f6573',
           desc: '与 05_guides 家电表口径完全对齐（智能家居单列于分部五）：留用 6 项 ¥0；2026-12-29 拍板锁定石头 G30 上下水版、75″/85″ 低反电视（不装回音壁）、海尔和悦 625L 零嵌冰箱、北列 10kg 叠放洗烘（暂缓第 3 台小机）、厨房灶下 50L–60L 纯蒸烤 + 20L 独立微波炉、两卫实用档智能马桶整机。'
         },
         {
           id: 'smartnet',
           title: '分部五 · 智能家居与网络影音',
           shortTitle: '智能与网络',
-          color: '#3f5878',
+          color: '#435c75',
           desc: '零改线复用既有 RJ45/边吊顶（玄关开放格单 AP 首测 / 玄关+主卧 A 双 AP）；蓝牙收敛只买 1 台小米中枢网关（玄关开放格有线接星云 LAN3，不买从网关/小爱音箱，零火开关自带中继）；HA + Apple Home 兼容未来云端 GPT/Gemini 语音及阳台高温防晒联动。'
         },
         {
           id: 'misc',
           title: '分部六 · 安装、搬运、灶下改柜与预备金',
           shortTitle: '搬运与水电预备',
-          color: '#6c7559',
+          color: '#6b755b',
           desc: '28 楼大件上楼搬运、全屋开荒保洁、厨房灶下改柜+16A（¥500–1,200）、阳台 28F 减压阀/45° 止回三通辅材及约 5% 不可预见应急预备金。'
         }
       ];
@@ -2324,6 +2251,7 @@
                 </div>
               </div>
               <div class="cat-body">
+                <div class="scroll-hint">← 左右滑动查看完整状态、单价与规格备注 →</div>
                 <table class="budget-table">
                   <thead>
                     <tr>

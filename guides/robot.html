@@ -96,7 +96,82 @@ li{margin-bottom:6px;font-size:14px}
   th,td{font-size:11px;padding:5px}
   h2{break-after:avoid}
 }
+/* ===== 天琴海 · 统一建筑杂志风精修（自包含） ===== */
+:root{
+  --tqh-bg:#f6f5f0;--tqh-surface:#ffffff;--tqh-surface-soft:#f2f0e8;
+  --tqh-primary:#153e38;--tqh-primary-hover:#1e544c;--tqh-primary-soft:#e8f0ed;
+  --tqh-accent:#a86f44;--tqh-accent-soft:#f6ede4;
+  --tqh-ink:#1e2a27;--tqh-muted:#616d68;--tqh-border:#e3dfd5;--tqh-border-strong:#cfc9bc;
+  --tqh-radius:14px;--tqh-shadow:0 4px 18px rgba(21,62,56,.045);
+  --tqh-serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;
+  --tqh-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+html{color-scheme:light;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--tqh-bg);color:var(--tqh-ink);font-family:var(--tqh-sans);--g:#153e38;--b:#a86f44;--line:#e3dfd5}
+main,nav{width:min(1120px,100%);padding-inline:20px}
+header{background:rgba(246,245,240,.94);border-bottom:1px solid var(--tqh-border)}
+nav{height:52px;gap:18px}
+nav b{font-family:var(--tqh-serif);color:var(--tqh-primary);font-size:15px;letter-spacing:.03em}
+nav a{color:var(--tqh-muted);transition:color .15s}
+nav a:hover{color:var(--tqh-primary);text-decoration:none}
+h1,h2{font-family:var(--tqh-serif);letter-spacing:.015em;color:var(--tqh-primary)}
+.hero h1{color:#fff}
+h3{color:var(--tqh-ink)}
+small,.note{color:var(--tqh-muted)}
+code{background:var(--tqh-surface-soft);color:var(--tqh-primary);border:1px solid var(--tqh-border)}
+.k{color:var(--tqh-accent);letter-spacing:.12em}
+.hero{background:linear-gradient(135deg,#153e38 0%,#1d4e46 100%);border-radius:var(--tqh-radius);padding:24px 28px;margin-top:16px;gap:20px;box-shadow:var(--tqh-shadow);border-top:3px solid var(--tqh-accent)}
+.hero .k{color:#e8c996;margin-bottom:6px}
+.hero h1{font-size:clamp(24px,3vw,34px);line-height:1.28;margin-bottom:10px}
+.hero p{color:#e0ebe6;font-size:14px;line-height:1.68;margin-bottom:8px}
+.hero a{background:var(--tqh-accent-soft);color:var(--tqh-primary);border-radius:999px;padding:7px 16px;font-size:13.5px;margin-top:6px}
+.hero a:hover{background:#e8c996;text-decoration:none}
+.hero svg{max-height:225px}
+section{margin-top:34px}
+article,.box,details{background:var(--tqh-surface);border:1px solid var(--tqh-border);border-radius:var(--tqh-radius);box-shadow:var(--tqh-shadow);min-width:0}
+article{padding:18px 20px}
+.three article{border-top:3px solid var(--tqh-primary)}
+.three article:nth-child(2){border-top-color:var(--tqh-accent)}
+.mint{background:var(--tqh-primary-soft);border-color:#d1e0da}
+.sand{background:var(--tqh-accent-soft);border-color:#e8d6c4}
+.big{color:var(--tqh-primary);font-size:25px}
+.box{padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+th{background:var(--tqh-surface-soft);color:var(--tqh-primary);font-weight:650;border-bottom:1px solid var(--tqh-border-strong)}
+td,th{border-bottom-color:var(--tqh-border)}
+tbody tr:hover{background:#faf9f4}
+button{background:var(--tqh-surface);border:1px solid var(--tqh-border-strong);color:var(--tqh-ink);border-radius:10px;padding:7px 14px;transition:.15s}
+button.on,button:hover{background:var(--tqh-primary);color:#fff;border-color:var(--tqh-primary)}
+input[type=number]{border-color:var(--tqh-border-strong);border-radius:8px}
+:where(button,a,input,summary):focus-visible{outline:2px solid var(--tqh-accent);outline-offset:2px}
+footer{border-top-color:var(--tqh-border);margin:28px 0 24px}
+/* 嵌入式去套娃与首屏精简 */
+html.tqh-embedded nav{height:42px}
+html.tqh-embedded nav b{display:none}
+html.tqh-embedded .hero{margin-top:10px;padding:15px 20px;gap:14px;grid-template-columns:1.25fr .85fr}
+html.tqh-embedded .hero h1{font-size:clamp(21px,2.3vw,27px);margin-bottom:6px}
+html.tqh-embedded .hero p{font-size:13.5px;line-height:1.58;margin-bottom:6px}
+html.tqh-embedded .hero svg{max-height:165px}
+html.tqh-embedded .hero a{padding:5px 13px;font-size:12.5px;margin-top:4px}
+html.tqh-embedded .mt{margin-top:12px}
+html.tqh-embedded .three article{padding:12px 15px;font-size:13.5px}
+html.tqh-embedded .big{font-size:22px}
+html.tqh-embedded section{margin-top:22px}
+/* 移动端自适应 */
+@media(max-width:768px){
+  html,body{overflow-x:clip;max-width:100%}
+  main,nav{padding-inline:12px}
+  .hero,.grid,.three{grid-template-columns:1fr!important}
+  .hero{padding:16px 15px;margin-top:10px}
+  .hero svg{max-height:185px}
+  article{padding:14px}
+  .box{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:12px}
+  .box table{min-width:520px}
+  .wide{min-width:640px!important}
+  td,th{padding:9px 10px;font-size:13px}
+  input[type=number]{width:96px}
+}
 </style>
+<script>try{if(window.self!==window.top||/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add('tqh-embedded');}catch(e){document.documentElement.classList.add('tqh-embedded');}</script>
 </head>
 <body>
 <header>
@@ -116,7 +191,7 @@ li{margin-bottom:6px;font-size:14px}
 <main id="top">
   <div class="hero">
     <div>
-      <div class="k">厦门 28F 东户 · 2026.12.29 选型暂定版 · 预算不敏感 / 极致零介入导向</div>
+      <div class="k">选型暂定 · 2026.12.29 · 极致免维护导向</div>
       <h1>暂定石头 G30<br>超薄自动上下水版</h1>
       <p>核心排序锁定为<strong>「1–2 个月免维护防发臭」+「云端 GPT / Gemini 经 HA 控全屋与人离家自动化」+「保扫地机留正南阳台 R1」</strong>。石头 G30 无滚筒机身污水盒、配基站自清洁雨刷 + UVC 紫外线 + 80℃ 热水洗 + 7.98cm 超薄机身，且同时具备 <strong>HA 核心官方集成（支持房间区域映射）</strong> 与 <strong>原生 Matter 进 Apple 家庭</strong>；唯一备选为重油污滚筒旗舰 <strong>石头 G30S Ultra</strong>。</p>
       <a href="#fit">查看给 07/09 协同的精确预留尺寸　↓</a>
@@ -320,7 +395,7 @@ li{margin-bottom:6px;font-size:14px}
   </section>
 
   <footer class="row">
-    <small>天琴海 28F 东户 / 扫地机器人专项　·　2026.12.29 暂定石头 G30 超薄上下水版　·　未下单，收房复尺并预约官方免费勘测后最终锁单</small>
+    <small>扫地机器人专项 · 2026.12.29 暂定石头 G30 超薄上下水版 · 未下单，收房复尺并预约官方免费勘测后最终锁单</small>
     <button onclick="window.print()">打印 / 保存为 PDF</button>
     <a href="#top">回到顶部 ↑</a>
   </footer>
@@ -333,7 +408,7 @@ table=(id,h,rows,w=false)=>$(id).innerHTML='<table class="'+(w?'wide':'')+'"><th
 let diff=[
   '定位与策略|暂定主选：物理极限防臭耐懒（1–2 月免维护）|唯一备选：重度油污热活水滚筒旗舰',
   '线上参考价|约 ¥4,500–5,500（超薄上下水版）|约 ¥5,500–5,999（上下水版）',
-  '拖地结构|四区双震动平板拖布 + 小圆手边拖 + 自动拆装拖布|270mm 75℃ 热活水滚筒 2.0（16 孔喷淋实时刮污）',
+  '拖地结构|四区双震动平板拖布 + 小圆手边拖 + 自动拆装拖布|270mm 75℃ 二代热活水滚筒（16 孔喷淋实时刮污）',
   '机身污水盒|无内置污水盒（彻底砍掉头号发臭/堵塞源）|有内置污水回收通道与刮条（约 3–4 周需顺手冲）',
   '基站洗烘与抑菌|80℃ 热水洗 + 基站自清洁雨刷 + UVC 紫外线 + 银离子 + 热风烘干|100℃ 沸水劲洗 + 63℃ 强热风烘干',
   '机身厚度|79.8 mm（升降 LDS，最易钻低矮沙发床底）|89.8 mm（滚筒界最薄，升降 LDS）',

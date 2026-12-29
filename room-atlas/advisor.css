@@ -1,21 +1,58 @@
-/* 居间 · 客厅风格决策助手 — 扩展样式表 (零外部依赖) */
+/* 居间 · 客厅风格决策助手 — 扩展样式表 (零外部依赖 · 对齐天琴海建筑杂志风色板) */
 :root {
-  --adv-card: #fffefa;
-  --adv-panel: #f0ede4;
-  --adv-soft-accent: #f4ebe4;
-  --adv-border: #e4e0d6;
+  --adv-card: #ffffff;
+  --adv-panel: #f2f0e8;
+  --adv-soft-accent: #f6ede4;
+  --adv-border: #e3dfd5;
   --adv-border-strong: #cfc9bc;
-  --adv-ink: #292c25;
-  --adv-muted: #746f64;
-  --adv-green: #313e34;
-  --adv-green-soft: #e7ede8;
-  --adv-terra: #99492c;
-  --adv-warn-bg: #fbf2e6;
-  --adv-warn-bd: #e2c299;
-  --adv-warn-ink: #8a4b14;
-  --adv-danger-bg: #faeae8;
+  --adv-ink: #1e2a27;
+  --adv-muted: #616d68;
+  --adv-green: #153e38;
+  --adv-green-hover: #1e544c;
+  --adv-green-soft: #e8f0ed;
+  --adv-terra: #a86f44;
+  --adv-terra-hover: #8f5c36;
+  --adv-warn-bg: #fbf1e2;
+  --adv-warn-bd: #e3c79e;
+  --adv-warn-ink: #8f571d;
+  --adv-danger-bg: #faeae7;
   --adv-danger-bd: #e5b7b0;
-  --adv-danger-ink: #9c2f23;
+  --adv-danger-ink: #9c3329;
+}
+
+/* 与主门户建筑杂志风 (#f6f5f0 / #153e38 / #a86f44) 无缝协调（不触碰 index.html 原文件） */
+body {
+  background: #f6f5f0;
+  color: var(--adv-ink);
+  --a: var(--adv-terra);
+  --l: var(--adv-border);
+}
+header {
+  background: rgba(246, 245, 240, 0.96);
+  border-bottom-color: var(--adv-border);
+}
+nav {
+  background: #ece9e0;
+}
+nav .on,
+.solid {
+  background: var(--adv-green);
+  color: #ffffff;
+}
+.solid:hover,
+nav .on:hover {
+  background: var(--adv-green-hover);
+  color: #ffffff;
+}
+.filters .on {
+  background: var(--adv-soft-accent);
+  border-color: #d9b89c;
+  color: #8c562e;
+}
+.pair,
+dialog,
+dialog .row {
+  background: #f6f5f0;
 }
 
 header .wrap {
@@ -108,8 +145,8 @@ nav::-webkit-scrollbar {
   color: #fff;
 }
 .btn-primary:hover {
-  background: #465a4b;
-  border-color: #465a4b;
+  background: var(--adv-green-hover);
+  border-color: var(--adv-green-hover);
   color: #fff;
 }
 .btn-accent {
@@ -118,8 +155,8 @@ nav::-webkit-scrollbar {
   color: #fff;
 }
 .btn-accent:hover {
-  background: #7f3b22;
-  border-color: #7f3b22;
+  background: var(--adv-terra-hover);
+  border-color: var(--adv-terra-hover);
   color: #fff;
 }
 .btn-danger {
@@ -635,7 +672,7 @@ nav::-webkit-scrollbar {
   color: #fff;
 }
 .ab-actions .ab-pick:hover {
-  background: #465a4b;
+  background: var(--adv-green-hover);
   color: #fff;
 }
 
@@ -878,8 +915,8 @@ nav::-webkit-scrollbar {
   color: #fff;
 }
 .adv-user-pill.is-guest:hover {
-  background: #465a4b;
-  border-color: #465a4b;
+  background: var(--adv-green-hover);
+  border-color: var(--adv-green-hover);
   color: #fff;
 }
 
@@ -1608,8 +1645,8 @@ dialog.adv-dialog-wide {
   color: #fff;
 }
 .swipe-btn.is-like:hover {
-  background: #405245;
-  border-color: #405245;
+  background: var(--adv-green-hover);
+  border-color: var(--adv-green-hover);
 }
 .swipe-btn.is-super {
   background: var(--adv-terra);
@@ -1617,8 +1654,8 @@ dialog.adv-dialog-wide {
   color: #fff;
 }
 .swipe-btn.is-super:hover {
-  background: #ad5636;
-  border-color: #ad5636;
+  background: var(--adv-terra-hover);
+  border-color: var(--adv-terra-hover);
 }
 .swipe-btn.is-styleok {
   background: var(--adv-warn-bg);

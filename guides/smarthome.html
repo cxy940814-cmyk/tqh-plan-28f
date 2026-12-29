@@ -127,7 +127,81 @@ button{font-size:13.5px}
 @media(max-width:940px){.hero,.cols,.grid2{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.kpi-strip{grid-template-columns:1fr}}
 @media(max-width:580px){.grid{grid-template-columns:1fr}button{padding:6px 8px}main{padding:0 12px}.pad{padding:12px}nav button{font-size:13px}.amount{font-size:29px}}
 @media print{.tab{display:block!important}nav,button,#saved,.noprint,.seg{display:none!important}body{background:#fff;font-size:11px}.grid,.grid2{grid-template-columns:1fr 1fr}.box,article,tr{break-inside:avoid}.table{overflow:visible}table{min-width:0;font-size:10px}.sticky{position:static}*{print-color-adjust:exact}section{break-before:page}}
+/* ===== 天琴海 · 统一建筑杂志风精修（自包含） ===== */
+:root{
+  --tqh-bg:#f6f5f0;--tqh-surface:#ffffff;--tqh-surface-soft:#f2f0e8;
+  --tqh-primary:#153e38;--tqh-primary-hover:#1e544c;--tqh-primary-soft:#e8f0ed;
+  --tqh-accent:#a86f44;--tqh-accent-soft:#f6ede4;
+  --tqh-ink:#1e2a27;--tqh-muted:#616d68;--tqh-border:#e3dfd5;--tqh-border-strong:#cfc9bc;
+  --tqh-radius:14px;--tqh-shadow:0 4px 18px rgba(21,62,56,.045);
+  --tqh-serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;
+  --tqh-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+html{color-scheme:light;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--tqh-bg);color:var(--tqh-ink);font-family:var(--tqh-sans)}
+main,header{max-width:1120px;padding:0 20px}
+header{padding-block:11px;border-bottom:1px solid var(--tqh-border)}
+header b{font-family:var(--tqh-serif);color:var(--tqh-primary);letter-spacing:.03em}
+h1,h2{font-family:var(--tqh-serif);letter-spacing:.015em;color:var(--tqh-primary)}
+small,.muted{color:var(--tqh-muted)}
+button,select,input{border-color:var(--tqh-border-strong);border-radius:9px}
+button:hover,button.active,.primary,nav button.active{background:var(--tqh-primary);color:#fff;border-color:var(--tqh-primary)}
+button.soft{background:var(--tqh-primary-soft);color:var(--tqh-primary);border-color:rgba(21,62,56,.2)}
+button.soft:hover{background:var(--tqh-primary);color:#fff}
+article,.box{background:var(--tqh-surface);border:1px solid var(--tqh-border);border-radius:var(--tqh-radius);box-shadow:var(--tqh-shadow);min-width:0}
+.dark{background:linear-gradient(135deg,#153e38 0%,#1d4e46 100%);border-top:3px solid var(--tqh-accent)}
+.dark button{background:var(--tqh-accent-soft);color:var(--tqh-primary)}
+.eyebrow{color:var(--tqh-accent)}
+.approved-banner{background:linear-gradient(135deg,#153e38 0%,#1d4e46 100%);border-radius:var(--tqh-radius);border-left:4px solid var(--tqh-accent);box-shadow:var(--tqh-shadow)}
+.approved-banner .ab-num{color:#e8c996}
+.approved-banner button{background:var(--tqh-accent-soft);color:var(--tqh-primary);border-radius:999px}
+.approved-drawer,.cmp-panel{border-color:var(--tqh-primary);border-radius:var(--tqh-radius)}
+.room-card{background:var(--tqh-surface-soft);border-color:var(--tqh-border);border-radius:12px}
+.sticky{background:rgba(246,245,240,.96);border-bottom:1px solid var(--tqh-border);backdrop-filter:blur(6px)}
+.scene{border-top-width:3px}
+.scene.s-yes{border-top-color:var(--tqh-primary)}
+.scene.s-tbd{border-top-color:var(--tqh-accent)}
+.seg{border-color:var(--tqh-border-strong)}
+.seg button.on-yes{background:var(--tqh-primary)}
+.seg button.on-tbd{background:var(--tqh-accent)}
+.covered-box{background:var(--tqh-primary-soft);border-color:#d2e0da}
+.need-box{background:var(--tqh-accent-soft);border-color:#e5d0bc}
+.need-box .nb-title,.need-price{color:var(--tqh-accent)}
+.delta-zero{background:var(--tqh-primary-soft);color:var(--tqh-primary)}
+.delta-add{background:var(--tqh-accent-soft);color:#8f5629}
+.tag.room-pill{background:var(--tqh-surface-soft);color:#6c5328}
+.b-yes{background:var(--tqh-primary-soft);color:var(--tqh-primary)}
+.b-tbd{background:var(--tqh-accent-soft);color:#8f5629}
+.table{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;background:var(--tqh-surface);border:1px solid var(--tqh-border);border-radius:var(--tqh-radius);box-shadow:var(--tqh-shadow)}
+th{background:var(--tqh-surface-soft);color:var(--tqh-primary);border-bottom:1px solid var(--tqh-border-strong)}
+td,th{border-bottom-color:var(--tqh-border)}
+:where(button,a,input,select):focus-visible{outline:2px solid var(--tqh-accent);outline-offset:2px}
+footer{border-top:1px solid var(--tqh-border);margin-top:20px;padding:16px 0 28px}
+/* 嵌入式去套娃与首屏精简 */
+html.tqh-embedded header{padding-block:7px;gap:8px}
+html.tqh-embedded header b{display:none}
+html.tqh-embedded #saved{display:none}
+html.tqh-embedded .approved-banner{margin:8px 0 8px;padding:8px 14px}
+html.tqh-embedded .approved-banner .ab-num{font-size:19px}
+html.tqh-embedded .sticky{padding:7px 0;margin-bottom:10px}
+html.tqh-embedded section{margin:10px 0 22px}
+/* 移动端自适应 */
+@media(max-width:768px){
+  html,body{overflow-x:clip;max-width:100%}
+  main,header{padding:0 12px}
+  .hero,.cols,.grid2,.grid{grid-template-columns:1fr!important}
+  .compact{max-width:100%}
+  .sticky select{max-width:100%;min-width:0;flex:1 1 140px}
+  .scene-head{flex-wrap:wrap}
+  .table{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .approved-banner{padding:10px 12px}
+  .approved-banner .ab-main{gap:8px}
+  .approved-banner .ab-num{font-size:18px}
+  nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;max-width:100%;padding-bottom:2px}
+  nav button{white-space:nowrap;flex:none}
+}
 </style>
+<script>try{if(window.self!==window.top||/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add('tqh-embedded');}catch(e){document.documentElement.classList.add('tqh-embedded');}</script>
 </head>
 <body>
 <header>
@@ -990,7 +1064,9 @@ function csvScenes(){
 const embedded=null;/*saved*/
 function downloadPlan(){
   let doc=document.documentElement.cloneNode(true);
-  doc.querySelector('script').textContent=doc.querySelector('script').textContent.replace(/const embedded=.*?;\/\*saved\*\//,'const embedded='+JSON.stringify(getState())+';/*saved*/');
+  doc.classList.remove('tqh-embedded');
+  let mainScript=[...doc.querySelectorAll('script')].find(s=>s.textContent.includes('/*saved*/'));
+  if(mainScript) mainScript.textContent=mainScript.textContent.replace(/const embedded=.*?;\/\*saved\*\//,'const embedded='+JSON.stringify(getState())+';/*saved*/');
   saveFile('<!doctype html>'+doc.outerHTML,'天琴海智能家居规划-自选方案.html','text/html;charset=utf-8');
 }
 

@@ -3,352 +3,321 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>项目总览 · 国贸天琴海 28F</title>
+  <title>项目决策总览 · 国贸天琴海 28F</title>
+  <link rel="stylesheet" href="../assets/tqh-theme.css">
+  <script src="../assets/tqh-embed.js"></script>
   <style>
     :root {
-      --bg: #f5f5ef;
-      --surface: #ffffff;
-      --deep: #123d38;
-      --deep-2: #164b44;
-      --accent: #c48850;
-      --accent-soft: #e8c996;
-      --mint: #e5f2ec;
-      --sand: #f7ecd9;
-      --ink: #17332f;
-      --muted: #566d68;
-      --line: #dbe1da;
+      --bg: var(--tqh-bg, #f6f5f0);
+      --surface: var(--tqh-surface, #ffffff);
+      --surface-soft: var(--tqh-surface-soft, #f2f0e8);
+      --deep: var(--tqh-primary, #153e38);
+      --deep-hover: var(--tqh-primary-hover, #1e544c);
+      --deep-soft: var(--tqh-primary-soft, #e8f0ed);
+      --accent: var(--tqh-accent, #a86f44);
+      --accent-soft: var(--tqh-accent-soft, #f6ede4);
+      --ink: var(--tqh-ink, #1e2a27);
+      --muted: var(--tqh-muted, #616d68);
+      --line: var(--tqh-border, #e3dfd5);
+      --line-strong: var(--tqh-border-strong, #cfc9bc);
+      --radius: var(--tqh-radius, 14px);
+      --radius-sm: var(--tqh-radius-sm, 10px);
+      --shadow: var(--tqh-shadow, 0 4px 18px rgba(21, 62, 56, 0.045));
+      --shadow-md: var(--tqh-shadow-md, 0 10px 28px rgba(21, 62, 56, 0.08));
+      --font-serif: var(--tqh-font-serif, "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif);
+      --font-sans: var(--tqh-font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif);
+      --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font: 15px/1.7 system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
     }
 
     .wrap {
-      width: min(1140px, 93%);
+      max-width: var(--tqh-container, 1120px);
       margin: 0 auto;
-      padding: 24px 0 56px;
+      padding: 20px 18px 48px;
     }
 
-    /* Hero */
-    .hero {
-      background: radial-gradient(circle at 88% 18%, rgba(232, 201, 150, 0.16), transparent 42%),
-                  linear-gradient(135deg, var(--deep) 0%, var(--deep-2) 100%);
-      color: #ffffff;
-      border-radius: 24px;
-      padding: clamp(24px, 4vw, 44px);
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-      box-shadow: 0 14px 36px rgba(18, 61, 56, 0.14);
+    html.tqh-embedded .wrap {
+      padding: 12px 16px 32px;
     }
 
-    .kicker {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--accent-soft);
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(27px, 3.5vw, 40px);
-      line-height: 1.22;
-      letter-spacing: -0.025em;
-    }
-
-    .hero-desc {
-      margin: 0 0 22px;
-      color: #d6e8e2;
-      font-size: 15px;
-      max-width: 58ch;
-    }
-
-    .hero-actions {
+    /* Compact Editorial Masthead */
+    .masthead {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       flex-wrap: wrap;
-      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
     }
 
-    .btn {
+    html.tqh-embedded .masthead {
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .masthead-left {
+      min-width: 0;
+    }
+
+    .masthead-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.3vw, 26px);
+      font-weight: 700;
+      color: var(--deep);
+      line-height: 1.25;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .masthead-sub {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .btn-outline {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      border: 0;
+      gap: 6px;
+      border: 1px solid var(--deep);
+      background: var(--surface);
+      color: var(--deep);
       border-radius: 999px;
-      padding: 10px 18px;
+      padding: 6px 13px;
       font: inherit;
-      font-size: 14px;
-      font-weight: 650;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.14s ease, background 0.15s ease, box-shadow 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.14s ease;
     }
 
-    .btn:hover {
+    .btn-outline:hover {
+      background: var(--deep);
+      color: #ffffff;
       transform: translateY(-1px);
     }
 
-    .btn-gold {
-      background: var(--accent-soft);
-      color: #1c322d;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    .btn-gold:hover {
-      background: #f0d7ac;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .hero-stats {
+    /* High-Density Decision KPI Strip */
+    .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
+      margin-bottom: 22px;
     }
 
-    .stat-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
+    html.tqh-embedded .kpi-strip {
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 14px 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      overflow: hidden;
     }
 
-    .stat-label {
-      font-size: 12px;
-      color: #b4d0c7;
-      margin-bottom: 4px;
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--deep);
+      opacity: 0.85;
     }
 
-    .stat-val {
-      font-size: 20px;
-      font-weight: 750;
+    .kpi-card.is-accent::before {
+      background: var(--accent);
+    }
+
+    .kpi-card.is-primary {
+      background: var(--deep);
+      border-color: var(--deep);
       color: #ffffff;
-      line-height: 1.3;
     }
 
-    .stat-sub {
+    .kpi-card.is-primary::before {
+      background: var(--accent);
+      opacity: 1;
+    }
+
+    .kpi-card:hover,
+    .kpi-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--deep);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .kpi-label {
       font-size: 12px;
-      color: var(--accent-soft);
-      margin-top: 3px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-card.is-primary .kpi-label {
+      color: rgba(246, 245, 240, 0.78);
+    }
+
+    .kpi-arrow {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .kpi-card.is-primary .kpi-arrow {
+      color: #e6c6a2;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: clamp(20px, 2.2vw, 24px);
+      font-weight: 750;
+      color: var(--deep);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-card.is-primary .kpi-val {
+      color: #f3d7b8;
+    }
+
+    .kpi-card.is-accent .kpi-val {
+      color: var(--accent);
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .kpi-card.is-primary .kpi-sub {
+      color: rgba(246, 245, 240, 0.76);
     }
 
     /* Sections */
     .section {
-      margin-top: 34px;
+      margin-top: 22px;
+    }
+
+    .section:first-of-type {
+      margin-top: 0;
     }
 
     .section-head {
       display: flex;
-      align-items: flex-end;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
-    }
-
-    .sec-kicker {
-      font-size: 12px;
-      font-weight: 750;
-      letter-spacing: 0.12em;
-      color: #164b44;
-      margin-bottom: 4px;
     }
 
     .section h2 {
       margin: 0;
-      font-size: clamp(21px, 2.4vw, 27px);
-      line-height: 1.3;
-      letter-spacing: -0.02em;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-index {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
     }
 
     .sec-note {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
-    }
-
-    /* Layout & Retained 2-column grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-title {
-      margin: 0 0 14px;
-      font-size: 17px;
-      font-weight: 750;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .badge-teal {
-      background: var(--mint);
-      color: #144d43;
-    }
-
-    .badge-gold {
-      background: var(--sand);
-      color: #8b501d;
-    }
-
-    .space-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .space-item {
-      background: #f6f8f5;
-      border: 1px solid #e1e8e2;
-      border-left: 4px solid var(--deep);
-      border-radius: 12px;
-      padding: 11px 14px;
-    }
-
-    .space-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 3px;
-      flex-wrap: wrap;
-    }
-
-    .space-name {
-      font-weight: 750;
-      color: var(--deep);
-      font-size: 14.5px;
-    }
-
-    .space-tag {
-      font-size: 11.5px;
-      color: #164b44;
-      background: var(--mint);
-      padding: 1px 8px;
-      border-radius: 99px;
-      font-weight: 650;
-    }
-
-    .space-desc {
-      margin: 0;
-      font-size: 13.2px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .chip-group-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin: 4px 0 9px;
-    }
-
-    .chip-group-label + .chip-list {
-      margin-bottom: 16px;
-    }
-
-    .chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      background: #f2f6f3;
-      border: 1px solid #dce6e0;
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .chip small {
-      color: var(--muted);
-      font-weight: 500;
-      margin-left: 5px;
-    }
-
-    .retained-note {
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px dashed var(--line);
-      font-size: 12.8px;
-      color: var(--muted);
-      line-height: 1.6;
     }
 
     /* Modules Grid */
     .modules-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 13px;
     }
 
     .mod-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: var(--radius);
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-      position: relative;
-      outline: none;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .mod-card:hover,
     .mod-card:focus-visible {
-      transform: translateY(-3px);
-      border-color: #9cb9ae;
-      box-shadow: 0 12px 26px rgba(18, 61, 56, 0.09);
+      transform: translateY(-2px);
+      border-color: var(--deep);
+      box-shadow: var(--shadow-md);
     }
 
     .mod-card.is-must {
-      border-color: #b7d2c7;
-      background: linear-gradient(180deg, #f7fcf9 0%, #ffffff 42%);
+      border-color: #c2d4cd;
+      background: linear-gradient(180deg, #f9fcfb 0%, #ffffff 36%);
     }
 
     .mod-top {
@@ -356,114 +325,288 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 7px;
     }
 
     .mod-cat {
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 650;
       color: var(--muted);
       letter-spacing: 0.04em;
     }
 
     .status-pill {
-      font-size: 11.5px;
-      font-weight: 750;
-      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .status-must {
       background: var(--deep);
-      color: var(--accent-soft);
+      color: #f6ede4;
     }
 
     .status-pending {
-      background: var(--sand);
-      color: #8b501d;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .status-plan {
-      background: var(--mint);
-      color: #164b44;
+      background: var(--deep-soft);
+      color: var(--deep);
     }
 
     .mod-title {
-      margin: 0 0 8px;
-      font-size: 18px;
-      font-weight: 750;
-      color: var(--ink);
-    }
-
-    .mod-headline {
-      margin: 0 0 12px;
-      font-size: 13.8px;
-      color: #36504b;
-      line-height: 1.6;
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--deep);
+      line-height: 1.3;
     }
 
     .mod-budget {
-      background: #f4f7f4;
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 12.8px;
-      font-weight: 650;
-      color: var(--deep);
-      margin-bottom: 12px;
+      background: var(--surface-soft);
+      border-left: 2.5px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.45;
     }
 
-    .mod-points {
-      margin: 0 0 14px;
-      padding-left: 17px;
-      font-size: 13px;
+    .mod-headline {
+      margin: 0 0 8px;
+      font-size: 12.6px;
       color: var(--muted);
+      line-height: 1.55;
       flex: 1;
     }
 
+    .mod-points {
+      margin: 0 0 10px;
+      padding-left: 15px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
     .mod-points li {
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .mod-foot {
-      border-top: 1px solid #edf1ec;
-      padding-top: 11px;
+      border-top: 1px solid var(--line);
+      padding-top: 9px;
+      margin-top: auto;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .mod-next {
-      color: #6b4b2a;
-      line-height: 1.5;
+      color: var(--muted);
+      line-height: 1.45;
     }
 
     .mod-next b {
-      color: #8b501d;
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .mod-go {
       color: var(--deep);
-      font-weight: 750;
+      font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* Footer */
-    .footer-note {
-      margin-top: 32px;
-      padding: 16px 20px;
-      background: #eef2ec;
+    /* Compact Layout & Retained Dual Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      font-size: 13px;
-      color: var(--muted);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      margin: 0 0 11px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--deep);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 650;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-teal { background: var(--deep-soft); color: var(--deep); }
+    .badge-gold { background: var(--accent-soft); color: var(--accent); }
+
+    .space-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .space-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--deep);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+    }
+
+    .space-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
       flex-wrap: wrap;
-      gap: 10px;
+    }
+
+    .space-name {
+      font-weight: 700;
+      color: var(--deep);
+      font-size: 13.5px;
+    }
+
+    .space-tag {
+      font-size: 11px;
+      color: var(--deep);
+      background: var(--deep-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .space-desc {
+      margin: 0;
+      font-size: 12.2px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .chip-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 2px 0 7px;
+    }
+
+    .chip-group-label + .chip-list {
+      margin-bottom: 13px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .chip small {
+      color: var(--muted);
+      font-weight: 450;
+      margin-left: 5px;
+    }
+
+    .cad-specs {
+      margin-top: auto;
+      padding-top: 11px;
+      border-top: 1px dashed var(--line-strong);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Collapsible Principles Fold */
+    details.tqh-fold {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    details.tqh-fold summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--deep);
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    details.tqh-fold summary::-webkit-details-marker { display: none; }
+    details.tqh-fold summary:hover { background: var(--surface-soft); }
+
+    details.tqh-fold summary::after {
+      content: "展开 ▾";
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    details.tqh-fold[open] summary::after { content: "收起 ▴"; }
+    details.tqh-fold[open] summary {
+      border-bottom: 1px solid var(--line);
+      background: #faf9f4;
+    }
+
+    .tqh-fold-body {
+      padding: 12px 16px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
     }
 
     /* CAD Lightbox Dialog */
@@ -471,22 +614,22 @@
       padding: 0;
       border: 0;
       background: transparent;
-      max-width: min(1240px, 94vw);
+      max-width: min(1220px, 94vw);
       max-height: 92vh;
       width: 100%;
       overflow: visible;
     }
 
     dialog.cad-dialog::backdrop {
-      background: rgba(12, 34, 31, 0.78);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 34, 31, 0.78);
+      backdrop-filter: blur(5px);
     }
 
     .cad-modal {
       background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 20px;
-      box-shadow: 0 24px 64px rgba(8, 24, 22, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(8, 24, 22, 0.42);
       display: flex;
       flex-direction: column;
       max-height: 92vh;
@@ -497,23 +640,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 16px 22px;
-      background: linear-gradient(135deg, var(--deep) 0%, var(--deep-2) 100%);
+      gap: 14px;
+      padding: 14px 20px;
+      background: var(--deep);
       color: #ffffff;
     }
 
     .cad-modal-title {
       margin: 0;
-      font-size: 16.5px;
-      font-weight: 750;
-      line-height: 1.3;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
     }
 
     .cad-modal-sub {
-      margin: 3px 0 0;
-      font-size: 12.5px;
-      color: #cde3dc;
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: rgba(246, 245, 240, 0.78);
     }
 
     .cad-modal-actions {
@@ -530,38 +673,29 @@
       justify-content: center;
       gap: 5px;
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 6px 13px;
       font: inherit;
-      font-size: 13px;
-      font-weight: 650;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.15s ease, transform 0.14s ease;
     }
 
     .cad-modal-link {
       background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .cad-modal-link:hover {
-      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
     .cad-modal-close {
-      background: var(--accent-soft);
-      color: #1c322d;
+      background: var(--accent);
+      color: #ffffff;
       border: 0;
     }
 
-    .cad-modal-close:hover {
-      background: #f0d7ac;
-    }
-
     .cad-modal-body {
-      padding: 18px;
-      background: #f6f8f5;
+      padding: 16px;
+      background: var(--bg);
       overflow: auto;
       display: flex;
       align-items: center;
@@ -571,64 +705,56 @@
     .cad-modal-body img {
       display: block;
       max-width: 100%;
-      max-height: calc(92vh - 116px);
+      max-height: calc(92vh - 110px);
       width: auto;
       height: auto;
       object-fit: contain;
-      border-radius: 12px;
-      box-shadow: 0 6px 24px rgba(18, 61, 56, 0.1);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
       background: #ffffff;
     }
 
-    @media (max-width: 980px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-      .modules-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 960px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .modules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 640px) {
-      .modules-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-stats {
-        grid-template-columns: 1fr 1fr;
-      }
+    @media (max-width: 620px) {
+      .wrap { padding: 14px 12px 36px; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .kpi-card { padding: 12px 12px; }
+      .kpi-val { font-size: 18px; }
+      .modules-grid { grid-template-columns: 1fr; gap: 11px; }
+      .cad-modal-head { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
   <div class="wrap" id="appRoot">
-    <section class="hero" id="heroSection"></section>
+    <header class="masthead" id="masthead"></header>
+    <section class="kpi-strip" id="kpiStrip" aria-label="核心决策总指标"></section>
 
     <section class="section">
       <div class="section-head">
-        <div>
-          <div class="sec-kicker">01 · LAYOUT &amp; RETAINED INVENTORY</div>
-          <h2>房屋格局与保留清单</h2>
-        </div>
-        <div class="sec-note">原始户型与自家硬装优先 · 模型不能代替现场量房</div>
-      </div>
-      <div class="grid-2" id="layoutRetainedGrid"></div>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <div>
-          <div class="sec-kicker">02 · PLANNING MODULES</div>
-          <h2>各模块规划速览</h2>
-        </div>
-        <div class="sec-note">点击任意卡片直达对应分页，所有表单与勾选状态自动保存</div>
+        <h2><span class="sec-index">01</span>各模块决策速览</h2>
+        <span class="sec-note">点击任意卡片直达分页 · 表单与勾选自动保存在本机</span>
       </div>
       <div class="modules-grid" id="modulesGrid"></div>
     </section>
 
-    <footer class="footer-note" id="footerNote"></footer>
+    <section class="section">
+      <div class="section-head">
+        <h2><span class="sec-index">02</span>核心空间格局与原房保留</h2>
+        <span class="sec-note">原始硬装优先 · 严禁依据租户旧家具定尺寸</span>
+      </div>
+      <div class="grid-2" id="layoutRetainedGrid"></div>
+    </section>
+
+    <details class="tqh-fold" id="principlesFold">
+      <summary>规划原则与现场复尺说明</summary>
+      <div class="tqh-fold-body" id="principlesBody"></div>
+    </details>
   </div>
 
   <dialog class="cad-dialog" id="cadViewsDialog" aria-labelledby="cadViewsTitle">
@@ -636,7 +762,7 @@
       <div class="cad-modal-head">
         <div>
           <h3 class="cad-modal-title" id="cadViewsTitle">📐 CAD 精确四视图</h3>
-          <p class="cad-modal-sub">基于原始施工图东户精确重建 · 外墙 12100×8000mm · 7 扇精确门窗与剪力墙分色</p>
+          <p class="cad-modal-sub">东户施工图精确重建 · 外墙 12100×8000mm · 7 扇门窗与剪力墙分色</p>
         </div>
         <div class="cad-modal-actions">
           <a class="cad-modal-link" href="../assets/cad/cad_views.png" target="_blank" rel="noopener">新窗口看原图</a>
@@ -644,7 +770,7 @@
         </div>
       </div>
       <div class="cad-modal-body">
-        <img src="../assets/cad/cad_views.png" alt="天琴海 98㎡ 精确 CAD 3D 模型四视图" loading="lazy">
+        <img src="../assets/cad/cad_views.png" alt="东户 98㎡ 精确 CAD 3D 模型四视图" loading="lazy">
       </div>
     </div>
   </dialog>
@@ -658,14 +784,20 @@
         floorplan: 'floorplan.html',
         tour3d: 'tour-cad.html',
         room_atlas: '../room-atlas/index.html',
+        room_report: '../room-atlas/convergence-report.html',
         rf_sim: 'rf-simulator.html',
         totalBudget: 'total-budget.html',
         cabinets: 'cabinets.html',
+        cabinet_materials: 'cabinet-materials.html',
+        board_anatomy: 'board-anatomy.html',
         paint: 'paint.html',
         robot: '../guides/robot.html',
         tv: 'tv.html',
         fridge: '../guides/fridge.html',
         laundry: '../guides/laundry.html',
+        steam_oven: 'steam-oven-spatial.html',
+        balcony_3d: 'balcony-laundry-3d.html',
+        toilet: '../guides/toilet.html',
         smarthome: '../guides/smarthome.html',
         network: 'network.html',
         checklist: 'checklist.html',
@@ -695,29 +827,92 @@
       }
 
       var p = data.project;
-      var heroEl = document.getElementById('heroSection');
-      heroEl.innerHTML =
-        '<div>' +
-          '<div class="kicker">' + esc(p.location) + ' · 业主交付总览 · ' + esc(data.updatedAt) + '</div>' +
-          '<h1>' + esc(p.name) + ' 家装规划总览</h1>' +
-          '<p class="hero-desc">产权 ' + esc(p.grossArea) + '（套内 ' + esc(p.usableArea) + '），' + esc(p.occupancy) + '，' + esc(p.capacityReserve) + '。全屋提供 ' + esc(p.styleCount) + ' 视觉方案，效果图与采购预算分区管理，优先打通 ' + esc(p.smartEcosystem.join(' · ')) + '。</p>' +
-          '<div class="hero-actions">' +
-            '<button class="btn btn-gold" type="button" data-nav="floorplan">📐 户型平面与效果图</button>' +
-            '<button class="btn btn-ghost" type="button" id="openCadViewsBtn">📐 CAD 精确四视图</button>' +
-            '<button class="btn btn-ghost" type="button" data-nav="tour3d">🌐 精确 CAD 3D 模拟看房</button>' +
-            '<button class="btn btn-ghost" type="button" data-nav="room_atlas">🎨 客厅风格决策助手</button>' +
-            '<button class="btn btn-ghost" type="button" data-nav="rf_sim">📶 Wi-Fi 7 射频热力图模拟</button>' +
-            '<button class="btn btn-ghost" type="button" data-nav="totalBudget">📊 全屋装修总预算</button>' +
-          '</div>' +
+
+      // 1. Compact Editorial Masthead
+      document.getElementById('masthead').innerHTML =
+        '<div class="masthead-left">' +
+          '<h1 class="masthead-title"><span class="tqh-embed-hide">' + esc(p.name) + ' · </span>决策总览</h1>' +
+          '<p class="masthead-sub">产权 ' + esc(p.grossArea) + '（套内 ' + esc(p.usableArea) + '）· ' + esc(p.floor) + '东户 · ' + esc(p.occupancy) + '，' + esc(p.capacityReserve) + ' · ' + esc(p.smartEcosystem.join(' / ')) + '</p>' +
         '</div>' +
-        '<div class="hero-stats">' +
-          '<div class="stat-box"><div class="stat-label">产权 / 套内</div><div class="stat-val">98 / 70 ㎡</div><div class="stat-sub">' + esc(p.floor) + ' · 三房两卫 · 封闭阳台</div></div>' +
-          '<div class="stat-box"><div class="stat-label">CAD 外墙轴皮</div><div class="stat-val">' + esc(p.cadFootprint || '12100×8000 mm') + '</div><div class="stat-sub">结构投影 ' + esc(p.structuralProjection || '83.82 ㎡') + ' · 层高 ' + esc(p.storyHeight || '2.75 m') + '</div></div>' +
-          '<div class="stat-box"><div class="stat-label">居住规划</div><div class="stat-val">2 人居</div><div class="stat-sub">预留未来三大一小</div></div>' +
-          '<div class="stat-box"><div class="stat-label">视觉方案</div><div class="stat-val">' + esc(p.styleCount) + '</div><div class="stat-sub">' + esc(p.smartEcosystem.join(' / ')) + '</div></div>' +
+        '<div class="masthead-actions">' +
+          '<span class="meta-date">更新 ' + esc(data.updatedAt) + '</span>' +
+          '<button class="btn-outline" type="button" id="openCadViewsBtn">📐 CAD 精确四视图</button>' +
         '</div>';
 
-      // Layout & Retained dual cards
+      // 2. Top High-Density Decision KPI Bar
+      var kpis = [
+        {
+          tab: 'totalBudget',
+          cls: 'is-primary',
+          label: '总预算 · 均衡档',
+          val: '¥134,180',
+          sub: '6 大分部 · 原房留用 9 项 ¥0'
+        },
+        {
+          tab: 'cabinets',
+          cls: '',
+          label: '新增全屋定制柜',
+          val: '21.53 ㎡',
+          sub: '母婴混搭 · 阳台全铝 2.26㎡'
+        },
+        {
+          tab: 'paint',
+          cls: '',
+          label: 'CAD 核算净涂刷',
+          val: '172.2 ㎡',
+          sub: '墙 116.4 + 顶 55.8 · 层高 ' + (p.storyHeight || '2.75 m')
+        },
+        {
+          tab: 'checklist',
+          cls: 'is-accent',
+          label: '收房硬闸门',
+          val: '5 道核验',
+          sub: '冰箱/灶下/水压/电视墙/担架梯'
+        }
+      ];
+
+      document.getElementById('kpiStrip').innerHTML = kpis.map(function (k) {
+        return (
+          '<article class="kpi-card ' + k.cls + '" role="button" tabindex="0" data-nav="' + esc(k.tab) + '" aria-label="进入' + esc(k.label) + '">' +
+            '<div class="kpi-head">' +
+              '<span class="kpi-label">' + esc(k.label) + '</span>' +
+              '<span class="kpi-arrow">↗</span>' +
+            '</div>' +
+            '<div class="kpi-val">' + esc(k.val) + '</div>' +
+            '<div class="kpi-sub">' + esc(k.sub) + '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      // 3. Modules Decision Matrix (100% synced with summary.js)
+      var modulesHtml = data.modules.map(function (m) {
+        var toneClass = m.statusTone === 'must' ? 'status-must' : (m.statusTone === 'pending' ? 'status-pending' : 'status-plan');
+        var cardClass = 'mod-card' + (m.statusTone === 'must' ? ' is-must' : '');
+        var pointsHtml = m.highlights.map(function (h) {
+          return '<li>' + esc(h) + '</li>';
+        }).join('');
+
+        return (
+          '<article class="' + cardClass + '" role="button" tabindex="0" data-nav="' + esc(m.tabId) + '" aria-label="进入' + esc(m.title) + '分页">' +
+            '<div class="mod-top">' +
+              '<span class="mod-cat">' + esc(m.category) + '</span>' +
+              '<span class="status-pill ' + toneClass + '">' + esc(m.status) + '</span>' +
+            '</div>' +
+            '<h3 class="mod-title">' + esc(m.title) + '</h3>' +
+            '<div class="mod-budget">' + esc(m.budget) + '</div>' +
+            '<p class="mod-headline">' + esc(m.headline) + '</p>' +
+            '<ul class="mod-points">' + pointsHtml + '</ul>' +
+            '<div class="mod-foot">' +
+              '<div class="mod-next"><b>下一步：</b>' + esc(m.nextAction) + '</div>' +
+              '<span class="mod-go">进入 →</span>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      document.getElementById('modulesGrid').innerHTML = modulesHtml;
+
+      // 4. Layout & Retained Dual Cards (synced with summary.js)
       var spaceHtml = p.roomLayout.map(function (r) {
         return (
           '<li class="space-item">' +
@@ -740,50 +935,22 @@
 
       document.getElementById('layoutRetainedGrid').innerHTML =
         '<article class="card">' +
-          '<h3 class="card-title"><span>核心空间规划定位</span><span class="badge badge-gold">' + p.roomLayout.length + ' 大核心区域</span></h3>' +
+          '<h3 class="card-title"><span>核心空间定位</span><span class="badge badge-gold">' + p.roomLayout.length + ' 大核心区域</span></h3>' +
           '<ul class="space-list">' + spaceHtml + '</ul>' +
         '</article>' +
         '<article class="card">' +
-          '<h3 class="card-title"><span>保留固定硬装与留用设备</span><span class="badge badge-teal">不重复采购</span></h3>' +
-          '<div class="chip-group-label">保留固定硬装（3 项）</div>' +
+          '<h3 class="card-title"><span>保留固定硬装与留用设备</span><span class="badge badge-teal">不重复采购 · ¥0</span></h3>' +
+          '<div class="chip-group-label">保留固定硬装（' + data.retained.fixedHardscape.length + ' 项）</div>' +
           '<div class="chip-list">' + fixedHtml + '</div>' +
-          '<div class="chip-group-label">已有留用设备（6 项）</div>' +
+          '<div class="chip-group-label">已有留用设备（' + data.retained.appliances.length + ' 项）</div>' +
           '<div class="chip-list">' + appHtml + '</div>' +
-          '<div class="retained-note">以上既有固定硬装与 6 项留用设备在预算表中均标为 ¥0 留用；收房清空租户家具家电后，所有新增定制柜与家具家电尺寸均以现场实测为准。</div>' +
+          '<div class="cad-specs">CAD 外墙轴皮 <b>' + esc(p.cadFootprint || '12100×8000 mm') + '</b> · 结构投影 <b>' + esc(p.structuralProjection || '83.82 ㎡') + '</b> · 层高 <b>' + esc(p.storyHeight || '2.75 m') + '</b> · ' + esc(p.styleCount) + ' 视觉方案与预算分区管理。</div>' +
         '</article>';
 
-      // Modules grid
-      var modulesHtml = data.modules.map(function (m) {
-        var toneClass = m.statusTone === 'must' ? 'status-must' : (m.statusTone === 'pending' ? 'status-pending' : 'status-plan');
-        var cardClass = 'mod-card' + (m.statusTone === 'must' ? ' is-must' : '');
-        var pointsHtml = m.highlights.map(function (h) {
-          return '<li>' + esc(h) + '</li>';
-        }).join('');
-
-        return (
-          '<article class="' + cardClass + '" role="button" tabindex="0" data-nav="' + esc(m.tabId) + '" aria-label="进入' + esc(m.title) + '分页">' +
-            '<div class="mod-top">' +
-              '<span class="mod-cat">' + esc(m.category) + '</span>' +
-              '<span class="status-pill ' + toneClass + '">' + esc(m.status) + '</span>' +
-            '</div>' +
-            '<h3 class="mod-title">' + esc(m.title) + '</h3>' +
-            '<p class="mod-headline">' + esc(m.headline) + '</p>' +
-            '<div class="mod-budget">' + esc(m.budget) + '</div>' +
-            '<ul class="mod-points">' + pointsHtml + '</ul>' +
-            '<div class="mod-foot">' +
-              '<div class="mod-next"><b>下一步：</b>' + esc(m.nextAction) + '</div>' +
-              '<span class="mod-go">进入 →</span>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join('');
-
-      document.getElementById('modulesGrid').innerHTML = modulesHtml;
-
-      // Footer
-      document.getElementById('footerNote').innerHTML =
-        '<span><b>规划原则：</b>' + esc(p.principles.join('；')) + '。</span>' +
-        '<span>' + esc(p.name) + ' · 家装规划交付版</span>';
+      // 5. Collapsible Principles
+      document.getElementById('principlesBody').innerHTML =
+        '<div><b>规划原则：</b>' + esc(p.principles.join('；')) + '。</div>' +
+        '<div style="margin-top:6px;">以上既有固定硬装与 6 项留用设备在总预算表中均标为 ¥0 留用；收房清空租户家具家电后，所有定制柜、软装与家电尺寸均以现场实测复尺为准。</div>';
 
       // Bind CAD views lightbox dialog
       var cadDialog = document.getElementById('cadViewsDialog');

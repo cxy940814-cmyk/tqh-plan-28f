@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>天琴海 · 洗烘与阳台协同选购手册（2026-12-23 采风 + 可信东户 CAD 实证版）</title>
+<title>天琴海 · 洗烘与阳台协同选购手册</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f5f1;color:#17333a;font:15px/1.72 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--g:#096d65;--g2:#123a40;--b:#b05b24;--l:#dbe3df;--bg:#ffffff}
@@ -94,12 +94,93 @@ footer{padding:16px 0 38px;border-top:1px solid var(--l)}
   tr,article,.hero,.photo-card{break-inside:avoid}
   *{print-color-adjust:exact}
 }
+/* ===== 天琴海 · 统一建筑杂志风精修（自包含） ===== */
+:root{
+  --tqh-bg:#f6f5f0;--tqh-surface:#ffffff;--tqh-surface-soft:#f2f0e8;
+  --tqh-primary:#153e38;--tqh-primary-hover:#1e544c;--tqh-primary-soft:#e8f0ed;
+  --tqh-accent:#a86f44;--tqh-accent-soft:#f6ede4;
+  --tqh-ink:#1e2a27;--tqh-muted:#616d68;--tqh-border:#e3dfd5;--tqh-border-strong:#cfc9bc;
+  --tqh-radius:14px;--tqh-shadow:0 4px 18px rgba(21,62,56,.045);
+  --tqh-serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;
+  --tqh-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+html{color-scheme:light;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--tqh-bg);color:var(--tqh-ink);font-family:var(--tqh-sans);--g:#153e38;--g2:#153e38;--b:#a86f44;--l:#e3dfd5;--bg:#ffffff}
+main,nav,header{max-width:1120px;padding:0 20px}
+header{padding-block:12px}
+header b{font-family:var(--tqh-serif);color:var(--tqh-primary);letter-spacing:.03em}
+aside{background:rgba(246,245,240,.94);border-bottom:1px solid var(--tqh-border)}
+nav{padding-block:10px;gap:18px}
+nav a{color:var(--tqh-muted);transition:color .15s}
+nav a:hover,a:hover{color:var(--tqh-accent)}
+h1,h2{font-family:var(--tqh-serif);letter-spacing:.015em;color:var(--tqh-primary)}
+.hero h1{color:#fff}
+h3{color:var(--tqh-ink)}
+small,.muted,footer{color:var(--tqh-muted)}
+i.idx{background:var(--tqh-accent-soft);color:var(--tqh-accent);border:1px solid rgba(168,111,68,.24)}
+section{margin:24px 0 36px}
+article,.paper{background:var(--tqh-surface);border:1px solid var(--tqh-border);border-radius:var(--tqh-radius);padding:18px 20px;box-shadow:var(--tqh-shadow);min-width:0}
+/* 12-29 最新阳台拍板顶部结论摘要条 */
+.tqh-verdict-bar{background:var(--tqh-surface);border:1px solid var(--tqh-border);border-left:4px solid var(--tqh-primary);border-radius:var(--tqh-radius);padding:14px 18px;margin:0 0 14px;box-shadow:var(--tqh-shadow)}
+.tqh-verdict-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tqh-verdict-head b{font-family:var(--tqh-serif);font-size:16px;color:var(--tqh-primary);letter-spacing:.02em}
+.tqh-verdict-pill{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--tqh-accent-soft);color:var(--tqh-accent);border:1px solid rgba(168,111,68,.28)}
+.tqh-verdict-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tqh-verdict-item{background:var(--tqh-surface-soft);border:1px solid var(--tqh-border);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;color:var(--tqh-ink)}
+.tqh-verdict-item strong{display:block;font-size:12px;color:var(--tqh-primary);margin-bottom:2px}
+.hero{background:linear-gradient(135deg,#153e38 0%,#1d4e46 100%);border-radius:var(--tqh-radius);box-shadow:var(--tqh-shadow);border-top:3px solid var(--tqh-accent)}
+.hero>div{padding:24px 26px}
+.hero small{color:#e8c996;margin-bottom:6px;letter-spacing:.1em}
+.hero h1{font-size:clamp(24px,3vw,34px);line-height:1.28;margin-bottom:8px}
+.hero p{color:#e0ebe6;font-size:13.8px;line-height:1.64;margin-bottom:10px}
+.hero strong{color:#f3ddb1;font-weight:700}
+.hero code{background:rgba(255,255,255,.14);color:#f3ddb1;border:1px solid rgba(255,255,255,.22);padding:1px 6px;border-radius:5px;font-size:12.5px}
+.hero svg{background:#10322d;max-height:260px}
+.tag{color:#f2e4cc;border-color:rgba(232,201,150,.45);font-size:12px;padding:3px 10px}
+.note{background:var(--tqh-primary-soft);border-left-color:var(--tqh-primary);border-radius:10px}
+.warn{background:var(--tqh-accent-soft);color:#75451e;border-left-color:var(--tqh-accent)}
+.badge{background:var(--tqh-primary-soft);color:var(--tqh-primary)}
+.badge.b-warn{background:var(--tqh-accent-soft);color:var(--tqh-accent)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:12px;border-color:var(--tqh-border)}
+th{background:var(--tqh-surface-soft);color:var(--tqh-primary);border-bottom:1px solid var(--tqh-border-strong)}
+td,th{border-bottom-color:var(--tqh-border)}
+input,select,button{border-color:var(--tqh-border-strong);border-radius:9px}
+button.on,button:hover{background:var(--tqh-primary);border-color:var(--tqh-primary);color:#fff}
+.photo-card{border-color:var(--tqh-border);border-radius:var(--tqh-radius);box-shadow:var(--tqh-shadow)}
+.svg-wrap{background:var(--tqh-surface);border-color:var(--tqh-border);border-radius:var(--tqh-radius)}
+:where(button,a,input,select):focus-visible{outline:2px solid var(--tqh-accent);outline-offset:2px}
+/* 嵌入式去套娃与首屏精简 */
+html.tqh-embedded>body>header,html.tqh-embedded body>header{display:none}
+html.tqh-embedded aside nav{padding-block:8px}
+html.tqh-embedded main>section:first-child{margin-top:10px;margin-bottom:22px}
+html.tqh-embedded .tqh-verdict-bar{padding:11px 14px;margin-bottom:10px}
+html.tqh-embedded .hero>div{padding:15px 18px}
+html.tqh-embedded .hero h1{font-size:clamp(20px,2.3vw,26px);margin-bottom:6px}
+html.tqh-embedded .hero p{font-size:13px;line-height:1.54;margin-bottom:8px}
+html.tqh-embedded .hero svg{max-height:195px}
+html.tqh-embedded section{margin:18px 0 26px}
+/* 移动端自适应 */
+@media(max-width:860px){
+  .tqh-verdict-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:768px){
+  html,body{overflow-x:clip;max-width:100%}
+  main,header,nav{padding-inline:12px}
+  .tqh-verdict-grid,.grid,.two,.four,.hero,.photos{grid-template-columns:1fr!important}
+  .tqh-verdict-bar{padding:12px 13px}
+  .hero>div{padding:16px 15px}
+  article,.paper{padding:14px}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  table{min-width:680px}
+  td,th{padding:9px 9px;font-size:13px}
+}
 </style>
+<script>try{if(window.self!==window.top||/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add('tqh-embedded');}catch(e){document.documentElement.classList.add('tqh-embedded');}</script>
 </head>
 <body>
 <header>
-  <b>天琴海 28F · 洗烘与阳台协同选购手册</b>
-  <small>2026.12.23 采风 + 可信东户 CAD 实证版（正南封闭阳台 1240mm）　<button onclick="print()" class="no-print">打印 / 存为 PDF</button></small>
+  <b>天琴海 · 洗烘与阳台协同选购手册</b>
+  <small>2026.12.29 阳台拍板同步（正南封闭阳台 1240mm）　<button onclick="print()" class="no-print">打印 / 存为 PDF</button></small>
 </header>
 <aside>
   <nav>
@@ -116,9 +197,23 @@ footer{padding:16px 0 38px;border-top:1px solid var(--l)}
 
 <main id="top">
   <section>
+    <div class="tqh-verdict-bar">
+      <div class="tqh-verdict-head">
+        <b>2026-12-29 最新阳台拍板结论摘要（正南封闭阳台 1240mm）</b>
+        <span class="tqh-verdict-pill">当前定案 · 优先北列叠放 + 留足南列检修与防晒</span>
+      </div>
+      <div class="tqh-verdict-grid">
+        <div class="tqh-verdict-item"><strong>北列 · 10kg 独立热泵叠放</strong>海尔云溪 77E / 卡萨帝揽光占北列 600mm 机位，避开正南直晒</div>
+        <div class="tqh-verdict-item"><strong>南列 · R1 石头 G30 舱</strong>超薄自动上下水（净空 460–500×520–600×380–400mm），45° 止回三通</div>
+        <div class="tqh-verdict-item"><strong>R1 上方 · 870mm 洗手池</strong>浅盆台面兼顾手洗搓揉，下水弯头/角阀处配独立漏水监测</div>
+        <div class="tqh-verdict-item"><strong>H94 预留壁挂位 · 暂缓小机</strong>200mm 剪力墙预留壁挂水电位，当前暂缓第 3 台小机，未来按需加装</div>
+        <div class="tqh-verdict-item"><strong>正南防晒隔热包 ¥1–2k</strong>浅色陶瓷膜 + 分幅铝箔电动蜂巢帘 + 全铝遮光封板，≥33℃ 降帘 / ≥40℃ 锂电告警</div>
+      </div>
+    </div>
+
     <div class="hero">
       <div>
-        <small>国贸天琴海 28F 东户（A反） · 正南封闭阳台净深 1240 mm · DT2 担架梯无忧入户</small>
+        <small>阳台协同专项 · 2026.12.29 拍板同步 · 正南封闭阳台净深 1240 mm</small>
         <h1>海尔 / 卡萨帝为主，<br>两条四筒分区路线拍板</h1>
         <p>结合 2026-12-22 苏宁采风实拍与 <strong>2026-12-23 可信东户 CAD（<code>98户型-标准层-平面_M</code> + <code>eryruu</code> 剪力墙层）</strong>：保留厦门回南天刚需的<strong>独立热泵烘干</strong>，新增<strong>内衣/鞋袜分区小筒</strong>需求，并按当前两人、未来三大一小预留容量。正南阳台净深 <strong>1240 mm</strong>，东端墙为 <strong><code>H94</code> 200mm 剪力墙</strong>，南北受 <code>TM2225</code>（2200×2500）与 <code>C2122b</code>（2100×2200）约束且带 <strong><code>Φ100</code> 贴完成面过水洞</strong>；<strong><code>DT2</code> 担架梯 + <code>FDM1124乙</code>（1100×2400）已彻底解除大件上楼入户瓶颈</strong>。</p>
         <div class="flex">
@@ -497,7 +592,7 @@ footer{padding:16px 0 38px;border-top:1px solid var(--l)}
   </section>
 
   <footer>
-    国贸天琴海 28F 东户（A反） · 洗烘与阳台协同专项 · 2026-12-23 采风与东户 CAD 精确核定。所有图纸尺寸仅作方案推演，定制与下单须以现场激光复尺及官方安装图为准。
+    洗烘与阳台协同专项 · 2026-12-29 阳台拍板与东户 CAD 精确核定。所有图纸尺寸仅作方案推演，定制与下单须以现场激光复尺及官方安装图为准。
   </footer>
 </main>
 

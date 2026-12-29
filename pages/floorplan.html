@@ -3,18 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>天琴海 · 户型平面与效果图</title>
+  <title>户型平面与效果图 · 国贸天琴海 28F</title>
+  <link rel="stylesheet" href="../assets/tqh-theme.css">
+  <script src="../assets/tqh-embed.js"></script>
   <style>
     :root {
-      --bg: #f5f5ef;
-      --surface: #ffffff;
-      --primary: #123d38;
-      --primary-hover: #1a4f48;
-      --accent: #c48850;
-      --ink: #17332f;
-      --muted: #586f6a;
-      --line: #dce2da;
-      --soft-green: #e7efe9;
+      --bg: var(--tqh-bg, #f6f5f0);
+      --surface: var(--tqh-surface, #ffffff);
+      --surface-soft: var(--tqh-surface-soft, #f2f0e8);
+      --primary: var(--tqh-primary, #153e38);
+      --primary-hover: var(--tqh-primary-hover, #1e544c);
+      --accent: var(--tqh-accent, #a86f44);
+      --accent-soft: var(--tqh-accent-soft, #f6ede4);
+      --ink: var(--tqh-ink, #1e2a27);
+      --muted: var(--tqh-muted, #616d68);
+      --line: var(--tqh-border, #e3dfd5);
+      --soft-green: var(--tqh-primary-soft, #e8f0ed);
+      --radius: var(--tqh-radius, 14px);
+      --radius-sm: var(--tqh-radius-sm, 10px);
+      --shadow: var(--tqh-shadow, 0 4px 18px rgba(21, 62, 56, 0.045));
+      --font-serif: var(--tqh-font-serif, "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif);
+      --font-sans: var(--tqh-font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif);
     }
 
     * { box-sizing: border-box; }
@@ -23,7 +32,9 @@
       background: var(--bg);
       color: var(--ink);
       margin: 0;
-      font: 15px/1.55 system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
     }
 
     header, .row, .controls, .bar, figcaption, footer {
@@ -34,24 +45,32 @@
     }
 
     header {
-      padding: 14px 3%;
+      padding: 10px 2.5%;
       border-bottom: 1px solid var(--line);
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
       z-index: 10;
     }
 
+    html.tqh-embedded header {
+      padding: 6px 2.5%;
+      background: rgba(246, 245, 240, 0.94);
+    }
+
     b {
-      font-size: 19px;
-      letter-spacing: 1px;
-      font-weight: 650;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      letter-spacing: 0.03em;
+      font-weight: 700;
+      color: var(--primary);
     }
 
     small, footer {
       font-size: 12.5px;
       color: var(--muted);
-      letter-spacing: 0.4px;
+      letter-spacing: 0.01em;
     }
 
     a, button, select {
@@ -64,25 +83,27 @@
       padding: 0;
     }
 
-    button:hover, a:hover { opacity: 0.88; }
+    button:hover, a:hover { opacity: 0.9; }
 
     a:focus-visible, button:focus-visible, select:focus-visible {
-      outline: 3px solid var(--accent);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
     #go3, .back, select, .arrows button {
-      border-radius: 9px;
-      padding: 8px 15px;
-      border: 1px solid #c9d4cc;
+      border-radius: 999px;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
       background: var(--surface);
-      font-size: 14px;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .back:hover, select:hover, .arrows button:hover {
-      background: #edf3ef;
-      border-color: #aebfb6;
+      background: var(--soft-green);
+      border-color: var(--primary);
+      color: var(--primary);
       opacity: 1;
     }
 
@@ -90,7 +111,6 @@
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
-      font-weight: 600;
     }
 
     #go3:hover {
@@ -100,46 +120,77 @@
 
     main {
       margin: auto;
-      width: min(95%, 1480px);
+      width: min(96%, 1380px);
     }
 
     [hidden] { display: none !important; }
 
     h1 {
-      font-size: 22px;
-      letter-spacing: 0.5px;
-      font-weight: 650;
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 2vw, 23px);
+      letter-spacing: 0.02em;
+      font-weight: 700;
       margin: 0;
       color: var(--primary);
     }
 
     #home {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: auto;
+      padding-bottom: 24px;
     }
 
     .row {
-      padding: 20px 0 12px;
+      padding: 14px 0 10px;
+      flex-wrap: wrap;
+    }
+
+    html.tqh-embedded .row {
+      padding: 8px 0 8px;
+    }
+
+    .cad-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 11px;
+    }
+
+    .map-frame {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 12px 6px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
     }
 
     #map {
       display: block;
       width: 100%;
-      height: min(74dvh, 760px);
-      min-height: 360px;
-      filter: drop-shadow(0 8px 14px rgba(18, 61, 56, 0.08));
+      height: min(74dvh, 720px);
+      min-height: 340px;
+    }
+
+    html.tqh-embedded #map {
+      height: min(76dvh, 720px);
     }
 
     #map text {
-      font: 600 22px system-ui, -apple-system, "PingFang SC", sans-serif;
-      fill: #17332f;
+      font: 600 22px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      fill: #1e2a27;
       text-anchor: middle;
       pointer-events: none;
     }
 
     #map .area {
       font: 17px Georgia, serif;
-      fill: #586f6a;
+      fill: #616d68;
     }
 
     #map .cad-tag {
@@ -151,14 +202,14 @@
 
     #map .dim-label {
       font: 600 14px "Cascadia Code", "Consolas", ui-monospace, monospace;
-      fill: #586f6a;
+      fill: #616d68;
       text-anchor: middle;
       pointer-events: none;
     }
 
     #map .legend-txt {
-      font: 500 13.5px system-ui, -apple-system, "PingFang SC", sans-serif;
-      fill: #3e5550;
+      font: 500 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      fill: #445651;
       text-anchor: start;
       pointer-events: none;
     }
@@ -173,16 +224,16 @@
     }
 
     #map a:hover .zone, #map a:focus .zone {
-      fill: #bdd7cb;
+      fill: #cce0d7;
     }
 
     #map .pin {
-      fill: #123d38;
+      fill: #153e38;
       transition: fill 0.16s ease;
     }
 
     #map a:hover .pin, #map a:focus .pin {
-      fill: var(--accent);
+      fill: #a86f44;
     }
 
     #map .walls {
@@ -191,13 +242,19 @@
 
     footer {
       justify-content: center;
-      line-height: 1.65;
+      line-height: 1.55;
       text-align: center;
-      padding: 14px 0 22px;
+      padding: 10px 0 18px;
+      font-size: 12px;
     }
 
     .bar {
-      padding: 16px 0 12px;
+      padding: 12px 0 10px;
+      flex-wrap: wrap;
+    }
+
+    html.tqh-embedded .bar {
+      padding: 8px 0 8px;
     }
 
     .arrows {
@@ -206,48 +263,61 @@
     }
 
     .arrows button {
-      padding: 6px 14px;
-      font-size: 17px;
+      padding: 5px 13px;
+      font-size: 15px;
     }
 
     #cards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px 18px;
+      gap: 16px;
+      align-items: stretch;
     }
 
     figure {
       margin: 0;
       background: var(--surface);
       padding: 10px 10px 12px;
-      border-radius: 12px;
+      border-radius: var(--radius);
       border: 1px solid var(--line);
-      box-shadow: 0 2px 8px rgba(18, 61, 56, 0.04);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    figure:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
     }
 
     figcaption {
       margin: 10px 2px 0;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
+      min-height: 24px;
     }
 
     figcaption span {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      min-width: 0;
     }
 
     em {
-      font: italic 600 15px Georgia, serif;
+      font: italic 700 14px Georgia, serif;
       color: var(--accent);
+      flex-shrink: 0;
     }
 
     .shot {
       position: relative;
       width: 100%;
       display: block;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       overflow: hidden;
+      background: var(--surface-soft);
     }
 
     .shot img {
@@ -255,7 +325,7 @@
       aspect-ratio: 16 / 9;
       display: block;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
     }
 
     .shot:after {
@@ -264,10 +334,10 @@
       bottom: 8px;
       right: 8px;
       color: #ffffff;
-      background: rgba(18, 61, 56, 0.72);
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 17px;
+      background: rgba(21, 62, 56, 0.76);
+      border-radius: 7px;
+      padding: 2px 7px;
+      font-size: 15px;
       transition: background 0.15s ease;
     }
 
@@ -279,12 +349,12 @@
     }
 
     .sw {
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       display: inline-block;
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      margin-left: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      margin-left: 3px;
     }
 
     .shot.real {
@@ -293,7 +363,7 @@
       grid-template-rows: minmax(0, 1fr);
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       gap: 2px;
       background: var(--bg);
     }
@@ -318,55 +388,59 @@
       text-align: left;
       gap: 14px;
       padding: 10px 16px;
-      background: var(--soft-green);
-      border: 1px solid #d2e0d7;
-      border-radius: 11px;
-      margin: 0 0 16px;
-      color: var(--primary);
-      line-height: 1.55;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--primary);
+      border-radius: var(--radius);
+      margin: 0 0 12px;
+      color: var(--ink);
+      line-height: 1.5;
       width: 100%;
-      transition: background 0.15s ease;
+      box-shadow: var(--shadow);
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .ref:hover {
-      background: #dce8e0;
+      background: var(--soft-green);
+      border-color: var(--primary);
       opacity: 1;
     }
 
     .ref img {
-      width: 40px;
-      height: 58px;
-      border-radius: 6px;
+      width: 38px;
+      height: 54px;
+      border-radius: 7px;
       object-fit: cover;
       flex-shrink: 0;
     }
 
-    .ref span { flex: 1; }
+    .ref span { flex: 1; min-width: 0; }
 
     .ref b {
-      font-size: 15px;
-      letter-spacing: 0.2px;
+      font-size: 14.5px;
+      letter-spacing: 0.01em;
     }
 
     .ref small {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       margin-top: 2px;
-      color: #3f5c55;
+      color: var(--muted);
     }
 
     .ref strong {
-      font-size: 13px;
+      font-size: 12.5px;
       white-space: nowrap;
-      padding: 6px 12px;
-      border-radius: 99px;
+      padding: 6px 13px;
+      border-radius: 999px;
       background: var(--primary);
       color: #ffffff;
+      flex-shrink: 0;
     }
 
     dialog {
       padding: 0;
-      background: #111917;
+      background: #121a18;
       color: #ffffff;
       width: 100vw;
       height: 100dvh;
@@ -375,29 +449,29 @@
       max-height: none;
     }
 
-    dialog::backdrop { background: rgba(10, 18, 16, 0.92); }
+    dialog::backdrop { background: rgba(12, 22, 20, 0.92); }
 
     dialog .bar {
       padding: 0 3%;
-      height: 60px;
+      height: 56px;
     }
 
     dialog button {
-      padding: 8px 12px;
-      font-size: 20px;
+      padding: 7px 12px;
+      font-size: 19px;
       color: #ffffff;
       border-radius: 8px;
     }
 
     dialog button:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       opacity: 1;
     }
 
     dialog img {
       display: block;
       object-fit: contain;
-      height: calc(100dvh - 60px);
+      height: calc(100dvh - 56px);
       width: 100%;
     }
 
@@ -405,7 +479,7 @@
       display: block;
       margin: auto;
       max-width: 100%;
-      height: calc(100dvh - 134px);
+      height: calc(100dvh - 128px);
     }
 
     #film nav {
@@ -418,16 +492,16 @@
     }
 
     #film nav button {
-      font-size: 13.5px;
-      padding: 7px 12px;
+      font-size: 13px;
+      padding: 6px 12px;
       white-space: nowrap;
       background: #233834;
       color: #e4eeea;
     }
 
     #film nav .on {
-      background: #e8c996;
-      color: #123d38;
+      background: var(--accent);
+      color: #ffffff;
       font-weight: 650;
     }
 
@@ -436,64 +510,75 @@
     iframe {
       display: block;
       width: 100%;
-      height: calc(100dvh - 64px);
+      height: calc(100dvh - 54px);
       border: none;
     }
 
     #links { display: none; }
 
     @media (max-width: 930px) {
-      #cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      #map { height: auto; min-height: 0; }
+      #cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .map-frame { padding: 6px 6px 4px; }
+      #map, html.tqh-embedded #map { height: auto; min-height: 0; }
       #links {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 6px;
-        margin: 14px 0 16px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 7px;
+        margin: 0 0 12px;
       }
       #links a {
         text-align: center;
-        font-size: 13px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--primary);
         border: 1px solid var(--line);
         background: var(--surface);
-        padding: 9px 0;
-        border-radius: 8px;
+        padding: 8px 4px;
+        border-radius: var(--radius-sm);
+      }
+      #links a:hover {
+        background: var(--soft-green);
+        border-color: var(--primary);
       }
     }
 
-    @media (max-width: 650px) {
-      header { padding: 11px 2.5%; }
-      header b { font-size: 16px; letter-spacing: 0; }
-      header small, figcaption small, .bar small { display: none; }
+    @media (max-width: 580px) {
+      header { padding: 8px 3%; }
+      header b { font-size: 15px; }
+      header small, .bar small { display: none; }
       h1 { font-size: 18px; }
-      .row { display: block; padding: 16px 0 10px; }
-      .row small { display: block; margin-top: 4px; }
-      body { font-size: 13px; }
-      .back, #go3, select { padding: 7px 10px; font-size: 13px; }
+      .row { padding: 10px 0 8px; gap: 6px; }
+      .cad-meta-pill { font-size: 11px; padding: 2px 9px; }
+      .back, #go3, select { padding: 6px 11px; font-size: 12.5px; }
       .controls { gap: 6px; }
-      #cards { gap: 12px 10px; }
-      figure { padding: 7px 7px 9px; }
-      figcaption { font-size: 13px; margin-top: 6px; }
-      em { font-size: 13px; }
-      .sw { width: 9px; height: 9px; margin-left: 2px; }
-      .shot:after { font-size: 13px; padding: 1px 5px; bottom: 4px; right: 4px; }
-      footer { font-size: 11.5px; }
+      #cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      figure { padding: 9px 9px 11px; }
+      figcaption { font-size: 13.5px; margin-top: 8px; }
+      #links {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+      }
+      #links a { font-size: 11.5px; padding: 7px 2px; }
       #map text { font-size: 24px; }
       #map .area { font-size: 19px; }
-      iframe { height: calc(100dvh - 56px); }
-      dialog button { padding: 6px 9px; }
-      .ref { gap: 9px; padding: 9px 11px; }
+      .ref { gap: 10px; padding: 9px 11px; flex-wrap: wrap; }
       .ref small { font-size: 12px; }
-      .ref strong { font-size: 11.5px; padding: 5px 9px; }
+      .ref strong { font-size: 11.5px; padding: 5px 10px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="controls">
-      <b id="brand">天琴海</b>
+      <b id="brand" class="tqh-embed-hide">天琴海</b>
       <a id="back" href="#home" class="back" hidden>← 平面图</a>
-      <small>厦门 · 湖里 · 28F</small>
+      <small class="tqh-embed-hide">东户 28F · 空间视觉</small>
     </div>
     <a id="go3" href="#3d">进入 3D 漫游 ↗</a>
     <b id="tourName" hidden>3D 漫游</b>
@@ -502,9 +587,10 @@
   <main id="home">
     <div class="row">
       <h1>户型平面图</h1>
-      <small>东户 CAD 精确比例（外墙 12100×8000 mm · 结构投影 83.82 ㎡）· 点击任意空间查看六图对比</small>
+      <span class="cad-meta-pill">东户 CAD 精确比例 · 12100×8000 mm · 点击任意空间进入六图对比</span>
     </div>
 
+    <div class="map-frame">
     <svg id="map" viewBox="0 0 1340 975" aria-label="东户精确 CAD 户型图，北向上，可选择十个空间">
       <defs>
         <pattern id="wood" width="24" height="120" patternUnits="userSpaceOnUse">
@@ -595,27 +681,27 @@
       <!-- 7 扇精确外窗 + 入户门 FDM1124乙 + 阳台推拉门 TM2225 -->
       <g class="walls">
         <!-- 入户门洞 FDM1124乙 (1100×2400) -->
-        <rect x="515" y="60" width="110" height="20" fill="#f5f5ef"/>
+        <rect x="515" y="60" width="110" height="20" fill="#f6f5f0"/>
         <path d="M515 70V170A100 100 0 0 0 615 70" fill="none" stroke="#85948c" stroke-width="1.6" stroke-dasharray="4 3"/>
-        <line x1="515" y1="70" x2="515" y2="170" stroke="#123d38" stroke-width="2.6"/>
+        <line x1="515" y1="70" x2="515" y2="170" stroke="#153e38" stroke-width="2.6"/>
 
         <!-- 窗 1：主卧西南角 R550 弧角落地窗（窗台 220，东侧开启扇带横档与 JT-09 护栏） -->
         <path d="M160 765V805A55 55 0 0 0 215 860H470V840H215A35 35 0 0 1 180 805V765Z" fill="#cde6f0" stroke="#223632" stroke-width="1.6"/>
         <path d="M170 765V805A45 45 0 0 0 215 850H470" fill="none" stroke="#2c6f8a" stroke-width="2.5"/>
         <line x1="400" y1="840" x2="400" y2="860" stroke="#1c2b28" stroke-width="3.2"/>
-        <line x1="402" y1="846" x2="468" y2="846" stroke="#c48850" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <line x1="402" y1="846" x2="468" y2="846" stroke="#a86f44" stroke-width="2.2" stroke-dasharray="5 3"/>
 
         <!-- 窗 2：封闭阳台 C2122b (2100×2200，西宽 1400 + 东窄 700 带护栏) -->
         <rect x="530" y="840" width="210" height="20" fill="#cde6f0" stroke="#223632" stroke-width="1.6"/>
         <line x1="530" y1="850" x2="740" y2="850" stroke="#2c6f8a" stroke-width="2.5"/>
         <line x1="670" y1="840" x2="670" y2="860" stroke="#1c2b28" stroke-width="3.2"/>
-        <line x1="672" y1="846" x2="738" y2="846" stroke="#c48850" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <line x1="672" y1="846" x2="738" y2="846" stroke="#a86f44" stroke-width="2.2" stroke-dasharray="5 3"/>
 
         <!-- 窗 3：卧室 B C1822b (1800×2200，室内看左宽 1100 + 右窄 700 带护栏) -->
         <rect x="880" y="840" width="180" height="20" fill="#cde6f0" stroke="#223632" stroke-width="1.6"/>
         <line x1="880" y1="850" x2="1060" y2="850" stroke="#2c6f8a" stroke-width="2.5"/>
         <line x1="950" y1="840" x2="950" y2="860" stroke="#1c2b28" stroke-width="3.2"/>
-        <line x1="882" y1="846" x2="948" y2="846" stroke="#c48850" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <line x1="882" y1="846" x2="948" y2="846" stroke="#a86f44" stroke-width="2.2" stroke-dasharray="5 3"/>
 
         <!-- 窗 4：书房 C1015 (1000×1500，500+500 等分) -->
         <rect x="1130" y="320" width="100" height="20" fill="#cde6f0" stroke="#223632" stroke-width="1.6"/>
@@ -673,13 +759,13 @@
 
       <!-- 指北针 -->
       <g class="walls">
-        <path d="M72 792L84 744L96 792L84 784Z" fill="#123d38"/>
-        <text x="84" y="734" style="font-size:18px;font-weight:700;fill:#123d38;">N</text>
+        <path d="M72 792L84 744L96 792L84 784Z" fill="#153e38"/>
+        <text x="84" y="734" style="font-size:18px;font-weight:700;fill:#153e38;">N</text>
       </g>
 
       <!-- 底部建筑结构图例 -->
       <g class="walls" transform="translate(60 912)">
-        <rect x="0" y="0" width="1210" height="48" rx="10" fill="#ffffff" stroke="#dce2da" stroke-width="1.2"/>
+        <rect x="0" y="0" width="1210" height="48" rx="10" fill="#ffffff" stroke="#e3dfd5" stroke-width="1.2"/>
         <rect x="20" y="16" width="24" height="14" rx="2" fill="#2e3f3a"/>
         <text class="legend-txt" x="52" y="28">200mm 钢筋混凝土剪力墙/外墙（H101/H94/H115/H78）</text>
         <rect x="415" y="18" width="24" height="10" rx="2" fill="#a8b2ab" stroke="#85928a"/>
@@ -687,10 +773,11 @@
         <rect x="708" y="16" width="20" height="14" rx="2" fill="url(#shaft)" stroke="#5b6d67"/>
         <text class="legend-txt" x="736" y="28">50mm 管井（3 处）</text>
         <rect x="880" y="16" width="26" height="14" rx="2" fill="#cde6f0" stroke="#223632"/>
-        <line x1="882" y1="23" x2="904" y2="23" stroke="#c48850" stroke-width="2" stroke-dasharray="4 2"/>
-        <text class="legend-txt" x="914" y="28">7 扇外窗（虚金线=开启扇+JT-09护栏）</text>
+        <line x1="882" y1="23" x2="904" y2="23" stroke="#a86f44" stroke-width="2" stroke-dasharray="4 2"/>
+        <text class="legend-txt" x="914" y="28">7 扇外窗（虚棕线=开启扇+JT-09护栏）</text>
       </g>
     </svg>
+    </div>
 
     <div id="links"></div>
 
@@ -703,7 +790,7 @@
       <strong>▶ 播放实拍</strong>
     </button>
 
-    <footer>基于东户施工图精确坐标绘制（外墙 12100×8000 mm · 结构投影 83.82 ㎡ · 层高 2.75 m）· 客厅与餐区共用 25.1 ㎡</footer>
+    <footer>结构投影 83.82 ㎡ · 层高 2.75 m · 客餐共用 25.1 ㎡</footer>
   </main>
 
   <main id="compare" hidden>
