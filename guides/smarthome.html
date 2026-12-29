@@ -1,144 +1,731 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>天琴海 · 智能家居规划</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>天琴海 · 智能家居场景驱动规划</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#193b38;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}main,header{max-width:1220px;margin:auto;padding:0 4%}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-block:20px;border-bottom:1px solid #d6ded6}header b{font-size:19px}small,.muted{color:#61736d;font-size:13px}h1{font-size:clamp(29px,4vw,46px);line-height:1.25;letter-spacing:-1px;margin:12px 0}h2{font-size:24px;margin:0 0 10px}h3,p{margin:6px 0 12px}button,select,input{font:inherit;color:inherit;border:1px solid #ced8cf;border-radius:9px;background:white;padding:7px 13px;cursor:pointer}button:hover,button.active,.primary{background:#15594e;color:white;border-color:#15594e}nav{justify-content:flex-start;margin:18px 0 26px;gap:6px}nav button{background:none;border:0;font-weight:600}.hero,.grid,.cols{display:grid;grid-template-columns:1.68fr 1fr;gap:18px}.grid{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr 1fr}article,.box{background:#fff;border:1px solid #dde3da;border-radius:18px;padding:22px;min-width:0}article{margin-bottom:18px}.art{overflow:hidden;padding:0;background:#edecdf}.dark{background:#153f3b;color:#fff;border:0}.dark small,.dark .muted{color:#c1d9ce}.amount{font-size:40px;letter-spacing:-1px;font-weight:650}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:#99703b}.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:18px 0}.dot{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:9px}.tag{display:inline-block;font-size:12px;padding:3px 9px;background:#ebf2e9;border-radius:6px;color:#266251;margin:2px}.warm{background:#fff0d9;color:#955122}.pad{padding:14px 20px}svg{display:block;width:100%}input[type=range]{accent-color:#187465;padding:0;width:100%}input[type=checkbox]{width:18px;height:18px;accent-color:#15594e}section{margin:26px 0 40px}.grid .box{padding:18px}.line{border-top:1px solid #849d933d;padding:9px 0}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:790px}td,th{text-align:left;border-bottom:1px solid #e3e7df;padding:10px 6px}td input[type=number]{width:84px;padding:5px}td input.qty{width:55px}td:nth-child(3){width:30%}tr.off{color:#6c7876;background:#f9faf7}a{color:#176959}footer{padding:22px 0 48px;font-size:13px;color:#647570}details{margin:12px 0}summary{cursor:pointer;font-weight:650}#totals{position:sticky;top:0;z-index:2;background:#f5f5ef;padding:10px 0}#totals b{font-size:23px}.tab{display:none}.tab.on{display:block}button{font-size:14px}.compact{display:flex;gap:6px;flex-wrap:wrap}.warn{color:#935020;background:#fff0dc;padding:10px 14px;border-radius:9px;font-size:13px}.scene{border-top:3px solid #d6ab70}.scene b{font-size:17px}.scene p{font-size:14px}.step{font-size:28px;color:#b98c4b}#sketch rect{transition:all .45s}.dark button{margin-top:14px;color:#153f3b;background:#e8d2a8;border:0}#saved{font-size:12px}.intro{margin:30px 0 0} @media(max-width:850px){.hero,.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}header{padding-block:12px}nav{margin:14px 0}article,.box{padding:16px}.art{padding:0}}@media(max-width:530px){.grid{grid-template-columns:1fr}button{padding:7px 9px}main{padding:0 14px}.pad{padding:12px}nav button{font-size:13px}.intro{margin-top:20px}.amount{font-size:33px}}@media print{.tab{display:block!important}nav,button,#saved,.noprint{display:none!important}body{background:white;font-size:11px}.grid{grid-template-columns:1fr 1fr}.box,article,tr{break-inside:avoid}.table{overflow:visible}table{min-width:0;font-size:10px}#totals{position:static}*{print-color-adjust:exact}section{break-before:page}}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5ef;color:#193b38;font:15px/1.68 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+main,header{max-width:1240px;margin:auto;padding:0 4%}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-block:18px;border-bottom:1px solid #d6ded6}
+header b{font-size:19px}
+small,.muted{color:#61736d;font-size:13px}
+h1{font-size:clamp(26px,3.6vw,42px);line-height:1.25;letter-spacing:-.5px;margin:10px 0 8px}
+h2{font-size:22px;margin:0 0 10px}
+h3,p{margin:6px 0 10px}
+button,select,input{font:inherit;color:inherit;border:1px solid #ced8cf;border-radius:9px;background:#fff;padding:7px 12px;cursor:pointer}
+button:hover,button.active,.primary{background:#15594e;color:#fff;border-color:#15594e}
+nav{justify-content:flex-start;margin:16px 0 22px;gap:6px}
+nav button{background:none;border:0;font-weight:650;padding:8px 14px}
+nav button.active{background:#15594e;color:#fff}
+.hero,.grid,.cols,.grid2{display:grid;gap:16px}
+.hero{grid-template-columns:1.58fr 1fr}
+.grid{grid-template-columns:repeat(3,1fr)}
+.grid2{grid-template-columns:repeat(2,1fr)}
+.cols{grid-template-columns:1fr 1fr}
+article,.box{background:#fff;border:1px solid #dde3da;border-radius:16px;padding:20px;min-width:0}
+article{margin-bottom:16px}
+.art{overflow:hidden;padding:0;background:#edecdf}
+.dark{background:#153f3b;color:#fff;border:0}
+.dark small,.dark .muted{color:#c1d9ce}
+.amount{font-size:36px;letter-spacing:-1px;font-weight:700;line-height:1.2}
+.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:700;color:#99703b}
+.bar{display:flex;height:11px;border-radius:6px;overflow:hidden;margin:14px 0}
+.dot{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:8px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;background:#ebf2e9;border-radius:6px;color:#225c4c;margin:2px 4px 2px 0;line-height:1.5}
+.tag.tbd{background:#fff2d6;color:#925416}
+.tag.no{background:#eff1ef;color:#788480;text-decoration:line-through}
+.tag.ext{background:#e7f0f5;color:#24566e}
+.pad{padding:14px 20px}
+svg{display:block;width:100%}
+input[type=range]{accent-color:#187465;padding:0;width:100%}
+input[type=checkbox]{width:17px;height:17px;accent-color:#15594e;vertical-align:middle}
+section{margin:22px 0 36px}
+.grid .box{padding:17px}
+.line{border-top:1px solid #849d933d;padding:9px 0}
+.table{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:920px}
+td,th{text-align:left;border-bottom:1px solid #e3e7df;padding:10px 7px;vertical-align:top}
+td input[type=number]{width:82px;padding:5px 6px}
+td input.qty{width:56px}
+td select{padding:4px 7px;font-size:12px}
+tr.st-tbd{background:#fffdf6}
+tr.st-no{color:#7c8885;background:#f8f9f7}
+tr.st-ext{background:#f5f9fb}
+a{color:#176959}
+footer{padding:22px 0 46px;font-size:13px;color:#647570}
+.sticky{position:sticky;top:0;z-index:4;background:#f5f5ef;padding:12px 0;border-bottom:1px solid #dde3da;margin-bottom:14px}
+.tab{display:none}.tab.on{display:block}
+button{font-size:14px}
+.compact{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.warn{color:#935020;background:#fff0dc;padding:10px 14px;border-radius:10px;font-size:13px;margin:10px 0}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid #dde3da;border-radius:14px;padding:12px 16px;margin:14px 0 18px;font-size:14px}
+.flow .step-pill{background:#ebf2e9;color:#15594e;font-weight:650;padding:4px 10px;border-radius:99px;font-size:13px}
+.scene{border-top:4px solid #15594e;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .2s,border-color .2s}
+.scene.s-yes{border-top-color:#15594e;background:#fff}
+.scene.s-tbd{border-top-color:#d4922a;background:#fffdf7}
+.scene.s-no{border-top-color:#bfc8c4;background:#f7f8f6;opacity:.76}
+.scene-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.scene b.stitle{font-size:16px;display:block;margin-top:2px}
+.seg{display:inline-flex;border:1px solid #ced8cf;border-radius:9px;overflow:hidden;flex-shrink:0;background:#fff}
+.seg button{border:0;border-radius:0;padding:5px 9px;font-size:12px;font-weight:650;color:#4a5e58;background:transparent}
+.seg button+button{border-left:1px solid #dde3da}
+.seg button.on-yes{background:#15594e;color:#fff}
+.seg button.on-tbd{background:#d4922a;color:#fff}
+.seg button.on-no{background:#7b8884;color:#fff}
+.dev-box{background:#f7f8f4;border:1px solid #e4e9e1;border-radius:10px;padding:9px 11px;margin:8px 0;font-size:13px}
+.dev-box .dev-title{font-weight:650;font-size:12px;color:#51655f;margin-bottom:5px}
+.dev-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 0;border-top:1px dashed #e1e6de}
+.dev-row:first-of-type{border-top:0}
+.scene-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #edf0ea;font-size:12px;color:#5d6f69}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.kpi{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+.kpi b{font-size:20px;display:block;margin-top:2px}
+.kpi-light{background:#fff;border:1px solid #dde3da;border-radius:12px;padding:10px 14px}
+.kpi-light b{font-size:21px;display:block;margin-top:2px}
+.badge{display:inline-block;font-size:12px;font-weight:650;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.b-yes{background:#e2f2eb;color:#125947}
+.b-tbd{background:#fff0d4;color:#995712}
+.b-no{background:#ecefed;color:#73807c}
+.b-ext{background:#e4eff5;color:#205670}
+#sketch rect{transition:all .45s}
+.dark button{margin-top:10px;color:#153f3b;background:#e8d2a8;border:0;font-weight:650}
+.dark button.ghost{background:rgba(255,255,255,.14);color:#fff;margin-left:6px}
+#saved{font-size:12px}
+.intro{margin:24px 0 0}
+@media(max-width:920px){.hero,.cols,.grid2{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.kpi-strip{grid-template-columns:1fr}}
+@media(max-width:580px){.grid{grid-template-columns:1fr}button{padding:6px 9px}main{padding:0 14px}.pad{padding:12px}nav button{font-size:13px}.amount{font-size:30px}}
+@media print{.tab{display:block!important}nav,button,#saved,.noprint,.seg{display:none!important}body{background:#fff;font-size:11px}.grid,.grid2{grid-template-columns:1fr 1fr}.box,article,tr{break-inside:avoid}.table{overflow:visible}table{min-width:0;font-size:10px}.sticky{position:static}*{print-color-adjust:exact}section{break-before:page}}
 </style>
-<header><b>◒　天琴海 <small> ／ 厦门 · 五缘湾</small></b><div class=compact><span id=saved></span><button onclick="window.print()">打印方案</button><button class=primary onclick="downloadPlan()">保存当前 HTML</button></div></header>
-<main><div class=intro><span class=eyebrow>SMART HOME　 /　 2026.12 · 东户 CAD 对齐</span><h1>让家跟着一天的节奏变化</h1><div class=muted>三房两卫　·　套内约 70 ㎡　·　封闭阳台（正南 1240mm 净深）　·　两人常住，预留三大一小</div></div>
-<nav id=nav></nav>
-<section class="tab on"><div class=hero><div class="box art"><div class="row pad"><b id=title></b><small>窗帘效果示意 · 非实测视图</small></div>
-<svg id=sketch viewBox="0 0 720 360" role=img aria-label="住宅楼对景和双层窗帘开合示意">
-<defs><linearGradient id=wall x2="0" y2="1"><stop stop-color="#d8cdb9"/><stop offset="1" stop-color="#f8efdb"/></linearGradient><pattern id=fold width="21" height="10" patternUnits="userSpaceOnUse"><rect width="21" height="10" fill="#958575"/><path d="M3 0V10M7 0V10" stroke="#b5a493" stroke-width="5"/><path d="M17 0V10" stroke="#78695c" stroke-width="3"/></pattern><pattern id=win width="30" height="32" patternUnits="userSpaceOnUse"><rect width="30" height="32" fill="#bbbcaf"/><rect x="4" y="5" width="19" height="19" fill="#738d92"/><path d="M13 5V24M0 27H30" stroke="#ebedde" stroke-width="2"/></pattern><pattern id=gauze width="13" height="8" patternUnits="userSpaceOnUse"><rect width="13" height="8" fill="#fffdf3"/><rect width="4" height="8" fill="#eee6d3"/></pattern></defs>
-<rect width="720" height="360" fill="url(#wall)"/><path fill="#bda88c" d="M0 284H720V360H0Z"/><path d="M0 360L153 284M234 360L282 284M480 360L437 284M720 360L554 284M0 317H720" stroke="#a48f76" fill="none"/>
-<rect id=sky x="115" y="24" width="490" height="260" fill="#bcd9df"/><path d="M115 84H230V284H115ZM247 130H363V284H247ZM386 44H511V284H386ZM530 94H605V284H530Z" fill="url(#win)"/><path d="M115 25H605V284H115ZM275 25V284M445 25V284M115 216H605" stroke="#4c5651" stroke-width="7" fill="none"/>
-<g id=laundry stroke="#55564e" stroke-width="3" fill="none"><path d="M399 25V65H568V25M430 65L405 82H455ZM510 65L485 82H535Z"/><path d="M408 81L393 94L401 109L411 102V157H452V102L462 109L470 94L453 81Z" fill="#a5b7b1"/><rect x="485" y="82" width="50" height="81" fill="#e1c5a0"/></g>
-<rect id=veil x="115" y="24" width="490" height="260" fill="url(#gauze)"/><rect id=left x="91" y="19" height="270" fill="url(#fold)"/><rect id=right y="19" height="270" fill="url(#fold)"/><rect x="80" y="10" width="561" height="15" fill="#f3ead9"/>
-<g id=sofa><rect x="30" y="216" width="248" height="92" rx="21" fill="#a59982"/><rect x="41" y="222" width="114" height="66" rx="14" fill="#d5c9b6"/><rect x="157" y="222" width="110" height="66" rx="14" fill="#d9cfbd"/><rect x="32" y="275" width="250" height="46" rx="14" fill="#c8b89e"/><rect x="18" y="251" width="44" height="70" rx="12" fill="#b6a58a"/><rect x="76" y="235" width="54" height="48" rx="8" transform="rotate(-12 103 259)" fill="#54786a"/><ellipse cx="353" cy="330" rx="91" ry="15" fill="#a59279"/><path d="M304 288V326H404V288" fill="#755640"/><ellipse cx="354" cy="289" rx="82" ry="16" fill="#957350"/><rect x="617" y="109" width="85" height="127" rx="3" fill="#182e30"/><rect x="623" y="115" width="72" height="115" fill="#355150"/><path d="M607 244H718V289H607Z" fill="#87694d"/></g>
-<g id=bed><rect x="25" y="181" width="265" height="123" rx="16" fill="#88755d"/><path d="M41 245H284L488 314V354H32Z" fill="#c0ad92"/><rect x="47" y="201" width="112" height="52" rx="14" fill="ivory"/><rect x="161" y="201" width="112" height="52" rx="14" fill="ivory"/><path d="M36 250H298L488 309V337H32Z" fill="#ddd6c7"/><path d="M36 278H388L488 310V326H32Z" fill="#799184"/></g>
-<rect id=shade width="720" height="360" fill="#112440" opacity="0"/></svg>
-<div class=pad><div id=modes class=compact></div><div class=row style="margin-top:14px"><label for=opening>布帘开度 <b id=pct></b></label><label><input type=checkbox id=sheer checked> 合上纱帘</label></div><input id=opening type=range min=0 max=100><div id=caption></div></div></div>
-<div class="box dark"><small>本次勾选合计　/　规划估算</small><div id=sum class=amount></div><div id=range class=muted></div><div id=bars></div><button onclick="go(2)">调整配置与单价　→</button><p class=muted id=scope></p></div></div>
-<section><h2>先定三件事</h2><div class=grid id=decisions></div></section><h2>逐间安排</h2><div class=grid id=rooms></div><section id=lighting-standard><span class=eyebrow>LIGHTING &amp; EYE COMFORT　 /　 试灯起点</span><h2>全屋灯光色温与防眩护眼基准（试灯起点）</h2><p class=muted>业主明确<strong>不喜欢冷白光</strong>，<strong>书房尤其重视长时间用眼舒适度</strong>。全屋避免冷白默认、裸光源直射刺眼、眩光与突变灯效；以下色温均作为<strong>现场试灯起点（而非锁死数值）</strong>，各空间优先支持亮度与色温平滑可调。</p><div class=grid id=lightingCards></div><article style="margin-top:18px" id=lightingNotes></article></section></section>
-<section class=tab><div class=row><h2>一天里的自动化</h2><select id=filterScene aria-label="筛选场景"></select></div><p class=muted>以下是建议规则，未写入实际设备。标签只检查预算清单的勾选状态，仍需实机验证联动能力。时间可按两人作息调整。</p><div class=grid id=scenes></div></section>
-<section class=tab><h2>采购清单与预算</h2><div class=compact id=presets></div><p class=muted>下表在手机上可左右滑动。实用起步以米家、手动纱轨为主，暂缓电动晾衣架。推荐档增加双电机、晾衣架、感知设备和双平台主机。升级档再加次卧与书房电动化、调光和摄像头等。切换方案会重置勾选，保留改过的数量和单价。「推荐」含基础窗饰、晾衣架及三平台所需的预算位。已配设备默认按零元复用。金额均为人民币，未扣国补，非商家实时报价。</p>
-<div class=row id=totals><b id=sub></b><div class=compact><select id=group aria-label="分类"></select><label><input type=checkbox id=only> 只看勾选</label><button onclick="csv()">导出全部 CSV</button></div></div><div id=warnings></div><div id=costSummary class=muted></div><div class=table><table><thead><tr><th>计入</th><th>项目 / 位置</th><th>选购或复用条件</th><th>数量</th><th>单价 ¥</th><th>小计 ¥</th></tr></thead><tbody id=items></tbody></table></div><p class=muted>数量按套、台、块或整项计算。电机套装含轨道，布纱另计。已含安装的套餐可将对应人工改为 0。预算浮动按所选金额 ±20% 演算，仅用于留余量。勾选大件会增加总额，请与家电预算表去重。</p></section>
-<section class=tab><h2>米家做设备入口，Apple 家庭做日常控制</h2><p>先让灯、窗帘、晾衣架在米家和实体按键上独立可用。再由 Home Assistant（HA）编排跨品牌场景，只把常用功能交给 Apple 家庭。</p><div id=ecos class=grid></div><article style="margin-top:18px"><h3>同一台设备只走一条展示路径</h3><div id=routes></div></article><div id=handoff class=cols></div><article style="margin-top:18px" id=references></article></section>
-<footer>天琴海　 /　 2026-12 东户 CAD 与采风对齐版　 ·　 示意不代替现场复尺。离线可用，浏览器本地保存有差异，带走修改请点「保存当前 HTML」。清单与场景不会连接真实设备。</footer></main>
+</head>
+<body>
+<header>
+  <b>◒　天琴海 <small>／ 厦门 · 五缘湾 · 东户 CAD 对齐版</small></b>
+  <div class="compact">
+    <span id="saved" class="muted"></span>
+    <button onclick="window.print()">打印方案</button>
+    <button class="primary" onclick="downloadPlan()">保存当前 HTML</button>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <span class="eyebrow">SMART HOME　 /　 2026.12 · 场景驱动采购版</span>
+    <h1>先选定要做的场景，再自动汇总采购清单与预算</h1>
+    <div class="muted">三房两卫 · 套内约 70 ㎡ · 正南封闭阳台（1240mm 净深） · 生态优先：米家 + Home Assistant + Apple 家庭</div>
+  </div>
+
+  <div class="flow noprint">
+    <span class="step-pill">① 选定场景（选用 / 待定 / 放弃）</span>
+    <span>→</span>
+    <span class="step-pill">② 自动反推所需设备与共用去重</span>
+    <span>→</span>
+    <span class="step-pill">③ 生成确定采购清单 + 待定增项预算表</span>
+  </div>
+
+  <nav id="nav"></nav>
+
+  <!-- TAB 0: 全屋概览 -->
+  <section class="tab on">
+    <div class="hero">
+      <div class="box art">
+        <div class="row pad"><b id="title"></b><small>窗帘效果示意 · 非实测视图</small></div>
+        <svg id="sketch" viewBox="0 0 720 360" role="img" aria-label="住宅楼对景和双层窗帘开合示意">
+          <defs>
+            <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#d8cdb9"/><stop offset="1" stop-color="#f8efdb"/></linearGradient>
+            <pattern id="fold" width="21" height="10" patternUnits="userSpaceOnUse"><rect width="21" height="10" fill="#958575"/><path d="M3 0V10M7 0V10" stroke="#b5a493" stroke-width="5"/><path d="M17 0V10" stroke="#78695c" stroke-width="3"/></pattern>
+            <pattern id="win" width="30" height="32" patternUnits="userSpaceOnUse"><rect width="30" height="32" fill="#bbbcaf"/><rect x="4" y="5" width="19" height="19" fill="#738d92"/><path d="M13 5V24M0 27H30" stroke="#ebedde" stroke-width="2"/></pattern>
+            <pattern id="gauze" width="13" height="8" patternUnits="userSpaceOnUse"><rect width="13" height="8" fill="#fffdf3"/><rect width="4" height="8" fill="#eee6d3"/></pattern>
+          </defs>
+          <rect width="720" height="360" fill="url(#wall)"/><path fill="#bda88c" d="M0 284H720V360H0Z"/><path d="M0 360L153 284M234 360L282 284M480 360L437 284M720 360L554 284M0 317H720" stroke="#a48f76" fill="none"/>
+          <rect id="sky" x="115" y="24" width="490" height="260" fill="#bcd9df"/><path d="M115 84H230V284H115ZM247 130H363V284H247ZM386 44H511V284H386ZM530 94H605V284H530Z" fill="url(#win)"/><path d="M115 25H605V284H115ZM275 25V284M445 25V284M115 216H605" stroke="#4c5651" stroke-width="7" fill="none"/>
+          <g id="laundry" stroke="#55564e" stroke-width="3" fill="none"><path d="M399 25V65H568V25M430 65L405 82H455ZM510 65L485 82H535Z"/><path d="M408 81L393 94L401 109L411 102V157H452V102L462 109L470 94L453 81Z" fill="#a5b7b1"/><rect x="485" y="82" width="50" height="81" fill="#e1c5a0"/></g>
+          <rect id="veil" x="115" y="24" width="490" height="260" fill="url(#gauze)"/><rect id="left" x="91" y="19" height="270" fill="url(#fold)"/><rect id="right" y="19" height="270" fill="url(#fold)"/><rect x="80" y="10" width="561" height="15" fill="#f3ead9"/>
+          <g id="sofa"><rect x="30" y="216" width="248" height="92" rx="21" fill="#a59982"/><rect x="41" y="222" width="114" height="66" rx="14" fill="#d5c9b6"/><rect x="157" y="222" width="110" height="66" rx="14" fill="#d9cfbd"/><rect x="32" y="275" width="250" height="46" rx="14" fill="#c8b89e"/><rect x="18" y="251" width="44" height="70" rx="12" fill="#b6a58a"/><rect x="76" y="235" width="54" height="48" rx="8" transform="rotate(-12 103 259)" fill="#54786a"/><ellipse cx="353" cy="330" rx="91" ry="15" fill="#a59279"/><path d="M304 288V326H404V288" fill="#755640"/><ellipse cx="354" cy="289" rx="82" ry="16" fill="#957350"/><rect x="617" y="109" width="85" height="127" rx="3" fill="#182e30"/><rect x="623" y="115" width="72" height="115" fill="#355150"/><path d="M607 244H718V289H607Z" fill="#87694d"/></g>
+          <g id="bed"><rect x="25" y="181" width="265" height="123" rx="16" fill="#88755d"/><path d="M41 245H284L488 314V354H32Z" fill="#c0ad92"/><rect x="47" y="201" width="112" height="52" rx="14" fill="ivory"/><rect x="161" y="201" width="112" height="52" rx="14" fill="ivory"/><path d="M36 250H298L488 309V337H32Z" fill="#ddd6c7"/><path d="M36 278H388L488 310V326H32Z" fill="#799184"/></g>
+          <rect id="shade" width="720" height="360" fill="#112440" opacity="0"/>
+        </svg>
+        <div class="pad">
+          <div id="modes" class="compact"></div>
+          <div class="row" style="margin-top:12px"><label for="opening">布帘开度 <b id="pct"></b></label><label><input type="checkbox" id="sheer" checked> 合上纱帘</label></div>
+          <input id="opening" type="range" min="0" max="100">
+          <div id="caption" class="muted" style="margin-top:6px"></div>
+        </div>
+      </div>
+
+      <div class="box dark">
+        <small>确定采购预算（由「选用」场景自动汇总）</small>
+        <div id="sum" class="amount"></div>
+        <div id="range" class="muted"></div>
+        <div class="kpi-strip">
+          <div class="kpi"><small>待定增项估算</small><b id="tbdSum"></b></div>
+          <div class="kpi"><small>若待定全上</small><b id="allSum"></b></div>
+          <div class="kpi"><small>场景决策</small><b id="sceneStatMini"></b></div>
+        </div>
+        <div id="bars"></div>
+        <div>
+          <button onclick="go(1)">① 去选定场景 →</button>
+          <button class="ghost" onclick="go(2)">② 看汇总预算表</button>
+        </div>
+        <p class="muted" id="scope" style="margin-top:10px"></p>
+      </div>
+    </div>
+
+    <section><h2>先定三件事（东户 CAD 核心约束）</h2><div class="grid" id="decisions"></div></section>
+    <h2>逐间安排</h2>
+    <div class="grid" id="rooms"></div>
+  </section>
+
+  <!-- TAB 1: ① 场景功能与取舍 -->
+  <section class="tab">
+    <div class="row">
+      <div>
+        <h2>① 场景功能与取舍（选用 / 待定 / 放弃）</h2>
+        <p class="muted" style="margin:0">每个场景都列出<strong>实现功能</strong>与<strong>所需设备</strong>。切换状态后，下方采购清单与预算会自动去重汇总（多个场景共用的网关、零火开关只计一次）。</p>
+      </div>
+      <div class="compact noprint" id="scenePresets"></div>
+    </div>
+
+    <div class="sticky">
+      <div class="row">
+        <div class="compact">
+          <span class="badge b-yes" id="cntYes"></span>
+          <span class="badge b-tbd" id="cntTbd"></span>
+          <span class="badge b-no" id="cntNo"></span>
+          <span class="muted" id="sceneBudgetBar"></span>
+        </div>
+        <div class="compact noprint">
+          <select id="filterSceneCat" aria-label="按空间筛选场景"></select>
+          <select id="filterSceneState" aria-label="按状态筛选场景">
+            <option value="all">全部状态</option>
+            <option value="yes">仅看已选用</option>
+            <option value="tbd">仅看待定</option>
+            <option value="no">仅看已放弃</option>
+          </select>
+          <button class="primary" onclick="go(2)">查看汇总采购表 →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2" id="scenes"></div>
+  </section>
+
+  <!-- TAB 2: ② 采购清单与预算表 -->
+  <section class="tab">
+    <div class="row">
+      <div>
+        <h2>② 自动汇总：设备采购清单与预算表</h2>
+        <p class="muted" style="margin:0">由「① 场景功能与取舍」自动反推并去重。可直接在表中改数量、改单价，或对单项做手动覆盖（强制计入 / 待定 / 排除）。金额均为人民币规划估算，未扣国补。</p>
+      </div>
+      <div class="compact noprint">
+        <button onclick="resetOverrides()">重置手动覆盖</button>
+        <button onclick="csvScenes()">导出场景决策 CSV</button>
+        <button class="primary" onclick="csvItems()">导出采购清单 CSV</button>
+      </div>
+    </div>
+
+    <div class="sticky">
+      <div class="kpi-strip" style="margin:0 0 10px">
+        <div class="kpi-light"><small>确定采购预算（选用场景汇总）</small><b id="subYes" style="color:#15594e"></b></div>
+        <div class="kpi-light"><small>待定增项估算（仅待定场景额外新增）</small><b id="subTbd" style="color:#a86014"></b></div>
+        <div class="kpi-light"><small>若待定全上总计（确定 + 待定增项）</small><b id="subAll"></b></div>
+      </div>
+      <div class="row noprint">
+        <div class="compact">
+          <select id="filterItemState" aria-label="按采购状态筛选">
+            <option value="active">仅看确定 + 待定</option>
+            <option value="yes">仅看确定采购</option>
+            <option value="tbd">仅看待定备选</option>
+            <option value="no">仅看已放弃/未启用</option>
+            <option value="all">显示全部设备</option>
+          </select>
+          <select id="group" aria-label="按分类筛选"></select>
+          <label style="font-size:13px"><input type="checkbox" id="hideExt"> 隐藏另表家电与 ¥0 复用</label>
+        </div>
+        <div id="costSummary" class="muted"></div>
+      </div>
+    </div>
+
+    <div id="warnings"></div>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:125px">汇总状态 / 覆盖</th>
+            <th style="width:185px">设备名称 / 分类</th>
+            <th style="width:225px">关联场景（自动反推）</th>
+            <th>选购条件与东户 CAD 备注</th>
+            <th style="width:68px">数量</th>
+            <th style="width:94px">单价 ¥</th>
+            <th style="width:92px">小计 ¥</th>
+          </tr>
+        </thead>
+        <tbody id="items"></tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:10px">注：扫地机器人、海尔/卡萨帝洗烘、电视、绿联 NAS、双 AP 等标记为「另表/复用」的设备不计入本表智能家居专项金额，避免与《天琴海电器采购清单》及《网络移交单》重复统计；若客厅同时选用电动纱帘，则手动纱轨自动标为“已被电动替代”且不重复计费。</p>
+  </section>
+
+  <!-- TAB 3: ③ 生态架构与施工核验 -->
+  <section class="tab">
+    <h2>米家做设备入口，HA 做跨品牌编排，Apple 家庭做日常控制</h2>
+    <p>先让灯、窗帘、晾衣架在米家和实体按键上独立可用。再由 Home Assistant（HA）编排跨品牌场景（含海尔/卡萨帝洗烘状态接入），只把常用功能交给 Apple 家庭。</p>
+    <div id="ecos" class="grid"></div>
+    <article style="margin-top:16px"><h3>同一台设备只走一条展示路径</h3><div id="routes"></div></article>
+    <div id="handoff" class="cols"></div>
+    <article style="margin-top:16px" id="references"></article>
+  </section>
+
+  <footer>天琴海　 /　 规划版 2.0（2026-12-29 场景驱动采购版 · 对齐 2026-12-23 东户 CAD）　 ·　 示意与估价不代替现场复尺。离线可用，带走修改请点右上角「保存当前 HTML」。</footer>
+</main>
+
 <script>
-const $=id=>document.getElementById(id),money=n=>'¥'+Math.round(n).toLocaleString('zh-CN'),names=['全屋概览','场景演示','硬件与预算','生态与施工'],cats=['窗饰与晾晒','照明与感知','平台与控制','安全与环境','网络与影音','家电与家具','施工与辅材'],colors=['#e4ba79','#87cdb1','#b8c3eb','#ed9f80','#9dcad9','#ded79d','#b0b5ae'];
-function go(i){document.querySelectorAll('.tab').forEach((e,j)=>e.classList.toggle('on',i===j));[...$('nav').children].forEach((e,j)=>e.classList.toggle('active',i===j));window.scrollTo(0,0)}
+const $=id=>document.getElementById(id),
+      money=n=>'¥'+Math.round(n).toLocaleString('zh-CN'),
+      names=['全屋概览','① 场景功能与取舍','② 采购清单与预算表','③ 生态与施工核验'],
+      cats=['窗饰与晾晒','照明与感知','平台与控制','安全与环境','网络与影音（另表/复用）','家电协同（另表计）','施工与辅材'],
+      colors=['#e4ba79','#87cdb1','#b8c3eb','#ed9f80','#9dcad9','#ded79d','#b0b5ae'];
+
+function go(i){
+  document.querySelectorAll('.tab').forEach((e,j)=>e.classList.toggle('on',i===j));
+  [...$('nav').children].forEach((e,j)=>e.classList.toggle('active',i===j));
+  window.scrollTo(0,0);
+}
 $('nav').innerHTML=names.map((x,i)=>'<button onclick="go('+i+')">'+x+'</button>').join('');
+
+// 设备主库: id|分类|名称|数量|单价|ext(1=另表大件或0元复用不计入专项预算)|说明
 const data=`
-cloth|0|1|客厅遮光布|1|900|客厅/正南阳台 TM2225（宽 2200mm，外窗 C2122b 宽 2100mm），按实测轨长含加工
-gauze|0|1|客厅高密纱|1|600|带回样布，看对楼轮廓与室内亮度，核 TM2225 门框及晾衣架避让
-motor|0|1|客厅布帘电机及轨道|1|800|参考米家智能窗帘 2，直轨核 TM2225 门洞宽、载重与手拉
-second|0|2|客厅纱帘电机及轨道|1|800|独立调节纱帘。改手动则换下项
-rail|0|1|客厅手动纱轨|1|150|与客厅纱帘电机二选一
-bedset|0|1|主卧 A 布纱及手动纱轨|1|1100|西南主卧 A（R550 弧形转角窗），高遮光，关注弯轨返边与合拢漏光
-bm|0|1|主卧 A 电动弯轨及足扭矩电机|1|1100|必须支持 R550 弯曲半径电动弯轨 + 足扭矩低噪电机，核弯轨加工费、百分比与断电手拉
-bset|0|1|卧室 B 布纱及手动双轨|1|1000|东南卧室 B（R400 转角 + C1822b反 宽 1800mm），先留电保留手动，核弯轨与右侧护栏
-bmot|0|3|卧室 B 电动升级差价|1|650|入住后按长辈/儿童作息升级，选支持 R400 弯轨或 L 轨方案
-cset|0|1|书房 C 手动遮阳帘|1|480|东北书房 C（C1015 宽 1000mm），显示器防眩，核内/外开窗扇方向，留电备用
-cmot|0|3|书房 C 电动升级差价|1|500|按卷帘/蜂巢帘管径选电机，不混用开合帘轨
-rack|0|2|超薄电动晾衣架|1|1300|米家智能晾衣机 2 Pro 作价位参考，核正南阳台 C2122b 窗扇与 1240mm 净深洗烘避让
-screen|0|0|阳台防蚊纱窗|1|800|正南阳台外窗 C2122b（宽 2100mm）开窗扇整项暂估，检查封窗报价是否已含
-sw|1|1|零火智能墙壁开关|6|100|玄关、客厅南侧近阳台、西南主卧 A 入口、走廊、卫生间等。优先在客厅南侧与主卧入口布零火蓝牙 Mesh 中继，绕开西墙 200mm 剪力墙
-pir|1|1|人体移动传感器|2|69|玄关、走廊，优先带照度条件，不能判断久坐
-night|1|1|低亮夜灯|2|69|床边与走廊，确认可被联动及有电源
-rad|1|2|人体存在传感器|2|199|客厅、卫生间干区，核有线供电与遮挡
-dim|1|3|调光灯具及驱动|2|300|客厅（3000–3500K 起点）、书房（先试 3500K）、卧室（2700–3000K），核平滑调光调色、防眩、低亮无频闪与缓启缓灭
-key|2|1|无线场景按键|2|59|床头、入户，按设备确认单击双击支持
-gw|2|1|小米中枢网关|1|379|避开西墙 200mm 剪力墙死角，优先放客厅南侧或玄关开阔位，与零火开关共建蓝牙 Mesh 覆盖阳台与主卧
-ha|2|2|HA 常开主机套件|1|900|HA Green 或低功耗主机；优先评估复用玄关柜绿联 NAS 容器部署（可复用则改零）
-apple|2|2|Apple 家庭中枢（兼 Thread 路由）|1|749|HomePod mini / Apple TV 预算位，兼作 Thread 边界路由器，放客厅南侧或主卧入口；已有兼容设备则改零
-voice|2|3|小爱音箱|1|199|需要中文语音或播报再加，避免重复购入
-panel|2|0|米家中控屏|1|699|餐厅墙面，核供电与可控设备，先试手机
-haapp|2|1|米家 / 海尔智家 / HA / HomeKit Bridge|1|0|软件预留。米家走官方集成，海尔/卡萨帝洗烘评估 HACS 海尔智家集成入 HA，统一桥接 Apple 家庭
-leak|3|1|漏水传感器|3|69|正南阳台 Φ100 贴完成面过水洞/洗衣及扫地机基站伴侣柜底、厨房水槽下、备用易漏点，确保客厅南侧中继穿 TM2225 稳定上报
-th|3|2|温湿度计|2|59|西南主卧 A、正南封闭阳台，选可上报网关型号，核 200mm 剪力墙/TM2225 信号余量
-door|3|2|门窗传感器|2|59|入户门 FDM1124乙 及外窗，留足防火门金属框磁体间隙
-lock|3|0|智能锁换新（米家 / HomeKey）|1|1500|入户门 FDM1124乙（1100×2400mm 乙级防火防盗门）：先交接原锁权限，收房必查门厚、锁体规格、天地钩、开门方向与防火门合规后再换
-cam|3|3|室内摄像头|1|350|仅公共区，核型号能否写入绿联 NAS 与回放
-sd|3|3|摄像头存储卡|1|99|按录像时长与型号选择，NAS 另核
-gas|3|0|燃气报警器|1|299|按气源、物业及现有报警系统选型，专业人员复核
-smoke|3|0|烟雾报警器|1|199|查既有消防系统，独立声警优先
-valve|3|0|电动总水阀及安装|1|900|核口径、手动旁通和失效状态，专业安装
-ac|3|0|空调适配控制器|1|159|先查原空调联网能力，红外反馈可能不可靠
-plug|3|3|计量插座|2|79|只给匹配负载的设备，避免强断电控制大功率家电
-dry|3|0|除湿机|1|1400|实测空调除湿不足再买，核排水与断电恢复
-air|3|0|空气净化器|1|900|依据过敏及粉尘需要
-fan|3|0|循环扇|1|350|试过现有空调送风后再决定
-router|4|0|主路由|1|600|先用现有路由测全屋，再决定是否升级
-poe|4|0|2.5G 交换机与供电|1|1200|复核端口及 PoE 预算，10G 按需
-ap|4|0|AP 与管理功能|2|550|先测单点，再加第二点，另购 AC 时补差
-nas|4|0|绿联 NAS 及硬盘|1|0|复用待确认，核存储、散热、备份及容器能力
-av|4|0|书房至电视影音收发|1|800|光纤 HDMI 或 HDBaseT 择一，预留可换线管
-sound|4|0|回音壁|1|1800|先试电视，核 eARC 与电视下沿
-game|4|0|影音盒 / PC 与 PS / Switch 主机|1|0|原影音方案盘点，核满血 HDMI 2.1、独立 eARC 与内凹藏线盒插座
-tv|5|0|75″/85″ 电视及挂架|1|6500|2.64m 西墙（200mm 剪力墙），优先试 75″、保留 85″ 现场同机位定夺，优选低反镜面屏，预留内凹藏线盒
-bot|5|0|薄嵌自动上下水扫地机器人|1|3000|已明确必购，另表计。米家 5 / 6 Max 国行薄嵌版，落位正南阳台（净空 500×600×400mm），核 TM2225 过轨与 2.4GHz
-wash|5|0|海尔/卡萨帝洗烘套装|1|8200|转向海尔/卡萨帝生态（1240mm 净深统筹 R1），评估海尔智家 HA 集成实现完成提醒与联动
-fridge|5|0|600L 级超薄零嵌冰箱|1|6800|净深 ≤600mm（594mm 零嵌，海尔/卡萨帝等候选），按新平面图复尺散热与开门
-existing|5|1|精装已有六项|1|0|烟机、灶具、洗碗机、净水器、空调、热水器，联网逐台确认
-toilet|5|0|无水压限制智能马桶整机|2|3000|两卫全换（主卫 FM0824乙 / 公卫 M0824），选自带水箱无水压限制整机，收房核坑距、角阀与防溅插座
-heat|5|0|浴霸|2|800|盘点既有吊顶和排风
-desk|5|0|升降书桌|1|1300|C 房，留活动线长，避开下翻床
-sbed|5|0|电动床|1|4500|主卧意向备选，核床下净高
-seat|5|0|电动沙发|1|5500|核伸展范围、地插及扫地通行
-fit|6|1|窗饰安装和辅材|1|500|套餐含安装则扣减，异形、加长另报
-wire|6|1|点位调整与安装|1|800|现场核零线、窗侧电源、传感器与晾衣架固定，改造另报
-cable|6|0|网络布线及面板|1|900|客厅、书房、AP 回程分别编号，避免与装修重复
-water|6|0|上下水及阀件施工|1|500|正南阳台核 Φ100 贴完成面过水洞标高，配独立球阀分水器与 DN50 单向止回密封三通/四通防倒灌；东端墙 H94 为 200mm 剪力墙禁暴力横槽
-`.trim().split('\n').map(l=>{let [id,c,t,n,q,p,d]=l.split('|');return{id,c:+c,t:+t,n,q:+q,p:+p,d,on:false}});
-const by=id=>data.find(x=>x.id===id),has=id=>!!by(id)?.on,selected=()=>data.filter(x=>x.on),total=a=>a.reduce((v,x)=>v+x.p*x.q,0);
-const demos=[['日间','客厅',100,1,0,'保留自然光，让对楼和晾衣区的轮廓柔和一些。'],['观影','客厅',25,1,.22,'先收窄侧光，坐到沙发上看 75″/85″ 低反镜面屏是否仍反光。'],['入夜','客厅',0,1,.32,'合拢布帘。夜里室内更亮，单靠纱帘难以保证隐私。'],['晨起','主卧',40,1,.06,'工作日可逐步开启，另一人还在睡时改用床头键。'],['午睡','主卧',0,1,.44,'关闭遮光帘，检查两侧、顶部和交叠处漏光。']];
-let mode=0;
-function draw(){let x=+$('opening').value,w=269-x*2.26;$('pct').textContent=x+'%';$('left').setAttribute('width',w);$('right').setAttribute('width',w);$('right').setAttribute('x',629-w);$('veil').setAttribute('opacity',$('sheer').checked?.8:0);$('shade').setAttribute('opacity',Math.min(.65,demos[mode][4]+(100-x)*.001));$('caption').textContent=demos[mode][5]+' '+(x===0?'布帘已合拢，纱帘开合不影响当前视图。':!$('sheer').checked?'纱帘已打开，对楼视线更直接。':'');}
-function demo(i){mode=i;let a=demos[i];$('opening').value=a[2];$('sheer').checked=!!a[3];$('title').textContent=a[1]+' · '+a[0];for(let id of ['sofa','laundry','bed'])$(id).style.display=(id==='bed')===(i>=3)?'':'none';[...$('modes').children].forEach((e,j)=>e.classList.toggle('active',i===j));draw()}
-$('modes').innerHTML=demos.map((x,i)=>'<button onclick="demo('+i+')">'+x[0]+'</button>').join('');$('opening').oninput=$('sheer').onchange=draw;
-function cards(id,arr){$(id).innerHTML=arr.map(([t,d],i)=>'<div class=box><span class=eyebrow>0'+(i+1)+'</span><h3>'+t+'</h3>'+d+'</div>').join('')}
-cards('decisions',[['主卧 A R550 弧形弯轨与各房轨型','西南主卧 A 为 R550 弧形转角窗，须选支持 R550 弯曲半径电动弯轨 + 足扭矩电机；客厅/阳台交界 TM2225（宽 2200mm）双轨，第二台纱帘电机可省；东南卧室 B（R400 转角 + C1822b反 宽 1800mm）与东北书房 C（C1015 宽 1000mm）先留电保手动。'],['绕开 200mm 剪力墙布无线中继','客厅西墙（电视墙）为 200mm 剪力墙强衰减，东墙（沙发墙）为 100mm 轻质隔墙易穿透，阳台隔 TM2225 金属框门。在客厅南侧近阳台处与西南主卧 A 入口布零火开关（蓝牙 Mesh 中继）/ 中枢或 Thread 路由，配合双 AP 消除死角。'],['门锁核验与海尔/卡萨帝 HA 评估','入户门为 FDM1124乙（1100×2400mm 乙级防火防盗门），换米家/HomeKey 锁前必查门厚、锁体、天地钩与开门方向；正南阳台薄嵌扫地机走米家，转向海尔/卡萨帝的洗烘评估经 HA 集成接入状态提醒。']]);
-cards('rooms',[['玄关与走廊','入户门 FDM1124乙 先做原锁权限交接并核门厚/锁体/天地钩/开门方向。玄关弱电箱+玄关柜安置主路由、2.5G 交换机与绿联 NAS（评估跑 HA）。'],['客餐厅（东轻西剪）','西墙电视墙 200mm 剪力墙、东墙沙发墙 100mm 轻质墙。双轨靠 TM2225（2200×2500mm）门洞；客厅南侧近阳台处布零火 Mesh 中继与主 AP（L-03）。'],['西南主卧 A（R550 弯轨）','R550 弧形转角窗配足扭矩电动弯轨 + 手动纱轨；入口处布零火 Mesh 中继/Thread 节点与副 AP（L-04），绕开 200mm 剪力墙确保满格在线。'],['东南卧室 B & 东北书房 C','卧室 B 为 R400 转角 + C1822b反（宽 1800mm），书房 C 为 C1015（宽 1000mm），均先留电保手动；东墙 100mm 轻质墙利于客厅中继穿透。'],['正南封闭阳台（1240mm 深）','外窗 C2122b（宽 2100mm），隔 TM2225 金属框门，东端墙 H94 为 200mm 剪力墙（禁暴力横槽）且带 Φ100 贴完成面过水洞。统筹米家薄嵌扫地机、海尔/卡萨帝洗烘、独立球阀+止回三通、漏水/温湿度传感与超薄晾衣架，依赖客厅南侧中继直视覆盖。'],['厨房与两卫','厨房水槽下与阳台洗衣/基站优先布漏水传感。两卫全换无水压限制智能马桶整机，存在传感器先测静止与隔断并保留手动常亮。']]);
-cards('lightingCards',[['客厅 · 试灯起点 3000–3500 K','日间与晚间起居优先中性暖光，支持亮度与色温平滑可调，不做冷白默认。<strong>观影与 PS / Switch 主机游戏场景</strong>保留<strong>柔和漫反射背景光</strong>（灯带、洗墙或间接反射），降低屏幕明暗反差。'],['东北书房 C · 先试 3500 K','<strong>书房尤其重视长时间用眼舒适度</strong>，以 3500 K 作为试灯起点，支持亮度与色温平滑调节。优选高显指、深防眩、无可见频闪的漫反射照明与桌面任务光，避免直射眼睛与屏幕眩光。'],['西南主卧 A & 东南卧室 B · 2700–3000 K','卧室以 2700–3000 K 为试灯起点，支持睡前渐暗与起夜低亮平滑过渡，避免冷白光与突然强光刺激；床头与走廊搭配低位防眩夜灯。']]);
-$('lightingNotes').innerHTML='<h3>防眩护眼原则与现场试灯联动核查</h3>'+[['拒绝冷白默认、直射刺眼与突变灯效','全屋灯具与智能驱动优先核验平滑调光调色、缓启缓灭及低亮度无明显频闪；默认上电状态与场景切换均不设冷白光、不设生硬跳变。上述色温均为<strong>试灯起点而非锁死数值</strong>，入住前按实景微调。'],['观影与 PS / Switch 游戏漫反射背景光','观影及主机游戏场景关闭直射顶灯，保留柔和漫反射背景光以缓解屏幕与墙面明暗反差，并与电视低亮度护眼调光配合使用。'],['现场试灯三项必联检（窗帘 × 电视 × 亮面灰砖）','现场试灯须联动检查：<strong>① 窗帘遮光</strong>（客厅 TM2225 与各房布纱帘遮光效果）、<strong>② 电视屏幕反光</strong>（客厅西墙低反镜面屏反射与倒影）、<strong>③ 现有亮面灰砖反光</strong>（避免灯具在亮面灰砖上形成刺眼倒影与二次眩光）。']].map(([a,b])=>'<div class=line><b>'+a+'</b><br>'+b+'</div>').join('');
-const rules=[
-['卧室','07:10　自然光唤醒','两人都起床的工作日，布帘按 10% → 40% → 100% 分三次打开，保留纱帘。','核百分比控制与电机声。周末停用，作息不同改手动。','bm bedset'],
-['卧室','午休与晚安','床头单击合帘、关闭指定灯。双击仅开夜灯，长按执行全屋晚安。','联动前确认按键事件。不切断网络、冰箱和医疗设备。','key sw bm night'],
-['卧室','夜间起身','睡眠时段走廊感应到移动，亮低位灯，无人两分钟后熄灭。','试走一遍，确认翻身不触发、途中不断灯。','pir night gw'],
-['客厅','日间隐私','早晨开布帘，纱帘留闭。家里人手动调整后，暂停本轮定时。','纱帘可长期手动关闭。用样布在白天及开灯后各看一次。','cloth gauze motor'],
-['客厅','晾晒遮挡','点晾晒场景，合上客厅纱帘，布帘仍打开。','手动纱轨可常闭。现场确认衣架下方空旷后再用遥控下降。','second gauze rack'],
-['客厅','电影与主机游戏模式','按键触发布帘剩 25% 开度（强光可全合），关闭直射主灯，保留柔和漫反射背景光与走廊低亮照明，降低观影及 PS / Switch 游戏时的屏幕明暗反差。','现场试灯联动核查窗帘遮光、电视屏幕反光与现有亮面灰砖倒影；结束后平滑恢复日常状态。','key motor sw dim'],
-['客厅','日落前保护隐私','日落前 15 分钟关闭客厅、主卧布帘。','先看是否有人穿行阳台。必要时改为按键确认，夜间检查帘缝。','motor bm'],
-['客厅','夏季遮阳','白天温度高且照度足，布帘合一半。降温后延时恢复。','需照度数值可用于规则，设回差，避免反复开合。','motor th pir'],
-['出入','回家补光','夜间开门后检测到移动，打开玄关灯。','门磁不能判断进出方向。光线充足时保持原状。','door pir sw gw'],
-['出入','最后一人离家','玄关长按关指定灯、合帘，确认无人后再启动清扫。','不自动解锁。出差可安排日间开帘，保留人工暂停。','key sw motor bot'],
-['出入','清扫与回洗','确认地面无线缆、衣架已升起，再运行清扫并回基站。','实测门轨和回洗。机器人地图、禁区与耗材在米家管理。','bot'],
-['环境','卫生间有人常亮','检测存在则亮灯，连续无人五分钟再关。','淋浴、久坐、玻璃隔断逐项测试，误判时停用自动关灯。','rad sw gw'],
-['环境','潮湿提醒','湿度高于 70% 持续半小时提醒，低于 60% 解除。','仅作试运行阈值，先试现有空调。独立除湿机先核接口。','th gw'],
-['环境','漏水通知','任一探头触发，推送具体位置并通知家人现场检查。','按厂家自测方法验证。关阀需专业调试，默认只通知。','leak gw'],
-['环境','异常报警','燃气或烟雾设备独立声警，支持联网时再转发通知。','专业人员验收，智能联动不承担主报警功能。','gas smoke'],
-['出入','外出查看公共区','离家后按需启用摄像头，优先局域网录像，回家恢复隐私模式。','先征得同住者同意，实测 NAS 写入、检索及删除。','cam nas'],
-['卧室','跨平台晚安','把 HA 晚安场景作为可控实体分享给 Apple 家庭，试用 Siri 执行。','只发布已验证实体。桥接离线时床头键仍应能直接触发米家规则。','ha apple key bm sw']
+cloth|0|客厅遮光布|1|900|0|客厅/正南阳台 TM2225（宽 2200mm，外窗 C2122b 宽 2100mm），按实测轨长含加工
+gauze|0|客厅高密纱|1|600|0|带回样布，看对楼轮廓与室内亮度，核 TM2225 门框及晾衣架避让
+motor|0|客厅布帘电动直轨|1|800|0|参考米家智能窗帘 2，直轨核 TM2225 门洞宽、载重与断电手拉
+second|0|客厅纱帘电动直轨|1|800|0|独立调节纱帘；选用本项时自动替代下方「客厅手动纱轨」
+rail|0|客厅手动纱轨|1|150|0|与客厅纱帘电动直轨二选一，常闭省 1 台电机
+bedset|0|主卧 A 布纱及手动纱轨|1|1100|0|西南主卧 A（R550 弧形转角窗），高遮光，关注弯轨返边与合拢漏光
+bm|0|主卧 A R550 电动弯轨及电机|1|1100|0|必须支持 R550 弯曲半径电动弯轨 + 足扭矩低噪电机，核弯轨加工费、百分比与手拉
+bset|0|卧室 B 布纱及手动双轨|1|1000|0|东南卧室 B（R400 转角 + C1822b反 宽 1800mm），先留电保留手动，核右侧护栏
+bmot|0|卧室 B R400 电动升级差价|1|650|0|按长辈/儿童作息升级，选支持 R400 弯轨或 L 轨方案
+cset|0|书房 C C1015 手动遮阳帘|1|480|0|东北书房 C（C1015 宽 1000mm），显示器防眩，核内/外开窗扇方向
+cmot|0|书房 C 电动卷帘升级差价|1|500|0|按卷帘/蜂巢帘管径选管状电机，不混用开合帘轨
+rack|0|超薄电动晾衣架|1|1300|0|米家智能晾衣机 2 Pro 价位参考，核正南阳台 C2122b 窗扇与 1240mm 净深洗烘避让
+screen|0|阳台 C2122b 防蚊纱窗|1|800|0|正南阳台外窗 C2122b（宽 2100mm）整项暂估，检查封窗报价是否已含
+sw|1|零火智能墙壁开关（含 Mesh 中继）|6|100|0|玄关、客厅南侧近阳台、西南主卧 A 入口、走廊、卫生间等。借零火中继绕开 200mm 剪力墙
+pir|1|人体移动传感器（带照度）|2|69|0|玄关、走廊，优先带照度条件，不用于判断久坐
+night|1|低亮夜灯|2|69|0|床边与走廊，确认可被联动且就近有插座
+rad|1|人体存在传感器|2|199|0|客厅、卫生间干区，核有线供电、淋浴隔断与静止检测
+dim|1|调光灯具及驱动|2|300|0|餐厅与主卧，核驱动协议，智能灯保持常电
+key|2|无线场景按键|2|59|0|主卧床头、玄关入户，核单击/双击/长按事件支持
+gw|2|小米中枢网关|1|379|0|避开西墙 200mm 剪力墙死角，放客厅南侧或玄关开阔位，本地规则兜底
+ha|2|HA 常开主机套件|1|900|0|HA Green 或低功耗主机；若确认复用玄关柜绿联 NAS 容器部署则单价改 0
+apple|2|Apple 家庭中枢（兼 Thread 路由）|1|749|0|HomePod mini / Apple TV 预算位，兼作 Thread 边界路由器；已有兼容设备改 0
+voice|2|小爱音箱|1|199|0|需要中文语音播报（如洗烘完成/异常播报）再加，避免重复购入
+panel|2|米家中控屏|1|699|0|餐厅墙面，核零火供电与可控设备，先试手机与开关
+haapp|2|米家 / 海尔智家 / HA / HomeKit Bridge|1|0|1|软件栈（免费开源/官方集成），用于跨平台编排与桥接
+leak|3|漏水传感器|3|69|0|正南阳台洗烘及扫地机基站、厨房水槽下、备用点，靠客厅南侧中继穿 TM2225 上报
+th|3|温湿度计|2|59|0|西南主卧 A、正南封闭阳台，选可上报网关型号，核信号余量
+door|3|门窗传感器|2|59|0|入户门 FDM1124乙 及外窗，留足防火门金属框磁体间隙
+lock|3|智能门锁换新（米家 / HomeKey）|1|1500|0|入户门 FDM1124乙（1100×2400mm 乙级防火门）：收房必查门厚、锁体、天地钩、开门方向与合规
+cam|3|公共区室内摄像头|1|350|0|仅公共区，核型号能否写入绿联 NAS 与本地回放
+sd|3|摄像头存储卡|1|99|0|按录像时长与型号选择，NAS 备份另核
+gas|3|燃气报警器|1|299|0|按气源、物业及现有报警系统选型，独立声警优先
+smoke|3|烟雾报警器|1|199|0|查既有消防系统，独立声警优先
+valve|3|电动总水阀及安装|1|900|0|核口径、手动旁通与失效状态，专业安装调试
+ac|3|空调适配控制器|1|159|0|先核既有精装空调原生联网能力，红外反馈可能不可靠
+plug|3|计量插座|2|79|0|给匹配负载的设备判运行/停机，禁强断电控大功率家电
+dry|3|除湿机|1|1400|0|实测空调除湿不足再买，核排水与断电恢复
+nas|4|绿联 NAS 及硬盘（玄关柜）|1|0|1|另表/复用：放玄关柜透气格，评估 Docker 跑 HA 与摄像头本地录像
+ap|4|双 Wi-Fi 7 AP（L-03 / L-04）|2|0|1|另表计：客厅偏南 L-03 + 西南主卧入口 L-04，保障阳台与主卧 2.4G/5G
+bot|5|薄嵌自动上下水扫地机器人|1|0|1|另表必购（家电表 ¥3,000）：米家 5 / 6 Max，正南阳台净空 500×600×400mm
+wash|5|海尔 / 卡萨帝洗烘套装|1|0|1|另表必购（家电表 ¥8,200 起）：正南阳台 1240mm 净深，评估 HACS 海尔智家入 HA
+tv|5|75″ / 85″ 低反电视|1|0|1|另表必购（家电表 ¥6,500）：西墙 200mm 剪力墙，海信/创维/小米候选
+existing|5|精装留用六项家电|1|0|1|既有留用 ¥0：烟机、灶具、洗碗机、净水器、空调、热水器，逐台核联网
+fit|6|窗饰安装与弯轨加工辅材|1|500|0|套餐含安装则扣减，R550 弧形弯轨加工费另按实核
+wire|6|电工点位调整与开关安装|1|800|0|现场核零线、窗侧电源、传感器与晾衣架承重固定
+`.trim().split('\n').map(l=>{
+  let [id,c,n,q,p,ext,d]=l.split('|');
+  return {id,c:+c,n,q:+q,p:+p,ext:ext==='1',d,ov:'auto'};
+});
+const by=id=>data.find(x=>x.id===id);
+
+// 场景库: 每个场景具备 id, cat, title, desc(功能说明), check(东户CAD与现场验证), items(所需设备ID数组), presets(1实用起步/2推荐三平台/3升级体验 对应的默认状态 yes/tbd/no)
+const scenes=[
+  {id:'s_living_day',cat:'客餐厅',title:'日间自然光与防对视',desc:'早晨自动拉开客厅布帘，保持高密纱帘遮挡对楼视线；家人手动调节后暂停本轮定时。',check:'对齐 TM2225（宽 2200mm）门洞双轨；未选电动纱帘时默认配手动纱轨常闭。',items:['cloth','gauze','motor','rail','fit'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_living_sunset',cat:'客餐厅',title:'日落前自动拉帘防隐私',desc:'日落前 15 分钟自动合拢客厅与主卧布帘，避免夜间室内开灯后对楼直视。',check:'需核对是否有人在阳台活动，必要时改为按键确认。',items:['motor','bm','gw'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_living_movie',cat:'客餐厅',title:'观影模式（降反光）',desc:'一键将客厅布帘收至 25% 或全合、关闭主灯、保留走廊微光，减少低反电视侧光干扰。',check:'配合西墙 200mm 剪力墙 75″/85″ 低反电视实测反光；电视开关联动另测。',items:['key','motor','sw','tv'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_living_laundry',cat:'封闭阳台',title:'晾晒一键遮挡与电动升降',desc:'点晾晒场景自动合上客厅电动纱帘遮挡衣物区，同时控制超薄晾衣架升降。',check:'核正南阳台 C2122b（宽 2100mm）窗扇与 1240mm 净深洗烘避让；若放弃电动纱帘可省 650 元。',items:['second','gauze','rack','sw','wire'],p1:'tbd',p2:'yes',p3:'yes'},
+  {id:'s_living_sun',cat:'客餐厅',title:'夏季强光高温自动遮阳',desc:'正南阳台与客厅白天温度偏高且照度充足时自动半合布帘，降温后延时恢复。',check:'需要带照度上报的传感器与温湿度计，设置回差防止反复开合。',items:['motor','th','pir','gw'],p1:'no',p2:'tbd',p3:'yes'},
+  {id:'s_bed_wake',cat:'卧室与书房',title:'主卧 07:10 自然光唤醒',desc:'工作日按 10% → 40% → 100% 分段拉开西南主卧 A 布帘、保留纱帘，温柔唤醒。',check:'西南主卧 A 为 R550 弧形转角窗，必须配 R550 电动弯轨 + 足扭矩低噪电机。',items:['bm','bedset','fit'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_bed_night',cat:'卧室与书房',title:'主卧午休与床头一键晚安',desc:'床头单击合帘并关指定灯，双击仅开低亮夜灯，长按执行全屋晚安（不断网不断冰箱）。',check:'西南主卧 A 入口部署零火开关充当蓝牙 Mesh 中继，绕开 200mm 剪力墙电视墙。',items:['key','sw','bm','night','wire'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_corridor_night',cat:'卧室与书房',title:'夜间起身走廊柔光指引',desc:'睡眠时段走廊感应到移动自动亮低位夜灯，无人 2 分钟后自动熄灭，不刺眼。',check:'实走测试感应角度，确保床上翻身不误触、走到卫生间途中不断灯。',items:['pir','night','gw'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_bc_manual',cat:'卧室与书房',title:'次卧 B & 书房 C 基础手动窗饰',desc:'次卧 B 配布纱手动双轨，书房 C 配防眩手动遮阳帘，先预留电机侧电源不急着电动化。',check:'次卧 B 对齐 R400 转角 + C1822b反（宽 1800mm）；书房 C 对齐 C1015（宽 1000mm）。',items:['bset','cset','fit'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_bc_motor',cat:'卧室与书房',title:'次卧 B & 书房 C 电动窗帘升级',desc:'为次卧 B（R400）与书房 C（C1015）加装电动轨道/管状电机，纳入全屋定时与语音。',check:'建议等未来长辈/儿童常住或书房高频防眩需求明确后再上，默认放「待定」。',items:['bset','bmot','cset','cmot','wire'],p1:'no',p2:'tbd',p3:'yes'},
+  {id:'s_dimming',cat:'客餐厅',title:'客餐厅与主卧无级调光氛围',desc:'餐桌用餐暖光、观影低亮、睡前助眠渐变调光，区别于普通开关纯通断。',check:'核灯具驱动协议与凌动/转无线开关模式，确保智能灯常电不掉线。',items:['dim','sw'],p1:'no',p2:'tbd',p3:'yes'},
+  {id:'s_entry_light',cat:'出入与安防',title:'回家开门自动补光',desc:'夜间打开入户门并检测到玄关移动时自动亮玄关灯，白天光线充足不触发。',check:'入户门为 FDM1124乙 金属防火门，门磁安装需留足金属框磁体间隙。',items:['door','pir','sw','gw'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_leave_clean',cat:'出入与安防',title:'最后一人离家全屋关灯与自动清扫',desc:'玄关长按场景键关指定灯与窗帘，确认无人且地面无障碍后启动薄嵌扫地机清扫回洗。',check:'正南阳台扫地机依赖客厅南侧零火中继与 L-03 主 AP 穿 TM2225 门（2.4GHz ≥ -65dBm）。',items:['key','sw','motor','bm','bot','ap'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_smart_lock',cat:'出入与安防',title:'入户智能门锁换新（米家 / HomeKey）',desc:'支持指纹/密码/Apple HomeKey 碰一碰解锁与离家状态上报（禁止语音免密远程解锁）。',check:'入户门 FDM1124乙（1100×2400mm 乙级防火门）：收房必查门厚、锁体、天地钩、开门方向与物业合规。',items:['lock'],p1:'tbd',p2:'tbd',p3:'yes'},
+  {id:'s_wash_ha',cat:'封闭阳台',title:'海尔/卡萨帝洗烘完成提醒与跨生态联动',desc:'洗衣或烘干完成时，由 HA 抓取状态并触发手机推送 / HomePod 播报 / 提醒晾晒。',check:'海尔/卡萨帝不原生进米家，经 HACS 海尔智家集成入 HA；洗涤程序保留原厂 App。',items:['wash','nas','ha','apple','haapp','ap'],p1:'no',p2:'yes',p3:'yes'},
+  {id:'s_bath_presence',cat:'环境与安全',title:'卫生间有人常亮防误关',desc:'利用毫米波人体存在传感器判断如厕/洗漱静止状态，人走连续无人 5 分钟再关灯。',check:'需实测玻璃隔断与淋浴水汽干扰；实体墙壁开关始终保留手动常亮兜底。',items:['rad','sw','gw','wire'],p1:'tbd',p2:'yes',p3:'yes'},
+  {id:'s_humidity',cat:'环境与安全',title:'厦门回南天潮湿监测与提醒',desc:'主卧或封闭阳台湿度 >70% 持续 30 分钟自动推送提醒（低于 60% 解除），联动空调或除湿。',check:'先试既有精装空调除湿，若不足再考虑购入独立除湿机或空调控制器。',items:['th','gw','sw','existing'],p1:'tbd',p2:'yes',p3:'yes'},
+  {id:'s_leak',cat:'环境与安全',title:'全屋漏水实时告警（阳台 + 厨房）',desc:'阳台洗烘/扫地机排水三通、厨房水槽下、备用点任一浸水即本地响铃并推送定位。',check:'客厅南侧零火中继保障阳台传感器穿 TM2225 门稳定上报；默认只通知不强行关阀。',items:['leak','gw','sw'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_safety_alarm',cat:'环境与安全',title:'燃气 / 烟雾报警与电动总水阀（进阶）',desc:'独立声警优先，联网转发手机告警；可选漏水联动自动关总水阀。',check:'须先核对既有物业消防/燃气报警系统，电动总水阀需专业水电核口径与旁通。',items:['gas','smoke','valve'],p1:'no',p2:'tbd',p3:'tbd'},
+  {id:'s_camera',cat:'出入与安防',title:'离家公共区看护与 NAS 本地录像',desc:'离家开启公共区看护并优先写入绿联 NAS 局域网录像，回家自动物理遮蔽进入隐私模式。',check:'仅布公共区且须同住者同意，实测摄像头协议与绿联 NAS 写入/检索能力。',items:['cam','sd','nas'],p1:'no',p2:'tbd',p3:'yes'},
+  {id:'s_apple_ha',cat:'跨平台中枢',title:'Siri / Apple 家庭全屋统一语音与远程控制',desc:'米家设备与 HA 跨品牌场景经 HomeKit Bridge 暴露给 Apple 家庭，支持 Siri 与离家远程控制。',check:'同一设备只走一条路径；若复用绿联 NAS 跑 HA 且已有 HomePod/Apple TV，两项主机预算可改 0。',items:['ha','apple','gw','haapp','nas'],p1:'tbd',p2:'yes',p3:'yes'},
+  {id:'s_voice_screen',cat:'跨平台中枢',title:'中文语音播报（小爱）与墙面中控屏',desc:'餐厅/客厅增加小爱音箱做中文语音及事件播报，或墙面加装米家中控屏方便老人操作。',check:'日常已用 Siri/手机时非刚需；中控屏需先核餐厅墙面零火底盒位置。',items:['voice','panel'],p1:'no',p2:'no',p3:'tbd'}
 ];
-const opts=a=>a.map(t=>'<option>'+t+'</option>').join('');
-$('filterScene').innerHTML=opts(['全部场景',...new Set(rules.map(r=>r[0]))]);$('filterScene').onchange=showRules;
-function showRules(){$('scenes').innerHTML=rules.filter(r=>!$('filterScene').selectedIndex||r[0]===$('filterScene').value).map(([a,b,c,d,e])=>{let list=e.split(' ').map(by),miss=list.filter(x=>!x.on);return '<div class="box scene"><div class=eyebrow>'+a+'</div><b>'+b+'</b><p>'+c+'</p><p class=muted>验证 · '+d+'</p>'+list.map(x=>'<span class="tag '+(x.on?'':'warm')+'">'+(x.on?'✓ ':'待核 ')+x.n+'</span>').join('')+'</div>'}).join('')}
-cards('ecos',[['米家 · 先跑通单机','大陆区账号配对，先测墙上开关、窗帘遥控及米家场景。网关按蓝牙 Mesh、蓝牙或其他子设备的实际要求选择。'],['HA · 跨品牌规则','常开主机安装官方 Xiaomi Home 集成，OAuth 选择正确地区。默认依赖云服务，本地控制须满足中枢和固件条件。单独保护配置与备份。'],['Apple 家庭 · 常用入口','HA 开启 HomeKit Bridge，筛选灯光、窗帘等实体，同一局域网扫码添加。远程控制和家庭自动化配兼容的 HomePod 或 Apple TV。']]);
-$('routes').innerHTML=[['原生 HomeKit / Matter & Thread','型号明确兼容时直接进 Apple 家庭，不再从 HA 重复发布。HomePod mini / Apple TV 兼作 Thread 边界路由器，布于客厅南侧或主卧入口。'],['米家设备（含薄嵌扫地机/窗帘/开关）','米家 → 官方 Xiaomi Home 集成 → HA 实体 → HomeKit Bridge → Apple 家庭。客厅南侧与西南主卧入口用零火开关做蓝牙 Mesh 中继，绕开 200mm 剪力墙并穿透 TM2225 门。'],['海尔 / 卡萨帝洗烘（跨生态评估）','海尔智家 App → HACS 海尔智家集成 → HA（状态监控/完成播报/联动阳台灯或晾衣架）→ 按需暴露通知/状态给 Apple 家庭；洗涤程序与维护保留原厂 App。'],['网关与传感器','小米官方集成有蓝牙、红外、虚拟设备等限制。网关可见不保证子设备事件可见，按键与阳台漏水/温湿度基础告警先留在米家本地中枢。'],['门锁、摄像头与故障回退','FDM1124乙 门锁解锁与摄像头视频默认不跨平台桥接（选支持 Apple HomeKey 款可原生进 Apple 钱包）。断外网、停 HA 时墙键、手拉帘、独立报警仍可用。']].map(([a,b])=>'<div class=line><b>'+a+'</b><br>'+b+'</div>').join('');
-cards('handoff',[['订轨与窗型复尺（东户 CAD）','主卧 A（西南）R550 弧形窗须核 R550 电动弯轨半径、电机扭矩与加工费；卧室 B（东南）核 R400 转角 + C1822b反（1800mm）；正南阳台核 TM2225（2200×2500mm）门洞与外窗 C2122b（2100mm）；书房 C（东北）核 C1015（1000mm）开扇方向。电机侧留电并核插头检修。'],['墙体中继与电工交底','客厅西墙（电视墙）200mm 剪力墙禁暴力横槽且强衰减无线；客厅南侧近阳台与西南主卧入口优先配零火开关（蓝牙 Mesh 中继）并协同双 AP（L-03/L-04）及 Thread 节点。逐盒核零线、双控与底盒深度，绿联 NAS 放玄关柜透气格跑 HA。'],['入户门锁与收房必查','入户门 FDM1124乙（1100×2400mm 乙级防火防盗门）：交接先清原授权，选米家/HomeKey 锁前必测门厚、锁体规格（国标 6068/霸王/防火专用）、天地钩（及物业防火门合规要求）与开门方向。'],['入住首周与联调','先买一套开关、弯轨样机与传感器试接；实测正南阳台 TM2225 关门状态下 2.4GHz（≥-65dBm）与蓝牙 Mesh 上报、米家薄嵌扫地机过轨，以及海尔/卡萨帝洗烘接入 HA 的状态回传稳定性。']]);
-const sources=[['小米官方集成与限制','https://github.com/XiaoMi/ha_xiaomi_home'],['HomeKit Bridge 文档','https://www.home-assistant.io/integrations/homekit/'],['Apple 家居中枢','https://support.apple.com/zh-cn/102557'],...[[20088,'米家智能窗帘 2'],[24780,'米家智能晾衣机 2 Pro'],[15756,'小米智能开关'],[15755,'小米中枢网关']].map(([i,n])=>[n,'https://www.mi.com/shop/buy/detail?product_id='+i])];
-$('references').innerHTML='<h3>核对依据与本地项目文档</h3><p>已对齐东户 CAD 结构/门窗参数（R550、R400+C1822b反、C2122b、C1015、TM2225、FDM1124乙、200mm 剪力墙 H101/H94、100mm 轻质墙、Φ100 贴完成面过水洞）及苏宁采风家电方向（薄嵌扫地机、海尔/卡萨帝洗烘、600L 零嵌冰箱、低反镜面电视）。报价仍为规划占位数，一切以收房现场复尺为准。</p><p class="muted">本地配套文档：<code>05_guides/天琴海智能家居点位与设备核对单.md</code> · <code>05_guides/天琴海洗烘选购手册.html</code> · <code>05_guides/天琴海扫地机器人选购指南.html</code> · <code>05_guides/天琴海冰箱选购指南.html</code> · <code>08_portal/pages/tv.html</code> · <code>08_portal/data/dimensions_calibrated.json</code></p>'+sources.map(([n,u])=>'<a target=_blank rel=noopener href="'+u+'">'+n+'</a>').join('　 /　 ');
-$('group').innerHTML=opts(['全部分类',...cats]);$('group').onchange=$('only').onchange=render;
-const labels=['实用起步','推荐三平台','升级体验'];$('presets').innerHTML=labels.map((n,i)=>'<button onclick="preset('+(i+1)+')">'+n+'</button>').join('');
-function preset(k){data.forEach(x=>x.on=x.id==='rail'?k===1:x.t>0&&x.t<=k);$('group').selectedIndex=0;$('only').checked=false;render()}
-function visible(){return data.filter(x=>(!$('only').checked||x.on)&&(!$('group').selectedIndex||x.c===$('group').selectedIndex-1))}
-function render(){$('items').innerHTML=visible().map(x=>'<tr id="r'+x.id+'"><td><input aria-label="计入'+x.n+'" type=checkbox '+(x.on?'checked':'')+' onchange="toggleOne(\''+x.id+'\',this.checked)"></td><td><b>'+x.n+'</b><br><small>'+cats[x.c]+'</small></td><td>'+x.d+'</td>'+['q','p'].map(k=>'<td><input aria-label="'+x.n+(k=='q'?'数量':'单价')+'" type=number min="'+(k=='q'?1:0)+'" class="'+(k=='q'?'qty':'')+'" value="'+x[k]+'" oninput="edit(\''+x.id+'\',\''+k+'\',this)" onchange="this.value=by(\''+x.id+'\').'+k+'"></td>').join('')+'<td></td></tr>').join('');update()}
-function toggleOne(id,b){by(id).on=b;if(b&&['rail','second'].includes(id))by(id==='rail'?'second':'rail').on=false;render()}
-function edit(id,k,e){by(id)[k]=Math.min(999999,Math.max(k==='q'?1:0,Math.round(+e.value||0)));update()}
-const keyName='tqh-smart-v1'+location.pathname,state=()=>data.map(x=>[x.id,x.on,x.q,x.p]);
-function update(){let a=selected(),s=total(a),groups=cats.map((n,i)=>total(a.filter(x=>x.c===i)));$('sum').textContent=money(s);$('range').textContent='浮动演算 '+money(.8*s)+' – '+money(1.2*s);$('bars').innerHTML='<div class=bar>'+groups.map((v,i)=>'<i style="width:'+100*v/(s||1)+'%;background:'+colors[i]+'"></i>').join('')+'</div>'+groups.map((v,i)=>v?'<div class="row line"><span><i class=dot style="background:'+colors[i]+'"></i>'+cats[i]+'</span><b>'+money(v)+'</b></div>':'').join('');$('scope').textContent='已计 '+a.length+' 项，含零元复用。'+(has('bot')?'已计扫地机器人。':'扫地机器人确定要买，默认另表计。');$('sub').textContent='总计 '+money(s);$('costSummary').textContent='筛选内已选 '+money(total(visible().filter(x=>x.on)))+'　 /　 全部已选 '+a.length+' 项　 /　 '+data.length+' 项清单';data.forEach(x=>{let r=$('r'+x.id);if(r){r.className=x.on?'':'off';r.lastChild.textContent=x.on?money(x.q*x.p):'—'}});let w=[];if(has('apple')&&!has('ha'))w.push('米家桥接需要可用的 HA 主机，原生设备可单独使用。');if(has('gauze')&&!has('rail')&&!has('second'))w.push('客厅纱帘尚缺轨道。');if(!has('gw')&&['pir','leak','th','key'].some(has))w.push('确认现有网关支持所选子设备。');if(has('bmot')&&!has('bset')||has('cmot')&&!has('cset'))w.push('升级差价未含基础窗饰。');$('warnings').innerHTML=w.length?'<p class=warn>'+w.join(' ')+'</p>':'';showRules();try{localStorage.setItem(keyName,JSON.stringify(state()));$('saved').textContent='已记录 · 另存可保留'}catch{$('saved').textContent='请另存 HTML'}}
-function save(content,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-function csv(){save('\ufeff'+[['计入','分类','名称','数量','单价','计入金额','说明'],...data.map(x=>[x.on?'是':'否',cats[x.c],x.n,x.q,x.p,x.on?x.q*x.p:0,x.d])].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),'天琴海智能家居清单.csv','text/csv;charset=utf-8')}
+scenes.forEach(s=>s.state=s.p2);
+
+// 窗帘演示
+const demos=[
+  ['日间','客厅',100,1,0,'保留自然光，让对楼和晾衣区的轮廓柔和一些。'],
+  ['观影','客厅',25,1,.22,'先收窄侧光，坐到沙发上看西墙低反电视是否仍反光。'],
+  ['入夜','客厅',0,1,.32,'合拢布帘。夜里室内更亮，单靠纱帘难以保证隐私。'],
+  ['晨起','主卧 A',40,1,.06,'工作日 R550 弯轨布帘分段开启，另一人还在睡时改用床头键。'],
+  ['午睡','主卧 A',0,1,.44,'关闭高遮光帘，检查 R550 弯轨两侧返边与合拢漏光。']
+];
+let mode=0;
+function draw(){
+  let x=+$('opening').value,w=269-x*2.26;
+  $('pct').textContent=x+'%';
+  $('left').setAttribute('width',w);
+  $('right').setAttribute('width',w);
+  $('right').setAttribute('x',629-w);
+  $('veil').setAttribute('opacity',$('sheer').checked?.8:0);
+  $('shade').setAttribute('opacity',Math.min(.65,demos[mode][4]+(100-x)*.001));
+  $('caption').textContent=demos[mode][5]+' '+(x===0?'布帘已合拢，纱帘开合不影响当前视图。':!$('sheer').checked?'纱帘已打开，对楼视线更直接。':'');
+}
+function demo(i){
+  mode=i;let a=demos[i];
+  $('opening').value=a[2];$('sheer').checked=!!a[3];
+  $('title').textContent=a[1]+' · '+a[0];
+  for(let id of ['sofa','laundry','bed'])$(id).style.display=(id==='bed')===(i>=3)?'':'none';
+  [...$('modes').children].forEach((e,j)=>e.classList.toggle('active',i===j));
+  draw();
+}
+$('modes').innerHTML=demos.map((x,i)=>'<button onclick="demo('+i+')">'+x[0]+'</button>').join('');
+$('opening').oninput=$('sheer').onchange=draw;
+
+// 静态卡片
+function cards(id,arr){$(id).innerHTML=arr.map(([t,d],i)=>'<div class=box><span class=eyebrow>0'+(i+1)+'</span><h3>'+t+'</h3><p style="margin:0;font-size:14px">'+d+'</p></div>').join('')}
+cards('decisions',[
+  ['主卧 A R550 弧形弯轨与各房轨型','西南主卧 A 为 R550 弧形转角窗，须选支持 R550 弯曲半径电动弯轨 + 足扭矩电机；客厅/阳台交界 TM2225（宽 2200mm）双轨，第二台纱帘电机可省；东南卧室 B（R400 转角 + C1822b反 宽 1800mm）与东北书房 C（C1015 宽 1000mm）先留电保手动。'],
+  ['绕开 200mm 剪力墙布无线中继','客厅西墙（电视墙）为 200mm 剪力墙强衰减，东墙（沙发墙）为 100mm 轻质隔墙易穿透，阳台隔 TM2225 金属框门。在客厅南侧近阳台处与西南主卧 A 入口布零火开关（蓝牙 Mesh 中继）/ 中枢或 Thread 路由，配合双 AP 消除死角。'],
+  ['门锁核验与海尔/卡萨帝 HA 评估','入户门为 FDM1124乙（1100×2400mm 乙级防火防盗门），换米家/HomeKey 锁前必查门厚、锁体、天地钩与开门方向；正南阳台薄嵌扫地机走米家，转向海尔/卡萨帝的洗烘评估经 HA 集成接入状态提醒。']
+]);
+cards('rooms',[
+  ['玄关与走廊','入户门 FDM1124乙 先做原锁权限交接并核门厚/锁体/天地钩/开门方向。玄关弱电箱+玄关柜安置主路由、2.5G 交换机与绿联 NAS（评估跑 HA）。'],
+  ['客餐厅（东轻西剪）','西墙电视墙 200mm 剪力墙、东墙沙发墙 100mm 轻质墙。双轨靠 TM2225（2200×2500mm）门洞；客厅南侧近阳台处布零火 Mesh 中继与主 AP（L-03）。'],
+  ['西南主卧 A（R550 弯轨）','R550 弧形转角窗配足扭矩电动弯轨 + 手动纱轨；入口处布零火 Mesh 中继/Thread 节点与副 AP（L-04），绕开 200mm 剪力墙确保满格在线。'],
+  ['东南卧室 B & 东北书房 C','卧室 B 为 R400 转角 + C1822b反（宽 1800mm），书房 C 为 C1015（宽 1000mm），均先留电保手动；东墙 100mm 轻质墙利于客厅中继穿透。'],
+  ['正南封闭阳台（1240mm 深）','外窗 C2122b（宽 2100mm），隔 TM2225 金属框门。统筹米家薄嵌扫地机、海尔/卡萨帝洗烘、漏水/温湿度传感与超薄晾衣架，依赖客厅南侧中继直视覆盖。'],
+  ['厨房与两卫','厨房水槽下与阳台洗衣/基站优先布漏水传感。两卫全换无水压限制智能马桶整机，存在传感器先测静止与隔断并保留手动常亮。']
+]);
+cards('ecos',[
+  ['米家 · 单机与传感底座','大陆区账号配对，先测墙上开关、窗帘遥控、漏水/温湿度传感及本地中枢规则。零火开关在客厅南侧与主卧入口兼作蓝牙 Mesh 中继。'],
+  ['HA · 跨品牌编排核心','优先评估复用玄关柜绿联 NAS Docker 常开部署，装官方 Xiaomi Home 与 HACS 海尔智家集成。单独做好配置加密备份。'],
+  ['Apple 家庭 · 日常语音入口','HA 开启 HomeKit Bridge 精选实体暴露给 Apple 家庭，支持 Siri 控制全屋（含小米）。HomePod mini / Apple TV 兼作远程中枢与 Thread 边界路由。']
+]);
+$('routes').innerHTML=[
+  ['原生 HomeKit / Matter & Thread','型号明确兼容时直接进 Apple 家庭，不再从 HA 重复发布。HomePod mini / Apple TV 兼作 Thread 边界路由器，布于客厅南侧或主卧入口。'],
+  ['米家设备（含薄嵌扫地机/窗帘/开关）','米家 → 官方 Xiaomi Home 集成 → HA 实体 → HomeKit Bridge → Apple 家庭。客厅南侧与西南主卧入口用零火开关做蓝牙 Mesh 中继，绕开 200mm 剪力墙并穿透 TM2225 门。'],
+  ['海尔 / 卡萨帝洗烘（跨生态评估）','海尔智家 App → HACS 海尔智家集成 → HA（状态监控/完成播报/联动阳台灯或晾衣架）→ 按需暴露通知/状态给 Apple 家庭；洗涤程序与维护保留原厂 App。'],
+  ['网关与传感器','小米官方集成有蓝牙、红外、虚拟设备等限制。网关可见不保证子设备事件可见，按键与阳台漏水/温湿度基础告警先留在米家本地中枢。'],
+  ['门锁、摄像头与故障回退','FDM1124乙 门锁解锁与摄像头视频默认不跨平台桥接（选支持 Apple HomeKey 款可原生进 Apple 钱包）。断外网、停 HA 时墙键、手拉帘、独立报警仍可用。']
+].map(([a,b])=>'<div class=line><b>'+a+'</b><br>'+b+'</div>').join('');
+cards('handoff',[
+  ['订轨与窗型复尺（东户 CAD）','主卧 A（西南）R550 弧形窗须核 R550 电动弯轨半径、电机扭矩与加工费；卧室 B（东南）核 R400 转角 + C1822b反（1800mm）；正南阳台核 TM2225（2200×2500mm）门洞与外窗 C2122b（2100mm）；书房 C（东北）核 C1015（1000mm）开扇方向。电机侧留电并核插头检修。'],
+  ['墙体中继与电工交底','客厅西墙（电视墙）200mm 剪力墙禁暴力横槽且强衰减无线；客厅南侧近阳台与西南主卧入口优先配零火开关（蓝牙 Mesh 中继）并协同双 AP（L-03/L-04）及 Thread 节点。逐盒核零线、双控与底盒深度，绿联 NAS 放玄关柜透气格跑 HA。'],
+  ['入户门锁与收房必查','入户门 FDM1124乙（1100×2400mm 乙级防火防盗门）：交接先清原授权，选米家/HomeKey 锁前必测门厚、锁体规格（国标 6068/霸王/防火专用）、天地钩（及物业防火门合规要求）与开门方向。'],
+  ['入住首周与联调','先买一套开关、弯轨样机与传感器试接；实测正南阳台 TM2225 关门状态下 2.4GHz（≥-65dBm）与蓝牙 Mesh 上报、米家薄嵌扫地机过轨，以及海尔/卡萨帝洗烘接入 HA 的状态回传稳定性。']
+]);
+const sources=[
+  ['小米官方 HA 集成','https://github.com/XiaoMi/ha_xiaomi_home'],
+  ['HomeKit Bridge 文档','https://www.home-assistant.io/integrations/homekit/'],
+  ['Apple 家居中枢','https://support.apple.com/zh-cn/102557']
+];
+$('references').innerHTML='<h3>核对依据与本地配套文档</h3><p>已对齐 2026-12-23 可信东户 CAD 门窗/墙体参数（R550、R400+C1822b反、C2122b、C1015、TM2225、FDM1124乙、200mm 剪力墙/100mm 轻质墙）与 2026-12-22 采风家电方向。配套静态表见本地 <code>05_guides/天琴海智能家居点位与设备核对单.md</code>、<code>05_guides/网络主路由与弱电备忘_2026-12-22.md</code>、<code>05_guides/天琴海电器采购清单.md</code>。</p>'+sources.map(([n,u])=>'<a target=_blank rel=noopener href="'+u+'">'+n+'</a>').join('　 /　 ');
+
+// 核心引擎：由场景状态自动反推每台设备的最终采购状态（去重、互斥、支持手动覆盖）
+function compute(){
+  const map={};
+  data.forEach(d=>map[d.id]={yesScenes:[],tbdScenes:[],noScenes:[],autoState:'no',finalState:'no',replaced:false});
+  scenes.forEach(s=>{
+    s.items.forEach(id=>{
+      if(!map[id])return;
+      if(s.state==='yes')map[id].yesScenes.push(s);
+      else if(s.state==='tbd')map[id].tbdScenes.push(s);
+      else map[id].noScenes.push(s);
+    });
+  });
+  data.forEach(d=>{
+    let m=map[d.id];
+    m.autoState=m.yesScenes.length?'yes':(m.tbdScenes.length?'tbd':'no');
+  });
+  // 互斥处理：如果客厅电动纱轨(second)已确定采购，则手动纱轨(rail)自动退让不重复计费
+  if(map.second && map.rail){
+    let secFinal = by('second').ov==='auto' ? map.second.autoState : by('second').ov;
+    if(secFinal==='yes' && by('rail').ov==='auto'){
+      map.rail.autoState='no';
+      map.rail.replaced=true;
+    }
+  }
+  data.forEach(d=>{
+    let m=map[d.id];
+    m.finalState = d.ov==='auto' ? m.autoState : d.ov;
+  });
+  return map;
+}
+
+// 计算某场景如果切换为「选用」会产生多少额外新购支出（已被其他选用场景包含的共用设备不重复算）
+function sceneDeltaCost(s, map){
+  let delta=0;
+  s.items.forEach(id=>{
+    let d=by(id), m=map[id];
+    if(!d || d.ext) return;
+    if(id==='rail' && map.second && (by('second').ov==='auto'?map.second.autoState:by('second').ov)==='yes') return;
+    // 如果目前没有被任何「选用」场景占用，则本场景选用会新增这笔支出
+    let otherYes = m.yesScenes.some(x=>x.id!==s.id);
+    if(!otherYes && d.ov!=='yes') delta += d.q * d.p;
+  });
+  return delta;
+}
+
+// 筛选下拉初始化
+const opts=a=>a.map(t=>'<option value="'+t+'">'+t+'</option>').join('');
+$('filterSceneCat').innerHTML=opts(['全部空间',...new Set(scenes.map(s=>s.cat))]);
+$('group').innerHTML=opts(['全部分类',...cats]);
+$('filterSceneCat').onchange=$('filterSceneState').onchange=renderScenes;
+$('filterItemState').onchange=$('group').onchange=$('hideExt').onchange=renderItems;
+
+// 场景预设按钮
+const presetDefs=[
+  ['实用起步',1],['推荐三平台',2],['升级体验',3],['全部选用','all_yes'],['全部待定','all_tbd']
+];
+$('scenePresets').innerHTML=presetDefs.map(([label,k])=>'<button onclick="applyPreset(\''+k+'\')">'+label+'</button>').join('');
+
+function applyPreset(k){
+  scenes.forEach(s=>{
+    if(k==='all_yes') s.state='yes';
+    else if(k==='all_tbd') s.state='tbd';
+    else s.state=s['p'+k];
+  });
+  updateAll();
+}
+function setScene(id,st){
+  let s=scenes.find(x=>x.id===id);
+  if(s){s.state=st;updateAll();}
+}
+function setOv(id,v){
+  let d=by(id);
+  if(d){d.ov=v;updateAll();}
+}
+function resetOverrides(){
+  data.forEach(d=>d.ov='auto');
+  updateAll();
+}
+function editItem(id,k,el){
+  let d=by(id);
+  d[k]=Math.min(999999,Math.max(k==='q'?1:0,Math.round(+el.value||0)));
+  updateSummaryOnly();
+}
+
+function renderScenes(map){
+  map = map || compute();
+  let cat=$('filterSceneCat').value, st=$('filterSceneState').value;
+  let list=scenes.filter(s=>(cat==='全部空间'||s.cat===cat)&&(st==='all'||s.state===st));
+  $('scenes').innerHTML=list.map(s=>{
+    let delta=sceneDeltaCost(s,map);
+    let devRows=s.items.map(id=>{
+      let d=by(id), m=map[id];
+      if(!d) return '';
+      let tagCls = d.ext ? 'ext' : (m.finalState==='yes'?'':'tbd');
+      let stTxt = d.ext ? '另表/复用' : (m.replaced ? '电动替代' : (m.finalState==='yes'?'已计确定':(m.finalState==='tbd'?'计入待定':'未启用')));
+      if(!d.ext && m.finalState==='no') tagCls='no';
+      let priceTxt = d.ext ? '另表 / ¥0' : (d.q+' × '+money(d.p));
+      return '<div class="dev-row"><span><b>'+d.n+'</b> <span class="tag '+tagCls+'">'+stTxt+'</span></span><span class="muted" style="white-space:nowrap">'+priceTxt+'</span></div>';
+    }).join('');
+    let footLeft = s.state==='yes'
+      ? (delta>0 ? '含本场景独有硬件约 <b>'+money(delta)+'</b>（共用件已去重）' : '所需硬件均已由其他选用场景共用或另表计')
+      : (delta>0 ? '若改为「选用」，预计额外新增 <b>'+money(delta)+'</b>' : '若改为「选用」，无需额外买新硬件（可复用已有/共用件）');
+    return '<div class="box scene s-'+s.state+'">'+
+      '<div>'+
+        '<div class="scene-head">'+
+          '<div><span class="eyebrow">'+s.cat+'</span><b class="stitle">'+s.title+'</b></div>'+
+          '<div class="seg" role="group" aria-label="'+s.title+'状态">'+
+            '<button class="'+(s.state==='yes'?'on-yes':'')+'" onclick="setScene(\''+s.id+'\',\'yes\')">✓ 选用</button>'+
+            '<button class="'+(s.state==='tbd'?'on-tbd':'')+'" onclick="setScene(\''+s.id+'\',\'tbd\')">? 待定</button>'+
+            '<button class="'+(s.state==='no'?'on-no':'')+'" onclick="setScene(\''+s.id+'\',\'no\')">✕ 放弃</button>'+
+          '</div>'+
+        '</div>'+
+        '<p style="font-size:14px;margin:4px 0 8px"><b>功能：</b>'+s.desc+'</p>'+
+        '<div class="dev-box"><div class="dev-title">所需设备（共 '+s.items.length+' 项）</div>'+devRows+'</div>'+
+        '<p class="muted" style="font-size:12.5px;margin:6px 0 0"><b>核验：</b>'+s.check+'</p>'+
+      '</div>'+
+      '<div class="scene-foot"><span>'+footLeft+'</span></div>'+
+    '</div>';
+  }).join('') || '<div class="box muted">当前筛选条件下暂无场景。</div>';
+}
+
+function renderItems(map){
+  map = map || compute();
+  let fst=$('filterItemState').value, grp=$('group').selectedIndex, hideExt=$('hideExt').checked;
+  let visible=data.filter(d=>{
+    let m=map[d.id];
+    if(hideExt && (d.ext || d.p===0)) return false;
+    if(grp && d.c!==grp-1) return false;
+    if(fst==='active') return m.finalState==='yes' || m.finalState==='tbd';
+    if(fst==='yes') return m.finalState==='yes';
+    if(fst==='tbd') return m.finalState==='tbd';
+    if(fst==='no') return m.finalState==='no';
+    return true;
+  });
+
+  $('items').innerHTML=visible.map(d=>{
+    let m=map[d.id];
+    let rowCls = d.ext ? 'st-ext' : ('st-'+m.finalState);
+    let badge = d.ext
+      ? '<span class="badge b-ext">另表 / 复用</span>'
+      : (m.finalState==='yes' ? '<span class="badge b-yes">✓ 确定采购</span>'
+        : (m.finalState==='tbd' ? '<span class="badge b-tbd">? 待定备选</span>'
+          : '<span class="badge b-no">'+(m.replaced?'已被电动替代':'✕ 未启用')+'</span>'));
+    let sceneTags = [
+      ...m.yesScenes.map(s=>'<span class="tag">✓ '+s.title+'</span>'),
+      ...m.tbdScenes.map(s=>'<span class="tag tbd">? '+s.title+'</span>'),
+      ...m.noScenes.map(s=>'<span class="tag no">✕ '+s.title+'</span>')
+    ].join('') || '<span class="muted">未关联场景（可手动覆盖）</span>';
+    let subTxt = d.ext
+      ? '<span class="muted">另表计</span>'
+      : (m.finalState==='yes' ? '<b>'+money(d.q*d.p)+'</b>'
+        : (m.finalState==='tbd' ? '<span style="color:#a86014">('+money(d.q*d.p)+')</span>' : '—'));
+    return '<tr id="r_'+d.id+'" class="'+rowCls+'">'+
+      '<td>'+badge+'<div style="margin-top:6px"><select aria-label="'+d.n+'覆盖状态" onchange="setOv(\''+d.id+'\',this.value)">'+
+        '<option value="auto"'+(d.ov==='auto'?' selected':'')+'>跟随场景</option>'+
+        '<option value="yes"'+(d.ov==='yes'?' selected':'')+'>强制计入</option>'+
+        '<option value="tbd"'+(d.ov==='tbd'?' selected':'')+'>改为待定</option>'+
+        '<option value="no"'+(d.ov==='no'?' selected':'')+'>强制排除</option>'+
+      '</select></div></td>'+
+      '<td><b>'+d.n+'</b><br><small class="muted">'+cats[d.c]+'</small></td>'+
+      '<td>'+sceneTags+'</td>'+
+      '<td>'+d.d+'</td>'+
+      '<td><input type="number" class="qty" min="1" value="'+d.q+'" aria-label="'+d.n+'数量" oninput="editItem(\''+d.id+'\',\'q\',this)"></td>'+
+      '<td><input type="number" min="0" value="'+d.p+'" aria-label="'+d.n+'单价" oninput="editItem(\''+d.id+'\',\'p\',this)"'+(d.ext?' title="另表大件默认不计入专项合计"':'')+'></td>'+
+      '<td class="subcell">'+subTxt+'</td>'+
+    '</tr>';
+  }).join('') || '<tr><td colspan="7" class="muted" style="text-align:center;padding:24px">当前筛选条件下暂无设备。</td></tr>';
+
+  $('costSummary').textContent='当前显示 '+visible.length+' / '+data.length+' 项设备';
+}
+
+function updateSummaryOnly(){
+  const map=compute();
+  let yesItems=data.filter(d=>!d.ext && map[d.id].finalState==='yes');
+  let tbdItems=data.filter(d=>!d.ext && map[d.id].finalState==='tbd');
+  let sYes=yesItems.reduce((a,d)=>a+d.q*d.p,0);
+  let sTbd=tbdItems.reduce((a,d)=>a+d.q*d.p,0);
+  let sAll=sYes+sTbd;
+
+  // 更新行小计
+  data.forEach(d=>{
+    let tr=$('r_'+d.id);
+    if(!tr) return;
+    let m=map[d.id];
+    tr.querySelector('.subcell').innerHTML = d.ext
+      ? '<span class="muted">另表计</span>'
+      : (m.finalState==='yes' ? '<b>'+money(d.q*d.p)+'</b>'
+        : (m.finalState==='tbd' ? '<span style="color:#a86014">('+money(d.q*d.p)+')</span>' : '—'));
+  });
+
+  // 概览页 KPI
+  $('sum').textContent=money(sYes);
+  $('range').textContent='确定采购浮动（±20%）：'+money(sYes*.8)+' – '+money(sYes*1.2);
+  $('tbdSum').textContent=money(sTbd);
+  $('allSum').textContent=money(sAll);
+
+  let cYes=scenes.filter(s=>s.state==='yes').length;
+  let cTbd=scenes.filter(s=>s.state==='tbd').length;
+  let cNo=scenes.filter(s=>s.state==='no').length;
+  $('sceneStatMini').textContent=cYes+' 选 / '+cTbd+' 待 / '+cNo+' 弃';
+  $('cntYes').textContent='✓ 已选用 '+cYes+' 个场景';
+  $('cntTbd').textContent='? 待定 '+cTbd+' 个';
+  $('cntNo').textContent='✕ 已放弃 '+cNo+' 个';
+  $('sceneBudgetBar').textContent='确定采购 '+money(sYes)+' · 待定增项 +'+money(sTbd)+' · 合计 '+money(sAll);
+
+  // 预算页 KPI
+  $('subYes').textContent=money(sYes)+'（'+yesItems.length+' 项）';
+  $('subTbd').textContent='+'+money(sTbd)+'（'+tbdItems.length+' 项）';
+  $('subAll').textContent=money(sAll);
+
+  // 分类条
+  let groups=cats.map((n,i)=>yesItems.filter(d=>d.c===i).reduce((v,x)=>v+x.q*x.p,0));
+  $('bars').innerHTML='<div class=bar>'+groups.map((v,i)=>'<i style="width:'+100*v/(sYes||1)+'%;background:'+colors[i]+'"></i>').join('')+'</div>'+
+    groups.map((v,i)=>v?'<div class="row line"><span><i class=dot style="background:'+colors[i]+'"></i>'+cats[i]+'</span><b>'+money(v)+'</b></div>':'').join('');
+  $('scope').textContent='确定采购 '+yesItems.length+' 项、待定备选 '+tbdItems.length+' 项（另表家电与 ¥0 复用项不重复计入本专项金额）。';
+
+  // 一致性提醒
+  let w=[];
+  if(map.apple.finalState==='yes' && map.ha.finalState!=='yes') w.push('已选用 Apple 家庭中枢但未计入 HA 主机，请确认是否复用绿联 NAS 跑 HA（或仅用原生 HomeKit 设备）。');
+  if(map.gauze.finalState==='yes' && map.rail.finalState!=='yes' && map.second.finalState!=='yes') w.push('客厅高密纱当前缺少轨道（请选用手动纱轨或电动纱轨）。');
+  if(map.ha.finalState==='yes' && by('ha').p>0) w.push('提示：如确认复用玄关柜绿联 NAS Docker 部署 HA，可将「HA 常开主机套件」单价改为 0 元，立即省下 '+money(by('ha').p)+'。');
+  $('warnings').innerHTML=w.length?'<div class="warn">'+w.join('<br>')+'</div>':'';
+
+  persist();
+}
+
+function updateAll(){
+  const map=compute();
+  renderScenes(map);
+  renderItems(map);
+  updateSummaryOnly();
+}
+
+// 本地持久化与单文件保存
+const keyName='tqh-smart-v2'+location.pathname;
+const getState=()=>({
+  scenes:scenes.map(s=>[s.id,s.state]),
+  items:data.map(d=>[d.id,d.q,d.p,d.ov])
+});
+function applyState(st){
+  if(!st) return;
+  if(Array.isArray(st.scenes)) st.scenes.forEach(([id,val])=>{let s=scenes.find(x=>x.id===id);if(s && ['yes','tbd','no'].includes(val)) s.state=val;});
+  if(Array.isArray(st.items)) st.items.forEach(([id,q,p,ov])=>{let d=by(id);if(d){if(Number.isFinite(q))d.q=q;if(Number.isFinite(p))d.p=p;if(['auto','yes','tbd','no'].includes(ov))d.ov=ov;}});
+}
+function persist(){
+  try{localStorage.setItem(keyName,JSON.stringify(getState()));$('saved').textContent='已自动暂存 · 点右侧可另存 HTML';}
+  catch{$('saved').textContent='请点「保存当前 HTML」留存';}
+}
+function saveFile(content,name,type){
+  let a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type}));
+  a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function csvItems(){
+  const map=compute();
+  const stLabel=s=>s==='yes'?'确定采购':(s==='tbd'?'待定备选':'已放弃/未启用');
+  let rows=[['采购状态','手动覆盖','分类','设备名称','关联场景','数量','单价','小计','选购条件与东户 CAD 备注'],
+    ...data.map(d=>{
+      let m=map[d.id];
+      let rel=[...m.yesScenes.map(s=>'✓'+s.title),...m.tbdScenes.map(s=>'?'+s.title)].join(' / ');
+      let sub=(d.ext||m.finalState==='no')?0:d.q*d.p;
+      return [d.ext?'另表/复用':stLabel(m.finalState),d.ov,cats[d.c],d.n,rel,d.q,d.p,sub,d.d];
+    })];
+  saveFile('\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),'天琴海智能家居_采购清单与预算.csv','text/csv;charset=utf-8');
+}
+function csvScenes(){
+  const map=compute();
+  const stLabel=s=>s==='yes'?'选用':(s==='tbd'?'待定':'放弃');
+  let rows=[['决策状态','空间','场景名称','场景功能','所需设备','本场景独有/新增预算','现场核验要点'],
+    ...scenes.map(s=>[stLabel(s.state),s.cat,s.title,s.desc,s.items.map(id=>by(id)?.n||id).join(' + '),sceneDeltaCost(s,map),s.check])];
+  saveFile('\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),'天琴海智能家居_场景决策表.csv','text/csv;charset=utf-8');
+}
 const embedded=null;/*saved*/
-function downloadPlan(){let doc=document.documentElement.cloneNode(true);doc.querySelector('script').textContent=doc.querySelector('script').textContent.replace(/const embedded=.*?;\/\*saved\*\//,'const embedded='+JSON.stringify(state())+';/*saved*/');save('<!doctype html>'+doc.outerHTML,'天琴海智能家居规划-自选.html','text/html;charset=utf-8')}
-let init=embedded;try{if(!init)init=JSON.parse(localStorage.getItem(keyName))}catch{}if(init){init.forEach(([id,on,q,p])=>{if(by(id)&&Number.isFinite(q)&&Number.isFinite(p))Object.assign(by(id),{on,q,p})});render()}else preset(2);demo(0);go(0)
-</script></html>
+function downloadPlan(){
+  let doc=document.documentElement.cloneNode(true);
+  doc.querySelector('script').textContent=doc.querySelector('script').textContent.replace(/const embedded=.*?;\/\*saved\*\//,'const embedded='+JSON.stringify(getState())+';/*saved*/');
+  saveFile('<!doctype html>'+doc.outerHTML,'天琴海智能家居规划-自选方案.html','text/html;charset=utf-8');
+}
+
+// 启动初始化
+let init=embedded;
+try{if(!init) init=JSON.parse(localStorage.getItem(keyName));}catch{}
+if(init) applyState(init);
+demo(0);
+updateAll();
+go(1);
+</script>
+</body></html>

@@ -1311,9 +1311,9 @@
       </div>
       <div class="guide-grid">
         <article class="guide-card">
-          <h3>1. 扫地机通行底高与避障红线</h3>
+          <h3>1. 扫地机通行底高与一票否决红线</h3>
           <ul>
-            <li><strong>家具底高二选一：</strong>主卧床、次卧床、沙发与悬空电视柜统一严守 <strong>离地 ≥14cm 的高脚/悬空款</strong> 让扫地机自由清扫，或选 <strong>全落地密闭封底</strong>，严禁买 5–9cm 尴尬矮脚积灰死角。</li>
+            <li><strong>刚需一票否决线：</strong>所有活动家具与悬空柜须满足扫地机器人通过性——统一严守 <strong>底部净高 ≥120–140mm</strong>（高脚/悬空）或 <strong>落地零缝密闭封底</strong>，<strong>无法通过扫地机的一律不考虑</strong>，严禁买 50–100mm 尴尬矮脚积灰死角。</li>
             <li><strong>餐椅与茶几避卡困：</strong>餐椅四腿内侧净距需 ≥42cm 且无贴地横档；茶几避开 X 型斜撑与宽大矮底座，优先细腿或可移动组合几。</li>
             <li><strong>软装防缠绕：</strong>窗帘下摆离地 1.5–2cm；书房桌下必配理线槽防排插线垂地；若铺地毯，禁选长毛与流苏边。</li>
           </ul>
@@ -1389,7 +1389,7 @@
           title: '分部三 · 活动家具与软装',
           shortTitle: '家具与软装',
           color: '#a85d46',
-          desc: '主卧 1.8m 床、次卧 1.5m 床、书房 C、客餐厅家具及全屋窗帘灯具；逐项标注扫地机通行注意。'
+          desc: '主卧 1.8m 床、次卧 1.5m 床、书房 C、客餐厅家具及全屋窗帘灯具；所有家具须满足扫地机器人通过性（底部净高 ≥120–140mm 或落地零缝），无法通过的一律不考虑。'
         },
         {
           id: 'appliances',
@@ -1442,12 +1442,12 @@
         {
           id: 'c-sideboard',
           catId: 'custom',
-          name: '餐边柜（600mm 齐平冰箱 + 50L 蒸烤/小微波炉预留）',
-          tip: '深度按 600mm 与 600L 594mm 超薄零嵌冰箱齐平（宽度待实测），靠 FDM1124乙 / M0824（2400mm 门洞）核对顶封板与门套收口；评估嵌入 50L 蒸烤/微蒸烤（排除 70L，参考老板 50L/美的 GN8，开孔约 560×455×≥555mm、前置散热、侧置 16A 电源）；若拆分独立小微波炉，台面/格位须留散热位。',
+          name: '餐边柜（600mm 齐平冰箱 · 蒸烤以厨房灶下为主选，餐边柜仅备选）',
+          tip: '深度按 600mm 与 600L 594mm 超薄零嵌冰箱齐平（宽度待实测），靠 FDM1124乙 / M0824（2400mm 门洞）核对顶封板与门套收口；50L 纯蒸烤一体机已定主选厨房灶下嵌入（配 450 台面独立 20L 小微波炉），餐边柜仅作备选预留位。',
           presets: {
-            lean:     { enabled: true, qty: 1, unitPrice: 5200, status: '必买', note: '国产 ENF 颗粒/多层板，600mm 深齐平冰箱，预留水吧与小微波炉散热位' },
-            balanced: { enabled: true, qty: 1, unitPrice: 6200, status: '必买', note: 'ENF 实木多层板 600mm 齐平 594mm 冰箱，含 50L 蒸烤开孔/前置散热/侧置 16A 电源与小微波炉预留' },
-            upgrade:  { enabled: true, qty: 1, unitPrice: 10500, status: '必买', note: '爱格板 600mm 齐平零嵌冰箱+50L 蒸烤高柜加固+独立小微波炉散热格+岩板台面+灯带' }
+            lean:     { enabled: true, qty: 1, unitPrice: 5200, status: '必买', note: '国产 ENF 颗粒/多层板，600mm 深齐平冰箱，水吧收纳为主（蒸烤主选厨房灶下，餐边柜仅备选）' },
+            balanced: { enabled: true, qty: 1, unitPrice: 6200, status: '必买', note: 'ENF 实木多层板 600mm 齐平 594mm 冰箱（50L 纯蒸烤主选厨房灶下，餐边柜嵌机仅作备选）' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 10500, status: '必买', note: '爱格板 600mm 齐平零嵌冰箱+岩板台面+灯带（50L 纯蒸烤主选厨房灶下，餐边柜仅备选）' }
           }
         },
         {
@@ -1497,12 +1497,12 @@
         {
           id: 'c-balcony-cabinet',
           catId: 'custom',
-          name: '正南阳台伴侣柜（1240mm 净深双布局 + Φ100 过水洞检修）',
-          tip: '正南阳台 1240mm 净深（南北受 TM2225 2200×2500 / C2122b 2100×2200 约束）准备两套防潮多层/全铝布局：① 海尔一机四筒（单 600mm 位）+ 扫地机；② 常规叠放洗烘 + 独立双筒迷你洗 + 扫地机（500×600×400mm），并在 Φ100 过水洞侧留足上下水三通检修口。',
+          name: '正南阳台伴侣柜（死保 R1 扫地机 + 上方 870mm 洗手池 + Φ100 检修）',
+          tip: '死保扫地机留阳台 R1，布局由洗烘迁就扫地机，并在 R1 正上方加装 870mm 洗手池！正南阳台 1240mm 净深准备防潮多层/全铝伴侣柜，统筹 R1 基站净空、上方台盆冷热水/下水与检修口，并在 Φ100 过水洞侧留足上下水三通检修口。',
           presets: {
-            lean:     { enabled: true, qty: 1, unitPrice: 2800, status: '必买', note: '正南阳台 1240mm 净深防潮多层板，兼容叠放洗烘/迷你洗+扫地机及 Φ100 过水洞侧三通检修口' },
-            balanced: { enabled: true, qty: 1, unitPrice: 3600, status: '必买', note: '1240mm 净深防潮多层/全铝板，兼容一机四筒或叠放+双筒迷你洗+扫地机及 Φ100 侧三通检修口' },
-            upgrade:  { enabled: true, qty: 1, unitPrice: 6200, status: '必买', note: '全铝蜂窝防晒防潮定制（适配一机四筒单 600mm 位 + 扫地机隐形门 + Φ100 过水洞大检修口）' }
+            lean:     { enabled: true, qty: 1, unitPrice: 2800, status: '必买', note: '死保扫地机留阳台 R1 + 正上方 870mm 洗手池，防潮多层板，布局由洗烘迁就扫地机' },
+            balanced: { enabled: true, qty: 1, unitPrice: 3600, status: '必买', note: '死保扫地机留阳台 R1 + 正上方 870mm 洗手池，1240mm 净深防潮多层/全铝，兼顾洗烘迁就与 Φ100 三通检修' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 6200, status: '必买', note: '全铝蜂窝防晒防潮定制（死保 R1 扫地机 + 正上方 870mm 洗手池 + 洗烘迁就布局 + Φ100 大检修口）' }
           }
         },
         {
@@ -1822,23 +1822,23 @@
         {
           id: 'a-robot',
           catId: 'appliances',
-          name: '扫地机器人及薄嵌自动上下水基站',
-          tip: '必购核心项！无宠物有长发，仅选国行薄嵌自动上下水版；落位封闭阳台洗衣柜旁，核对越障与毛发防缠绕。',
+          name: '扫地机器人及薄嵌自动上下水基站（死保阳台 R1 · 上方 870mm 洗手池）',
+          tip: '死保扫地机留阳台 R1，布局由洗烘迁就扫地机，并在 R1 正上方加装 870mm 洗手池！无宠物有长发，仅选国行薄嵌自动上下水版；核对台盆冷热水/排水与基站检修余量、门轨越障与毛发防缠绕。',
           presets: {
-            lean:     { enabled: true, qty: 1, unitPrice: 2500, status: '必买', note: '米家 5 国行薄嵌上下水版（79mm 机身双圆盘），经济稳妥' },
-            balanced: { enabled: true, qty: 1, unitPrice: 3000, status: '必买', note: '米家 5 / 6 Max 国行薄嵌上下水版（含上下水安装预留）' },
-            upgrade:  { enabled: true, qty: 1, unitPrice: 4200, status: '必买', note: '米家 6 Max 活水滚筒旗舰薄嵌上下水版 + 耗材备件' }
+            lean:     { enabled: true, qty: 1, unitPrice: 2500, status: '必买', note: '死保阳台 R1 + 正上方 870mm 洗手池；米家 5 国行薄嵌上下水版（79mm 机身双圆盘）' },
+            balanced: { enabled: true, qty: 1, unitPrice: 3000, status: '必买', note: '死保阳台 R1（布局由洗烘迁就扫地机）+ 正上方 870mm 洗手池；米家 5 / 6 Max 国行薄嵌上下水版' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 4200, status: '必买', note: '死保阳台 R1 + 正上方 870mm 洗手池；米家 6 Max 活水滚筒旗舰薄嵌上下水版 + 耗材备件' }
           }
         },
         {
           id: 'a-tv',
           catId: 'appliances',
-          name: '客厅电视 · 75″ / 85″ 待定（2.64m 墙宽 · 2.7m 视距 · 优选低反镜面屏）',
-          tip: '电视墙净宽 2.64m、客厅开间 3.175m、实际视距约 2.70–2.75m（75″ 占墙宽 63% 比例和谐，85″ 占 72% 沉浸震撼）；优选低反镜面屏（LR/AR 镀膜），避坑泛灰发雾纯磨砂雾面屏；复核西墙（200mm 剪力墙，禁开深横槽）接线与书房 HDMI 专线。',
+          name: '客厅电视 · 暂定 75″ / 85″ 小米双档保留（不加装独立回音壁 · 优选低反镜面屏）',
+          tip: '已拍板不加装独立回音壁，暂定按 75″ 小米与 85″ 小米双档保留方案（保留海信/创维等对照）；电视墙净宽 2.64m、视距约 2.70–2.75m，优选低反镜面屏（LR/AR 镀膜），复核西墙（200mm 剪力墙，禁开深横槽）接线、PS5/Switch 隐蔽散热风道与书房 HDMI 专线。',
           presets: {
-            lean:     { enabled: true, qty: 1, unitPrice: 4800, status: '必买', note: '75″/85″ 高性价比 MiniLED 低反镜面屏（含挂装），关注流畅度与无广告' },
-            balanced: { enabled: true, qty: 1, unitPrice: 6500, status: '必买', note: '75″/85″ 待定（2.64m 墙宽 · 2.7m 视距 · 优选低反镜面屏）；参考小米 S Pro / 海信 U6S Pro / 创维壁纸 Q7K 档位（含挂装）' },
-            upgrade:  { enabled: true, qty: 1, unitPrice: 9800, status: '必买', note: '海信 RGB-Mini LED U6S Pro / 创维壁纸电视 Q7K 等低反旗舰屏 + 超薄贴墙挂架' }
+            lean:     { enabled: true, qty: 1, unitPrice: 4800, status: '必买', note: '不加装独立回音壁，暂定 75″/85″ 小米双档保留方案（高性价比 MiniLED 低反镜面屏，含挂装）' },
+            balanced: { enabled: true, qty: 1, unitPrice: 6500, status: '必买', note: '不加装独立回音壁，暂定 75″/85″ 小米双档保留方案（同步对照海信 U6S Pro / 创维壁纸 Q7K，含挂装）' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 9800, status: '必买', note: '不加装独立回音壁，暂定 75″/85″ 小米双档保留方案，升级档对照低反旗舰屏 + 超薄贴墙挂架' }
           }
         },
         {
@@ -1855,12 +1855,12 @@
         {
           id: 'a-laundry',
           catId: 'appliances',
-          name: '封闭阳台洗烘套装（独立热泵烘干 · 1 级国补封顶 ¥1,500）',
-          tip: '转向海尔 / 卡萨帝为主（保留厦门回南天必需的独立热泵烘干）；须在正南封闭阳台 1240mm 净深（东端 H94 200mm 剪力墙、Φ100 过水洞）内与自动上下水扫地机及迷你洗统筹冷水上水、排水三通与侧柜防溅插座；2026 1 级国补 15% 单件封顶 ¥1,500。',
+          name: '封闭阳台洗烘套装（布局迁就 R1 扫地机 · 独立热泵烘干 · 1 级国补封顶 ¥1,500）',
+          tip: '死保扫地机留阳台 R1，布局由洗烘迁就扫地机，并在 R1 正上方加装 870mm 洗手池；转向海尔 / 卡萨帝为主（保留厦门回南天必需的独立热泵烘干），须在正南封闭阳台 1240mm 净深内统筹冷水上水、排水三通与侧柜防溅插座；2026 1 级国补 15% 单件封顶 ¥1,500。',
           presets: {
-            lean:     { enabled: true, qty: 1, unitPrice: 5800, status: '必买', note: '海尔 / 卡萨帝为主（路线二常规 10kg 叠放洗烘，应对厦门回南天）' },
-            balanced: { enabled: true, qty: 1, unitPrice: 8200, status: '必买', note: '海尔 / 卡萨帝为主（路线二常规叠放；若改选海尔 Seeker 一机四筒标价 ¥23,998，封顶国补后 ¥22,498 并取消独立迷你洗）' },
-            upgrade:  { enabled: true, qty: 1, unitPrice: 22498, status: '必买', note: '海尔 Seeker 融合洗护家一机四筒（标价 ¥23,998，按 2026 1 级国补单件封顶 ¥1,500 核算为 ¥22,498；10kg 烘 + 双 1kg 小筒 + 10kg 洗，仅占 1 个 600mm 机位）' }
+            lean:     { enabled: true, qty: 1, unitPrice: 5800, status: '必买', note: '死保扫地机留阳台 R1，布局由洗烘迁就扫地机（R1 上方 870mm 洗手池）；海尔/卡萨帝 10kg 叠放洗烘' },
+            balanced: { enabled: true, qty: 1, unitPrice: 8200, status: '必买', note: '死保扫地机留阳台 R1，布局由洗烘迁就扫地机（R1 上方 870mm 洗手池）；海尔/卡萨帝叠放或一机四筒方案' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 22498, status: '必买', note: '死保扫地机留阳台 R1 + 上方 870mm 洗手池；海尔 Seeker 一机四筒（标价 ¥23,998，封顶国补后 ¥22,498，仅占 1 个 600mm 机位）' }
           }
         },
         {
@@ -1877,23 +1877,23 @@
         {
           id: 'a-steam-oven',
           catId: 'appliances',
-          name: '50L 嵌入式蒸烤箱 / 微蒸烤一体机',
-          tip: '锁定 50L 容量（排除 70L 过大机型）；重点权衡「微蒸烤炸四合一」vs「50L 蒸烤箱 + 独立小微波炉拆分」（规避蒸/烤/微波功能互斥卡壳）。',
+          name: '厨房灶下 50L 纯蒸烤一体机 + 450 台面独立 20L 小微波炉',
+          tip: '主选厨房灶下 50L 纯蒸烤一体机 + 450 台面独立 20L 小微波炉（如米家 20L 约 ¥300–¥500，高频蒸海鲜与热菜并发刚需，优先线上采购比价；餐边柜方案仅作备选）。',
           presets: {
-            lean:     { enabled: false, qty: 1, unitPrice: 4500, status: '可选', note: '精简档暂缓嵌入式或选基础 50L 蒸烤；待定四合一 vs 拆分独立小微波炉' },
-            balanced: { enabled: true, qty: 1, unitPrice: 8500, status: '计划中', note: '参考老板 50L 营养烹饪机（¥8,399）/ 美的微蒸烤炸一体机 GN8（¥8,699）；待定四合一 vs 拆分独立小微波炉' },
-            upgrade:  { enabled: true, qty: 1, unitPrice: 9500, status: '计划中', note: '参考老板 ZKQS-50-CQ903D（¥9,500）50L 嵌入式蒸烤箱；建议搭配独立小微波炉规避功能互斥' }
+            lean:     { enabled: false, qty: 1, unitPrice: 4500, status: '可选', note: '主选厨房灶下 50L 纯蒸烤一体机 + 450 台面独立 20L 小微波炉（如米家 20L 约 ¥300–¥500，优先线上采购比价；餐边柜方案仅作备选）' },
+            balanced: { enabled: true, qty: 1, unitPrice: 8500, status: '计划中', note: '主选厨房灶下 50L 纯蒸烤一体机 + 450 台面独立 20L 小微波炉（如米家 20L 约 ¥300–¥500，高频蒸海鲜与热菜并发刚需，优先线上采购比价；餐边柜方案仅作备选）' },
+            upgrade:  { enabled: true, qty: 1, unitPrice: 9500, status: '计划中', note: '主选厨房灶下 50L 纯蒸烤一体机 + 450 台面独立 20L 小微波炉（如米家 20L 约 ¥300–¥500，高频蒸海鲜与热菜并发刚需，优先线上采购比价；餐边柜方案仅作备选）' }
           }
         },
         {
           id: 'a-smart-toilet',
           catId: 'appliances',
-          name: '主卫 + 公卫无水压限制智能马桶整机（2 台，内置水箱+增压泵）',
-          tip: '28F 次顶楼强推内置隐藏水箱 + 增压泵（无水压限制），主卫与公卫全换整机（共 2 台体验统一）；收房须实测两卫坑距（305 / 400 mm）、进水角阀及防溅三孔插座位置，并确认拆旧清运。',
+          name: '主卫 + 公卫实用高性价比智能马桶整机（2 台 · 不要求接入米家）',
+          tip: '不要求接入米家，锁定实用高性价比（隐藏水箱+增压泵、停电机械冲水、即热活水、泡沫盾、防误触、座圈加热、易洁釉面），两台实用档参考总预算 ¥5,500–¥7,800（单台 ¥2,600–¥3,900）；收房实测两卫坑距（305 / 400 mm）、防误触感应距离、角阀与防溅插座。',
           presets: {
-            lean:     { enabled: true, qty: 2, unitPrice: 2500, status: '必买', note: '主卫+公卫无水压限制内置水箱+增压泵整机（2 台），主流实用款含拆旧安装' },
-            balanced: { enabled: true, qty: 2, unitPrice: 3000, status: '必买', note: '主卫+公卫无水压限制内置水箱+增压泵整机（2 台，均衡推荐档），含脚感翻盖/离座冲水/泡沫盾等' },
-            upgrade:  { enabled: true, qty: 2, unitPrice: 4500, status: '必买', note: '主卫+公卫旗舰内置水箱+增压泵智能马桶整机（2 台），全功能高配含拆旧安装' }
+            lean:     { enabled: true, qty: 2, unitPrice: 2750, status: '必买', note: '不要求接入米家，锁定实用高性价比（隐藏水箱+增压泵、停电机械冲水、即热活水、泡沫盾、防误触、座圈加热、易洁釉面），两台实用档参考总预算 ¥5,500–¥7,800（单台 ¥2,600–¥3,900）' },
+            balanced: { enabled: true, qty: 2, unitPrice: 3200, status: '必买', note: '不要求接入米家，锁定实用高性价比（隐藏水箱+增压泵、停电机械冲水、即热活水、泡沫盾、防误触、座圈加热、易洁釉面），两台实用档参考总预算 ¥5,500–¥7,800（单台 ¥2,600–¥3,900）' },
+            upgrade:  { enabled: true, qty: 2, unitPrice: 3900, status: '必买', note: '不要求接入米家，锁定实用高性价比（隐藏水箱+增压泵、停电机械冲水、即热活水、泡沫盾、防误触、座圈加热、易洁釉面），两台实用档参考总预算 ¥5,500–¥7,800（单台 ¥2,600–¥3,900）' }
           }
         },
         {

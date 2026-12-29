@@ -1075,16 +1075,16 @@
     </section>
 
     <!-- RF Simulator Quick Launch -->
-    <section class="rf-launch-card no-print" aria-label="Wi-Fi 7 交互式射频热力图模拟器">
+    <section class="rf-launch-card no-print" aria-label="Wi-Fi 7 + 米家蓝牙网关双工作台热力图模拟器">
       <div class="rf-launch-info">
-        <span class="rf-launch-kicker">东户 CAD 精确墙体实时推演 · 零外链离线运行</span>
-        <h2 class="rf-launch-title">Wi-Fi 7 交互式射频热力图模拟器</h2>
+        <span class="rf-launch-kicker">东户 CAD 精确墙体双工作台推演 · 零外链离线运行</span>
+        <h2 class="rf-launch-title">Wi-Fi 7 + 米家蓝牙网关双工作台热力图模拟器</h2>
         <p class="rf-launch-desc">
-          基于 200mm 剪力墙与 100mm 轻质隔墙实测衰减模型，支持<strong>自由拖拽 AP</strong>、<strong>AI 贴墙寻优（双 AP 全屋王 98.3% / 极速王 82.3% 超 1G）</strong>，以及 <strong>5GHz dBm / 5GHz 速率 / 2.4GHz dBm</strong> 实时切换与开门/关门对比。
+          基于 200mm 剪力墙与 100mm 轻质隔墙实测衰减模型，内置 <strong>Wi-Fi 7 网络规划</strong>与<strong>米家蓝牙 Mesh 网关</strong>双工作台，支持<strong>自由拖拽节点</strong>、<strong>AI 贴墙寻优</strong>，以及 <strong>5GHz dBm / 5GHz 速率 / 2.4GHz / BLE 直连</strong>实时切换与开门/关门对比。
         </p>
       </div>
       <button class="rf-launch-btn" type="button" id="openRfSimBtn">
-        <span>📶 打开 Wi-Fi 7 交互式射频热力图模拟器</span>
+        <span>📶 打开 Wi-Fi 7 + 米家蓝牙网关双工作台热力图模拟器</span>
         <span aria-hidden="true">→</span>
       </button>
     </section>
@@ -1214,6 +1214,28 @@
           <figcaption class="figure-caption">
             <h3>东户 Wi-Fi 7 无线速率预测热力图</h3>
             <p>对应双 AP 全 2.5G 有线回程下的实测速率预期，校验 300M 宽带满速覆盖率与内网超千兆（≥1G）访问 NAS 区域。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card" data-lightbox-src="../assets/network/ble-coverage.png" data-lightbox-title="东户米家蓝牙中枢网关覆盖预测热力图（2026-12-29）">
+          <div class="figure-img-wrap">
+            <img src="../assets/network/ble-coverage.png" alt="东户米家蓝牙中枢网关覆盖预测热力图">
+            <span class="zoom-pill">点击查看大图</span>
+          </div>
+          <figcaption class="figure-caption">
+            <h3>东户米家蓝牙中枢网关覆盖预测热力图</h3>
+            <p>基于东户 CAD 墙体衰减建模，评估米家蓝牙中枢网关与从网关在全屋门锁、传感器与开关点位的 BLE 直连信号覆盖。</p>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card" data-lightbox-src="../assets/network/ble-compare.png" data-lightbox-title="蓝牙网关单独对比热力图（2026-12-29）">
+          <div class="figure-img-wrap">
+            <img src="../assets/network/ble-compare.png" alt="蓝牙网关单独对比热力图">
+            <span class="zoom-pill">点击查看大图</span>
+          </div>
+          <figcaption class="figure-caption">
+            <h3>蓝牙网关单独对比热力图</h3>
+            <p>横向对比不同候选点位下蓝牙网关的单点覆盖边界与穿墙衰减差异，辅助确定主中枢与补盲网关的最优摆位。</p>
           </figcaption>
         </figure>
 

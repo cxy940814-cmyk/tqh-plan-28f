@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天琴海 28F · 厨玄餐联动空间决策台</title>
+  <script>
+    // Auto-detect standalone browser (e.g. Chrome file://) vs Antigravity host.
+    // Only injects standalone design tokens when host tokens are absent, so built-in theme stays 100% native.
+    (function () {
+      const root = document.documentElement;
+      const hasHostTheme = !!getComputedStyle(root).getPropertyValue('--background').trim();
+      window.__STANDALONE_MODE__ = !hasHostTheme;
+      const palettes = {
+        light: {
+          '--background': '#f4f6f9',
+          '--card': '#ffffff',
+          '--sidebar': '#f8fafc',
+          '--border': '#dde3ec',
+          '--card-border': '#e2e8f0',
+          '--foreground': '#0f172a',
+          '--muted-foreground': '#64748b',
+          '--primary': '#2563eb',
+          '--primary-foreground': '#ffffff',
+          '--success': '#16a34a',
+          '--warning': '#d97706',
+          '--error': '#dc2626'
+        },
+        dark: {
+          '--background': '#0b1120',
+          '--card': '#131c2e',
+          '--sidebar': '#0f172a',
+          '--border': '#25334a',
+          '--card-border': '#1e293b',
+          '--foreground': '#f1f5f9',
+          '--muted-foreground': '#94a3b8',
+          '--primary': '#3b82f6',
+          '--primary-foreground': '#ffffff',
+          '--success': '#22c55e',
+          '--warning': '#f59e0b',
+          '--error': '#ef4444'
+        }
+      };
+      window.__applyStandaloneTheme__ = function (mode) {
+        if (!window.__STANDALONE_MODE__) return;
+        const p = palettes[mode] || palettes.light;
+        Object.entries(p).forEach(([k, v]) => root.style.setProperty(k, v));
+        root.classList.toggle('light', mode === 'light');
+        root.setAttribute('data-theme', mode);
+        window.dispatchEvent(new Event('themechange'));
+      };
+      if (window.__STANDALONE_MODE__) {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        window.__applyStandaloneTheme__(prefersDark ? 'dark' : 'light');
+      }
+    })();
+  </script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+    }
+    #gl-canvas { touch-action: none; cursor: grab; display: block; width: 100%; height: 100%; }
+    #gl-canvas:active { cursor: grabbing; }
+    .pin-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: none;
+      white-space: pre-line;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .plan-card[data-active="true"] {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+    }
+    .seg-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-switch {
+      appearance: none;
+      width: 34px;
+      height: 19px;
+      border-radius: 999px;
+      background: var(--border);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.16s ease;
+      flex-shrink: 0;
+    }
+    .pill-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.16s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.22);
+    }
+    .pill-switch:checked { background: var(--primary); }
+    .pill-switch:checked::after { transform: translateX(15px); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5">
+  <div class="max-w-[1320px] mx-auto space-y-3.5">
+
+    <!-- ==================== SLIM STUDIO TOP BAR ==================== -->
+    <header class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-2 h-7 rounded-full bg-[var(--primary)] shrink-0"></div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight truncate">天琴海 28F · 厨玄餐联动空间决策台</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">精确 CAD 1:1 连通（厨房 2.8m + 玄关冰箱 + 入户门 + 餐区 2.2m）</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Main View Mode Segmented Switch -->
+        <div class="inline-flex p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+          <button data-tab="pano2d" data-active="true" class="tab-btn seg-btn px-3 py-1.5 rounded-md font-medium transition-colors">2D 联动平面</button>
+          <button data-tab="pano3d" data-active="false" class="tab-btn seg-btn px-3 py-1.5 rounded-md font-medium transition-colors text-[var(--muted-foreground)]">3D 全景模型</button>
+          <button data-tab="ergo" data-active="false" class="tab-btn seg-btn px-3 py-1.5 rounded-md font-medium transition-colors text-[var(--muted-foreground)]">高度剖面</button>
+        </div>
+        <!-- Standalone Chrome Theme Toggle (hidden inside Antigravity host) -->
+        <button id="btn-theme" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-80">
+          切换深浅色
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== STUDIO SPLIT WORKSPACE (LEFT STAGE + RIGHT DOCKED INSPECTOR) ==================== -->
+    <main class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-3.5 items-start">
+
+      <!-- LEFT: MAIN VISUAL STAGE -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
+
+        <!-- VIEW 1: 2D UNIFIED PANORAMIC PLAN -->
+        <div id="tab-pano2d" class="tab-panel">
+          <!-- Slim In-Stage Floating Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[var(--border)] text-xs">
+            <span id="stage-2d-title" class="font-medium text-[var(--foreground)]">厨·玄·餐 1:1 连通平面</span>
+            <div class="inline-flex p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <button data-layer="all" data-active="true" class="layer-btn seg-btn px-2.5 py-1 rounded-md font-medium">全层</button>
+              <button data-layer="upper" data-active="false" class="layer-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">上层吊柜</button>
+              <button data-layer="mid" data-active="false" class="layer-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">中层台面</button>
+              <button data-layer="lower" data-active="false" class="layer-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">下层地柜</button>
+            </div>
+          </div>
+          <div class="p-3 overflow-x-auto bg-[var(--background)]/40">
+            <svg id="pano-svg" viewBox="0 0 1100 500" class="w-full min-w-[780px] h-auto"></svg>
+          </div>
+        </div>
+
+        <!-- VIEW 2: 3D UNIFIED PANORAMIC WEBGL -->
+        <div id="tab-pano3d" class="tab-panel hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[var(--border)] text-xs">
+            <span class="font-medium text-[var(--foreground)]">左键拖拽 360° 旋转 · 滚轮缩放</span>
+            <div class="inline-flex p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <button data-cam="overview" data-active="true" class="cam-btn seg-btn px-2.5 py-1 rounded-md font-medium">全景</button>
+              <button data-cam="kitchen" data-active="false" class="cam-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">厨房</button>
+              <button data-cam="dining" data-active="false" class="cam-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">餐区</button>
+              <button data-cam="top" data-active="false" class="cam-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">俯视</button>
+            </div>
+          </div>
+          <div id="gl-wrap" class="relative bg-[var(--background)] aspect-[16/10] sm:aspect-auto sm:h-[490px]">
+            <canvas id="gl-canvas"></canvas>
+            <div id="pin-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+            <div id="gl-fallback" class="hidden absolute inset-0 flex items-center justify-center text-xs text-[var(--muted-foreground)] p-6 text-center">
+              当前环境不支持 WebGL，请切换至「2D 联动平面」查看。
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: UNIFIED-SCALE ERGO CROSS-SECTIONS -->
+        <div id="tab-ergo" class="tab-panel hidden">
+          <div class="px-4 py-2.5 border-b border-[var(--border)] text-xs flex items-center justify-between">
+            <span class="font-medium">同比例尺垂直剖面（统一 1 px = 7 mm）</span>
+            <span class="text-[var(--muted-foreground)]">直观对比齐腰平端 vs 过道弯腰</span>
+          </div>
+          <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4 bg-[var(--background)]/40">
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">餐区东墙 600 深高柜</span>
+                <span class="text-[var(--primary)] font-medium">离地 850 齐腰</span>
+              </div>
+              <svg id="ergo-svg-a" viewBox="0 0 430 305" class="w-full h-auto"></svg>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">厨房燃气灶下 50L 改嵌</span>
+                <span class="text-[var(--warning)] font-medium">过道剩 490 弯腰</span>
+              </div>
+              <svg id="ergo-svg-b" viewBox="0 0 430 305" class="w-full h-auto"></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM COMPACT VERDICT STRIP (Directly attached under stage!) -->
+        <div id="stage-footer" class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] border-t border-[var(--border)] text-xs"></div>
+      </section>
+
+      <!-- RIGHT: DOCKED INSPECTOR PANEL (Always next to visual stage — zero up/down scrolling!) -->
+      <aside class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-4 lg:sticky lg:top-4">
+
+        <!-- 1. Global Plan Cards (Kitchen-First Primary + Dining Backup) -->
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">1. 选择整体落位</div>
+          <div class="space-y-2">
+            <button data-plan="plan2" data-active="true" class="plan-card w-full text-left p-2.5 rounded-lg border border-[var(--border)] transition-colors">
+              <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+                <span>主选 · 厨房灶下 50L + 餐区薄柜</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-medium">主选</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">热厨电留在厨房 · 保餐区 1400 大桌宽松</div>
+            </button>
+
+            <button data-plan="plan1B" data-active="false" class="plan-card w-full text-left p-2.5 rounded-lg border border-[var(--border)] transition-colors">
+              <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+                <span>备选 · 餐区东墙 600 高柜 + 1200桌</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] font-medium">备选</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">齐腰不弯腰 · 厨房 0 改动 · 需缩窄餐桌</div>
+            </button>
+
+            <button data-plan="plan1A" data-active="false" class="plan-card w-full text-left p-2.5 rounded-lg border border-[var(--border)] transition-colors">
+              <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+                <span>对照 · 餐区高柜 + 1400原大桌</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-medium">冲突</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">西椅压入户门 · 开烤箱门距桌仅 380mm</div>
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-[var(--border)]" />
+
+        <!-- 2. Microwave & Appliances (Decluttered!) -->
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">2. 微波炉与台面模拟</div>
+
+          <!-- Microwave placement 3-way segmented (Kitchen 20L compact default!) -->
+          <div class="grid grid-cols-3 p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-center">
+            <button data-micro="kitchen" data-active="true" class="micro-btn seg-btn py-1.5 rounded-md font-medium">20L放厨房</button>
+            <button data-micro="dining" data-active="false" class="micro-btn seg-btn py-1.5 rounded-md font-medium text-[var(--muted-foreground)]">放餐边柜</button>
+            <button data-micro="none" data-active="false" class="micro-btn seg-btn py-1.5 rounded-md font-medium text-[var(--muted-foreground)]">单机微蒸烤</button>
+          </div>
+
+          <!-- Clean Toggle Switches -->
+          <div class="space-y-2 pt-0.5 text-xs">
+            <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+              <span>厨房加摆空气炸锅</span>
+              <input id="sw-airfryer" type="checkbox" class="pill-switch" />
+            </label>
+            <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+              <span>展开绞肉/榨汁操作位</span>
+              <input id="sw-mixer" type="checkbox" class="pill-switch" checked />
+            </label>
+          </div>
+        </div>
+
+        <hr class="border-[var(--border)]" />
+
+        <!-- 3. Scene Inspection Switches -->
+        <div class="space-y-2 text-xs">
+          <div class="font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">3. 场景状态与辅助</div>
+          <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <span>打开蒸烤箱门 (400mm)</span>
+            <input id="sw-oven-door" type="checkbox" class="pill-switch" checked />
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <span>打开洗碗机门 (600mm)</span>
+            <input id="sw-dw-door" type="checkbox" class="pill-switch" />
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <span>显示做菜动线 / 3D 标注</span>
+            <input id="sw-guides" type="checkbox" class="pill-switch" checked />
+          </label>
+        </div>
+
+        <!-- Compact Field Check Note -->
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+          <strong class="text-[var(--foreground)]">实测提醒：</strong>厨房左侧 450 台面常驻电饭煲+水壶；收房必核东墙 16A 引线、灶下燃气管净高及厨房门 M07a24/M0824。
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // ==================== STANDALONE THEME BUTTON ====================
+    const btnTheme = document.getElementById('btn-theme');
+    if (window.__STANDALONE_MODE__) {
+      btnTheme.classList.remove('hidden');
+      const syncBtnLabel = () => {
+        const isL = document.documentElement.classList.contains('light');
+        btnTheme.textContent = isL ? '深色模式' : '浅色模式';
+      };
+      syncBtnLabel();
+      btnTheme.addEventListener('click', () => {
+        const isL = document.documentElement.classList.contains('light');
+        window.__applyStandaloneTheme__(isL ? 'dark' : 'light');
+        syncBtnLabel();
+      });
+    }
+
+    function getTheme() {
+      const s = getComputedStyle(document.documentElement);
+      const bgVal = (s.getPropertyValue('--background') || '').trim();
+      let isLight = document.documentElement.classList.contains('light')
+        || document.documentElement.getAttribute('data-theme') === 'light';
+      if (!isLight && bgVal.startsWith('#') && bgVal.length >= 7) {
+        const r = parseInt(bgVal.slice(1,3),16), g = parseInt(bgVal.slice(3,5),16), b = parseInt(bgVal.slice(5,7),16);
+        if ((r*0.299 + g*0.587 + b*0.114) > 140) isLight = true;
+      }
+      const v = (name, fb) => (s.getPropertyValue(name) || '').trim() || fb;
+      return {
+        isLight,
+        bg: v('--background', isLight ? '#f4f6f9' : '#0b1120'),
+        card: v('--card', isLight ? '#ffffff' : '#131c2e'),
+        fg: v('--foreground', isLight ? '#0f172a' : '#f1f5f9'),
+        muted: v('--muted-foreground', isLight ? '#64748b' : '#94a3b8'),
+        border: v('--border', isLight ? '#dde3ec' : '#25334a'),
+        primary: v('--primary', '#2563eb'),
+        success: v('--success', '#16a34a'),
+        warning: v('--warning', '#d97706'),
+        error: v('--error', '#dc2626')
+      };
+    }
+
+    // ==================== UNIFIED STATE ====================
+    let activeTab = 'pano2d';
+    let activePlan = 'plan2';    // Kitchen-first primary! ('plan2' | 'plan1B' | 'plan1A')
+    let activeLayer = 'all';     // 'all' | 'upper' | 'mid' | 'lower'
+    let microMode = 'kitchen';   // 20L compact microwave on 450mm kitchen counter! ('kitchen' | 'dining' | 'none')
+    let geomDirty = true;
+    let cachedGeom = null;
+
+    const swAirfryer = document.getElementById('sw-airfryer');
+    const swMixer = document.getElementById('sw-mixer');
+    const swOvenDoor = document.getElementById('sw-oven-door');
+    const swDwDoor = document.getElementById('sw-dw-door');
+    const swGuides = document.getElementById('sw-guides');
+
+    function refreshAll() {
+      geomDirty = true;
+      drawPanoSVG();
+      if (activeTab === 'pano3d') renderGL();
+      if (activeTab === 'ergo') drawErgoSVGs();
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const on = b.dataset.tab === activeTab;
+          b.dataset.active = on ? 'true' : 'false';
+          b.classList.toggle('text-[var(--muted-foreground)]', !on);
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${activeTab}`));
+        if (activeTab === 'pano2d') drawPanoSVG();
+        if (activeTab === 'pano3d') { resizeGL(); renderGL(); }
+        if (activeTab === 'ergo') drawErgoSVGs();
+      });
+    });
+
+    // Plan Cards
+    document.querySelectorAll('.plan-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePlan = btn.dataset.plan;
+        document.querySelectorAll('.plan-card').forEach(b => b.dataset.active = (b.dataset.plan === activePlan) ? 'true' : 'false');
+        refreshAll();
+      });
+    });
+
+    // Layer Switcher
+    document.querySelectorAll('.layer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeLayer = btn.dataset.layer;
+        document.querySelectorAll('.layer-btn').forEach(b => {
+          const on = b.dataset.layer === activeLayer;
+          b.dataset.active = on ? 'true' : 'false';
+          b.classList.toggle('text-[var(--muted-foreground)]', !on);
+        });
+        drawPanoSVG();
+      });
+    });
+
+    // Microwave 3-way
+    document.querySelectorAll('.micro-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        microMode = btn.dataset.micro;
+        document.querySelectorAll('.micro-btn').forEach(b => {
+          const on = b.dataset.micro === microMode;
+          b.dataset.active = on ? 'true' : 'false';
+          b.classList.toggle('text-[var(--muted-foreground)]', !on);
+        });
+        refreshAll();
+      });
+    });
+
+    [swAirfryer, swMixer, swOvenDoor, swDwDoor, swGuides].forEach(el => el.addEventListener('change', refreshAll));
+
+    // ==================== TAB 1: UNIFIED 2D PANORAMIC PLAN ====================
+    function drawPanoSVG() {
+      const C = getTheme();
+      const svg = document.getElementById('pano-svg');
+      const ox = 62, oy = 56, sc = 0.111;
+      const px = x => ox + x * sc;
+      const py = y => oy + (8000 - y) * sc;
+      const pw = d => d * sc;
+
+      const showUpper = activeLayer === 'upper' || activeLayer === 'all';
+      const showMid = activeLayer === 'mid' || activeLayer === 'all';
+      const showLower = activeLayer === 'lower' || activeLayer === 'all';
+
+      const floorFill = C.isLight ? '#fafaf9' : '#141c2b';
+      const counterFill = C.isLight ? '#eef2f6' : '#263244';
+      const wallFill = C.isLight ? '#64748b' : '#475569';
+      const partFill = C.isLight ? '#94a3b8' : '#64748b';
+      const cabFill = C.isLight ? '#e4dccf' : '#3d4a5d';
+
+      const titleMap = {
+        all: '厨·玄·餐 1:1 连通平面（全层叠加）',
+        upper: '仅看上层：吊柜 / 油烟机 / 百叶热水器柜 (1500–2400 mm)',
+        mid: '仅看中层：台面 / 小家电 / 餐桌 / 齐腰蒸烤 (750–1500 mm)',
+        lower: '仅看下层：地柜 / 洗碗机 / 餐椅 / 入户门 / 灶下开门 (0–820 mm)'
+      };
+      document.getElementById('stage-2d-title').textContent = titleMap[activeLayer];
+
+      let s = '';
+      // Top Zone Dimension Bar
+      const dimY = oy - 22;
+      s += `<line x1="${px(200)}" y1="${dimY}" x2="${px(7850)}" y2="${dimY}" stroke="${C.muted}" stroke-width="1.2"/>`;
+      [200, 3000, 4550, 5650, 7850].forEach(x => s += `<line x1="${px(x)}" y1="${dimY-5}" x2="${px(x)}" y2="${dimY+5}" stroke="${C.muted}" stroke-width="1.2"/>`);
+      s += `<text x="${px(1600)}" y="${dimY-8}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">① 厨房 2800</text>`;
+      s += `<text x="${px(3800)}" y="${dimY-8}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">② 玄关冰箱 1450</text>`;
+      s += `<text x="${px(5100)}" y="${dimY-8}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">入户门 1100</text>`;
+      s += `<text x="${px(6750)}" y="${dimY-8}" text-anchor="middle" fill="${C.warning}" font-size="12" font-weight="600">③ 餐区净跨 2200</text>`;
+
+      // Floor
+      s += `<rect x="${px(200)}" y="${py(7800)}" width="${pw(7650)}" height="${pw(2000)}" fill="${floorFill}"/>`;
+      s += `<rect x="${px(4300)}" y="${py(5800)}" width="${pw(4350)}" height="${pw(1200)}" fill="${floorFill}"/>`;
+      s += `<text x="${px(5900)}" y="${py(4780)}" text-anchor="middle" fill="${C.muted}" font-size="12">↓ 南向通往客厅</text>`;
+      s += `<text x="${px(8300)}" y="${py(5850)}" text-anchor="middle" fill="${C.muted}" font-size="12">→ 书房/卧室</text>`;
+
+      // Walls
+      s += `<rect x="${px(0)}" y="${py(8000)}" width="${pw(4550)}" height="${pw(200)}" fill="${wallFill}"/>`;
+      s += `<rect x="${px(5650)}" y="${py(8000)}" width="${pw(3100)}" height="${pw(200)}" fill="${wallFill}"/>`;
+      s += `<rect x="${px(0)}" y="${py(8000)}" width="${pw(200)}" height="${pw(2400)}" fill="${wallFill}"/>`;
+      s += `<rect x="${px(0)}" y="${py(5800)}" width="${pw(400)}" height="${pw(200)}" fill="${wallFill}"/>`;
+      s += `<rect x="${px(1000)}" y="${py(5800)}" width="${pw(3300)}" height="${pw(200)}" fill="${wallFill}"/>`;
+      s += `<rect x="${px(400)}" y="${py(5800)}" width="${pw(600)}" height="${pw(200)}" fill="#38bdf8" fill-opacity="0.45" stroke="#0284c7" stroke-width="1.5"/>`;
+      s += `<text x="${px(700)}" y="${py(5420)}" text-anchor="middle" fill="#0284c7" font-size="12">C0615窗</text>`;
+      s += `<rect x="${px(4100)}" y="${py(5600)}" width="${pw(200)}" height="${pw(1000)}" fill="${wallFill}" fill-opacity="0.45" stroke="${C.border}" stroke-dasharray="4 3"/>`;
+      s += `<rect x="${px(3000)}" y="${py(7800)}" width="${pw(100)}" height="${pw(700)}" fill="${partFill}"/>`;
+      s += `<rect x="${px(3000)}" y="${py(6300)}" width="${pw(100)}" height="${pw(500)}" fill="${partFill}"/>`;
+      s += `<line x1="${px(3050)}" y1="${py(7100)}" x2="${px(3050)}" y2="${py(6300)}" stroke="${C.primary}" stroke-width="2.5" stroke-dasharray="5 3"/>`;
+      s += `<rect x="${px(7850)}" y="${py(7800)}" width="${pw(100)}" height="${pw(1400)}" fill="${partFill}"/>`;
+      s += `<rect x="${px(7850)}" y="${py(6500)}" width="${pw(800)}" height="${pw(100)}" fill="${partFill}"/>`;
+      s += `<rect x="${px(7500)}" y="${py(5300)}" width="${pw(100)}" height="${pw(700)}" fill="${partFill}"/>`;
+
+      // Entry Door Swing
+      if (showLower || showMid) {
+        s += `<line x1="${px(4550)}" y1="${py(7800)}" x2="${px(4550)}" y2="${py(6750)}" stroke="${C.primary}" stroke-width="3"/>`;
+        s += `<path d="M ${px(4550)} ${py(6750)} A ${pw(1050)} ${pw(1050)} 0 0 0 ${px(5600)} ${py(7800)}" fill="${C.primary}" fill-opacity="0.08" stroke="${C.primary}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+      }
+
+      // ① KITCHEN
+      s += `<rect x="${px(200)}" y="${py(7800)}" width="${pw(600)}" height="${pw(2000)}" fill="${counterFill}" stroke="${C.border}"/>`;
+      s += `<rect x="${px(800)}" y="${py(7800)}" width="${pw(2200)}" height="${pw(600)}" fill="${counterFill}" stroke="${C.border}"/>`;
+      s += `<rect x="${px(800)}" y="${py(6250)}" width="${pw(2200)}" height="${pw(450)}" fill="${counterFill}" stroke="${C.border}"/>`;
+      s += `<rect x="${px(200)}" y="${py(7800)}" width="${pw(250)}" height="${pw(260)}" fill="${wallFill}"/>`;
+
+      const isKitchOven = activePlan === 'plan2';
+      if (showLower) {
+        s += `<rect x="${px(860)}" y="${py(7780)}" width="${pw(600)}" height="${pw(560)}" fill="${C.primary}" fill-opacity="${activeLayer==='lower'?0.24:0.08}" stroke="${C.primary}"/>`;
+        s += `<rect x="${px(1600)}" y="${py(7780)}" width="${pw(780)}" height="${pw(560)}" fill="${isKitchOven?C.warning:C.muted}" fill-opacity="${activeLayer==='lower'||isKitchOven?0.24:0.08}" stroke="${isKitchOven?C.warning:C.border}" stroke-width="${isKitchOven?2:1}"/>`;
+        if (activeLayer === 'lower') {
+          s += `<text x="${px(1160)}" y="${py(7500)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">洗碗机</text>`;
+          s += `<text x="${px(1990)}" y="${py(7500)}" text-anchor="middle" fill="${isKitchOven?C.warning:C.muted}" font-size="12" font-weight="600">${isKitchOven?'灶下50L蒸烤':'灶下大抽屉'}</text>`;
+          s += `<text x="${px(1900)}" y="${py(6000)}" text-anchor="middle" fill="${C.error}" font-size="12">450浅地柜(嵌不进蒸烤)</text>`;
+        }
+        if (swDwDoor.checked) {
+          s += `<rect x="${px(860)}" y="${py(7200)}" width="${pw(600)}" height="${pw(600)}" fill="${C.primary}" fill-opacity="0.24" stroke="${C.primary}" stroke-width="1.8"/>`;
+          s += `<text x="${px(1160)}" y="${py(6880)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">洗碗机开</text>`;
+        }
+        if (isKitchOven && swOvenDoor.checked) {
+          s += `<rect x="${px(1690)}" y="${py(7200)}" width="${pw(600)}" height="${pw(400)}" fill="${C.error}" fill-opacity="0.28" stroke="${C.error}" stroke-width="2"/>`;
+          s += `<text x="${px(1990)}" y="${py(6970)}" text-anchor="middle" fill="${C.error}" font-size="12" font-weight="600">灶下开门</text>`;
+          s += `<text x="${px(1990)}" y="${py(6500)}" text-anchor="middle" fill="${C.warning}" font-size="12">剩490弯腰</text>`;
+        }
+      }
+
+      let kFree = 0, kOv = 0;
+      if (showMid) {
+        s += `<rect x="${px(290)}" y="${py(7180)}" width="${pw(420)}" height="${pw(760)}" rx="4" fill="${C.isLight?'#cbd5e1':'#334155'}" stroke="${C.muted}"/>`;
+        s += `<text x="${px(500)}" y="${py(6770)}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">水槽</text>`;
+        s += `<rect x="${px(860)}" y="${py(7770)}" width="${pw(600)}" height="${pw(540)}" fill="${C.success}" fill-opacity="0.14" stroke="${C.success}" stroke-dasharray="4 3"/>`;
+        s += `<text x="${px(1160)}" y="${py(7480)}" text-anchor="middle" fill="${C.success}" font-size="12" font-weight="600">切菜区</text>`;
+        s += `<rect x="${px(1600)}" y="${py(7730)}" width="${pw(780)}" height="${pw(450)}" rx="4" fill="#18181b" stroke="${C.warning}" stroke-width="1.8"/>`;
+        s += `<text x="${px(1990)}" y="${py(7480)}" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="600">${isKitchOven?'双灶(下蒸烤)':'双灶'}</text>`;
+        s += `<rect x="${px(800)}" y="${py(6230)}" width="${pw(480)}" height="${pw(410)}" fill="${C.warning}" fill-opacity="0.10" stroke="${C.warning}" stroke-dasharray="3 3"/>`;
+        s += `<text x="${px(1040)}" y="${py(6000)}" text-anchor="middle" fill="${C.warning}" font-size="12">管路角</text>`;
+
+        // Always keep Rice Cooker & Kettle on left counter; toggle Airfryer / 20L Compact Microwave (450x340 + 50 rear = 390 <= 450!) / Mixer
+        const apps = [
+          { w: 280, d: 340, name: '饭煲', color: C.primary },
+          { w: 180, d: 220, name: '壶', color: '#0ea5e9' }
+        ];
+        if (swAirfryer.checked) apps.push({ w: 300, d: 350, name: '炸锅', color: C.warning });
+        if (microMode === 'kitchen') apps.push({ w: 450, d: 340, backGap: 50, name: '20L微波', color: C.success });
+        if (swMixer.checked) apps.push({ w: 340, d: 300, name: '绞/榨', color: '#8b5cf6', dashed: true });
+
+        let cx = 2960;
+        apps.forEach(a => {
+          const ax = cx - a.w;
+          const back = a.backGap || 12;
+          const ay = 5800 + back + a.d; // Fits inside 5800..6250 (450mm)!
+          const isOv = ax < 1290;
+          if (isOv) kOv = Math.max(kOv, 1290 - ax);
+          const col = isOv ? C.error : a.color;
+          s += `<rect x="${px(ax)}" y="${py(ay)}" width="${pw(a.w)}" height="${pw(a.d)}" rx="3" fill="${col}" fill-opacity="0.24" stroke="${col}" stroke-width="1.6" ${(a.dashed||isOv)?'stroke-dasharray="4 2"':''}/>`;
+          s += `<text x="${px(ax+a.w/2)}" y="${py(5800+back+a.d/2-35)}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">${a.name}</text>`;
+          cx = ax - 24;
+        });
+        kFree = Math.max(0, cx - 1290);
+      }
+
+      if (showUpper) {
+        const uFill = activeLayer === 'upper' ? C.primary : 'none';
+        const uOp = activeLayer === 'upper' ? 0.16 : 0;
+        const dash = activeLayer === 'upper' ? '' : 'stroke-dasharray="6 4"';
+        s += `<rect x="${px(200)}" y="${py(7540)}" width="${pw(350)}" height="${pw(1740)}" fill="${uFill}" fill-opacity="${uOp}" stroke="${C.muted}" ${dash}/>`;
+        s += `<rect x="${px(800)}" y="${py(7800)}" width="${pw(2200)}" height="${pw(350)}" fill="${uFill}" fill-opacity="${uOp}" stroke="${C.muted}" ${dash}/>`;
+        s += `<rect x="${px(800)}" y="${py(6120)}" width="${pw(2200)}" height="${pw(320)}" fill="${uFill}" fill-opacity="${uOp}" stroke="${C.muted}" ${dash}/>`;
+        if (activeLayer === 'upper') {
+          s += `<text x="${px(1900)}" y="${py(7600)}" text-anchor="middle" fill="${C.warning}" font-size="12" font-weight="600">油烟机+北吊柜</text>`;
+          s += `<text x="${px(1900)}" y="${py(5940)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">百叶热水器柜+南吊柜</text>`;
+        }
+      }
+
+      // ② ENTRY FOYER
+      s += `<rect x="${px(3200)}" y="${py(7790)}" width="${pw(910)}" height="${pw(594)}" rx="4" fill="${C.isLight?'#cbd5e1':'#475569'}" stroke="${C.fg}" stroke-width="1.5"/>`;
+      s += `<text x="${px(3655)}" y="${py(7480)}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">600L 冰箱</text>`;
+      s += `<rect x="${px(3120)}" y="${py(6200)}" width="${pw(1180)}" height="${pw(400)}" fill="${cabFill}" stroke="${C.border}" stroke-width="1.5"/>`;
+      s += `<text x="${px(3710)}" y="${py(5980)}" text-anchor="middle" fill="${C.fg}" font-size="12">400 玄关柜</text>`;
+
+      // ③ DINING ROOM
+      s += `<rect x="${px(5880)}" y="${py(7800)}" width="${pw(340)}" height="${pw(45)}" fill="#18181b" stroke="${C.warning}"/>`;
+      const isDiningOven = activePlan !== 'plan2';
+      const sbDepth = isDiningOven ? 600 : 380;
+      const sbX = 7850 - sbDepth;
+      s += `<rect x="${px(sbX)}" y="${py(7780)}" width="${pw(sbDepth)}" height="${pw(1280)}" fill="${cabFill}" stroke="${isDiningOven?C.primary:C.border}" stroke-width="${isDiningOven?2:1.5}"/>`;
+
+      if (isDiningOven) {
+        if (showMid) {
+          s += `<rect x="${px(sbX)}" y="${py(7750)}" width="${pw(580)}" height="${pw(600)}" fill="#1e293b" stroke="${C.warning}" stroke-width="2"/>`;
+          s += `<text x="${px(sbX+290)}" y="${py(7430)}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">50L蒸烤</text>`;
+          if (swOvenDoor.checked) {
+            s += `<rect x="${px(sbX-400)}" y="${py(7740)}" width="${pw(400)}" height="${pw(580)}" fill="${C.primary}" fill-opacity="0.25" stroke="${C.primary}" stroke-width="2"/>`;
+            s += `<text x="${px(sbX-200)}" y="${py(7430)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">开门400</text>`;
+          }
+          if (microMode === 'dining') {
+            s += `<rect x="${px(sbX+60)}" y="${py(7060)}" width="${pw(400)}" height="${pw(480)}" rx="3" fill="${C.success}" fill-opacity="0.22" stroke="${C.success}" stroke-width="1.5"/>`;
+            s += `<text x="${px(sbX+260)}" y="${py(6800)}" text-anchor="middle" fill="${C.success}" font-size="12" font-weight="600">微波炉</text>`;
+          }
+        }
+      } else {
+        if (showMid && microMode === 'dining') {
+          s += `<rect x="${px(sbX+20)}" y="${py(7380)}" width="${pw(350)}" height="${pw(460)}" rx="3" fill="${C.success}" fill-opacity="0.22" stroke="${C.success}" stroke-width="1.5"/>`;
+          s += `<text x="${px(sbX+195)}" y="${py(7130)}" text-anchor="middle" fill="${C.success}" font-size="12" font-weight="600">微波</text>`;
+        }
+        s += `<text x="${px(sbX+190)}" y="${py(6680)}" text-anchor="middle" fill="${C.muted}" font-size="12">380薄柜</text>`;
+      }
+
+      const isCompact = activePlan === 'plan1B';
+      const tw = isCompact ? 700 : 800;
+      const tl = isCompact ? 1200 : 1400;
+      const tx = activePlan === 'plan2' ? 5950 : (isCompact ? 5780 : 5670);
+      const ty = isCompact ? 5550 : 5850;
+
+      if (showLower) {
+        const c1y = ty + 180, c2y = ty + tl - 560;
+        const westInv = activePlan === 'plan1A';
+        [c1y, c2y].forEach(cy => {
+          s += `<rect x="${px(tx+tw+20)}" y="${py(cy+380)}" width="${pw(360)}" height="${pw(380)}" rx="3" fill="${cabFill}" stroke="${C.border}"/>`;
+          s += `<rect x="${px(tx-380)}" y="${py(cy+380)}" width="${pw(360)}" height="${pw(380)}" rx="3" fill="${westInv?C.error:cabFill}" fill-opacity="${westInv?0.28:1}" stroke="${westInv?C.error:C.border}" stroke-width="${westInv?2:1}"/>`;
+        });
+        if (westInv) s += `<text x="${px(tx-190)}" y="${py(ty+tl+120)}" text-anchor="middle" fill="${C.error}" font-size="12" font-weight="600">西椅压入户门!</text>`;
+      }
+      if (showMid) {
+        s += `<rect x="${px(tx)}" y="${py(ty+tl)}" width="${pw(tw)}" height="${pw(tl)}" rx="5" fill="${C.isLight?'#dfbe99':'#7c5634'}" fill-opacity="0.88" stroke="${C.border}" stroke-width="1.5"/>`;
+        s += `<text x="${px(tx+tw/2)}" y="${py(ty+tl/2+80)}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">${tl}×${tw} 餐桌</text>`;
+        s += `<text x="${px(tx+tw/2)}" y="${py(ty+tl/2-90)}" text-anchor="middle" fill="${C.fg}" font-size="12">${isCompact?'南移错开':(activePlan==='plan2'?'宽松居中':'紧逼入户门')}</text>`;
+      }
+
+      if (swGuides.checked) {
+        if (isDiningOven) {
+          s += `<path d="M ${px(1160)} ${py(6900)} L ${px(3050)} ${py(6700)} L ${px(5550)} ${py(6900)} L ${px(6900)} ${py(7350)}" fill="none" stroke="${C.success}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+          s += `<circle cx="${px(6900)}" cy="${py(7350)}" r="5" fill="${C.success}"/>`;
+          s += `<text x="${px(4750)}" y="${py(6360)}" text-anchor="middle" fill="${C.success}" font-size="12" font-weight="600">备菜→餐边柜齐腰蒸鱼动线（出炉 1 步上桌）</text>`;
+        } else {
+          s += `<path d="M ${px(1160)} ${py(6950)} L ${px(1990)} ${py(6950)} L ${px(3050)} ${py(6700)} L ${px(5850)} ${py(6550)}" fill="none" stroke="${C.warning}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+          s += `<circle cx="${px(5850)}" cy="${py(6550)}" r="5" fill="${C.warning}"/>`;
+          s += `<text x="${px(4750)}" y="${py(6360)}" text-anchor="middle" fill="${C.warning}" font-size="12" font-weight="600">厨房灶下蒸烤 → 端滚烫鱼盘过玄关上桌</text>`;
+        }
+      }
+
+      svg.innerHTML = s;
+      updateStageFooter(kFree, kOv);
+    }
+
+    function updateStageFooter(kFree, kOv) {
+      const isDiningOven = activePlan !== 'plan2';
+      const microVerdict = microMode === 'kitchen'
+        ? { t: '100% 并发 · 20L 进深无压力', sub: '340机身+50散热=390 ≤ 450 台面，轨道插头在上方', c: 'text-[var(--success)]' }
+        : (microMode === 'dining'
+          ? { t: '100% 并发零冲突', sub: '微波炉放餐边柜，厨房台面更宽敞', c: 'text-[var(--success)]' }
+          : { t: '单机微蒸烤（轻度互斥）', sub: '少一台设备，支持微蒸/微烤复合提速', c: 'text-[var(--primary)]' });
+
+      const spaceVerdict = activePlan === 'plan1B'
+        ? { t: '餐区与入户门均顺畅', sub: '1200×700 南移错开烤箱门 · 齐腰不弯腰', c: 'text-[var(--success)]' }
+        : (activePlan === 'plan1A'
+          ? { t: '餐桌西椅侵入入户门!', sub: '2200 净跨放 600 柜+1400 桌，开门剩 380', c: 'text-[var(--error)]' }
+          : { t: '餐区大桌宽松 / 厨房弯腰', sub: '灶下拆大抽屉+查燃气管，890过道剩 490', c: 'text-[var(--warning)]' });
+
+      document.getElementById('stage-footer').innerHTML = `
+        <div class="px-4 py-3">
+          <div class="text-[var(--muted-foreground)]">厨房 450 窄台面</div>
+          <div class="font-semibold mt-0.5 ${kOv>0?'text-[var(--error)]':'text-[var(--success)]'}">${kOv>0?`超界溢出 -${kOv} mm`:`剩余自由台面 ${kFree} mm`}</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">含常驻电饭煲+水壶；右切菜区 600×600 固定保有</div>
+        </div>
+        <div class="px-4 py-3">
+          <div class="text-[var(--muted-foreground)]">整体落位体检</div>
+          <div class="font-semibold mt-0.5 ${spaceVerdict.c}">${spaceVerdict.t}</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">${spaceVerdict.sub}</div>
+        </div>
+        <div class="px-4 py-3">
+          <div class="text-[var(--muted-foreground)]">并发做菜与微波</div>
+          <div class="font-semibold mt-0.5 ${microVerdict.c}">${microVerdict.t}</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">${microVerdict.sub}</div>
+        </div>`;
+    }
+
+    // ==================== TAB 2: UNIFIED PANORAMIC WEBGL 3D ====================
+    const glCanvas = document.getElementById('gl-canvas');
+    const glWrap = document.getElementById('gl-wrap');
+    const pinLayer = document.getElementById('pin-layer');
+    const gl = glCanvas.getContext('webgl', { antialias: true, alpha: false });
+
+    const camPresets = {
+      overview: { yaw: 0.18, pitch: 0.54, dist: 9.8, target: [0.0, 0.75, -0.25] },
+      kitchen:  { yaw: -0.42, pitch: 0.48, dist: 4.5, target: [-2.65, 0.72, -0.55] },
+      dining:   { yaw: -0.55, pitch: 0.46, dist: 5.2, target: [2.15, 0.85, -0.30] },
+      top:      { yaw: 0.0, pitch: 1.45, dist: 10.6, target: [0.0, 0.20, -0.25] }
+    };
+    let cam = { ...camPresets.overview, target: [...camPresets.overview.target] };
+
+    function mat4Perspective(fovy, aspect, near, far) {
+      const f = 1/Math.tan(fovy/2), nf = 1/(near-far);
+      return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+    }
+    function mat4LookAt(e, c, u) {
+      let zx=e[0]-c[0], zy=e[1]-c[1], zz=e[2]-c[2], l=Math.hypot(zx,zy,zz)||1; zx/=l; zy/=l; zz/=l;
+      let xx=u[1]*zz-u[2]*zy, xy=u[2]*zx-u[0]*zz, xz=u[0]*zy-u[1]*zx; l=Math.hypot(xx,xy,xz)||1; xx/=l; xy/=l; xz/=l;
+      let yx=zy*xz-zz*xy, yy=zz*xx-zx*xz, yz=zx*xy-zy*xx;
+      return new Float32Array([xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0, -(xx*e[0]+xy*e[1]+xz*e[2]), -(yx*e[0]+yy*e[1]+yz*e[2]), -(zx*e[0]+zy*e[1]+zz*e[2]), 1]);
+    }
+    function mat4Mul(a, b) {
+      const o = new Float32Array(16);
+      for (let i=0;i<4;i++) for (let j=0;j<4;j++) o[j*4+i]=a[i]*b[j*4]+a[4+i]*b[j*4+1]+a[8+i]*b[j*4+2]+a[12+i]*b[j*4+3];
+      return o;
+    }
+
+    let prog = null, loc = {}, posBuf, normBuf, colBuf, lPosBuf, lColBuf;
+    if (gl) {
+      const vs = `attribute vec3 aPos,aNorm,aColor; uniform mat4 uMVP; uniform float uIsLine; varying vec3 vC,vN; varying float vL;
+        void main(){ gl_Position=uMVP*vec4(aPos,1.0); vC=aColor; vN=aNorm; vL=uIsLine; }`;
+      const fs = `precision mediump float; varying vec3 vC,vN; varying float vL;
+        void main(){
+          if(vL>0.5){ gl_FragColor=vec4(vC,0.72); }
+          else {
+            vec3 n=vN/max(length(vN),0.0001);
+            float d1=max(dot(n,normalize(vec3(0.45,0.95,0.6))),0.0);
+            float d2=max(dot(n,normalize(vec3(-0.6,0.45,-0.5))),0.0);
+            gl_FragColor=vec4(vC*(0.56+0.14*n.y+0.34*d1+0.16*d2),1.0);
+          }
+        }`;
+      const mk = (t, s) => { const sh=gl.createShader(t); gl.shaderSource(sh,s); gl.compileShader(sh); return gl.getShaderParameter(sh,gl.COMPILE_STATUS)?sh:null; };
+      const vsh=mk(gl.VERTEX_SHADER,vs), fsh=mk(gl.FRAGMENT_SHADER,fs);
+      if (vsh && fsh) {
+        prog = gl.createProgram(); gl.attachShader(prog,vsh); gl.attachShader(prog,fsh); gl.linkProgram(prog);
+        if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          gl.useProgram(prog);
+          loc = { uMVP:gl.getUniformLocation(prog,'uMVP'), uIsLine:gl.getUniformLocation(prog,'uIsLine'),
+                  aPos:gl.getAttribLocation(prog,'aPos'), aNorm:gl.getAttribLocation(prog,'aNorm'), aCol:gl.getAttribLocation(prog,'aColor') };
+          posBuf=gl.createBuffer(); normBuf=gl.createBuffer(); colBuf=gl.createBuffer(); lPosBuf=gl.createBuffer(); lColBuf=gl.createBuffer();
+        } else prog = null;
+      }
+    }
+    if (!gl || !prog) document.getElementById('gl-fallback').classList.remove('hidden');
+
+    function hexToRgb(h) { h=h.replace('#',''); return [parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255]; }
+    function pushBox(tp,tn,tc,lp,lc,x,y,z,dx,dy,dz,rgb,edge) {
+      const x1=x+dx, y1=y+dy, z1=z+dz;
+      const faces = [
+        {n:[0,1,0],v:[[x,y1,z],[x,y1,z1],[x1,y1,z1],[x1,y1,z]]},
+        {n:[0,-1,0],v:[[x,y,z],[x1,y,z],[x1,y,z1],[x,y,z1]]},
+        {n:[0,0,1],v:[[x,y,z1],[x1,y,z1],[x1,y1,z1],[x,y1,z1]]},
+        {n:[0,0,-1],v:[[x1,y,z],[x,y,z],[x,y1,z],[x1,y1,z]]},
+        {n:[1,0,0],v:[[x1,y,z1],[x1,y,z],[x1,y1,z],[x1,y1,z1]]},
+        {n:[-1,0,0],v:[[x,y,z],[x,y,z1],[x,y1,z1],[x,y1,z]]}
+      ];
+      for (const f of faces) for (const k of [0,1,2,0,2,3]) { tp.push(...f.v[k]); tn.push(...f.n); tc.push(...rgb); }
+      if (edge) {
+        const es=[[x,y,z,x1,y,z],[x1,y,z,x1,y,z1],[x1,y,z1,x,y,z1],[x,y,z1,x,y,z],
+                  [x,y1,z,x1,y1,z],[x1,y1,z,x1,y1,z1],[x1,y1,z1,x,y1,z1],[x,y1,z1,x,y1,z],
+                  [x,y,z,x,y1,z],[x1,y,z,x1,y1,z],[x1,y,z1,x1,y1,z1],[x,y,z1,x,y1,z1]];
+        for (const e of es) { lp.push(e[0],e[1],e[2],e[3],e[4],e[5]); lc.push(...edge,...edge); }
+      }
+    }
+
+    function buildUnifiedGL() {
+      const C = getTheme();
+      const tp=[], tn=[], tc=[], lp=[], lc=[], pins=[];
+      const cx = mm => (mm - 4375) / 1000;
+      const cz = mm => (6300 - mm) / 1000;
+      const addCad = (x0,y0,z0,x1,y1,z1,rgb,edge) => pushBox(tp,tn,tc,lp,lc, cx(x0), z0/1000, cz(y1), (x1-x0)/1000, (z1-z0)/1000, (y1-y0)/1000, rgb, edge);
+      const pinCad = (x,y,z,text,tone) => pins.push({ pos:[cx(x), z/1000, cz(y)], text, tone });
+
+      const cFloor = hexToRgb(C.isLight ? '#ece8df' : '#2a3446');
+      const cWall  = hexToRgb(C.isLight ? '#dde3ea' : '#3d4c63');
+      const cPart  = hexToRgb(C.isLight ? '#cfd7e2' : '#4a5a73');
+      const cCab   = hexToRgb(C.isLight ? '#e4ddd2' : '#58677e');
+      const cEntry = hexToRgb(C.isLight ? '#b8a99a' : '#6b5f55');
+      const cCntr  = hexToRgb(C.isLight ? '#f4f4f5' : '#78889e');
+      const cOven  = hexToRgb(C.isLight ? '#1e293b' : '#141b27');
+      const cWarn  = hexToRgb('#f59e0b');
+      const cErr   = hexToRgb('#ef4444');
+      const cPri   = hexToRgb('#3b82f6');
+      const cWood  = hexToRgb(C.isLight ? '#cfa378' : '#a4754b');
+      const cDoor  = hexToRgb(C.isLight ? '#8b5e3c' : '#9c6c46');
+      const cFridge= hexToRgb(C.isLight ? '#cbd5e1' : '#64748b');
+      const cStove = hexToRgb('#111827');
+      const cEdge  = hexToRgb(C.isLight ? '#64748b' : '#cbd5e1');
+      const cGlass = hexToRgb('#38bdf8');
+      const E = cEdge;
+
+      addCad(0, 5600, -60, 8650, 8000, 0, cFloor, E);
+      addCad(4100, 4600, -60, 8650, 5600, 0, cFloor, E);
+
+      addCad(0, 7800, 0, 4550, 8000, 2350, cWall, E);
+      addCad(5650, 7800, 0, 8650, 8000, 2350, cWall, E);
+      addCad(0, 5600, 0, 200, 7800, 2350, cWall, E);
+      addCad(200, 5600, 0, 400, 5800, 950, cWall, E);
+      addCad(400, 5600, 0, 1000, 5800, 950, cWall, E);
+      addCad(400, 5660, 950, 1000, 5740, 1750, cGlass, cPri);
+      addCad(1000, 5600, 0, 4300, 5800, 950, cWall, E);
+      addCad(3000, 7100, 0, 3100, 7800, 2350, cPart, E);
+      addCad(3000, 5800, 0, 3100, 6300, 2350, cPart, E);
+      addCad(7850, 6400, 0, 7950, 7800, 2350, cPart, E);
+      addCad(7950, 6400, 0, 8650, 6500, 2350, cPart, E);
+
+      addCad(4550, 6800, 0, 4600, 7800, 2200, cDoor, E);
+      pinCad(5100, 7800, 2380, '入户门 1100', 'primary');
+
+      // Kitchen
+      addCad(200, 7540, 0, 450, 7800, 2300, cPart, E);
+      addCad(200, 5800, 0, 800, 7540, 800, cCab, E);
+      addCad(450, 7540, 0, 800, 7800, 800, cCab, E);
+      addCad(200, 5800, 800, 800, 7540, 830, cCntr, E);
+      addCad(450, 7540, 800, 800, 7800, 830, cCntr, E);
+      addCad(290, 6420, 825, 710, 7180, 845, cFridge, E);
+      addCad(800, 5800, 0, 3000, 6250, 800, cCab, E);
+      addCad(800, 5800, 800, 3000, 6250, 830, cCntr, E);
+      addCad(2500, 5840, 830, 2780, 6180, 1050, cFridge, cPri);
+      if (microMode === 'kitchen') {
+        // 20L Compact Microwave: 450W x 340D + 50mm rear vent = 390mm <= 450mm (fits cleanly inside!)
+        addCad(1880, 5850, 830, 2330, 6190, 1090, cFridge, cPri);
+        pinCad(2105, 6020, 1240, '20L 紧凑微波炉\n(深340+50散热 ≤450)', 'success');
+      } else {
+        pinCad(1900, 6000, 1180, '左台 450深 (嵌不进)', 'error');
+      }
+
+      addCad(800, 7200, 0, 860, 7800, 800, cCab, E);
+      addCad(860, 7200, 0, 1460, 7800, 800, cOven, E);
+      addCad(800, 7200, 800, 1460, 7800, 830, cCntr, E);
+      const isKitchOven = activePlan === 'plan2';
+      if (isKitchOven) {
+        addCad(1460, 7200, 0, 2460, 7800, 140, cCab, E);
+        addCad(1460, 7200, 600, 2460, 7800, 800, cCab, E);
+        addCad(1460, 7200, 140, 1660, 7800, 600, cCab, E);
+        addCad(2260, 7200, 140, 2460, 7800, 600, cCab, E);
+        addCad(1660, 7770, 140, 2260, 7800, 600, cCab, E);
+        addCad(1660, 7200, 140, 2260, 7770, 600, cOven, cWarn);
+        if (swOvenDoor.checked) {
+          addCad(1670, 6800, 140, 2250, 7200, 175, cErr, cWarn);
+          pinCad(1960, 6800, 520, '灶下开门剩 490!', 'error');
+        }
+      } else {
+        addCad(1460, 7200, 0, 2460, 7800, 800, cCab, E);
+      }
+      addCad(1460, 7200, 800, 3000, 7800, 830, cCntr, E);
+      addCad(2460, 7200, 0, 3000, 7800, 800, cCab, E);
+      addCad(1600, 7260, 830, 2380, 7720, 855, cStove, E);
+      addCad(1540, 7380, 1520, 2420, 7800, 2080, cOven, E);
+      pinCad(1980, 7500, 2180, isKitchOven ? '厨房灶下 50L' : '双灶(保原抽屉)', isKitchOven ? 'warning' : 'muted');
+
+      // Entry Foyer
+      addCad(3200, 7206, 0, 4110, 7800, 1920, cFridge, E);
+      pinCad(3655, 7500, 2060, '原冰箱位 600L', 'fg');
+      addCad(3120, 5800, 0, 4300, 6200, 2200, cEntry, E);
+
+      // Dining Room
+      addCad(5880, 7775, 1320, 6220, 7800, 1420, cStove, cWarn);
+      const isDiningOven = activePlan !== 'plan2';
+      if (isDiningOven) {
+        addCad(7250, 7130, 0, 7850, 7780, 850, cCab, E);
+        addCad(7250, 7130, 1310, 7850, 7780, 2350, cCab, E);
+        addCad(7250, 7755, 850, 7850, 7780, 1310, cCab, E);
+        addCad(7250, 7130, 850, 7850, 7155, 1310, cCab, E);
+        addCad(7820, 7155, 850, 7850, 7755, 1310, cCab, E);
+        addCad(7250, 7155, 850, 7820, 7755, 1310, cOven, cWarn);
+        pinCad(7550, 7450, 2460, '东墙 600 高柜\n50L 齐腰蒸烤', 'primary');
+        if (swOvenDoor.checked) addCad(6850, 7165, 850, 7250, 7745, 885, cStove, cWarn);
+        addCad(7250, 6520, 0, 7850, 7130, 850, cCab, E);
+        addCad(7250, 6520, 1480, 7850, 7130, 2350, cCab, E);
+        addCad(7810, 6520, 850, 7850, 7130, 1480, cCab, E);
+        if (microMode === 'dining') {
+          addCad(7320, 6580, 860, 7720, 7060, 1140, cFridge, cPri);
+          pinCad(7520, 6820, 1320, '独立微波炉', 'success');
+        }
+      } else {
+        addCad(7470, 6520, 0, 7850, 7780, 850, cCab, E);
+        addCad(7470, 6520, 1520, 7850, 7780, 2350, cCab, E);
+        if (microMode === 'dining') addCad(7490, 6900, 860, 7830, 7360, 1140, cFridge, cPri);
+        pinCad(7660, 7150, 2450, '380 薄餐边柜', 'success');
+      }
+
+      const isCompact = activePlan === 'plan1B';
+      const tw = isCompact ? 700 : 800, tl = isCompact ? 1200 : 1400;
+      const tx = activePlan === 'plan2' ? 5950 : (isCompact ? 5780 : 5670);
+      const ty = isCompact ? 5550 : 5850;
+      addCad(tx, ty, 730, tx+tw, ty+tl, 775, cWood, E);
+      [[tx+40,ty+40],[tx+tw-90,ty+40],[tx+40,ty+tl-90],[tx+tw-90,ty+tl-90]].forEach(([lx,ly])=>addCad(lx,ly,0,lx+50,ly+50,730,cWood,E));
+      const c1y = ty+180, c2y = ty+tl-560, westInv = activePlan === 'plan1A';
+      [c1y, c2y].forEach(cy => {
+        addCad(tx+tw+20, cy, 0, tx+tw+380, cy+380, 440, cCab, E);
+        addCad(tx+tw+340, cy, 440, tx+tw+380, cy+380, 800, cCab, E);
+        addCad(tx-380, cy, 0, tx-20, cy+380, 440, westInv?cErr:cCab, E);
+        addCad(tx-380, cy, 440, tx-340, cy+380, 800, westInv?cErr:cCab, E);
+      });
+      pinCad(tx+tw/2, ty+tl/2, 980,
+        activePlan==='plan1A' ? '1400×800 大桌\n西椅压入户门!' : (isCompact ? '1200×700 南移桌\n顺畅不挡门' : '1400×800 大桌\n宽松居中'),
+        activePlan==='plan1A' ? 'error' : 'success'
+      );
+
+      return {
+        triPos: new Float32Array(tp), triNorm: new Float32Array(tn), triCol: new Float32Array(tc),
+        linePos: new Float32Array(lp), lineCol: new Float32Array(lc), pins
+      };
+    }
+
+    function uploadIfDirty() {
+      if (!geomDirty || !gl || !prog) return;
+      cachedGeom = buildUnifiedGL();
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, cachedGeom.triPos, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, normBuf); gl.bufferData(gl.ARRAY_BUFFER, cachedGeom.triNorm, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, colBuf); gl.bufferData(gl.ARRAY_BUFFER, cachedGeom.triCol, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, lPosBuf); gl.bufferData(gl.ARRAY_BUFFER, cachedGeom.linePos, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, lColBuf); gl.bufferData(gl.ARRAY_BUFFER, cachedGeom.lineCol, gl.STATIC_DRAW);
+      geomDirty = false;
+    }
+
+    function resizeGL() {
+      if (!gl) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = glCanvas.clientWidth, h = glCanvas.clientHeight;
+      if (!w || !h) return;
+      const tw = Math.floor(w*dpr), th = Math.floor(h*dpr);
+      if (glCanvas.width !== tw || glCanvas.height !== th) { glCanvas.width = tw; glCanvas.height = th; }
+      gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    }
+
+    function renderGL() {
+      if (!gl || !prog) return;
+      const w = glCanvas.clientWidth, h = glCanvas.clientHeight;
+      if (!w || !h) return;
+      uploadIfDirty();
+      const C = getTheme();
+      const bg = hexToRgb(C.isLight ? '#f4f6f9' : '#0b1120');
+      gl.clearColor(bg[0], bg[1], bg[2], 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+      gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.0, 1.0);
+
+      const ex = cam.target[0] + cam.dist * Math.cos(cam.pitch) * Math.sin(cam.yaw);
+      const ey = cam.target[1] + cam.dist * Math.sin(cam.pitch);
+      const ez = cam.target[2] + cam.dist * Math.cos(cam.pitch) * Math.cos(cam.yaw);
+      const mvp = mat4Mul(mat4Perspective(42*Math.PI/180, w/h, 0.1, 50.0), mat4LookAt([ex,ey,ez], cam.target, [0,1,0]));
+
+      gl.uniformMatrix4fv(loc.uMVP, false, mvp);
+      gl.uniform1f(loc.uIsLine, 0.0); gl.disable(gl.BLEND); gl.depthMask(true);
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos,3,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, normBuf); gl.enableVertexAttribArray(loc.aNorm); gl.vertexAttribPointer(loc.aNorm,3,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, colBuf); gl.enableVertexAttribArray(loc.aCol); gl.vertexAttribPointer(loc.aCol,3,gl.FLOAT,false,0,0);
+      gl.drawArrays(gl.TRIANGLES, 0, cachedGeom.triPos.length / 3);
+
+      gl.uniform1f(loc.uIsLine, 1.0); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthMask(false); gl.disableVertexAttribArray(loc.aNorm); gl.vertexAttrib3f(loc.aNorm, 0, 1, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, lPosBuf); gl.vertexAttribPointer(loc.aPos,3,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, lColBuf); gl.vertexAttribPointer(loc.aCol,3,gl.FLOAT,false,0,0);
+      gl.drawArrays(gl.LINES, 0, cachedGeom.linePos.length / 3);
+      gl.depthMask(true); gl.disable(gl.BLEND);
+
+      pinLayer.innerHTML = '';
+      if (swGuides.checked && cachedGeom) {
+        const toneMap = {
+          primary:'border-[var(--primary)] text-[var(--primary)]', success:'border-[var(--success)] text-[var(--success)]',
+          warning:'border-[var(--warning)] text-[var(--warning)]', error:'border-[var(--error)] text-[var(--error)]',
+          muted:'border-[var(--border)] text-[var(--muted-foreground)]', fg:'border-[var(--border)] text-[var(--foreground)]'
+        };
+        const placed = [];
+        for (const p of cachedGeom.pins) {
+          const [x,y,z] = p.pos;
+          const cx=mvp[0]*x+mvp[4]*y+mvp[8]*z+mvp[12], cy=mvp[1]*x+mvp[5]*y+mvp[9]*z+mvp[13], cw=mvp[3]*x+mvp[7]*y+mvp[11]*z+mvp[15];
+          if (cw <= 0.1) continue;
+          let sx=(cx/cw*0.5+0.5)*w, sy=(1-(cy/cw*0.5+0.5))*h;
+          if (sx<-40||sx>w+40||sy<-20||sy>h+20) continue;
+          sx=Math.max(76,Math.min(w-76,sx)); sy=Math.max(40,Math.min(h-10,sy));
+          for (const pr of placed) if (Math.abs(sx-pr.x)<115 && Math.abs(sy-pr.y)<36) sy=Math.max(40,pr.y-38);
+          placed.push({x:sx,y:sy});
+          const el=document.createElement('div');
+          el.className=`pin-label px-2 py-1 rounded-md bg-[var(--card)]/92 border text-xs font-medium shadow-sm ${toneMap[p.tone]||toneMap.fg}`;
+          el.style.left=`${sx}px`; el.style.top=`${sy}px`; el.textContent=p.text;
+          pinLayer.appendChild(el);
+        }
+      }
+    }
+
+    let dragging=false, lx=0, ly=0;
+    glCanvas.addEventListener('pointerdown', e => { dragging=true; lx=e.clientX; ly=e.clientY; glCanvas.setPointerCapture(e.pointerId); });
+    glCanvas.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      cam.yaw -= (e.clientX-lx)*0.008;
+      cam.pitch = Math.max(0.08, Math.min(1.48, cam.pitch+(e.clientY-ly)*0.006));
+      lx=e.clientX; ly=e.clientY; renderGL();
+    });
+    const endDrag = () => { dragging=false; };
+    glCanvas.addEventListener('pointerup', endDrag);
+    glCanvas.addEventListener('pointercancel', endDrag);
+    glCanvas.addEventListener('wheel', e => {
+      e.preventDefault(); cam.dist = Math.max(2.6, Math.min(15.0, cam.dist*(e.deltaY>0?1.08:0.92))); renderGL();
+    }, { passive: false });
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.cam;
+        document.querySelectorAll('.cam-btn').forEach(b => {
+          const on = b.dataset.cam === key;
+          b.dataset.active = on ? 'true' : 'false';
+          b.classList.toggle('text-[var(--muted-foreground)]', !on);
+        });
+        const p = camPresets[key];
+        cam = { ...p, target: [...p.target] };
+        renderGL();
+      });
+    });
+
+    // ==================== TAB 3: UNIFIED-SCALE CROSS-SECTIONS ====================
+    function drawErgoSVGs() {
+      const C = getTheme();
+      const ovenBg = C.isLight ? '#1e293b' : '#0b1120';
+      const s = 1/7, fy = 262;
+      document.getElementById('ergo-svg-a').innerHTML = `
+        <line x1="15" y1="${fy}" x2="415" y2="${fy}" stroke="${C.border}" stroke-width="2" />
+        <line x1="91" y1="22" x2="91" y2="${fy}" stroke="${C.primary}" stroke-width="1.5" stroke-dasharray="5 4" />
+        <text x="91" y="16" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">入户门东口</text>
+        <rect x="93" y="${fy-107}" width="${800*s}" height="8" fill="${C.warning}" fill-opacity="0.7" stroke="${C.warning}" />
+        <line x1="100" y1="${fy-99}" x2="100" y2="${fy}" stroke="${C.warning}" stroke-width="2" />
+        <line x1="200" y1="${fy-99}" x2="200" y2="${fy}" stroke="${C.warning}" stroke-width="2" />
+        <text x="150" y="${fy-115}" text-anchor="middle" fill="${C.warning}" font-size="12">800 餐桌</text>
+        <rect x="${405-600*s}" y="${fy-235}" width="${600*s}" height="235" fill="${C.card}" stroke="${C.border}" stroke-width="1.5" />
+        <rect x="${405-580*s}" y="${fy-186}" width="${560*s}" height="65" fill="${ovenBg}" stroke="${C.primary}" stroke-width="2" />
+        <text x="${405-300*s}" y="${fy-149}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">50L 蒸烤</text>
+        <rect x="${405-1000*s}" y="${fy-126}" width="${400*s}" height="6" fill="${C.primary}" />
+        <rect x="207" y="${fy-186}" width="55" height="186" fill="${C.error}" fill-opacity="0.10" stroke="${C.error}" stroke-dasharray="4 3" />
+        <text x="235" y="${fy-194}" text-anchor="middle" fill="${C.error}" font-size="12" font-weight="600">原桌剩~380</text>
+        <text x="235" y="${fy-65}" text-anchor="middle" fill="${C.success}" font-size="12" font-weight="600">离地 850</text>
+        <line x1="91" y1="${fy+18}" x2="405" y2="${fy+18}" stroke="${C.muted}" stroke-width="1.2" />
+        <text x="248" y="${fy+34}" text-anchor="middle" fill="${C.fg}" font-size="12">东墙至入户门总净跨 2200 mm</text>`;
+      document.getElementById('ergo-svg-b').innerHTML = `
+        <line x1="15" y1="${fy}" x2="415" y2="${fy}" stroke="${C.border}" stroke-width="2" />
+        <rect x="75" y="${fy-117}" width="${450*s}" height="117" fill="${C.card}" stroke="${C.border}" stroke-width="1.5" />
+        <text x="${75+225*s}" y="${fy-52}" text-anchor="middle" fill="${C.muted}" font-size="12">左 450</text>
+        <rect x="${75+1340*s}" y="${fy-117}" width="${600*s}" height="117" fill="${C.card}" stroke="${C.border}" stroke-width="1.5" />
+        <rect x="${75+1410*s}" y="${fy-123}" width="${460*s}" height="6" fill="#18181b" />
+        <rect x="${75+1410*s}" y="${fy-117}" width="${460*s}" height="24" fill="${C.warning}" fill-opacity="0.25" stroke="${C.warning}" stroke-dasharray="3 2" />
+        <text x="${75+1640*s}" y="${fy-132}" text-anchor="middle" fill="${C.warning}" font-size="12">灶壳+燃气管</text>
+        <rect x="${75+1360*s}" y="${fy-85}" width="${560*s}" height="65" fill="${ovenBg}" stroke="${C.warning}" stroke-width="2" />
+        <text x="${75+1640*s}" y="${fy-48}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">50L 灶下</text>
+        <rect x="${75+940*s}" y="${fy-25}" width="${400*s}" height="6" fill="${C.error}" />
+        <rect x="${75+450*s}" y="${fy-117}" width="${490*s}" height="117" fill="${C.error}" fill-opacity="0.10" stroke="${C.error}" stroke-dasharray="4 3" />
+        <text x="${75+695*s}" y="${fy-185}" text-anchor="middle" fill="${C.error}" font-size="12" font-weight="600">开门仅剩 490</text>
+        <circle cx="198" cy="${fy-128}" r="11" fill="none" stroke="${C.fg}" stroke-width="2" />
+        <line x1="192" y1="${fy-118}" x2="162" y2="${fy-72}" stroke="${C.fg}" stroke-width="2.2" />
+        <line x1="186" y1="${fy-105}" x2="232" y2="${fy-60}" stroke="${C.fg}" stroke-width="2" />
+        <line x1="162" y1="${fy-72}" x2="170" y2="${fy}" stroke="${C.fg}" stroke-width="2.2" />
+        <line x1="162" y1="${fy-72}" x2="188" y2="${fy}" stroke="${C.fg}" stroke-width="2.2" />
+        <line x1="75" y1="${fy+18}" x2="${75+1940*s}" y2="${fy+18}" stroke="${C.muted}" stroke-width="1.2" />
+        <text x="${75+970*s}" y="${fy+34}" text-anchor="middle" fill="${C.fg}" font-size="12">厨房总净宽 1940 = 450 + 890 + 600</text>`;
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => {
+        if (activeTab === 'pano3d') { resizeGL(); renderGL(); }
+      }).observe(glWrap);
+    }
+    window.addEventListener('themechange', () => {
+      geomDirty = true;
+      drawPanoSVG();
+      if (activeTab === 'pano3d') renderGL();
+      if (activeTab === 'ergo') drawErgoSVGs();
+    });
+
+    drawPanoSVG();
+    drawErgoSVGs();
+  </script>
+</body>
+</html>

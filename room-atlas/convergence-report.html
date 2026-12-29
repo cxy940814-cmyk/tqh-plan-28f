@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>国贸天琴海 28F 东户 · 客厅风格收敛与双人共识复盘报告</title>
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --surface: #FFFFFF;
+    --surface-soft: #F3EFE8;
+    --ink: #1F1E1C;
+    --ink-2: #54504A;
+    --muted: #847E75;
+    --border: #E6E0D6;
+    --oak: #8B735B;
+    --oak-soft: #EFE8DF;
+    --cxy: #3B5B78;
+    --cxy-soft: #EAF0F6;
+    --cjj: #9E6254;
+    --cjj-soft: #F7ECE9;
+    --ok: #2F6B55;
+    --ok-soft: #E8F3EE;
+    --warn: #A86F2C;
+    --warn-soft: #FBF2E4;
+    --bad: #A6443C;
+    --bad-soft: #FAEBEA;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(31, 30, 28, 0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Sticky Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--oak);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 13px;
+  }
+  .nav-links a {
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color .15s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .btn:hover { border-color: var(--oak); background: var(--oak-soft); }
+  .btn-primary {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .btn-primary:hover { background: #36332E; border-color: #36332E; color: #fff; }
+
+  /* Main Container */
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5F0E7 100%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px 42px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,115,91,0.12) 0%, rgba(139,115,91,0) 70%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--oak);
+    background: var(--oak-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 3.6vw, 38px);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .hero-verdict {
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: var(--ink-2);
+    max-width: 820px;
+    margin-bottom: 28px;
+  }
+  .hero-verdict strong {
+    color: var(--ink);
+    background: linear-gradient(transparent 62%, rgba(139,115,91,0.22) 62%);
+    padding: 0 2px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .kpi {
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .kpi-num {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .kpi-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin-top: 4px;
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Section Headings */
+  section { margin-top: 48px; }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .sec-kicker {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--oak);
+    margin-bottom: 4px;
+  }
+  .sec-title {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .sec-desc {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    max-width: 680px;
+  }
+
+  /* Baseline Grid */
+  .baseline-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+  .baseline-img-wrap {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: zoom-in;
+  }
+  .baseline-img-wrap img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+  }
+  .orient-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .orient-pill {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .orient-pill b { display: block; font-size: 12.5px; color: var(--ink); }
+  .orient-pill span { color: var(--muted); font-size: 11px; }
+
+  .rule-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .rule-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+  }
+  .rule-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .rule-item h4 { font-size: 14px; margin-bottom: 2px; }
+  .rule-item p { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+
+  /* Style Spectrum Chart */
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .pill-btn.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: -1px;
+  }
+  .chart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .chart-row {
+    display: grid;
+    grid-template-columns: 138px 1fr 118px;
+    gap: 14px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #FCFBF9;
+    border: 1px solid #EFEAE2;
+  }
+  .chart-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .chart-name small {
+    display: block;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .bar-track {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bar-bg {
+    flex: 1;
+    height: 10px;
+    background: #ECE7DF;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width .4s ease;
+  }
+  .bar-fill.cxy { background: var(--cxy); }
+  .bar-fill.cjj { background: var(--cjj); }
+  .bar-val {
+    width: 44px;
+    text-align: right;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-val.cxy { color: var(--cxy); }
+  .bar-val.cjj { color: var(--cjj); }
+  .tag-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tag-ok { background: var(--ok-soft); color: var(--ok); }
+  .tag-warn { background: var(--warn-soft); color: var(--warn); }
+  .tag-bad { background: var(--bad-soft); color: var(--bad); }
+  .tag-neutral { background: var(--surface-soft); color: var(--ink-2); }
+
+  /* Insight Strip */
+  .insight-strip {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .insight-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 16px;
+  }
+  .insight-box h4 { font-size: 13.5px; margin-bottom: 5px; }
+  .insight-box p { font-size: 12.5px; color: var(--ink-2); }
+
+  /* 6-Dim Round 3 Decisions */
+  .pair-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .pair-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+  .pair-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .pair-title {
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .pair-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .opt-box {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #FCFBF9;
+    transition: border-color .15s;
+  }
+  .opt-box.winner {
+    border-color: var(--ok);
+    background: #F6FBF8;
+  }
+  .opt-img-wrap {
+    position: relative;
+    cursor: zoom-in;
+  }
+  .opt-img-wrap img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+  }
+  .opt-ribbon {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(31, 30, 28, 0.78);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+  .opt-box.winner .opt-ribbon { background: var(--ok); }
+  .opt-body {
+    padding: 13px 14px;
+  }
+  .opt-label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .votes {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .v-chip {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .v-like { background: var(--ok-soft); color: var(--ok); }
+  .v-ok { background: var(--warn-soft); color: var(--warn); }
+  .v-dis { background: var(--bad-soft); color: var(--bad); }
+
+  .verdict-bar {
+    margin-top: 14px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    border-left: 4px solid var(--oak);
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .verdict-bar strong { color: var(--ink); }
+  .verdict-bar.is-ok { border-left-color: var(--ok); background: var(--ok-soft); }
+  .verdict-bar.is-warn { border-left-color: var(--warn); background: var(--warn-soft); }
+
+  /* Spec Table */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 680px;
+  }
+  th, td {
+    text-align: left;
+    padding: 13px 16px;
+    border-bottom: 1px solid #EFEAE2;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-soft);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+    letter-spacing: 0.03em;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Checklist */
+  .check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .check-card {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    cursor: pointer;
+    transition: border-color .15s;
+  }
+  .check-card:hover { border-color: var(--oak); }
+  .check-card input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--ok);
+    flex-shrink: 0;
+  }
+  .check-card h4 { font-size: 14px; margin-bottom: 3px; }
+  .check-card p { font-size: 12.5px; color: var(--ink-2); }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 17, 15, 0.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    max-width: 1080px;
+    width: 100%;
+    text-align: center;
+  }
+  .lightbox-inner img {
+    width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+  .lightbox-cap {
+    color: #EFEAE2;
+    font-size: 13.5px;
+    margin-top: 12px;
+  }
+
+  footer {
+    margin-top: 52px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Mobile Responsive (iPhone 15/17 Pro Max friendly) */
+  @media (max-width: 860px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .baseline-grid { grid-template-columns: 1fr; }
+    .insight-strip { grid-template-columns: 1fr; }
+    .pair-opts { grid-template-columns: 1fr; }
+    .check-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 20px 14px 60px; }
+    .hero { padding: 24px 18px; border-radius: 18px; }
+    .topbar-inner { padding: 10px 14px; }
+    .chart-row { grid-template-columns: 1fr; gap: 8px; }
+    .orient-bar { grid-template-columns: 1fr; }
+  }
+
+  /* Print to PDF */
+  @media print {
+    .topbar, .filter-pills, .lightbox { display: none !important; }
+    body { background: #fff; }
+    .wrap { padding: 0; max-width: 100%; }
+    .hero, .card, .pair-card { box-shadow: none; break-inside: avoid; }
+    section { margin-top: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>国贸天琴海 28F 东户 · 客厅风格收敛复盘</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#overview">总览结论</a>
+      <a href="#baseline">实景与红线</a>
+      <a href="#spectrum">双人广角光谱</a>
+      <a href="#decisions">28F 实景 6 维决选</a>
+      <a href="#specs">落地参数清单</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn" href="./index.html">← 返回图鉴</a>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ 导出 PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section id="overview" class="hero" style="margin-top:0">
+    <div class="eyebrow">客户复盘报告 · v1.0 双人收敛版 · 2026-12-29</div>
+    <h1>厦门湖里国贸天琴海 28F 东户<br>客厅风格收敛与双人共识复盘</h1>
+    <p class="hero-verdict">
+      经过两轮盲测训练与天琴海 28F 真实户型 1:1 单变量对比，双方已高度收敛至：
+      <strong>「现代极简 × 柔和奶油底色 × 栖月灰棕木质 · 零眩光分层暖光 · 扫地机全屋畅通」</strong>。
+      所有强主题、重装饰与冷白眩光方案已 100% 排除，具备直接移交人工设计师深化落地的成熟条件。
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-num">427 次</div>
+        <div class="kpi-label">累计有效盲测训练</div>
+        <div class="kpi-sub">CXY 246 张 · CJJ 181 张</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num">172 张</div>
+        <div class="kpi-label">双人同图重叠对照</div>
+        <div class="kpi-sub">113 广角实景 + 12 张 28F 定制</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num">6 / 6 项</div>
+        <div class="kpi-label">28F 实景核心维度收口</div>
+        <div class="kpi-sub">3 项直接定案 · 3 项低冲突折中</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num">4 条</div>
+        <div class="kpi-label">不可妥协硬装与生活红线</div>
+        <div class="kpi-sub">保灰砖 · 护剪力墙 · 防眩 · 扫地机</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: BASELINE & RED LINES -->
+  <section id="baseline">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">01 · Architectural Baseline</div>
+        <h2 class="sec-title">天琴海 28F 东户实景基线与 4 条锁定红线</h2>
+      </div>
+      <p class="sec-desc">所有方案推演均严格锚定自家实景左右朝向与既有精装硬条件，杜绝镜像误判与不可落地效果图。</p>
+    </div>
+
+    <div class="baseline-grid">
+      <div class="card">
+        <div class="baseline-img-wrap" onclick="openLightbox('../assets/renders_v2/living_v2.jpg', '天琴海 28F 东户实景基准视角（左东墙沙发 · 中南向阳台 · 右西墙电视）')">
+          <img src="../assets/renders_v2/living_v2.jpg" alt="天琴海 28F 东户客厅实景基准图">
+        </div>
+        <div class="orient-bar">
+          <div class="orient-pill">
+            <b>← 左侧：东墙沙发位</b>
+            <span>总长 3010mm（沙发 2350mm）</span>
+          </div>
+          <div class="orient-pill">
+            <b>↑ 正中：正南封闭阳台</b>
+            <span>TM2225 推拉门 · 开间 3175mm</span>
+          </div>
+          <div class="orient-pill">
+            <b>→ 右侧：西墙电视墙</b>
+            <span>2640mm · 200mm 剪力墙 H101</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="rule-list">
+          <div class="rule-item">
+            <div class="rule-ico">🧱</div>
+            <div>
+              <h4>保留现有浅灰亮面大砖（绝不砸砖）</h4>
+              <p>完整保留原装浅灰米灰大理石纹亮面大砖与金属踢脚线，通过木色温度、哑光墙面与暖光去冷感。</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-ico">📐</div>
+            <div>
+              <h4>严守 200mm 西墙剪力墙结构安全</h4>
+              <p>电视墙背靠主卧 A（结构块 H101），绝不开槽嵌壁；85″ 超薄壁挂须确保膨胀螺丝穿透饰面锚入混凝土。</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-ico">💡</div>
+            <div>
+              <h4>拒绝冷白光与亮面砖直射眩光</h4>
+              <p>完整保留原装弧角灯槽吊顶与空调出风口；试灯起点锁定：客厅 3000–3500K、书房 3500K、卧室 2700–3000K。</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-ico">🤖</div>
+            <div>
+              <h4>扫地机器人全屋畅通硬刚需</h4>
+              <p>所有落地家具必须高细脚离地 ≥13–15cm，电视柜与墙面柜体全部壁挂悬空 ≥20cm；无法通过的落地款一律不考虑。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: WIDE-ANGLE SPECTRUM -->
+  <section id="spectrum">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">02 · Blind-Test Analytics</div>
+        <h2 class="sec-title">113 张高清广角实景：双人审美光谱对比</h2>
+      </div>
+      <div class="filter-pills" id="spectrumFilters">
+        <button class="pill-btn active" data-filter="all">全部风格 (15)</button>
+        <button class="pill-btn" data-filter="top">✅ 双人共识 Top 5</button>
+        <button class="pill-btn" data-filter="ban">🚫 双人一致排除</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="legend-row">
+        <span><i class="legend-dot" style="background:var(--cxy)"></i><strong>CXY 喜爱率</strong>（纯广角盲测）</span>
+        <span><i class="legend-dot" style="background:var(--cjj)"></i><strong>CJJ 综合认可度</strong>（喜欢 + 0.5×方向对）</span>
+        <span style="color:var(--muted)">注：已剔除局部特写干扰，确保客观反映全屋空间观感</span>
+      </div>
+
+      <div class="chart-list" id="spectrumChart"></div>
+
+      <div class="insight-strip">
+        <div class="insight-box">
+          <h4>🎯 共同甜蜜点（0 踩雷交集）</h4>
+          <p><strong>奶油木质（100% / 87.5%）</strong>、<strong>轻中古（100% / 66.7%）</strong>、<strong>原木柔和（72.7% / 54.5%）</strong>与<strong>意式极简（含 CJJ 超喜欢）</strong>构成双人最稳审美交集。</p>
+        </div>
+        <div class="insight-box">
+          <h4>🚫 双人 100% 统一排除</h4>
+          <p><strong>黑白灰极简、侘寂微水泥、宋式新中式、南洋复古、包豪斯混搭、工业风、法式/美式/欧式古典</strong>双人共同喜欢均为 0%，设计师无需再试探。</p>
+        </div>
+        <div class="insight-box">
+          <h4>⚖️ 真实户型下的自然合流</h4>
+          <p>广角阶段两人对「深木 vs 浅木」略有倾向差，但落回天琴海真实浅灰亮面砖后，双方自然合流到<strong>中性灰棕木（栖月橡木调）+ 奶白高脚极简布艺</strong>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 6-DIM ROUND 3 DECISIONS -->
+  <section id="decisions">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">03 · 1:1 Single-Variable Decisions</div>
+        <h2 class="sec-title">天琴海 28F 实景 6 维决选复盘（点击大图可放大）</h2>
+      </div>
+      <p class="sec-desc">全部 12 张图均基于自家实景统一生成、全高脚/悬空利好扫地机，严格单变量逐项收敛。</p>
+    </div>
+
+    <div class="pair-grid" id="pairGrid"></div>
+  </section>
+
+  <!-- SECTION 4: FINAL SPEC MATRIX & CLIENT SIGN-OFF -->
+  <section id="specs">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">04 · Actionable Blueprint</div>
+        <h2 class="sec-title">客厅最终收敛落地方案与业主签核</h2>
+      </div>
+      <p class="sec-desc">本表可直接作为后续《人工设计师移交简报》的核心设计输入；定制下单前仍须以现场激光复尺为准。</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%">空间 / 模块</th>
+            <th style="width:28%">双人收敛定案</th>
+            <th style="width:26%">尺寸与扫地机刚需指标</th>
+            <th style="width:30%">施工红线与采购注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>整体风格定位</strong></td>
+            <td>现代极简 × 柔和奶油底色 × 栖月灰棕木质（极克制轻中古线条）</td>
+            <td>客厅净开间 3175mm；留白优先，拒绝繁复摆件</td>
+            <td>彻底排除冷硬黑白灰、微水泥侘寂、法式雕花与重口复古</td>
+          </tr>
+          <tr>
+            <td><strong>右侧西墙电视墙</strong><br><span style="color:var(--muted);font-size:11.5px">2640mm · 剪力墙 H101</span></td>
+            <td>85″ 超薄壁挂电视 + 悬空一字电视柜 + 靠阳台侧 55cm 竖向中性灰棕木格栅与 3000K 洗墙灯带</td>
+            <td>悬空柜底部离地 <strong>≥20cm</strong>（扫地机全底直进）；柜深 ≤300mm 保过道</td>
+            <td>剪力墙绝不开槽；膨胀螺丝穿透石膏饰面锚入混凝土；格栅顺势修饰接线面板</td>
+          </tr>
+          <tr>
+            <td><strong>左侧东墙沙发区</strong><br><span style="color:var(--muted);font-size:11.5px">3010mm · 轻质隔墙</span></td>
+            <td>奶白 / 燕麦色极简低背高脚布艺沙发 + 高细脚轻盈矩形茶几（中性灰棕木）</td>
+            <td>沙发长约 2350mm，底脚净高 <strong>≥13–15cm</strong>；茶几离地 <strong>≥15cm</strong>；不塞单椅</td>
+            <td>严禁落地无脚模块沙发与贴地墩子茶几；阳台侧留 660mm 通畅动线</td>
+          </tr>
+          <tr>
+            <td><strong>原装吊顶与夜景灯光</strong></td>
+            <td>保留原装弧角回字形灯槽与空调口；<strong>取消中心吸顶灯</strong>，改防眩筒灯 + 3000K 灯槽/柜底灯 + 落地钓鱼灯</td>
+            <td>客厅色温锁定 <strong>3000–3500K</strong>（高显指 Ra≥95，深杯防眩 UGR&lt;16）</td>
+            <td>彻底杜绝 5000K+ 冷白与中心主灯在亮面灰砖上的镜像眩光</td>
+          </tr>
+          <tr>
+            <td><strong>地面与地毯策略</strong></td>
+            <td>完整保留现有浅灰亮面大砖；<strong>入住初期裸砖不铺地毯</strong></td>
+            <td>扫地机器人全屋无爬坡、零缠绕、回洗基站效率最高</td>
+            <td>冬季如确需暖脚感，后期可随时可逆加铺 ≤6mm 无流苏可机洗平织毯</td>
+          </tr>
+          <tr>
+            <td><strong>墙面乳胶漆</strong></td>
+            <td>低光泽哑光漆：锁定<strong>低饱和暖雾灰白 / 极浅可可蛋奶</strong>区间（现场小样最终定色）</td>
+            <td>顶面保持纯净暖白拉高层高，侧墙微暖压低灰砖反光</td>
+            <td>务必在配好<strong>中性灰棕木色板</strong>与 <strong>3000K 暖光</strong>下实墙试刷 1㎡ 后最终拍板</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="check-grid" id="signoffGrid">
+      <label class="check-card">
+        <input type="checkbox" data-key="chk_wall_sample">
+        <div>
+          <h4>待现场小样确认 ①：墙面浅暖灰白 vs 极浅可可蛋奶</h4>
+          <p>在已锁定的中性灰棕木色板旁，现场试刷 1㎡ 实墙并开 3000K 傍晚灯效共同拍板。</p>
+        </div>
+      </label>
+      <label class="check-card">
+        <input type="checkbox" data-key="chk_tv_grate">
+        <div>
+          <h4>待双人微确认 ②：西墙靠阳台侧 55cm 竖向格栅细节</h4>
+          <p>确认采用中性灰棕木格栅 + 3000K 洗墙灯带（替代易落灰开放格），顺势隐藏接线面板。</p>
+        </div>
+      </label>
+      <label class="check-card">
+        <input type="checkbox" data-key="chk_no_rug">
+        <div>
+          <h4>待双人微确认 ③：入住初期先裸砖不铺地毯</h4>
+          <p>优先满足扫地机全屋畅通与零维护，冬季按需再决定是否加铺 ≤6mm 无流苏超薄平织毯。</p>
+        </div>
+      </label>
+      <label class="check-card">
+        <input type="checkbox" data-key="chk_handoff_go">
+        <div>
+          <h4>确认签核 ④：可以进入《人工设计师移交简报》正式生成</h4>
+          <p>勾选后即可将本复盘成果直接转为设计师可执行的施工/软装任务书与现场复尺清单。</p>
+        </div>
+      </label>
+    </div>
+  </section>
+
+  <footer>
+    <span>厦门湖里国贸天琴海 28F 东户 · 客厅风格收敛复盘报告（面向客户可视化版）</span>
+    <span>数据基准：CXY (246) + CJJ (181) · 生成日期：2026-12-29 · 定制下单前须以现场激光复尺为准</span>
+  </footer>
+</main>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-inner">
+    <img id="lbImg" src="" alt="">
+    <div class="lightbox-cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script>
+  // 1. 113-card XHS Pure Wide-Angle Dual Spectrum Data (exact verified figures)
+  const SPECTRUM_DATA = [
+    { name: '奶油胡桃木', n: 4,  cxy: 100.0, cjj: 87.5, tag: 'top', badge: '🏆 最强共识 · 0踩雷', cls: 'tag-ok' },
+    { name: '轻中古风',   n: 6,  cxy: 100.0, cjj: 66.7, tag: 'top', badge: '🏆 高共识 · 0踩雷',   cls: 'tag-ok' },
+    { name: '原木柔和',   n: 11, cxy: 72.7,  cjj: 54.5, tag: 'top', badge: '🏆 稳健共识 · 0踩雷', cls: 'tag-ok' },
+    { name: '意式极简',   n: 10, cxy: 100.0, cjj: 35.0, tag: 'top', badge: '⭐ 含 CJJ 超喜欢',     cls: 'tag-ok' },
+    { name: '现代原木灰砖', n: 4, cxy: 50.0, cjj: 62.5, tag: 'top', badge: '✅ 灰砖友好 · 0踩雷', cls: 'tag-ok' },
+    { name: '静奢轻奢',   n: 7,  cxy: 100.0, cjj: 28.6, tag: 'mid', badge: 'CXY 强偏爱',          cls: 'tag-warn' },
+    { name: '胡桃木电视墙', n: 3, cxy: 33.3, cjj: 66.7, tag: 'mid', badge: 'CJJ 偏爱细节',        cls: 'tag-warn' },
+    { name: '灰砖意式实景', n: 8, cxy: 37.5, cjj: 43.8, tag: 'mid', badge: '重搭配挑质感',        cls: 'tag-neutral' },
+    { name: '奶白布艺沙发', n: 9, cxy: 22.2, cjj: 50.0, tag: 'mid', badge: 'CJJ 偏柔和软包',      cls: 'tag-neutral' },
+    { name: '法式奶油',   n: 7,  cxy: 57.1,  cjj: 21.4, tag: 'mid', badge: '偏甜腻·克制使用',     cls: 'tag-neutral' },
+    { name: '黑白灰极简', n: 7,  cxy: 28.6,  cjj: 0.0,  tag: 'ban', badge: '🚫 0共喜 · 偏冷硬',   cls: 'tag-bad' },
+    { name: '侘寂微水泥', n: 6,  cxy: 0.0,   cjj: 25.0, tag: 'ban', badge: '🚫 0共喜 · 排除',     cls: 'tag-bad' },
+    { name: '宋式新中式', n: 5,  cxy: 20.0,  cjj: 10.0, tag: 'ban', badge: '🚫 0共喜 · 排除',     cls: 'tag-bad' },
+    { name: '南洋复古',   n: 5,  cxy: 20.0,  cjj: 10.0, tag: 'ban', badge: '🚫 0共喜 · 排除',     cls: 'tag-bad' },
+    { name: '包豪斯混搭', n: 4,  cxy: 0.0,   cjj: 12.5, tag: 'ban', badge: '🚫 0共喜 · 排除',     cls: 'tag-bad' }
+  ];
+
+  function renderSpectrum(filter) {
+    const host = document.getElementById('spectrumChart');
+    const list = SPECTRUM_DATA.filter(d => filter === 'all' ? true : d.tag === filter);
+    host.innerHTML = list.map(d => `
+      <div class="chart-row">
+        <div class="chart-name">${d.name}<small>广角重叠 ${d.n} 套</small></div>
+        <div class="bars">
+          <div class="bar-track">
+            <div class="bar-bg"><div class="bar-fill cxy" style="width:${d.cxy}%"></div></div>
+            <span class="bar-val cxy">${d.cxy.toFixed(0)}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-bg"><div class="bar-fill cjj" style="width:${d.cjj}%"></div></div>
+            <span class="bar-val cjj">${d.cjj.toFixed(0)}%</span>
+          </div>
+        </div>
+        <div style="text-align:right"><span class="tag-badge ${d.cls}">${d.badge}</span></div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('spectrumFilters').addEventListener('click', e => {
+    const btn = e.target.closest('.pill-btn');
+    if (!btn) return;
+    document.querySelectorAll('#spectrumFilters .pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderSpectrum(btn.dataset.filter);
+  });
+  renderSpectrum('all');
+
+  // 2. Round 3 Tianqinhai 28F 6-Dimension Real-Layout Decisions
+  const DECISIONS = [
+    {
+      title: '1. 原装弧角灯槽吊顶 · 夜景灯光方案',
+      status: '🏆 100% 双人共识',
+      statusCls: 'tag-ok',
+      verdictCls: 'is-ok',
+      verdict: '<strong>定案：</strong>保留天琴海原装弧角灯槽与空调出风口，<strong>取消中心吸顶主灯</strong>，改为周边深防眩筒灯 + 3000K 原灯槽/柜底灯 + 沙发角落地钓鱼灯，彻底消除亮面灰砖镜面眩光。',
+      a: { img: 'pairs/r3_6a.jpg', label: 'A · 取消中心吸顶灯（防眩筒灯 + 3000K 灯槽 + 钓鱼灯）', cxy: 'like', cjj: 'like', win: true },
+      b: { img: 'pairs/r3_6b.jpg', label: 'B · 保留原位超薄低眩光 3500K 主灯 + 原灯槽', cxy: 'like', cjj: 'ok', win: false }
+    },
+    {
+      title: '2. 左侧 2.35m 东墙 · 高脚沙发与单椅取舍',
+      status: '🏆 100% 双人共识',
+      statusCls: 'tag-ok',
+      verdictCls: 'is-ok',
+      verdict: '<strong>定案：</strong>锁定<strong>奶白 / 燕麦色极简低背高脚布艺沙发 + 高细脚轻盈矩形茶几</strong>（全部离地 ≥13–15cm 扫地机畅通无阻），3.175m 紧凑开间不塞焦糖皮单椅，视觉最显大。',
+      a: { img: 'pairs/r3_3a.jpg', label: 'A · 奶白/燕麦高脚极简低背布艺沙发 + 高脚茶几', cxy: 'like', cjj: 'like', win: true },
+      b: { img: 'pairs/r3_3b.jpg', label: 'B · 浅灰米高脚沙发 + 阳台侧高脚焦糖皮单椅', cxy: 'dis', cjj: 'ok', win: false }
+    },
+    {
+      title: '3. 浅灰亮面地砖上的精准木色',
+      status: '🏆 零分歧定案',
+      statusCls: 'tag-ok',
+      verdictCls: 'is-ok',
+      verdict: '<strong>定案：</strong>锁定<strong>中性灰棕木（栖月橡木调，不发红不发黄）</strong>。CXY 明确淘汰偏深红褐的胡桃木、选中栖月灰棕木，CJJ 同样认可，与天琴海现有浅灰亮面砖适配度最高。',
+      a: { img: 'pairs/r3_1a.jpg', label: 'A · 中性灰棕木（栖月橡木调）', cxy: 'like', cjj: 'ok', win: true },
+      b: { img: 'pairs/r3_1b.jpg', label: 'B · 深胡桃木（温润深褐中古调）', cxy: 'dis', cjj: 'ok', win: false }
+    },
+    {
+      title: '4. 右侧 2.64m 西墙剪力墙 · 电视墙轻改造',
+      status: '🟡 最优折中定案',
+      statusCls: 'tag-warn',
+      verdictCls: 'is-warn',
+      verdict: '<strong>折中定案：</strong>优先采纳双方零反对的<strong>靠阳台侧 55cm 竖向中性灰棕木格栅 + 3000K 洗墙灯带</strong>（顺势遮挡西墙接线面板、不落灰），悬空电视柜离地 ≥20cm。靠餐区侧保持暖白留白，台面配极简陶瓷点缀即可。',
+      a: { img: 'pairs/r3_2a.jpg', label: 'A · 靠餐区侧 45cm 悬空开放展示格 + 暖灯', cxy: 'dis', cjj: 'like', win: false },
+      b: { img: 'pairs/r3_2b.jpg', label: 'B · 靠阳台侧 55cm 竖向木格栅 + 洗墙灯带', cxy: 'like', cjj: 'ok', win: true }
+    },
+    {
+      title: '5. 墙面乳胶漆色度与亮面砖反光控制',
+      status: '🟡 现场小样定色',
+      statusCls: 'tag-warn',
+      verdictCls: 'is-warn',
+      verdict: '<strong>落地建议：</strong>CJJ 明确喜欢可可蛋奶压低灰砖反光的包裹感，CXY 对两版深胡桃木底图均保留意见。建议搭配已锁定的<strong>中性灰棕木色板</strong>，现场实墙试刷「比纯白暖半度、比可可蛋奶浅半度」的<strong>低饱和暖雾灰白</strong>，开 3000K 暖光共同拍板。',
+      a: { img: 'pairs/r3_5a.jpg', label: 'A · 珍珠暖白低光泽哑光漆（清透显大）', cxy: 'dis', cjj: 'ok', win: false },
+      b: { img: 'pairs/r3_5b.jpg', label: 'B · 浅暖咖 / 可可蛋奶哑光漆（静奢包裹感）', cxy: 'dis', cjj: 'like', win: true }
+    },
+    {
+      title: '6. 保留灰砖的地毯覆盖比例（扫地机友好）',
+      status: '🟢 低风险定案',
+      statusCls: 'tag-ok',
+      verdictCls: 'is-ok',
+      verdict: '<strong>定案：</strong>CJJ 对两版地毯均为可选项（非刚需），CXY 因扫地机刚需全部淘汰。<strong>入住初期直接裸砖不铺地毯</strong>（扫地机通行与日常免维护体验最佳）；如冬季确实需要暖脚感，后期随时可逆加铺 ≤6mm 无流苏平织毯。',
+      a: { img: 'pairs/r3_4a.jpg', label: 'A · 大面积超薄燕麦平织毯（覆盖约 70%）', cxy: 'dis', cjj: 'ok', win: false },
+      b: { img: 'pairs/r3_4b.jpg', label: 'B · 紧凑尺寸超薄米灰平织毯（留宽灰砖通道）', cxy: 'dis', cjj: 'ok', win: false }
+    }
+  ];
+
+  const vLabel = { like: '喜欢', ok: '方向对', dis: '不喜欢' };
+  const vCls = { like: 'v-like', ok: 'v-ok', dis: 'v-dis' };
+
+  document.getElementById('pairGrid').innerHTML = DECISIONS.map(d => {
+    const renderOpt = (o, code) => `
+      <div class="opt-box ${o.win ? 'winner' : ''}">
+        <div class="opt-img-wrap" onclick="openLightbox('${o.img}', '${o.label}')">
+          <img src="${o.img}" alt="${o.label}" loading="lazy">
+          <span class="opt-ribbon">${o.win ? '✓ 推荐定案 · ' + code : '对照项 · ' + code}</span>
+        </div>
+        <div class="opt-body">
+          <div class="opt-label">${o.label}</div>
+          <div class="votes">
+            <span class="v-chip ${vCls[o.cxy]}">CXY · ${vLabel[o.cxy]}</span>
+            <span class="v-chip ${vCls[o.cjj]}">CJJ · ${vLabel[o.cjj]}</span>
+          </div>
+        </div>
+      </div>`;
+    return `
+      <article class="pair-card">
+        <div class="pair-head">
+          <h3 class="pair-title">${d.title}</h3>
+          <span class="tag-badge ${d.statusCls}">${d.status}</span>
+        </div>
+        <div class="pair-opts">
+          ${renderOpt(d.a, '方案 A')}
+          ${renderOpt(d.b, '方案 B')}
+        </div>
+        <div class="verdict-bar ${d.verdictCls}">${d.verdict}</div>
+      </article>`;
+  }).join('');
+
+  // Lightbox
+  function openLightbox(src, cap) {
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lbCap').textContent = cap;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // Persist client sign-off checkboxes locally
+  document.querySelectorAll('#signoffGrid input[type="checkbox"]').forEach(cb => {
+    const k = 'tqh_report_' + cb.dataset.key;
+    cb.checked = localStorage.getItem(k) === '1';
+    cb.addEventListener('change', () => localStorage.setItem(k, cb.checked ? '1' : '0'));
+  });
+</script>
+</body>
+</html>

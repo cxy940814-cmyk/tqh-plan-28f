@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天琴海 28F · 正南阳台洗烘与扫地机空间决策台</title>
+  <script>
+    // Auto-detect standalone browser (e.g. Chrome file://) vs Antigravity host.
+    // Only injects standalone design tokens when host tokens are absent, so built-in theme stays 100% native.
+    (function () {
+      const root = document.documentElement;
+      const hasHostTheme = !!getComputedStyle(root).getPropertyValue('--background').trim();
+      window.__STANDALONE_MODE__ = !hasHostTheme;
+      const palettes = {
+        light: {
+          '--background': '#f4f6f9',
+          '--card': '#ffffff',
+          '--sidebar': '#f8fafc',
+          '--border': '#dde3ec',
+          '--card-border': '#e2e8f0',
+          '--foreground': '#0f172a',
+          '--muted-foreground': '#64748b',
+          '--primary': '#0d7a6f',
+          '--primary-foreground': '#ffffff',
+          '--success': '#16a34a',
+          '--warning': '#d97706',
+          '--error': '#dc2626'
+        },
+        dark: {
+          '--background': '#0b1120',
+          '--card': '#131c2e',
+          '--sidebar': '#0f172a',
+          '--border': '#25334a',
+          '--card-border': '#1e293b',
+          '--foreground': '#f1f5f9',
+          '--muted-foreground': '#94a3b8',
+          '--primary': '#14b8a6',
+          '--primary-foreground': '#042f2e',
+          '--success': '#22c55e',
+          '--warning': '#f59e0b',
+          '--error': '#ef4444'
+        }
+      };
+      window.__applyStandaloneTheme__ = function (mode) {
+        if (!window.__STANDALONE_MODE__) return;
+        const p = palettes[mode] || palettes.light;
+        Object.entries(p).forEach(([k, v]) => root.style.setProperty(k, v));
+        root.classList.toggle('light', mode === 'light');
+        root.setAttribute('data-theme', mode);
+        window.dispatchEvent(new Event('themechange'));
+      };
+      if (window.__STANDALONE_MODE__) {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        window.__applyStandaloneTheme__(prefersDark ? 'dark' : 'light');
+      }
+    })();
+  </script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+    }
+    #gl-canvas { touch-action: none; cursor: grab; display: block; width: 100%; height: 100%; }
+    #gl-canvas:active { cursor: grabbing; }
+    .pin-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: none;
+      white-space: pre-line;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .plan-card[data-active="true"] {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+    }
+    .seg-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-switch {
+      appearance: none;
+      width: 34px;
+      height: 19px;
+      border-radius: 999px;
+      background: var(--border);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.16s ease;
+      flex-shrink: 0;
+    }
+    .pill-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.16s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.22);
+    }
+    .pill-switch:checked { background: var(--primary); }
+    .pill-switch:checked::after { transform: translateX(15px); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5">
+  <div class="max-w-[1320px] mx-auto space-y-3.5">
+
+    <!-- ==================== SLIM STUDIO TOP BAR ==================== -->
+    <header class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-2 h-7 rounded-full bg-[var(--primary)] shrink-0"></div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight truncate">天琴海 28F 东户 · 正南阳台洗烘与扫地机空间决策台</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">可信东户 CAD 1:1（东端 H94 200mm 剪力墙 · 1240mm 净深 · TM2225 推拉门 · C2122b 外窗 · Φ100 过水洞）</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+          <button data-tab="plan2d" data-active="true" class="tab-btn seg-btn px-3 py-1.5 rounded-md font-medium transition-colors">2D 联动平面</button>
+          <button data-tab="view3d" data-active="false" class="tab-btn seg-btn px-3 py-1.5 rounded-md font-medium transition-colors text-[var(--muted-foreground)]">3D 全景模型</button>
+          <button data-tab="elev" data-active="false" class="tab-btn seg-btn px-3 py-1.5 rounded-md font-medium transition-colors text-[var(--muted-foreground)]">东端墙立面</button>
+        </div>
+        <button id="btn-theme" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-80">
+          切换深浅色
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== STUDIO SPLIT WORKSPACE ==================== -->
+    <main class="grid grid-cols-1 lg:grid-cols-[1fr_316px] gap-3.5 items-start">
+
+      <!-- LEFT: MAIN VISUAL STAGE -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden min-w-0">
+
+        <!-- VIEW 1: 2D ARCHITECTURAL PLAN (LIVING ROOM EDGE + SOUTH BALCONY) -->
+        <div id="tab-plan2d" class="tab-panel">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[var(--border)] text-xs">
+            <span id="stage-2d-title" class="font-medium text-[var(--foreground)]">正南阳台 ↔ 客厅 1:1 连通平面（上北下南 · 右侧为东端 H94 剪力墙）</span>
+            <div class="inline-flex p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <button data-layer="all" data-active="true" class="layer-btn seg-btn px-2.5 py-1 rounded-md font-medium">全层</button>
+              <button data-layer="upper" data-active="false" class="layer-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">上层壁挂/烘干</button>
+              <button data-layer="mid" data-active="false" class="layer-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">中层主机/窗扇</button>
+              <button data-layer="lower" data-active="false" class="layer-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">下层 R1/水电</button>
+            </div>
+          </div>
+          <div class="p-3 overflow-x-auto bg-[var(--background)]/40">
+            <svg id="plan-svg" viewBox="0 0 980 540" class="w-full min-w-[740px] h-auto"></svg>
+          </div>
+        </div>
+
+        <!-- VIEW 2: 3D WEBGL PANORAMIC SCENE -->
+        <div id="tab-view3d" class="tab-panel hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[var(--border)] text-xs">
+            <span class="font-medium text-[var(--foreground)]">左键拖拽 360° 旋转 · 滚轮缩放（东端墙 H94 为 200mm 剪力墙）</span>
+            <div class="inline-flex p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <button data-cam="overview" data-active="true" class="cam-btn seg-btn px-2.5 py-1 rounded-md font-medium">阳台全景</button>
+              <button data-cam="eastwall" data-active="false" class="cam-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">直视 H94 东墙</button>
+              <button data-cam="robot" data-active="false" class="cam-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">扫地机与门轨</button>
+              <button data-cam="top" data-active="false" class="cam-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">俯视</button>
+            </div>
+          </div>
+          <div id="gl-wrap" class="relative bg-[var(--background)] aspect-[16/10] sm:aspect-auto sm:h-[500px]">
+            <canvas id="gl-canvas"></canvas>
+            <div id="pin-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+            <div id="gl-fallback" class="hidden absolute inset-0 flex items-center justify-center text-xs text-[var(--muted-foreground)] p-6 text-center">
+              当前环境不支持 WebGL，请切换至「2D 联动平面」或「东端墙立面」查看。
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: UNIFIED-SCALE EAST WALL (H94) ELEVATION & ERGONOMICS -->
+        <div id="tab-elev" class="tab-panel hidden">
+          <div class="px-4 py-2.5 border-b border-[var(--border)] text-xs flex flex-wrap items-center justify-between gap-2">
+            <span class="font-medium">东端墙 H94（200mm 剪力墙）正视立面与人体工学高度对比</span>
+            <span class="text-[var(--muted-foreground)]">标准层高 2750 / 板底 ~2600 / 窗顶 2420 / 窗台 220 mm</span>
+          </div>
+          <div class="p-3 sm:p-4 grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-4 bg-[var(--background)]/40">
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span id="elev-title-a" class="font-semibold">当前选中方案 · 东端墙 H94 立面（左北右南）</span>
+                <span id="elev-badge-a" class="text-[var(--primary)] font-medium">实时联动</span>
+              </div>
+              <svg id="elev-svg-main" viewBox="0 0 520 385" class="w-full h-auto"></svg>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">水电三通与高度工学解剖（防倒灌核心）</span>
+                <span class="text-[var(--warning)] font-medium">H94 禁横槽</span>
+              </div>
+              <svg id="elev-svg-mep" viewBox="0 0 420 385" class="w-full h-auto"></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM COMPACT 3-COLUMN VERDICT STRIP -->
+        <div id="stage-footer" class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] border-t border-[var(--border)] text-xs"></div>
+      </section>
+
+      <!-- RIGHT: DOCKED INSPECTOR PANEL -->
+      <aside class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-4 lg:sticky lg:top-4">
+
+        <!-- 1. Global Plan Cards -->
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">1. 选择洗烘与扫地机方案</div>
+          <div class="space-y-2">
+            <button data-plan="wallReserve" data-active="true" class="plan-card w-full text-left p-2.5 rounded-lg border border-[var(--border)] transition-colors">
+              <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+                <span>主选 · 10kg叠放 + 预留H94壁挂 + R1</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-medium shrink-0">首推</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">海尔云溪/揽光 · 现不买小机 · 稳保 R1 扫地机</div>
+            </button>
+
+            <button data-plan="fourDrum" data-active="false" class="plan-card w-full text-left p-2.5 rounded-lg border border-[var(--border)] transition-colors">
+              <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+                <span>备选 · 海尔 Seeker 一机四筒 + R1</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] font-medium shrink-0">一步到位</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">单机位四筒物理分洗 · 2 组水电最简 · ~¥22.5k</div>
+            </button>
+
+            <button data-plan="dualConflict" data-active="false" class="plan-card w-full text-left p-2.5 rounded-lg border border-[var(--border)] transition-colors">
+              <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+                <span>对照 · 10kg叠放 + 595坐式双筒 + R1</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-medium shrink-0">易冲突</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">595 坐式双筒挤死检修舱 · 易触 05 会话红线</div>
+            </button>
+
+            <button data-plan="dualR2" data-active="false" class="plan-card w-full text-left p-2.5 rounded-lg border border-[var(--border)] transition-colors">
+              <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+                <span>兜底 · 10kg叠放 + 坐式双筒（迁R2）</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--warning)]/15 text-[var(--warning)] font-medium shrink-0">05兜底</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">扫地机迁客餐厅 R2 · 阳台完整释放给洗烘双机</div>
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-[var(--border)]" />
+
+        <!-- 2. Field Measurement & Hardware Spec Simulator -->
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">2. 收房复尺与机型参数模拟</div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">东端墙实测净深（checklist 对照）</span>
+              <span id="lbl-depth" class="font-mono font-semibold">1240 mm</span>
+            </div>
+            <div class="grid grid-cols-3 p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-center">
+              <button data-depth="1240" data-active="true" class="depth-btn seg-btn py-1 rounded-md font-medium">1240 图纸</button>
+              <button data-depth="1360" data-active="false" class="depth-btn seg-btn py-1 rounded-md font-medium text-[var(--muted-foreground)]">1360 宽余</button>
+              <button data-depth="1600" data-active="false" class="depth-btn seg-btn py-1 rounded-md font-medium text-[var(--muted-foreground)]">1600 外廓</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">南窗挑边 + 北门套收口扣除</span>
+              <span id="lbl-trim" class="font-mono font-semibold">40 mm</span>
+            </div>
+            <div class="grid grid-cols-3 p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-center">
+              <button data-trim="0" data-active="false" class="trim-btn seg-btn py-1 rounded-md font-medium text-[var(--muted-foreground)]">0 理想</button>
+              <button data-trim="40" data-active="true" class="trim-btn seg-btn py-1 rounded-md font-medium">40 常见</button>
+              <button data-trim="80" data-active="false" class="trim-btn seg-btn py-1 rounded-md font-medium text-[var(--muted-foreground)]">80 偏厚</button>
+            </div>
+          </div>
+
+          <!-- Contextual sub-options -->
+          <div class="pt-0.5 text-xs space-y-2">
+            <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+              <span>扫地机 R1 上方加装洗手池 (870高)</span>
+              <input id="sw-sink" type="checkbox" class="pill-switch" checked />
+            </label>
+          </div>
+          <div id="box-wallmount" class="pt-0.5 text-xs space-y-2">
+            <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+              <span>模拟未来挂装 COLMO 3kg 壁挂机</span>
+              <input id="sw-wallmount" type="checkbox" class="pill-switch" checked />
+            </label>
+          </div>
+          <div id="box-fourwidth" class="hidden pt-0.5 text-xs space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[var(--muted-foreground)]">一机四筒净宽核验（05 会话提醒）</span>
+            </div>
+            <div class="grid grid-cols-2 p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-center">
+              <button data-fw="600" data-active="true" class="fw-btn seg-btn py-1 rounded-md font-medium">600 标准宽</button>
+              <button data-fw="690" data-active="false" class="fw-btn seg-btn py-1 rounded-md font-medium text-[var(--muted-foreground)]">690 偏宽预警</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-[var(--border)]" />
+
+        <!-- 3. Scene Interference & 05-Session Verification Switches -->
+        <div class="space-y-2 text-xs">
+          <div class="font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">3. 干涉测试与 05 会话核验</div>
+          <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <span>打开主洗衣机/烘干门 (520mm)</span>
+            <input id="sw-washer-door" type="checkbox" class="pill-switch" checked />
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <span>测试东 700mm 内开纱窗干涉</span>
+            <input id="sw-screen" type="checkbox" class="pill-switch" />
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+            <span>显示 R1 800mm 区/过轨/Wi-Fi/Φ100</span>
+            <input id="sw-guides" type="checkbox" class="pill-switch" checked />
+          </label>
+        </div>
+
+        <!-- Compact Health & Field Check Note -->
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed space-y-1">
+          <div><strong class="text-[var(--foreground)]">杀真菌红线：</strong>靠「洗」不靠「烘」——耐热纯棉/袜子走 <strong>60–90℃ 煮洗</strong> + 90℃ 筒自洁；娇贵洗晒衣用末次漂洗<strong>复合季铵盐</strong>。</div>
+          <div><strong class="text-[var(--foreground)]">搬运利好：</strong>28F 配 DT2 担架梯 + FDM1124乙（1100×2400），大件入户无结构性瓶颈。</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // ==================== STANDALONE THEME BUTTON ====================
+    const btnTheme = document.getElementById('btn-theme');
+    if (window.__STANDALONE_MODE__) {
+      btnTheme.classList.remove('hidden');
+      const syncBtnLabel = () => {
+        const isL = document.documentElement.classList.contains('light');
+        btnTheme.textContent = isL ? '深色模式' : '浅色模式';
+      };
+      syncBtnLabel();
+      btnTheme.addEventListener('click', () => {
+        const isL = document.documentElement.classList.contains('light');
+        window.__applyStandaloneTheme__(isL ? 'dark' : 'light');
+        syncBtnLabel();
+      });
+    }
+
+    function getTheme() {
+      const s = getComputedStyle(document.documentElement);
+      const bgVal = (s.getPropertyValue('--background') || '').trim();
+      let isLight = document.documentElement.classList.contains('light')
+        || document.documentElement.getAttribute('data-theme') === 'light';
+      if (!isLight && bgVal.startsWith('#') && bgVal.length >= 7) {
+        const r = parseInt(bgVal.slice(1,3),16), g = parseInt(bgVal.slice(3,5),16), b = parseInt(bgVal.slice(5,7),16);
+        if ((r*0.299 + g*0.587 + b*0.114) > 140) isLight = true;
+      }
+      const v = (name, fb) => (s.getPropertyValue(name) || '').trim() || fb;
+      return {
+        isLight,
+        bg: v('--background', isLight ? '#f4f6f9' : '#0b1120'),
+        card: v('--card', isLight ? '#ffffff' : '#131c2e'),
+        fg: v('--foreground', isLight ? '#0f172a' : '#f1f5f9'),
+        muted: v('--muted-foreground', isLight ? '#64748b' : '#94a3b8'),
+        border: v('--border', isLight ? '#dde3ec' : '#25334a'),
+        primary: v('--primary', isLight ? '#0d7a6f' : '#14b8a6'),
+        success: v('--success', '#16a34a'),
+        warning: v('--warning', '#d97706'),
+        error: v('--error', '#dc2626')
+      };
+    }
+
+    // ==================== UNIFIED STATE ====================
+    let activeTab = 'plan2d';        // 'plan2d' | 'view3d' | 'elev'
+    let activePlan = 'wallReserve';  // 'wallReserve' | 'fourDrum' | 'dualConflict' | 'dualR2'
+    let activeLayer = 'all';         // 'all' | 'upper' | 'mid' | 'lower'
+    let balconyDepth = 1240;         // 1240 | 1360 | 1600
+    let trimDeduct = 40;             // 0 | 40 | 80 (total north TM2225 trim + south C2122b sill lip)
+    let fourDrumWidth = 600;         // 600 | 690
+    let geomDirty = true;
+    let cachedGeom = null;
+
+    const swSink = document.getElementById('sw-sink');
+    const swWallMount = document.getElementById('sw-wallmount');
+    const swWasherDoor = document.getElementById('sw-washer-door');
+    const swScreen = document.getElementById('sw-screen');
+    const swGuides = document.getElementById('sw-guides');
+    const boxWallMount = document.getElementById('box-wallmount');
+    const boxFourWidth = document.getElementById('box-fourwidth');
+
+    // Compute exact spatial metrics along East shear wall H94 (North -> South)
+    function computeMetrics() {
+      const northTrim = Math.round(trimDeduct * 0.4);
+      const southLip = trimDeduct - northTrim;
+      const effLen = balconyDepth - trimDeduct;
+
+      let mainW = 635;      // 10kg stacked with side panel / gap
+      let mainBodyW = 595;
+      let mainD = 600;
+      let mainH = 1710;
+      let hasR1 = activePlan !== 'dualR2';
+      let hasSink = swSink.checked;
+      let southZoneW = effLen - mainW;
+      let sitMiniW = 595;
+      let wallMiniW = 550;
+
+      if (activePlan === 'fourDrum') {
+        mainBodyW = fourDrumWidth;
+        mainW = fourDrumWidth + 20; // 10mm side micro-gap each
+        mainD = 592;
+        mainH = 1800;
+        southZoneW = effLen - mainW;
+      }
+
+      let southConflict = false;
+      let sinkConflict = false;
+      let r1Pass = true;
+      let r1Reason = '';
+
+      if (activePlan === 'wallReserve') {
+        if (southZoneW < 500) {
+          r1Pass = false; southConflict = true;
+          r1Reason = `余宽 ${southZoneW}mm < 500mm，触发 R2`;
+        } else if (swWallMount.checked && southZoneW < 560) {
+          southConflict = true;
+          r1Reason = `R1 500mm 达标 · 壁挂需实测净宽`;
+        } else {
+          r1Reason = hasSink
+            ? (swWallMount.checked
+              ? `R1(400) + 洗手池(870) + 壁挂(1300起) 三层叠加可行`
+              : `R1(400) + 870 浅盆洗手池完美共存 · 上方留白预留壁挂`)
+            : `R1 净宽 ${Math.min(southZoneW, 560)}mm 充裕 · H94 直挂承重无忧`;
+        }
+      } else if (activePlan === 'fourDrum') {
+        if (southZoneW < 500) {
+          r1Pass = false; southConflict = true;
+          r1Reason = `余宽 ${southZoneW}mm < 500mm，触发 R2`;
+        } else if (fourDrumWidth === 690 && southZoneW < 560) {
+          southConflict = true;
+          r1Reason = `690宽仅剩 ${southZoneW}mm，挤压 R1 与洗手池!`;
+        } else {
+          r1Reason = hasSink
+            ? `四筒单占北列 · 南列 R1(400)+洗手池(870) 黄金组合`
+            : `余宽 ${southZoneW}mm 最宽裕 · 仅 2 组水电`;
+        }
+      } else if (activePlan === 'dualConflict') {
+        if (hasSink) {
+          southConflict = true; sinkConflict = true; r1Pass = false;
+          r1Reason = `❌ 物理互斥：南列已有 R1+坐式双筒，无法再加洗手池!`;
+        } else if (southZoneW < 615) {
+          southConflict = true;
+          r1Pass = southZoneW >= 595;
+          r1Reason = southZoneW < 595
+            ? `余宽 ${southZoneW}mm < 595 坐式双筒直接塞不下!`
+            : `余宽 ${southZoneW}mm 零容错，挤死 R1 检修舱!`;
+        } else {
+          r1Reason = `因实测加深至 ${balconyDepth}mm，可配独立钢架共存`;
+        }
+      } else if (activePlan === 'dualR2') {
+        hasR1 = false;
+        r1Pass = false;
+        if (hasSink) {
+          // Sit-on dual mini (455 high) at floor 0..455 -> sink above it at 920mm is tight/tall!
+          southConflict = southZoneW < 605;
+          r1Reason = southZoneW < 605
+            ? `扫地机迁 R2；但南侧 ${southZoneW}mm 塞 595 双筒+台盆仍超宽`
+            : `扫地机迁 R2；0–455 放双筒 + 上方 900 台盆（偏高且需钢架）`;
+        } else if (southZoneW < 605) {
+          southConflict = true;
+          r1Reason = `扫地机已迁 R2；南侧 ${southZoneW}mm 放 595 双筒仍偏紧`;
+        } else {
+          r1Reason = `扫地机迁客餐厅 R2 · 阳台完整释放给双机与检修`;
+        }
+      }
+
+      const waterPorts = activePlan === 'fourDrum'
+        ? (hasSink ? '1 进 3 出独立球阀（+洗手池）' : '1 进 2 出独立球阀')
+        : (activePlan === 'dualR2'
+          ? (hasSink ? '1 进 3 出独立球阀（+洗手池）' : '1 进 2 出独立球阀')
+          : (hasSink ? '1 进 4 出独立球阀（含预留+洗手池）' : '1 进 3 出独立球阀'));
+      const drainType = hasSink
+        ? '后置扁平下水 + 多口单向止回四通'
+        : (activePlan === 'fourDrum' ? '2 路单向止回三通' : '3–4 路单向止回四通');
+      const sockets = activePlan === 'fourDrum'
+        ? (hasSink ? '2–3 个侧柜 10A（可选小厨宝）' : '2 个侧柜 10A')
+        : (activePlan === 'dualR2' ? '3–4 个侧柜 10A' : '4 个侧柜 10A（禁排插）');
+
+      return {
+        northTrim, southLip, effLen, mainW, mainBodyW, mainD, mainH,
+        southZoneW, hasR1, hasSink, sinkConflict, r1Pass, southConflict, r1Reason,
+        sitMiniW, wallMiniW, waterPorts, drainType, sockets
+      };
+    }
+
+    function refreshAll() {
+      boxWallMount.classList.toggle('hidden', activePlan !== 'wallReserve');
+      boxFourWidth.classList.toggle('hidden', activePlan !== 'fourDrum');
+      document.getElementById('lbl-depth').textContent = `${balconyDepth} mm`;
+      document.getElementById('lbl-trim').textContent = `${trimDeduct} mm`;
+      geomDirty = true;
+      drawPlanSVG();
+      if (activeTab === 'view3d') renderGL();
+      if (activeTab === 'elev') drawElevSVGs();
+    }
+
+    // Bind controls
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const on = b.dataset.tab === activeTab;
+          b.dataset.active = on ? 'true' : 'false';
+          b.classList.toggle('text-[var(--muted-foreground)]', !on);
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${activeTab}`));
+        if (activeTab === 'plan2d') drawPlanSVG();
+        if (activeTab === 'view3d') { resizeGL(); renderGL(); }
+        if (activeTab === 'elev') drawElevSVGs();
+      });
+    });
+
+    document.querySelectorAll('.plan-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePlan = btn.dataset.plan;
+        document.querySelectorAll('.plan-card').forEach(b => b.dataset.active = (b.dataset.plan === activePlan) ? 'true' : 'false');
+        refreshAll();
+      });
+    });
+
+    document.querySelectorAll('.layer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeLayer = btn.dataset.layer;
+        document.querySelectorAll('.layer-btn').forEach(b => {
+          const on = b.dataset.layer === activeLayer;
+          b.dataset.active = on ? 'true' : 'false';
+          b.classList.toggle('text-[var(--muted-foreground)]', !on);
+        });
+        drawPlanSVG();
+      });
+    });
+
+    document.querySelectorAll('.depth-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        balconyDepth = +btn.dataset.depth;
+        document.querySelectorAll('.depth-btn').forEach(b => {
+          const on = +b.dataset.depth === balconyDepth;
+          b.dataset.active = on ? 'true' : 'false';
+          b.classList.toggle('text-[var(--muted-foreground)]', !on);
+        });
+        refreshAll();
+      });
+    });
+
+    document.querySelectorAll('.trim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        trimDeduct = +btn.dataset.trim;
+        document.querySelectorAll('.trim-btn').forEach(b => {
+          const on = +b.dataset.trim === trimDeduct;
+          b.dataset.active = on ? 'true' : 'false';
+          b.classList.toggle('text-[var(--muted-foreground)]', !on);
+        });
+        refreshAll();
+      });
+    });
+
+    document.querySelectorAll('.fw-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fourDrumWidth = +btn.dataset.fw;
+        document.querySelectorAll('.fw-btn').forEach(b => {
+          const on = +b.dataset.fw === fourDrumWidth;
+          b.dataset.active = on ? 'true' : 'false';
+          b.classList.toggle('text-[var(--muted-foreground)]', !on);
+        });
+        refreshAll();
+      });
+    });
+
+    [swSink, swWallMount, swWasherDoor, swScreen, swGuides].forEach(el => el.addEventListener('change', refreshAll));
+
+    // ==================== TAB 1: 2D ARCHITECTURAL PLAN (NORTH-UP) ====================
+    // X: 0 (West, Master Bed A shear wall) -> 3175 (East, H94 shear wall 200mm)
+    // Y: -950 (Living room south strip) -> 0 (TM2225 partition wall) -> balconyDepth (South C2122b window wall)
+    function drawPlanSVG() {
+      const C = getTheme();
+      const M = computeMetrics();
+      const svg = document.getElementById('plan-svg');
+
+      const sc = 0.212;
+      const ox = 115;
+      const oy = 185; // Y = 0 (North face of balcony / TM2225 wall)
+      const px = x => ox + x * sc;
+      const py = y => oy + y * sc;
+      const pw = d => d * sc;
+
+      const showUpper = activeLayer === 'upper' || activeLayer === 'all';
+      const showMid = activeLayer === 'mid' || activeLayer === 'all';
+      const showLower = activeLayer === 'lower' || activeLayer === 'all';
+
+      const floorLiving = C.isLight ? '#f7f5f0' : '#141d2e';
+      const floorBalc = C.isLight ? '#edf2f0' : '#101b24';
+      const shearFill = C.isLight ? '#475569' : '#64748b';
+      const wallFill = C.isLight ? '#94a3b8' : '#475569';
+      const cabFill = C.isLight ? '#e4dccf' : '#3a495e';
+      const machFill = C.isLight ? '#26363c' : '#1b2833';
+
+      const titleMap = {
+        all: `正南阳台 ↔ 客厅 1:1 连通平面（东端 H94 净深 ${balconyDepth} mm · 扣挑边/门套后有效 ${M.effLen} mm）`,
+        upper: '仅看上层：独立热泵烘干机 / H94 壁挂 3kg 小机 / 吊柜 (900–2200 mm)',
+        mid: '仅看中层：主洗衣机 / 坐式双筒 / 开门轨迹 / C2122b 东 700mm 纱窗干涉 (450–1200 mm)',
+        lower: '仅看下层：R1 薄嵌扫地机 (500×600×400) / TM2225 地轨 / Φ100 过水洞 / 独立球阀 (0–450 mm)'
+      };
+      document.getElementById('stage-2d-title').textContent = titleMap[activeLayer];
+
+      const D = balconyDepth;
+      let s = '';
+
+      // Compass & Zone Banner
+      s += `<text x="${px(1580)}" y="24" text-anchor="middle" fill="${C.muted}" font-size="12" font-weight="600">↑ 正北 · 客厅（开间 3175 mm · L-03 主 AP 视距覆盖阳台）</text>`;
+
+      // Living room south strip (Y: -680 .. -120)
+      s += `<rect x="${px(0)}" y="${py(-680)}" width="${pw(3175)}" height="${pw(560)}" fill="${floorLiving}"/>`;
+      // Sofa east edge (East wall of living room is 100mm light partition adjacent to Bed B)
+      s += `<rect x="${px(2275)}" y="${py(-660)}" width="${pw(880)}" height="${pw(420)}" rx="5" fill="${cabFill}" fill-opacity="0.7" stroke="${C.border}"/>`;
+      s += `<text x="${px(2715)}" y="${py(-430)}" text-anchor="middle" fill="${C.muted}" font-size="12">客厅沙发南端</text>`;
+      // TV cabinet west edge (West wall H101 200mm shear wall)
+      s += `<rect x="${px(0)}" y="${py(-660)}" width="${pw(300)}" height="${pw(420)}" rx="4" fill="${cabFill}" fill-opacity="0.7" stroke="${C.border}"/>`;
+      s += `<text x="${px(150)}" y="${py(-430)}" text-anchor="middle" fill="${C.muted}" font-size="12">电视柜</text>`;
+
+      // L-03 AP marker in Living Room south-center
+      if (swGuides.checked) {
+        s += `<circle cx="${px(1380)}" cy="${py(-500)}" r="7" fill="${C.primary}" fill-opacity="0.25" stroke="${C.primary}" stroke-width="2"/>`;
+        s += `<text x="${px(1380)}" y="${py(-545)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">L-03 AP (2.4GHz 透玻璃覆盖)</text>`;
+        // R2 fallback arrow pointing north-east toward dining/living wall
+        s += `<path d="M ${px(1850)} ${py(-340)} L ${px(1850)} ${py(-610)}" stroke="${activePlan==='dualR2'?C.warning:C.muted}" stroke-width="2" stroke-dasharray="5 4"/>`;
+        s += `<text x="${px(1850)}" y="${py(-625)}" text-anchor="middle" fill="${activePlan==='dualR2'?C.warning:C.muted}" font-size="12" font-weight="600">${activePlan==='dualR2'?'↑ R2 扫地机已迁客餐厅靠墙':'↑ 备选位 R2（客餐厅）'}</text>`;
+      }
+
+      // Balcony Floor (X: 0..3175, Y: 0..D)
+      s += `<rect x="${px(0)}" y="${py(0)}" width="${pw(3175)}" height="${pw(D)}" fill="${floorBalc}"/>`;
+      s += `<text x="${px(780)}" y="${py(D*0.52)}" text-anchor="middle" fill="${C.muted}" font-size="13" font-weight="600">正南封闭阳台活动区</text>`;
+      s += `<text x="${px(780)}" y="${py(D*0.52+135)}" text-anchor="middle" fill="${C.muted}" font-size="12">面宽 3175 × 净深 ${D} mm</text>`;
+
+      // Structural Walls
+      // West wall (adjacent to Master Bed A, H101 shear wall)
+      s += `<rect x="${px(-200)}" y="${py(-680)}" width="${pw(200)}" height="${pw(D+880)}" fill="${shearFill}"/>`;
+      s += `<text x="${px(-100)}" y="${py(D/2)}" text-anchor="middle" fill="#fff" font-size="12" transform="rotate(-90 ${px(-100)} ${py(D/2)})">西墙 · 主卧 A 侧</text>`;
+
+      // East wall H94 (200mm RC shear wall, adjacent to Bed B)
+      s += `<rect x="${px(3175)}" y="${py(-120)}" width="${pw(200)}" height="${pw(D+320)}" fill="${shearFill}"/>`;
+      s += `<rect x="${px(3175)}" y="${py(-680)}" width="${pw(100)}" height="${pw(560)}" fill="${wallFill}"/>`;
+      s += `<text x="${px(3275)}" y="${py(D/2)}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600" transform="rotate(90 ${px(3275)} ${py(D/2)})">东端剪力墙 H94 (200mm · 可壁挂/禁横槽)</text>`;
+
+      // North Partition Wall with TM2225 Sliding Door (2200 wide: X=350..2550)
+      s += `<rect x="${px(0)}" y="${py(-120)}" width="${pw(350)}" height="${pw(120)}" fill="${shearFill}"/>`;
+      s += `<rect x="${px(2550)}" y="${py(-120)}" width="${pw(625)}" height="${pw(120)}" fill="${shearFill}"/>`;
+      // TM2225 track
+      s += `<rect x="${px(350)}" y="${py(-100)}" width="${pw(2200)}" height="${pw(80)}" fill="#38bdf8" fill-opacity="0.22" stroke="#0284c7" stroke-width="1.5"/>`;
+      s += `<line x1="${px(350)}" y1="${py(-60)}" x2="${px(1480)}" y2="${py(-60)}" stroke="#0284c7" stroke-width="2.5"/>`;
+      s += `<line x1="${px(1420)}" y1="${py(-40)}" x2="${px(2550)}" y2="${py(-40)}" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+      s += `<text x="${px(1450)}" y="${py(-145)}" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="600">TM2225 推拉门 (2200×2500 · T1 地轨)</text>`;
+
+      // North door trim encroachment visualization
+      if (M.northTrim > 0) {
+        s += `<rect x="${px(2550)}" y="${py(0)}" width="${pw(625)}" height="${pw(M.northTrim)}" fill="${C.warning}" fill-opacity="0.28"/>`;
+      }
+
+      // South Exterior Wall with C2122b Window (2100 wide: X=375..2475 -> West 1400 fixed + East 700 opening!)
+      s += `<rect x="${px(0)}" y="${py(D)}" width="${pw(375)}" height="${pw(200)}" fill="${shearFill}"/>`;
+      s += `<rect x="${px(2475)}" y="${py(D)}" width="${pw(700)}" height="${pw(200)}" fill="${shearFill}"/>`;
+      // C2122b West 1400 fixed glass
+      s += `<rect x="${px(375)}" y="${py(D+20)}" width="${pw(1400)}" height="${pw(160)}" fill="#38bdf8" fill-opacity="0.28" stroke="#0284c7" stroke-width="1.5"/>`;
+      s += `<text x="${px(1075)}" y="${py(D+118)}" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="600">C2122b 西宽 1400 固定扇</text>`;
+      // C2122b East 700 opening sash (right next to East laundry zone!)
+      s += `<rect x="${px(1775)}" y="${py(D+20)}" width="${pw(700)}" height="${pw(160)}" fill="#f59e0b" fill-opacity="0.26" stroke="${C.warning}" stroke-width="1.8"/>`;
+      s += `<text x="${px(2125)}" y="${py(D+118)}" text-anchor="middle" fill="${C.warning}" font-size="12" font-weight="600">东 700 开启扇+护栏</text>`;
+
+      // South stone sill lip encroachment visualization
+      if (M.southLip > 0) {
+        s += `<rect x="${px(375)}" y="${py(D-M.southLip)}" width="${pw(2800)}" height="${pw(M.southLip)}" fill="${C.warning}" fill-opacity="0.28"/>`;
+      }
+
+      // Φ100 Floor Drain Hole (near South-East corner, close to H94 & South AC zone)
+      if (showLower || swGuides.checked) {
+        s += `<circle cx="${px(2680)}" cy="${py(D-160)}" r="10" fill="${C.primary}" fill-opacity="0.22" stroke="${C.primary}" stroke-width="2" stroke-dasharray="3 2"/>`;
+        s += `<text x="${px(2360)}" y="${py(D-145)}" text-anchor="end" fill="${C.primary}" font-size="12" font-weight="600">Φ100 贴面过水洞</text>`;
+      }
+
+      // ==================== EAST END WALL LAUNDRY + R1 ZONE ====================
+      const xEq = 3175 - M.mainD; // Left (West) face of main laundry column
+      const yMainStart = M.northTrim;
+      const yMainEnd = yMainStart + M.mainW;
+      const ySouthStart = yMainEnd;
+      const ySouthEnd = D - M.southLip;
+
+      // 1. MAIN LAUNDRY COLUMN (North half, away from South direct sun)
+      if (showLower || showMid || showUpper) {
+        const is4 = activePlan === 'fourDrum';
+        const mainColor = is4 ? C.primary : '#0ea5e9';
+        s += `<rect x="${px(xEq)}" y="${py(yMainStart)}" width="${pw(M.mainD)}" height="${pw(M.mainW)}" rx="4" fill="${machFill}" stroke="${mainColor}" stroke-width="2"/>`;
+        // Label depending on layer
+        let mainLbl1 = is4 ? '海尔一机四筒' : '10kg 洗烘叠放';
+        let mainLbl2 = is4 ? `${M.mainBodyW}×592×1800` : '595×600×1710';
+        if (activeLayer === 'upper') mainLbl1 = is4 ? '上筒 10kg 烘' : '上机 10kg 热泵烘';
+        if (activeLayer === 'lower') mainLbl1 = is4 ? '下筒 10kg 直驱洗' : '下机 10kg 高温洗';
+        s += `<text x="${px(xEq + M.mainD/2)}" y="${py(yMainStart + M.mainW/2 - 22)}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">${mainLbl1}</text>`;
+        s += `<text x="${px(xEq + M.mainD/2)}" y="${py(yMainStart + M.mainW/2 + 95)}" text-anchor="middle" fill="#cbd5e1" font-size="12">${mainLbl2}</text>`;
+
+        // Door swing (520mm Westward)
+        if (swWasherDoor.checked && (showMid || showUpper)) {
+          const doorR = 520;
+          const cyDoor = yMainStart + M.mainW/2;
+          s += `<path d="M ${px(xEq)} ${py(cyDoor - 240)} A ${pw(doorR)} ${pw(doorR)} 0 0 0 ${px(xEq - doorR)} ${py(cyDoor + 240)} L ${px(xEq)} ${py(cyDoor + 240)} Z" fill="${mainColor}" fill-opacity="0.14" stroke="${mainColor}" stroke-width="1.6" stroke-dasharray="5 3"/>`;
+          s += `<text x="${px(xEq - 260)}" y="${py(cyDoor + 30)}" text-anchor="middle" fill="${mainColor}" font-size="12" font-weight="600">开门 520</text>`;
+        }
+      }
+
+      // 2. SOUTH HALF OF EAST END WALL (Companion Cabinet / R1 / Mini Washer)
+      const southH = Math.max(0, ySouthEnd - ySouthStart);
+      const cabD = 600;
+      const xCab = 3175 - cabD;
+
+      // Companion cabinet footprint
+      s += `<rect x="${px(xCab)}" y="${py(ySouthStart)}" width="${pw(cabD)}" height="${pw(southH)}" rx="3" fill="${cabFill}" fill-opacity="${activeLayer==='lower'?0.35:0.75}" stroke="${M.southConflict?C.error:C.border}" stroke-width="${M.southConflict?2:1.5}"/>`;
+
+      // Lower layer: R1 slim robot vacuum bay (500 x 600 x 400)
+      if (M.hasR1 && showLower) {
+        const r1W = Math.min(500, Math.max(260, southH - 20));
+        const r1Y = ySouthStart + (southH - r1W) / 2;
+        const r1Col = M.r1Pass ? C.success : C.error;
+        s += `<rect x="${px(xCab + 15)}" y="${py(r1Y)}" width="${pw(570)}" height="${pw(r1W)}" rx="5" fill="${r1Col}" fill-opacity="0.22" stroke="${r1Col}" stroke-width="2"/>`;
+        // Robot disc inside bay
+        s += `<circle cx="${px(xCab + 185)}" cy="${py(r1Y + r1W/2)}" r="${pw(165)}" fill="${C.isLight?'#ffffff':'#0f172a'}" stroke="${r1Col}" stroke-width="2"/>`;
+        s += `<text x="${px(xCab + 385)}" y="${py(r1Y + r1W/2 - 20)}" text-anchor="middle" fill="${r1Col}" font-size="12" font-weight="600">R1 扫地机</text>`;
+        s += `<text x="${px(xCab + 385)}" y="${py(r1Y + r1W/2 + 95)}" text-anchor="middle" fill="${C.fg}" font-size="12">${M.r1Pass?'500×600':'余宽不足!'}</text>`;
+      }
+
+      // Middle layer: Shallow Wash Sink above R1 (870mm countertop, rear offset drain!)
+      if (M.hasSink && showMid && (activePlan === 'wallReserve' || activePlan === 'fourDrum' || activePlan === 'dualR2')) {
+        const basinW = Math.min(440, Math.max(280, southH - 110));
+        const basinD = 380;
+        const bx = xCab + 70;
+        const by = ySouthStart + (southH - basinW) / 2;
+        s += `<rect x="${px(bx)}" y="${py(by)}" width="${pw(basinD)}" height="${pw(basinW)}" rx="8" fill="#38bdf8" fill-opacity="0.22" stroke="#0284c7" stroke-width="1.8"/>`;
+        // Rear offset drain circle + faucet at East wall side
+        s += `<circle cx="${px(bx + basinD - 65)}" cy="${py(by + basinW/2)}" r="4.5" fill="#0284c7"/>`;
+        s += `<rect x="${px(bx + basinD + 18)}" y="${py(by + basinW/2 - 22)}" width="${pw(65)}" height="${pw(44)}" rx="3" fill="${C.fg}"/>`;
+        s += `<text x="${px(bx + basinD/2 - 20)}" y="${py(by + basinW/2 + 20)}" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="600">洗手池(870高)</text>`;
+      }
+
+      // Upper / Mid layer: Wall-mount COLMO 3kg OR Sit-on 595 Dual Mini
+      if (activePlan === 'wallReserve' && showUpper) {
+        const wmW = Math.min(550, southH);
+        const wmY = ySouthStart + (southH - wmW)/2;
+        const wmD = 305;
+        const wmOn = swWallMount.checked;
+        s += `<rect x="${px(3175 - wmD)}" y="${py(wmY)}" width="${pw(wmD)}" height="${pw(wmW)}" rx="5" fill="${wmOn?C.primary:'none'}" fill-opacity="${wmOn?0.24:0}" stroke="${C.primary}" stroke-width="2" ${wmOn?'':'stroke-dasharray="5 3"'}/>`;
+        s += `<text x="${px(3175 - wmD/2)}" y="${py(wmY + wmW/2 - 10)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">${wmOn?'COLMO 壁挂':'预留壁挂位'}</text>`;
+        if (wmOn) s += `<text x="${px(3175 - wmD/2)}" y="${py(wmY + wmW/2 + 85)}" text-anchor="middle" fill="${C.primary}" font-size="12">${M.hasSink?'1300高/305深':'305 深'}</text>`;
+      } else if ((activePlan === 'dualConflict' || activePlan === 'dualR2') && showMid) {
+        const dmW = 595;
+        const dmD = 485;
+        const over = dmW > southH || M.sinkConflict;
+        const dmY = ySouthStart;
+        const col = over ? C.error : C.warning;
+        s += `<rect x="${px(3175 - dmD)}" y="${py(dmY)}" width="${pw(dmD)}" height="${pw(dmW)}" rx="4" fill="${col}" fill-opacity="0.28" stroke="${col}" stroke-width="2" ${over?'stroke-dasharray="5 3"':''}/>`;
+        s += `<text x="${px(3175 - dmD/2)}" y="${py(dmY + dmW/2 - 15)}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">坐式双筒迷你</text>`;
+        s += `<text x="${px(3175 - dmD/2)}" y="${py(dmY + dmW/2 + 95)}" text-anchor="middle" fill="${col}" font-size="12" font-weight="600">${M.sinkConflict?'与洗手池互斥!':(dmW>southH?`宽595 超界 ${dmW-southH}mm!`:'595×485')}</text>`;
+      }
+
+      // 3. R1 800mm FRONT CLEARANCE + ROBOT ROUTE TO LIVING ROOM + WIFI SIGHTLINE
+      if (swGuides.checked && M.hasR1) {
+        const zoneX = xCab - 800;
+        s += `<rect x="${px(zoneX)}" y="${py(ySouthStart)}" width="${pw(800)}" height="${pw(Math.max(460, southH))}" fill="${C.success}" fill-opacity="0.09" stroke="${C.success}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+        s += `<text x="${px(zoneX + 400)}" y="${py(ySouthStart + Math.max(460, southH)/2 + 120)}" text-anchor="middle" fill="${C.success}" font-size="12" font-weight="600">R1 前方 800mm 无障碍区</text>`;
+        // Robot path out of bay -> North across TM2225 track into Living Room
+        const rMidY = ySouthStart + southH/2;
+        s += `<path d="M ${px(xCab)} ${py(rMidY)} L ${px(2060)} ${py(rMidY)} L ${px(2060)} ${py(-260)}" fill="none" stroke="${C.success}" stroke-width="2.4" stroke-dasharray="7 4"/>`;
+        s += `<circle cx="${px(2060)}" cy="${py(-260)}" r="5" fill="${C.success}"/>`;
+        s += `<text x="${px(2060)}" y="${py(220)}" text-anchor="end" fill="${C.success}" font-size="12" font-weight="600">跨 T1 地轨回客厅 →</text>`;
+        // Wi-Fi dashed beam from L-03 AP through TM2225 glass
+        s += `<line x1="${px(1380)}" y1="${py(-490)}" x2="${px(xCab + 180)}" y2="${py(rMidY)}" stroke="${C.primary}" stroke-width="1.3" stroke-dasharray="3 5" opacity="0.65"/>`;
+      }
+
+      // 4. EAST 700mm INWARD DIAMOND-MESH SCREEN INTERFERENCE TEST
+      if (swScreen.checked) {
+        const hingeX = 2475, hingeY = D, r = 700;
+        const hitsCab = (hingeX + 5 > xCab - 10) || (D - r < ySouthStart + 200);
+        s += `<path d="M ${px(hingeX - r)} ${py(hingeY)} A ${pw(r)} ${pw(r)} 0 0 1 ${px(hingeX)} ${py(hingeY - r)} L ${px(hingeX)} ${py(hingeY)} Z" fill="${C.error}" fill-opacity="0.18" stroke="${C.error}" stroke-width="2" stroke-dasharray="5 3"/>`;
+        s += `<line x1="${px(hingeX)}" y1="${py(hingeY)}" x2="${px(hingeX)}" y2="${py(hingeY - r)}" stroke="${C.error}" stroke-width="2.5"/>`;
+        s += `<text x="${px(hingeX - 340)}" y="${py(hingeY - 340)}" text-anchor="middle" fill="${C.error}" font-size="12" font-weight="600">东 700mm 纱窗若内开</text>`;
+        s += `<text x="${px(hingeX - 340)}" y="${py(hingeY - 230)}" text-anchor="middle" fill="${C.error}" font-size="12" font-weight="600">会扫入 R1 出口/伴侣柜!</text>`;
+      }
+
+      // 5. RIGHT-SIDE DIMENSION CHAIN (Exact North -> South breakdown)
+      const dx = px(3455);
+      s += `<line x1="${dx}" y1="${py(0)}" x2="${dx}" y2="${py(D)}" stroke="${C.fg}" stroke-width="1.3"/>`;
+      [0, yMainStart, yMainEnd, ySouthEnd, D].forEach(y => {
+        s += `<line x1="${dx-6}" y1="${py(y)}" x2="${dx+6}" y2="${py(y)}" stroke="${C.fg}" stroke-width="1.2"/>`;
+      });
+      s += `<text x="${dx+12}" y="${py(yMainStart + M.mainW/2 + 25)}" fill="${C.fg}" font-size="12" font-weight="600">主洗烘 ${M.mainW}</text>`;
+      s += `<text x="${dx+12}" y="${py(ySouthStart + southH/2 + 25)}" fill="${M.southConflict?C.error:C.success}" font-size="12" font-weight="600">南侧余 ${southH}</text>`;
+      s += `<text x="${dx+12}" y="${py(D + 125)}" fill="${C.primary}" font-size="12" font-weight="700">总深 ${D} mm</text>`;
+
+      svg.innerHTML = s;
+      updateStageFooter(M);
+    }
+
+    function updateStageFooter(M) {
+      const dimTone = M.southConflict ? 'text-[var(--error)]' : 'text-[var(--success)]';
+      const dimTitle = M.southConflict
+        ? `南侧余宽 ${M.southZoneW} mm（偏紧/冲突）`
+        : `南侧余宽 ${M.southZoneW} mm（空间顺畅）`;
+
+      const r1Tone = !M.hasR1 ? 'text-[var(--warning)]' : (M.r1Pass && !M.southConflict ? 'text-[var(--success)]' : 'text-[var(--error)]');
+      const r1Title = !M.hasR1
+        ? 'R1 已主动迁至客餐厅 R2'
+        : (M.r1Pass && !M.southConflict ? 'R1 薄嵌位 500×600×400 通过' : '触发 05 会话 R1→R2 预警');
+
+      const mepTitle = `${M.waterPorts} · ${M.sockets}`;
+      const mepSub = `${M.drainType}（核 Φ100 标高与存水弯）· H94 禁横槽`;
+
+      document.getElementById('stage-footer').innerHTML = `
+        <div class="px-4 py-3">
+          <div class="text-[var(--muted-foreground)]">东端墙 H94 空间核算（有效 ${M.effLen} mm）</div>
+          <div class="font-semibold mt-0.5 ${dimTone}">${dimTitle}</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">主洗烘占 ${M.mainW} mm · 挑边+门套扣 ${trimDeduct} mm</div>
+        </div>
+        <div class="px-4 py-3">
+          <div class="text-[var(--muted-foreground)]">05 会话扫地机 R1 体检</div>
+          <div class="font-semibold mt-0.5 ${r1Tone}">${r1Title}</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">${M.r1Reason}</div>
+        </div>
+        <div class="px-4 py-3">
+          <div class="text-[var(--muted-foreground)]">水电三通与窗扇干涉</div>
+          <div class="font-semibold mt-0.5 text-[var(--primary)]">${mepTitle}</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">${swScreen.checked ? '⚠️ 内开纱窗扫入南侧 700mm 区域，务必确认外开/推拉' : mepSub}</div>
+        </div>`;
+    }
+
+    // ==================== TAB 2: WEBGL 3D BALCONY SCENE ====================
+    const glCanvas = document.getElementById('gl-canvas');
+    const glWrap = document.getElementById('gl-wrap');
+    const pinLayer = document.getElementById('pin-layer');
+    const gl = glCanvas.getContext('webgl', { antialias: true, alpha: false });
+
+    const camPresets = {
+      overview: { yaw: -0.68, pitch: 0.44, dist: 5.1, target: [0.35, 0.92, 0.15] },
+      eastwall: { yaw: -1.42, pitch: 0.18, dist: 3.3, target: [1.15, 0.98, 0.25] },
+      robot:    { yaw: -0.82, pitch: 0.56, dist: 3.2, target: [0.75, 0.35, 0.35] },
+      top:      { yaw: 0.0, pitch: 1.46, dist: 5.8, target: [0.15, 0.20, 0.25] }
+    };
+    let cam = { ...camPresets.overview, target: [...camPresets.overview.target] };
+
+    function mat4Perspective(fovy, aspect, near, far) {
+      const f = 1/Math.tan(fovy/2), nf = 1/(near-far);
+      return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+    }
+    function mat4LookAt(e, c, u) {
+      let zx=e[0]-c[0], zy=e[1]-c[1], zz=e[2]-c[2], l=Math.hypot(zx,zy,zz)||1; zx/=l; zy/=l; zz/=l;
+      let xx=u[1]*zz-u[2]*zy, xy=u[2]*zx-u[0]*zz, xz=u[0]*zy-u[1]*zx; l=Math.hypot(xx,xy,xz)||1; xx/=l; xy/=l; xz/=l;
+      let yx=zy*xz-zz*xy, yy=zz*xx-zx*xz, yz=zx*xy-zy*xx;
+      return new Float32Array([xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0, -(xx*e[0]+xy*e[1]+xz*e[2]), -(yx*e[0]+yy*e[1]+yz*e[2]), -(zx*e[0]+zy*e[1]+zz*e[2]), 1]);
+    }
+    function mat4Mul(a, b) {
+      const o = new Float32Array(16);
+      for (let i=0;i<4;i++) for (let j=0;j<4;j++) o[j*4+i]=a[i]*b[j*4]+a[4+i]*b[j*4+1]+a[8+i]*b[j*4+2]+a[12+i]*b[j*4+3];
+      return o;
+    }
+
+    let prog = null, loc = {}, posBuf, normBuf, colBuf, lPosBuf, lColBuf;
+    if (gl) {
+      const vs = `attribute vec3 aPos,aNorm,aColor; uniform mat4 uMVP; uniform float uIsLine; varying vec3 vC,vN; varying float vL;
+        void main(){ gl_Position=uMVP*vec4(aPos,1.0); vC=aColor; vN=aNorm; vL=uIsLine; }`;
+      const fs = `precision mediump float; varying vec3 vC,vN; varying float vL;
+        void main(){
+          if(vL>0.5){ gl_FragColor=vec4(vC,0.74); }
+          else {
+            vec3 n=vN/max(length(vN),0.0001);
+            float d1=max(dot(n,normalize(vec3(-0.55,0.90,0.55))),0.0);
+            float d2=max(dot(n,normalize(vec3(0.50,0.45,-0.55))),0.0);
+            gl_FragColor=vec4(vC*(0.56+0.14*n.y+0.34*d1+0.16*d2),1.0);
+          }
+        }`;
+      const mk = (t, s) => { const sh=gl.createShader(t); gl.shaderSource(sh,s); gl.compileShader(sh); return gl.getShaderParameter(sh,gl.COMPILE_STATUS)?sh:null; };
+      const vsh=mk(gl.VERTEX_SHADER,vs), fsh=mk(gl.FRAGMENT_SHADER,fs);
+      if (vsh && fsh) {
+        prog = gl.createProgram(); gl.attachShader(prog,vsh); gl.attachShader(prog,fsh); gl.linkProgram(prog);
+        if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          gl.useProgram(prog);
+          loc = { uMVP:gl.getUniformLocation(prog,'uMVP'), uIsLine:gl.getUniformLocation(prog,'uIsLine'),
+                  aPos:gl.getAttribLocation(prog,'aPos'), aNorm:gl.getAttribLocation(prog,'aNorm'), aCol:gl.getAttribLocation(prog,'aColor') };
+          posBuf=gl.createBuffer(); normBuf=gl.createBuffer(); colBuf=gl.createBuffer(); lPosBuf=gl.createBuffer(); lColBuf=gl.createBuffer();
+        } else prog = null;
+      }
+    }
+    if (!gl || !prog) document.getElementById('gl-fallback').classList.remove('hidden');
+
+    function hexToRgb(h) { h=h.replace('#',''); return [parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255]; }
+    function pushBox(tp,tn,tc,lp,lc,x,y,z,dx,dy,dz,rgb,edge) {
+      const x1=x+dx, y1=y+dy, z1=z+dz;
+      const faces = [
+        {n:[0,1,0],v:[[x,y1,z],[x,y1,z1],[x1,y1,z1],[x1,y1,z]]},
+        {n:[0,-1,0],v:[[x,y,z],[x1,y,z],[x1,y,z1],[x,y,z1]]},
+        {n:[0,0,1],v:[[x,y,z1],[x1,y,z1],[x1,y1,z1],[x,y1,z1]]},
+        {n:[0,0,-1],v:[[x1,y,z],[x,y,z],[x,y1,z],[x1,y1,z]]},
+        {n:[1,0,0],v:[[x1,y,z1],[x1,y,z],[x1,y1,z],[x1,y1,z1]]},
+        {n:[-1,0,0],v:[[x,y,z],[x,y,z1],[x,y1,z1],[x,y1,z]]}
+      ];
+      for (const f of faces) for (const k of [0,1,2,0,2,3]) { tp.push(...f.v[k]); tn.push(...f.n); tc.push(...rgb); }
+      if (edge) {
+        const es=[[x,y,z,x1,y,z],[x1,y,z,x1,y,z1],[x1,y,z1,x,y,z1],[x,y,z1,x,y,z],
+                  [x,y1,z,x1,y1,z],[x1,y1,z,x1,y1,z1],[x1,y1,z1,x,y1,z1],[x,y1,z1,x,y1,z],
+                  [x,y,z,x,y1,z],[x1,y,z,x1,y1,z],[x1,y,z1,x1,y1,z1],[x,y,z1,x,y1,z1]];
+        for (const e of es) { lp.push(e[0],e[1],e[2],e[3],e[4],e[5]); lc.push(...edge,...edge); }
+      }
+    }
+
+    function buildBalconyGL() {
+      const C = getTheme();
+      const M = computeMetrics();
+      const D = balconyDepth;
+      const tp=[], tn=[], tc=[], lp=[], lc=[], pins=[];
+
+      // Map balcony mm -> 3D meters: X (0..3175 West->East), Y (0..D North->South -> +Z), Z (height 0..2600 -> +Y)
+      const cx = mm => (mm - 1600) / 1000;
+      const cz = mm => (mm - D/2) / 1000;
+      const add = (x0,y0,z0,x1,y1,z1,rgb,edge) => pushBox(tp,tn,tc,lp,lc, cx(x0), z0/1000, cz(y0), (x1-x0)/1000, (z1-z0)/1000, (y1-y0)/1000, rgb, edge);
+      const pin = (x,y,z,text,tone) => pins.push({ pos:[cx(x), z/1000, cz(y)], text, tone });
+
+      const cFloor = hexToRgb(C.isLight ? '#e8ebe9' : '#25313e');
+      const cLivFl = hexToRgb(C.isLight ? '#f3efe6' : '#2b3445');
+      const cWall  = hexToRgb(C.isLight ? '#dce3ea' : '#3d4c63');
+      const cShear = hexToRgb(C.isLight ? '#cfd8e3' : '#4a5c76');
+      const cCab   = hexToRgb(C.isLight ? '#e6dfd3' : '#58677e');
+      const cMach  = hexToRgb(C.isLight ? '#2a3a40' : '#1b2631');
+      const cGlass = hexToRgb('#38bdf8');
+      const cFrame = hexToRgb('#1e293b');
+      const cPri   = hexToRgb(C.isLight ? '#0d7a6f' : '#14b8a6');
+      const cSuc   = hexToRgb('#22c55e');
+      const cWarn  = hexToRgb('#f59e0b');
+      const cErr   = hexToRgb('#ef4444');
+      const cWhite = hexToRgb(C.isLight ? '#f8fafc' : '#cbd5e1');
+      const E      = hexToRgb(C.isLight ? '#64748b' : '#94a3b8');
+
+      // Floor slabs (balcony + living room strip)
+      add(0, 0, -60, 3175, D, 0, cFloor, E);
+      add(0, -850, -60, 3175, 0, 0, cLivFl, E);
+
+      // East shear wall H94 (200mm, height 2550)
+      add(3175, -120, 0, 3375, D+200, 2550, cShear, E);
+      pin(3275, D*0.5, 2600, '东端 H94 剪力墙 (200mm)', 'fg');
+
+      // West wall (low cutaway height so overview camera is unobstructed)
+      add(-200, -120, 0, 0, D+200, 1100, cWall, E);
+
+      // North wall piers & TM2225 track (low glass frame so we can see from Living Room)
+      add(0, -120, 0, 350, 0, 2500, cShear, E);
+      add(2550, -120, 0, 3175, 0, 2500, cShear, E);
+      add(350, -80, 0, 2550, -20, 35, cFrame, E); // T1 sliding track
+      add(350, -70, 35, 1450, -40, 2450, cGlass, cFrame); // Fixed panel cutaway edge
+      pin(1450, -50, 220, 'TM2225 推拉门轨 T1', 'primary');
+
+      // South wall (220mm low sill + piers + C2122b frame + JT-09 guardrail on East 700mm sash!)
+      add(0, D, 0, 375, D+200, 2420, cShear, E);
+      add(2475, D, 0, 3175, D+200, 2420, cShear, E);
+      add(375, D, 0, 2475, D+200, 220, cWall, E); // 220mm low sill!
+      // Stone sill lip protruding inward
+      if (M.southLip > 0) add(375, D - M.southLip, 200, 2475, D, 228, cWhite, cWarn);
+      // C2122b mullions & JT-09 guardrail (East 700mm: X=1775..2475, top 1332mm)
+      add(1760, D+40, 220, 1795, D+90, 2420, cFrame, E);
+      add(1775, D+30, 1310, 2475, D+60, 1340, cFrame, cWarn); // JT-09 top rail at 1332mm
+      for (let gx = 1860; gx <= 2400; gx += 110) add(gx, D+35, 220, gx+18, D+55, 1315, cFrame, null);
+      pin(2125, D+60, 1460, 'C2122b 东 700 开启扇\n+ 1332mm JT-09 护栏', 'warning');
+
+      // Inward screen test panel in 3D
+      if (swScreen.checked) {
+        add(2445, D - 700, 240, 2475, D, 2200, cErr, cWarn);
+        pin(2380, D - 380, 1750, '⚠️ 东扇若内开纱窗\n扫入 R1/伴侣柜!', 'error');
+      }
+
+      // Φ100 drain pipe stub marker on floor
+      add(2630, D-210, 0, 2730, D-110, 35, cPri, cWhite);
+
+      // ==================== EAST WALL EQUIPMENT ====================
+      const xEq = 3175 - M.mainD;
+      const yMain0 = M.northTrim;
+      const yMain1 = yMain0 + M.mainW;
+      const ySouth0 = yMain1;
+      const ySouth1 = D - M.southLip;
+      const southH = Math.max(0, ySouth1 - ySouth0);
+
+      if (activePlan === 'fourDrum') {
+        add(xEq, yMain0+10, 0, 3175, yMain0+10+M.mainBodyW, 1800, cMach, cPri);
+        // Upper dryer door ring & lower washer door ring & middle dual mini pods (visual contrast plates on West face)
+        add(xEq-12, yMain0+90, 1180, xEq, yMain0+M.mainBodyW-70, 1650, cFrame, cPri);
+        add(xEq-12, yMain0+60, 760, xEq, yMain0+M.mainBodyW/2-10, 1020, cFrame, cWhite);
+        add(xEq-12, yMain0+M.mainBodyW/2+20, 760, xEq, yMain0+M.mainBodyW-40, 1020, cFrame, cWhite);
+        add(xEq-12, yMain0+90, 140, xEq, yMain0+M.mainBodyW-70, 620, cFrame, cPri);
+        pin(xEq+300, yMain0+M.mainW/2, 1940, `海尔 Seeker 一机四筒\n${M.mainBodyW}×592×1800 (172kg)`, 'primary');
+      } else {
+        // Bottom 10kg washer (0..850) + stacking kit (850..870) + Top 10kg heat-pump dryer (870..1710)
+        add(xEq, yMain0+20, 0, 3175, yMain0+20+595, 850, cMach, E);
+        add(xEq, yMain0+20, 850, 3175, yMain0+20+595, 870, cWarn, E);
+        add(xEq, yMain0+20, 870, 3175, yMain0+20+595, 1710, cMach, cPri);
+        // Front portholes
+        add(xEq-10, yMain0+110, 180, xEq, yMain0+520, 630, cFrame, cWhite);
+        add(xEq-10, yMain0+110, 1040, xEq, yMain0+520, 1490, cFrame, cPri);
+        pin(xEq+300, yMain0+M.mainW/2, 1860, '10kg 海尔/卡萨帝叠放\n595×600×1710', 'primary');
+      }
+
+      // Open main washer door 3D visualization
+      if (swWasherDoor.checked) {
+        add(xEq - 500, yMain0+110, 180, xEq, yMain0+145, 620, cPri, cWhite);
+      }
+
+      // South zone companion cabinet / R1 / Wall-mount / Sit-on Dual Mini
+      const xCab = 3175 - 600;
+      if (M.hasR1) {
+        // R1 thin recessed base station (height 300mm inside 400mm tall bay)
+        const r1W = Math.min(460, Math.max(260, southH - 30));
+        const r1Y = ySouth0 + (southH - r1W)/2;
+        add(xCab+30, r1Y, 0, 3155, r1Y+r1W, 300, cWhite, M.r1Pass?cSuc:cErr);
+        // Robot disc poking out slightly
+        add(xCab-40, r1Y+55, 0, xCab+260, r1Y+r1W-55, 85, cFrame, M.r1Pass?cSuc:cErr);
+        pin(xCab+220, ySouth0+southH/2, 460, M.r1Pass ? 'R1 薄嵌扫地机\n(500×600×400)' : '⚠️ R1 净宽受挤!', M.r1Pass?'success':'error');
+        // Side cabinet divider & shelf above R1 (400..440)
+        add(xCab, ySouth0, 400, 3175, ySouth1, 440, cCab, E);
+      }
+
+      if (activePlan === 'wallReserve') {
+        if (M.hasSink) {
+          // Waterproof drip tray at 400..430 + under-sink cabinet (430..850) + countertop (850..875) + basin + faucet!
+          add(xCab, ySouth0, 400, 3175, ySouth1, 435, cPri, E);
+          add(xCab, ySouth0, 435, 3175, ySouth1, 845, cCab, E);
+          add(xCab, ySouth0, 845, 3175, ySouth1, 875, cWhite, E);
+          // Shallow basin cutout look + faucet at H94 side
+          const bw = Math.min(430, Math.max(260, southH - 110));
+          const by0 = ySouth0 + (southH - bw) / 2;
+          add(xCab+65, by0, 868, xCab+445, by0+bw, 882, cGlass, cPri);
+          add(3075, by0+bw/2-22, 875, 3120, by0+bw/2+22, 1110, cFrame, cWhite);
+          add(2960, by0+bw/2-16, 1080, 3110, by0+bw/2+16, 1110, cFrame, cWhite);
+          pin(xCab+250, ySouth0+southH/2, 990, '870mm 浅盆洗手池\n(后置下水+防水托盘)', 'primary');
+          // Upper cabinet higher (1960..2480) to leave room for wall-mount (1300..1892)
+          add(xCab, ySouth0, 1980, 3175, ySouth1, 2480, cCab, E);
+          if (swWallMount.checked) {
+            const wmW = Math.min(550, Math.max(380, southH));
+            const wmY = ySouth0 + (southH - wmW)/2;
+            add(3175-305, wmY, 1300, 3175, wmY+wmW, 1892, cWhite, cPri);
+            add(3175-316, wmY+110, 1430, 3175-305, wmY+wmW-110, 1760, cFrame, cPri);
+            pin(3020, wmY+wmW/2, 2020, 'COLMO 3kg 壁挂\n(离地 1300 避龙头)', 'success');
+          }
+        } else {
+          // Upper storage cabinet above 1780mm, leaving wall space 780..1500 for COLMO 3kg wall-mount!
+          add(xCab, ySouth0, 1820, 3175, ySouth1, 2480, cCab, E);
+          add(xCab+160, ySouth0+10, 440, 3175, ySouth1-10, 760, cCab, cPri);
+          if (swWallMount.checked) {
+            const wmW = Math.min(550, Math.max(380, southH));
+            const wmY = ySouth0 + (southH - wmW)/2;
+            add(3175-305, wmY, 920, 3175, wmY+wmW, 1512, cWhite, cPri);
+            add(3175-316, wmY+110, 1050, 3175-305, wmY+wmW-110, 1380, cFrame, cPri);
+            pin(3020, wmY+wmW/2, 1650, 'COLMO 3kg 壁挂洗烘\n直挂 H94 剪力墙', 'success');
+          } else {
+            pin(3020, ySouth0+southH/2, 1260, 'H94 预留壁挂位\n(水电三通先留堵头)', 'primary');
+          }
+        }
+      } else if (activePlan === 'fourDrum') {
+        if (M.hasSink) {
+          add(xCab, ySouth0, 400, 3175, ySouth1, 435, cPri, E);
+          add(xCab, ySouth0, 435, 3175, ySouth1, 845, cCab, E);
+          add(xCab, ySouth0, 845, 3175, ySouth1, 875, cWhite, E);
+          const bw = Math.min(440, Math.max(260, southH - 110));
+          const by0 = ySouth0 + (southH - bw) / 2;
+          add(xCab+65, by0, 868, xCab+445, by0+bw, 882, cGlass, cPri);
+          add(3075, by0+bw/2-22, 875, 3120, by0+bw/2+22, 1110, cFrame, cWhite);
+          add(2960, by0+bw/2-16, 1080, 3110, by0+bw/2+16, 1110, cFrame, cWhite);
+          add(xCab, ySouth0, 1520, 3175, ySouth1, 2480, cCab, E);
+          pin(xCab+250, ySouth0+southH/2, 1080, `870mm 洗手池 + 吊柜\n(下嵌 R1 · 黄金组合)`, 'success');
+        } else {
+          add(xCab, ySouth0, 440, 3175, ySouth1, 2480, cCab, E);
+          pin(xCab+300, ySouth0+southH/2, 1560, `防潮伴侣柜+检修舱\n(余宽 ${southH}mm)`, 'success');
+        }
+      } else if (activePlan === 'dualConflict' || activePlan === 'dualR2') {
+        const baseZ = M.hasR1 ? 450 : 0;
+        if (M.hasR1) add(xCab, ySouth0, 420, 3175, ySouth1, 450, cWarn, E);
+        const over = 595 > southH || M.sinkConflict;
+        add(3175-485, ySouth0, baseZ, 3175, ySouth0+595, baseZ+455, over?cErr:cMach, cWarn);
+        if (M.hasSink && !M.hasR1) {
+          add(xCab, ySouth0, 890, 3175, ySouth1, 920, cWhite, cWarn);
+          pin(xCab+250, ySouth0+300, 1060, '920 高台盆(偏高)', 'warning');
+        }
+        add(xCab, ySouth0, 1780, 3175, ySouth1, 2480, cCab, E);
+        pin(2920, ySouth0+300, baseZ+600, M.sinkConflict ? '❌ 坐式双筒与洗手池\n在 1240 内彻底互斥!' : (595>southH ? '⚠️ 595 坐式双筒超界!\n挤死检修舱' : '小天鹅坐式双筒\n(595×485×455)'), over?'error':'warning');
+      }
+
+      // R1 800mm front floor zone outline
+      if (swGuides.checked && M.hasR1) {
+        const y0 = cz(ySouth0), y1 = cz(ySouth1), x0 = cx(xCab - 800), x1 = cx(xCab), zf = 0.008;
+        const rect = [[x0,zf,y0,x1,zf,y0],[x1,zf,y0,x1,zf,y1],[x1,zf,y1,x0,zf,y1],[x0,zf,y1,x0,zf,y0]];
+        for (const e of rect) { lp.push(...e); lc.push(...cSuc,...cSuc); }
+      }
+
+      return {
+        triPos: new Float32Array(tp), triNorm: new Float32Array(tn), triCol: new Float32Array(tc),
+        linePos: new Float32Array(lp), lineCol: new Float32Array(lc), pins
+      };
+    }
+
+    function uploadIfDirty() {
+      if (!geomDirty || !gl || !prog) return;
+      cachedGeom = buildBalconyGL();
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, cachedGeom.triPos, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, normBuf); gl.bufferData(gl.ARRAY_BUFFER, cachedGeom.triNorm, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, colBuf); gl.bufferData(gl.ARRAY_BUFFER, cachedGeom.triCol, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, lPosBuf); gl.bufferData(gl.ARRAY_BUFFER, cachedGeom.linePos, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, lColBuf); gl.bufferData(gl.ARRAY_BUFFER, cachedGeom.lineCol, gl.STATIC_DRAW);
+      geomDirty = false;
+    }
+
+    function resizeGL() {
+      if (!gl) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = glCanvas.clientWidth, h = glCanvas.clientHeight;
+      if (!w || !h) return;
+      const tw = Math.floor(w*dpr), th = Math.floor(h*dpr);
+      if (glCanvas.width !== tw || glCanvas.height !== th) { glCanvas.width = tw; glCanvas.height = th; }
+      gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    }
+
+    function renderGL() {
+      if (!gl || !prog) return;
+      const w = glCanvas.clientWidth, h = glCanvas.clientHeight;
+      if (!w || !h) return;
+      uploadIfDirty();
+      const C = getTheme();
+      const bg = hexToRgb(C.isLight ? '#f4f6f9' : '#0b1120');
+      gl.clearColor(bg[0], bg[1], bg[2], 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+      gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.0, 1.0);
+
+      const ex = cam.target[0] + cam.dist * Math.cos(cam.pitch) * Math.sin(cam.yaw);
+      const ey = cam.target[1] + cam.dist * Math.sin(cam.pitch);
+      const ez = cam.target[2] + cam.dist * Math.cos(cam.pitch) * Math.cos(cam.yaw);
+      const mvp = mat4Mul(mat4Perspective(42*Math.PI/180, w/h, 0.1, 40.0), mat4LookAt([ex,ey,ez], cam.target, [0,1,0]));
+
+      gl.uniformMatrix4fv(loc.uMVP, false, mvp);
+      gl.uniform1f(loc.uIsLine, 0.0); gl.disable(gl.BLEND); gl.depthMask(true);
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos,3,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, normBuf); gl.enableVertexAttribArray(loc.aNorm); gl.vertexAttribPointer(loc.aNorm,3,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, colBuf); gl.enableVertexAttribArray(loc.aCol); gl.vertexAttribPointer(loc.aCol,3,gl.FLOAT,false,0,0);
+      gl.drawArrays(gl.TRIANGLES, 0, cachedGeom.triPos.length / 3);
+
+      gl.uniform1f(loc.uIsLine, 1.0); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthMask(false); gl.disableVertexAttribArray(loc.aNorm); gl.vertexAttrib3f(loc.aNorm, 0, 1, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, lPosBuf); gl.vertexAttribPointer(loc.aPos,3,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, lColBuf); gl.vertexAttribPointer(loc.aCol,3,gl.FLOAT,false,0,0);
+      gl.drawArrays(gl.LINES, 0, cachedGeom.linePos.length / 3);
+      gl.depthMask(true); gl.disable(gl.BLEND);
+
+      pinLayer.innerHTML = '';
+      if (swGuides.checked && cachedGeom) {
+        const toneMap = {
+          primary:'border-[var(--primary)] text-[var(--primary)]', success:'border-[var(--success)] text-[var(--success)]',
+          warning:'border-[var(--warning)] text-[var(--warning)]', error:'border-[var(--error)] text-[var(--error)]',
+          muted:'border-[var(--border)] text-[var(--muted-foreground)]', fg:'border-[var(--border)] text-[var(--foreground)]'
+        };
+        const placed = [];
+        for (const p of cachedGeom.pins) {
+          const [x,y,z] = p.pos;
+          const cx=mvp[0]*x+mvp[4]*y+mvp[8]*z+mvp[12], cy=mvp[1]*x+mvp[5]*y+mvp[9]*z+mvp[13], cw=mvp[3]*x+mvp[7]*y+mvp[11]*z+mvp[15];
+          if (cw <= 0.1) continue;
+          let sx=(cx/cw*0.5+0.5)*w, sy=(1-(cy/cw*0.5+0.5))*h;
+          if (sx<-40||sx>w+40||sy<-20||sy>h+20) continue;
+          sx=Math.max(82,Math.min(w-82,sx)); sy=Math.max(42,Math.min(h-12,sy));
+          for (const pr of placed) if (Math.abs(sx-pr.x)<125 && Math.abs(sy-pr.y)<40) sy=Math.max(42,pr.y-42);
+          placed.push({x:sx,y:sy});
+          const el=document.createElement('div');
+          el.className=`pin-label px-2 py-1 rounded-md bg-[var(--card)]/92 border text-xs font-medium shadow-sm ${toneMap[p.tone]||toneMap.fg}`;
+          el.style.left=`${sx}px`; el.style.top=`${sy}px`; el.textContent=p.text;
+          pinLayer.appendChild(el);
+        }
+      }
+    }
+
+    let dragging=false, lx=0, ly=0;
+    glCanvas.addEventListener('pointerdown', e => { dragging=true; lx=e.clientX; ly=e.clientY; glCanvas.setPointerCapture(e.pointerId); });
+    glCanvas.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      cam.yaw -= (e.clientX-lx)*0.008;
+      cam.pitch = Math.max(0.06, Math.min(1.48, cam.pitch+(e.clientY-ly)*0.006));
+      lx=e.clientX; ly=e.clientY; renderGL();
+    });
+    const endDrag = () => { dragging=false; };
+    glCanvas.addEventListener('pointerup', endDrag);
+    glCanvas.addEventListener('pointercancel', endDrag);
+    glCanvas.addEventListener('wheel', e => {
+      e.preventDefault(); cam.dist = Math.max(2.0, Math.min(11.0, cam.dist*(e.deltaY>0?1.08:0.92))); renderGL();
+    }, { passive: false });
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.cam;
+        document.querySelectorAll('.cam-btn').forEach(b => {
+          const on = b.dataset.cam === key;
+          b.dataset.active = on ? 'true' : 'false';
+          b.classList.toggle('text-[var(--muted-foreground)]', !on);
+        });
+        const p = camPresets[key];
+        cam = { ...p, target: [...p.target] };
+        renderGL();
+      });
+    });
+
+    // ==================== TAB 3: EAST WALL H94 ELEVATION & MEP ANATOMY ====================
+    function drawElevSVGs() {
+      const C = getTheme();
+      const M = computeMetrics();
+      const D = balconyDepth;
+      const s = 0.125; // 1 mm = 0.125 px -> 2600mm height = 325px, 1240mm width = 155px (use horizontal scale 0.25 for clarity!)
+      const sx = Math.min(0.24, 340 / D);
+      const sy = 0.118; // 2600mm = 307px
+      const x0 = 92;
+      const fy = 342;
+      const ex = mm => x0 + mm * sx;
+      const ey = mm => fy - mm * sy;
+
+      const cabBg = C.isLight ? '#e8e2d7' : '#354457';
+      const machBg = C.isLight ? '#24343a' : '#16202b';
+
+      let a = '';
+      // Floor & Slab Ceiling (2600mm)
+      a += `<line x1="25" y1="${fy}" x2="495" y2="${fy}" stroke="${C.fg}" stroke-width="2"/>`;
+      a += `<line x1="${x0}" y1="${ey(2600)}" x2="${ex(D)}" y2="${ey(2600)}" stroke="${C.muted}" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+      a += `<text x="${x0-8}" y="${ey(2600)+4}" text-anchor="end" fill="${C.muted}" font-size="12">板底~2600</text>`;
+      // North TM2225 edge & South C2122b edge
+      a += `<rect x="${x0-16}" y="${ey(2500)}" width="16" height="${2500*sy}" fill="${C.border}"/>`;
+      a += `<text x="${x0-22}" y="${ey(1300)}" text-anchor="end" fill="${C.primary}" font-size="12">北 TM2225</text>`;
+      a += `<rect x="${ex(D)}" y="${ey(2420)}" width="16" height="${2200*sy}" fill="#38bdf8" fill-opacity="0.3" stroke="#0284c7"/>`;
+      a += `<rect x="${ex(D)}" y="${ey(220)}" width="16" height="${220*sy}" fill="${C.warning}" fill-opacity="0.45"/>`;
+      a += `<text x="${ex(D)+22}" y="${ey(1332)}" fill="${C.warning}" font-size="12">护栏 1332</text>`;
+      a += `<line x1="${ex(D)}" y1="${ey(1332)}" x2="${ex(D)+18}" y2="${ey(1332)}" stroke="${C.warning}" stroke-width="2"/>`;
+      a += `<text x="${ex(D)+22}" y="${ey(220)}" fill="${C.muted}" font-size="12">窗台 220</text>`;
+
+      // Main Laundry Column (North side)
+      const xm0 = M.northTrim, xm1 = xm0 + M.mainW;
+      if (activePlan === 'fourDrum') {
+        a += `<rect x="${ex(xm0+10)}" y="${ey(1800)}" width="${M.mainBodyW*sx}" height="${1800*sy}" rx="4" fill="${machBg}" stroke="${C.primary}" stroke-width="2"/>`;
+        a += `<circle cx="${ex(xm0+10+M.mainBodyW/2)}" cy="${ey(1430)}" r="24" fill="none" stroke="#93c5fd" stroke-width="2"/>`;
+        a += `<text x="${ex(xm0+10+M.mainBodyW/2)}" y="${ey(1430)+4}" text-anchor="middle" fill="#fff" font-size="12">10烘</text>`;
+        a += `<rect x="${ex(xm0+25)}" y="${ey(1030)}" width="${(M.mainBodyW/2-22)*sx}" height="${240*sy}" rx="3" fill="#1e3a44" stroke="#5eead4"/>`;
+        a += `<rect x="${ex(xm0+15+M.mainBodyW/2)}" y="${ey(1030)}" width="${(M.mainBodyW/2-22)*sx}" height="${240*sy}" rx="3" fill="#1e3a44" stroke="#5eead4"/>`;
+        a += `<text x="${ex(xm0+10+M.mainBodyW/2)}" y="${ey(880)}" text-anchor="middle" fill="#ccfbf1" font-size="12">双1kg小筒</text>`;
+        a += `<circle cx="${ex(xm0+10+M.mainBodyW/2)}" cy="${ey(390)}" r="24" fill="none" stroke="#5eead4" stroke-width="2"/>`;
+        a += `<text x="${ex(xm0+10+M.mainBodyW/2)}" y="${ey(390)+4}" text-anchor="middle" fill="#fff" font-size="12">10洗</text>`;
+        a += `<text x="${ex(xm0+M.mainW/2)}" y="${ey(1860)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">总高 1800</text>`;
+      } else {
+        a += `<rect x="${ex(xm0+20)}" y="${ey(850)}" width="${595*sx}" height="${850*sy}" rx="3" fill="${machBg}" stroke="${C.border}" stroke-width="1.5"/>`;
+        a += `<rect x="${ex(xm0+20)}" y="${ey(1710)}" width="${595*sx}" height="${840*sy}" rx="3" fill="${machBg}" stroke="${C.primary}" stroke-width="2"/>`;
+        a += `<text x="${ex(xm0+20+297)}" y="${ey(1290)}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">10kg 热泵烘</text>`;
+        a += `<text x="${ex(xm0+20+297)}" y="${ey(425)}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">10kg 60℃洗</text>`;
+        a += `<text x="${ex(xm0+M.mainW/2)}" y="${ey(1770)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">叠放 1710</text>`;
+      }
+
+      // South Zone
+      const xs0 = xm1, xs1 = D - M.southLip, sw = Math.max(0, xs1 - xs0);
+      // Upper吊柜 (raise bottom edge to 1960mm when sink + wall-mount stack is active, skip for fourDrum+sink which draws its own taller cabinet)
+      if (!(activePlan === 'fourDrum' && M.hasSink)) {
+        const upBot = (activePlan === 'wallReserve' && M.hasSink) ? 1960 : 1820;
+        const upH = 2480 - upBot;
+        a += `<rect x="${ex(xs0)}" y="${ey(2480)}" width="${sw*sx}" height="${upH*sy}" fill="${cabBg}" stroke="${C.border}"/>`;
+        a += `<text x="${ex(xs0+sw/2)}" y="${ey(upBot + upH/2 - 20)}" text-anchor="middle" fill="${C.muted}" font-size="12">顶部储物吊柜</text>`;
+      }
+
+      if (M.hasR1) {
+        const col = M.r1Pass ? C.success : C.error;
+        a += `<rect x="${ex(xs0)}" y="${ey(400)}" width="${sw*sx}" height="${400*sy}" fill="${col}" fill-opacity="0.18" stroke="${col}" stroke-width="2"/>`;
+        a += `<text x="${ex(xs0+sw/2)}" y="${ey(190)}" text-anchor="middle" fill="${col}" font-size="12" font-weight="600">R1 扫地机</text>`;
+      }
+
+      if (activePlan === 'wallReserve') {
+        if (M.hasSink) {
+          // Waterproof tray 400..430 + Under-sink rear offset drain & valves 430..670 + Shallow basin 670..870 + Faucet 870..1110
+          a += `<rect x="${ex(xs0)}" y="${ey(435)}" width="${sw*sx}" height="${35*sy}" fill="${C.primary}" fill-opacity="0.45"/>`;
+          a += `<rect x="${ex(xs0)}" y="${ey(670)}" width="${sw*sx}" height="${235*sy}" fill="${cabBg}" stroke="${C.primary}" stroke-dasharray="4 3"/>`;
+          a += `<text x="${ex(xs0+sw/2)}" y="${ey(540)}" text-anchor="middle" fill="${C.primary}" font-size="12">后置下水+球阀</text>`;
+          a += `<rect x="${ex(xs0)}" y="${ey(870)}" width="${sw*sx}" height="${200*sy}" fill="#38bdf8" fill-opacity="0.24" stroke="#0284c7" stroke-width="1.8"/>`;
+          a += `<text x="${ex(xs0+sw/2)}" y="${ey(760)}" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="600">870 浅洗手池</text>`;
+          a += `<line x1="${ex(xs0+sw/2)}" y1="${ey(870)}" x2="${ex(xs0+sw/2)}" y2="${ey(1110)}" stroke="${C.fg}" stroke-width="3"/>`;
+          a += `<line x1="${ex(xs0+sw/2)}" y1="${ey(1110)}" x2="${ex(xs0+sw/2-60)}" y2="${ey(1110)}" stroke="${C.fg}" stroke-width="3"/>`;
+          const on = swWallMount.checked;
+          const ww = Math.min(550, sw);
+          a += `<rect x="${ex(xs0+(sw-ww)/2)}" y="${ey(1892)}" width="${ww*sx}" height="${592*sy}" rx="6" fill="${on?C.card:'none'}" stroke="${C.primary}" stroke-width="2" ${on?'':'stroke-dasharray="5 3"'}/>`;
+          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1635)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">${on?'COLMO 3kg':'预留 H94'}</text>`;
+          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1490)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">${on?'1300高避龙头':'壁挂位(1300起)'}</text>`;
+        } else {
+          a += `<rect x="${ex(xs0)}" y="${ey(780)}" width="${sw*sx}" height="${360*sy}" fill="${cabBg}" stroke="${C.primary}" stroke-dasharray="4 3"/>`;
+          a += `<text x="${ex(xs0+sw/2)}" y="${ey(590)}" text-anchor="middle" fill="${C.primary}" font-size="12">水电检修舱</text>`;
+          const on = swWallMount.checked;
+          const ww = Math.min(550, sw);
+          a += `<rect x="${ex(xs0+(sw-ww)/2)}" y="${ey(1512)}" width="${ww*sx}" height="${592*sy}" rx="6" fill="${on?C.card:'none'}" stroke="${C.primary}" stroke-width="2" ${on?'':'stroke-dasharray="5 3"'}/>`;
+          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1265)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">${on?'COLMO 3kg':'预留 H94'}</text>`;
+          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1125)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">${on?'直挂 H94':'壁挂小机位'}</text>`;
+        }
+      } else if (activePlan === 'fourDrum') {
+        if (M.hasSink) {
+          a += `<rect x="${ex(xs0)}" y="${ey(435)}" width="${sw*sx}" height="${35*sy}" fill="${C.primary}" fill-opacity="0.45"/>`;
+          a += `<rect x="${ex(xs0)}" y="${ey(670)}" width="${sw*sx}" height="${235*sy}" fill="${cabBg}" stroke="${C.primary}" stroke-dasharray="4 3"/>`;
+          a += `<text x="${ex(xs0+sw/2)}" y="${ey(540)}" text-anchor="middle" fill="${C.primary}" font-size="12">后置下水+球阀</text>`;
+          a += `<rect x="${ex(xs0)}" y="${ey(870)}" width="${sw*sx}" height="${200*sy}" fill="#38bdf8" fill-opacity="0.24" stroke="#0284c7" stroke-width="1.8"/>`;
+          a += `<text x="${ex(xs0+sw/2)}" y="${ey(760)}" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="600">870 浅洗手池</text>`;
+          a += `<line x1="${ex(xs0+sw/2)}" y1="${ey(870)}" x2="${ex(xs0+sw/2)}" y2="${ey(1110)}" stroke="${C.fg}" stroke-width="3"/>`;
+          a += `<rect x="${ex(xs0)}" y="${ey(2480)}" width="${sw*sx}" height="${960*sy}" fill="${cabBg}" stroke="${C.border}"/>`;
+          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1980)}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">上部储物吊柜</text>`;
+        } else {
+          a += `<rect x="${ex(xs0)}" y="${ey(1800)}" width="${sw*sx}" height="${1380*sy}" fill="${cabBg}" stroke="${C.border}"/>`;
+          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1180)}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">防潮伴侣柜</text>`;
+          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1030)}" text-anchor="middle" fill="${C.muted}" font-size="12">+ 水电检修舱</text>`;
+        }
+      } else {
+        const bz = M.hasR1 ? 440 : 0;
+        if (M.hasR1) a += `<line x1="${ex(xs0)}" y1="${ey(430)}" x2="${ex(xs1)}" y2="${ey(430)}" stroke="${C.warning}" stroke-width="4"/>`;
+        const over = 595 > sw || M.sinkConflict;
+        a += `<rect x="${ex(xs0)}" y="${ey(bz+455)}" width="${595*sx}" height="${455*sy}" rx="3" fill="${over?C.error:machBg}" fill-opacity="${over?0.3:1}" stroke="${C.warning}" stroke-width="2"/>`;
+        a += `<text x="${ex(xs0+297)}" y="${ey(bz+225)}" text-anchor="middle" fill="${over?C.error:'#fff'}" font-size="12" font-weight="600">${M.sinkConflict?'与洗手池互斥!':(595>sw?'595超界!':'坐式双筒')}</text>`;
+      }
+
+      // Bottom dimension text
+      a += `<text x="${ex(D/2)}" y="${fy+26}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">东端墙 H94 净深 ${D} mm（主 ${M.mainW} + 南侧 ${sw}）</text>`;
+      document.getElementById('elev-svg-main').innerHTML = a;
+
+      // Right SVG: MEP Water/Drain/Power Diagram
+      let b = '';
+      b += `<rect x="14" y="16" width="392" height="96" rx="8" fill="${C.bg}" stroke="${C.border}"/>`;
+      b += `<text x="28" y="40" fill="${C.primary}" font-size="13" font-weight="700">① 冷水上水：${M.waterPorts}</text>`;
+      b += `<text x="28" y="64" fill="${C.fg}" font-size="12">• 全部装在伴侣柜 ≥200×200 mm 检修舱内（独立开关球阀）</text>`;
+      b += `<text x="28" y="88" fill="${C.muted}" font-size="12">• 首推方案第 3 路先拧铜堵头，未来挂壁挂机零拆改直连</text>`;
+
+      b += `<rect x="14" y="128" width="392" height="114" rx="8" fill="${C.bg}" stroke="${C.warning}"/>`;
+      b += `<text x="28" y="152" fill="${C.warning}" font-size="13" font-weight="700">② Φ100 贴面过水洞 + ${M.drainType}</text>`;
+      b += `<text x="28" y="176" fill="${C.fg}" font-size="12">• 收房必测 Φ100 贴完成面标高与现有地漏存水弯深度</text>`;
+      b += `<text x="28" y="200" fill="${C.fg}" font-size="12">• 主洗强排与 R1 排污分岔且带单向硅胶止回瓣，防倒灌</text>`;
+      b += `<text x="28" y="224" fill="${C.muted}" font-size="12">• 烘干冷凝水直排；另留地面防臭应急地漏 + 独立水浸感应</text>`;
+
+      b += `<rect x="14" y="258" width="392" height="112" rx="8" fill="${C.bg}" stroke="${C.error}"/>`;
+      b += `<text x="28" y="282" fill="${C.error}" font-size="13" font-weight="700">③ 独立电源：${M.sockets}</text>`;
+      b += `<text x="28" y="306" fill="${C.fg}" font-size="12">• 铁律：插座严禁留 600mm 机位正后方（防顶占 50–70mm）</text>`;
+      b += `<text x="28" y="330" fill="${C.fg}" font-size="12">• H94 剪力墙严禁暴力开横槽！统移伴侣柜防溅盒（离地≥400）</text>`;
+      b += `<text x="28" y="354" fill="${C.muted}" font-size="12">• 电工实测阳台空开（16A/25A）与线径，防 60℃ 加热并发跳闸</text>`;
+
+      document.getElementById('elev-svg-mep').innerHTML = b;
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => {
+        if (activeTab === 'view3d') { resizeGL(); renderGL(); }
+      }).observe(glWrap);
+    }
+    window.addEventListener('themechange', () => {
+      geomDirty = true;
+      drawPlanSVG();
+      if (activeTab === 'view3d') renderGL();
+      if (activeTab === 'elev') drawElevSVGs();
+    });
+
+    refreshAll();
+  </script>
+</body>
+</html>

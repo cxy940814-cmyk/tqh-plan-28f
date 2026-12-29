@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>天琴海电视柜 · PS5/Switch 散热风道可视化</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes flow {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .airflow {
+      stroke-dasharray: 7 5;
+      animation: flow 1.1s linear infinite;
+    }
+    .tab-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-1.5 space-y-2.5 min-w-0">
+    <!-- Single compact control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="视图切换">
+        <button class="tab-btn px-2.5 py-1 text-xs rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors" data-view="floating" aria-pressed="true">悬空柜 · 烟囱对流</button>
+        <button class="tab-btn px-2.5 py-1 text-xs rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors" data-view="floor" aria-pressed="false">落地柜 · 主动排风</button>
+        <button class="tab-btn px-2.5 py-1 text-xs rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition-colors" data-view="front" aria-pressed="false">2.64m 西墙正立面</button>
+      </div>
+      <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#3b82f6"></span>冷风进气</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#ef4444"></span>热风排出</span>
+      </div>
+    </div>
+
+    <!-- SVG Stage -->
+    <div class="w-full overflow-x-auto">
+      <!-- View 1: Floating Cabinet Cross-Section -->
+      <svg id="svg-floating" viewBox="0 0 680 310" class="w-full h-auto block" role="img" aria-label="悬空电视柜侧面散热风道剖面图">
+        <defs>
+          <marker id="arrow-blue-1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+          </marker>
+          <marker id="arrow-red-1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+          </marker>
+        </defs>
+
+        <!-- Floor -->
+        <line x1="20" y1="278" x2="660" y2="278" stroke="var(--border)" stroke-width="2" />
+        <text x="30" y="296" font-size="12" fill="var(--muted-foreground)">客厅地面</text>
+
+        <!-- 200mm Concrete Shear Wall -->
+        <rect x="530" y="16" width="110" height="262" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+        <text x="585" y="138" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">200mm</text>
+        <text x="585" y="156" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">剪力墙(西墙)</text>
+        <text x="585" y="174" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">承重无忧</text>
+
+        <!-- 85" TV Wall Mounted -->
+        <rect x="502" y="20" width="14" height="72" rx="2" fill="var(--foreground)" opacity="0.85" />
+        <rect x="516" y="42" width="14" height="24" fill="var(--muted-foreground)" opacity="0.6" />
+        <text x="492" y="45" text-anchor="end" font-size="12" font-weight="600" fill="var(--foreground)">85″ 电视下沿</text>
+        <text x="492" y="63" text-anchor="end" font-size="12" fill="var(--muted-foreground)">离地约 51cm</text>
+
+        <!-- Floating TV Cabinet (Depth 40cm -> x=240..530, Height 24cm -> y=132..224, Clearance 16cm -> y=224..278) -->
+        <!-- Top board with 3cm rear exhaust gap -->
+        <rect x="240" y="132" width="260" height="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+        <!-- Highlight rear top exhaust slot -->
+        <rect x="500" y="130" width="30" height="14" fill="#ef4444" opacity="0.16" />
+        <text x="494" y="122" text-anchor="end" font-size="12" font-weight="600" fill="#ef4444">顶板后沿留 3cm 排热缝</text>
+
+        <!-- Bottom board with intake slots -->
+        <rect x="240" y="214" width="290" height="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+        <rect x="285" y="214" width="60" height="10" fill="#3b82f6" opacity="0.25" />
+
+        <!-- Cabinet interior -->
+        <rect x="250" y="142" width="280" height="72" fill="var(--card)" opacity="0.45" />
+
+        <!-- Front Wood Slat Grille Door -->
+        <rect x="240" y="142" width="10" height="72" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+        <line x1="240" y1="154" x2="250" y2="154" stroke="#3b82f6" stroke-width="2" />
+        <line x1="240" y1="168" x2="250" y2="168" stroke="#3b82f6" stroke-width="2" />
+        <line x1="240" y1="182" x2="250" y2="182" stroke="#3b82f6" stroke-width="2" />
+        <line x1="240" y1="196" x2="250" y2="196" stroke="#3b82f6" stroke-width="2" />
+        <text x="232" y="168" text-anchor="end" font-size="12" font-weight="600" fill="var(--foreground)">竖向格栅透气门</text>
+        <text x="232" y="186" text-anchor="end" font-size="12" fill="var(--muted-foreground)">不挡蓝牙 / 可进冷风</text>
+
+        <!-- Rear Open Cutout indicator -->
+        <line x1="526" y1="146" x2="526" y2="210" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3" />
+        <text x="488" y="206" text-anchor="end" font-size="12" fill="var(--muted-foreground)">背板大镂空 + H101/插排</text>
+
+        <!-- PS5 Horizontal inside cabinet -->
+        <rect x="292" y="166" width="142" height="34" rx="5" fill="var(--card)" stroke="var(--primary)" stroke-width="2" />
+        <text x="363" y="187" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">PS5 卧放 (深~26cm)</text>
+
+        <!-- Robot Vacuum underneath -->
+        <rect x="330" y="252" width="76" height="24" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+        <text x="368" y="268" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">扫地机通行</text>
+        <!-- Clearance dimension -->
+        <line x1="226" y1="224" x2="226" y2="278" stroke="var(--muted-foreground)" stroke-width="1.2" />
+        <text x="218" y="255" text-anchor="end" font-size="12" fill="var(--muted-foreground)">离地 16cm</text>
+
+        <!-- Depth dimension -->
+        <line x1="240" y1="238" x2="530" y2="238" stroke="var(--muted-foreground)" stroke-width="1.2" />
+        <text x="385" y="250" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">总深 40cm (内净深 ≥35cm)</text>
+
+        <!-- Cold Airflow Arrows (Front & Bottom into PS5) -->
+        <path d="M 190 176 L 286 176" fill="none" stroke="#3b82f6" stroke-width="2.5" class="airflow" marker-end="url(#arrow-blue-1)" />
+        <path d="M 315 244 L 315 204" fill="none" stroke="#3b82f6" stroke-width="2.5" class="airflow" marker-end="url(#arrow-blue-1)" />
+
+        <!-- Hot Airflow Arrows (PS5 rear -> wall gap -> up chimney) -->
+        <path d="M 438 180 L 502 180 Q 515 180 515 164 L 515 102" fill="none" stroke="#ef4444" stroke-width="2.8" class="airflow" marker-end="url(#arrow-red-1)" />
+        <path d="M 515 102 Q 515 86 492 86" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3" opacity="0.7" />
+        <text x="190" y="135" font-size="12" fill="#3b82f6">冷风前/底吸入</text>
+        <text x="190" y="151" font-size="12" fill="var(--muted-foreground)">→ 穿机身 → 尾部排热</text>
+      </svg>
+
+      <!-- View 2: Floor Sealed Cabinet with Active Quiet Fan -->
+      <svg id="svg-floor" viewBox="0 0 680 310" class="w-full h-auto hidden" role="img" aria-label="全落地封底电视柜主动排风剖面图">
+        <defs>
+          <marker id="arrow-blue-2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+          </marker>
+          <marker id="arrow-red-2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+          </marker>
+        </defs>
+
+        <!-- Floor -->
+        <line x1="20" y1="278" x2="660" y2="278" stroke="var(--border)" stroke-width="2" />
+        <text x="30" y="296" font-size="12" fill="var(--muted-foreground)">客厅地面（严丝合缝落地封底，灰尘进不去）</text>
+
+        <!-- 200mm Concrete Shear Wall -->
+        <rect x="530" y="16" width="110" height="262" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+        <text x="585" y="138" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">200mm</text>
+        <text x="585" y="156" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">剪力墙(西墙)</text>
+
+        <!-- 85" TV -->
+        <rect x="502" y="20" width="14" height="72" rx="2" fill="var(--foreground)" opacity="0.85" />
+        <text x="492" y="55" text-anchor="end" font-size="12" font-weight="600" fill="var(--foreground)">85″ 电视下沿</text>
+
+        <!-- Floor Cabinet (Total height 36cm -> y=144..278, Depth 40cm -> x=240..530) -->
+        <!-- Top board with rear exhaust slot -->
+        <rect x="240" y="144" width="256" height="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+        <!-- Quiet USB Fan at rear-top -->
+        <rect x="496" y="142" width="34" height="14" rx="2" fill="#ef4444" opacity="0.22" stroke="#ef4444" stroke-width="1.5" />
+        <text x="490" y="134" text-anchor="end" font-size="12" font-weight="600" fill="#ef4444">静音 USB 温控排风扇 (&lt;20dB)</text>
+
+        <!-- Interior -->
+        <rect x="250" y="154" width="280" height="114" fill="var(--card)" opacity="0.45" />
+        <!-- Sealed Bottom Baseboard -->
+        <rect x="240" y="268" width="290" height="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+
+        <!-- Front Grille Door -->
+        <rect x="240" y="154" width="10" height="114" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+        <line x1="240" y1="170" x2="250" y2="170" stroke="#3b82f6" stroke-width="2" />
+        <line x1="240" y1="190" x2="250" y2="190" stroke="#3b82f6" stroke-width="2" />
+        <line x1="240" y1="210" x2="250" y2="210" stroke="#3b82f6" stroke-width="2" />
+        <line x1="240" y1="230" x2="250" y2="230" stroke="#3b82f6" stroke-width="2" />
+        <line x1="240" y1="250" x2="250" y2="250" stroke="#3b82f6" stroke-width="2" />
+        <text x="230" y="204" text-anchor="end" font-size="12" font-weight="600" fill="var(--foreground)">前门格栅进风</text>
+        <text x="230" y="222" text-anchor="end" font-size="12" fill="var(--muted-foreground)">内净高 ~29cm</text>
+        <text x="230" y="240" text-anchor="end" font-size="12" fill="var(--muted-foreground)">Switch 可直接拔插</text>
+
+        <!-- PS5 inside -->
+        <rect x="292" y="202" width="142" height="36" rx="5" fill="var(--card)" stroke="var(--primary)" stroke-width="2" />
+        <text x="363" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">PS5 卧放</text>
+        <text x="363" y="256" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">背板避让踢脚线 + 留散热检修大口</text>
+
+        <!-- Cold & Hot Airflow -->
+        <path d="M 190 218 L 286 218" fill="none" stroke="#3b82f6" stroke-width="2.5" class="airflow" marker-end="url(#arrow-blue-2)" />
+        <path d="M 438 218 L 500 218 Q 513 218 513 200 L 513 102" fill="none" stroke="#ef4444" stroke-width="2.8" class="airflow" marker-end="url(#arrow-red-2)" />
+      </svg>
+
+      <!-- View 3: Front Elevation of 2.64m West Wall -->
+      <svg id="svg-front" viewBox="0 0 680 310" class="w-full h-auto hidden" role="img" aria-label="2.64米西墙与电视柜正立面分区图">
+        <!-- West Wall 2.64m outline (x=40..640 -> 600px = 264cm) -->
+        <rect x="40" y="14" width="600" height="264" fill="var(--card)" opacity="0.25" stroke="var(--border)" stroke-dasharray="5 4" />
+        <text x="340" y="30" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">客厅西墙净宽 2.64 m（200mm 剪力墙）</text>
+
+        <!-- 85" TV (188cm -> 427px, centered x=126..553, y=42..154) -->
+        <rect x="126" y="42" width="428" height="112" rx="4" fill="var(--foreground)" opacity="0.88" />
+        <text x="340" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="var(--background)">85″ 小米 S Pro (188 × 108 cm)</text>
+        <text x="340" y="116" text-anchor="middle" font-size="12" fill="var(--background)" opacity="0.85">占墙宽 71.3% · 左右各留白 ~38 cm</text>
+
+        <!-- Left/Right clearance callouts -->
+        <text x="83" y="102" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">~38cm</text>
+        <text x="597" y="102" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">~38cm</text>
+
+        <!-- 2.40m Floating TV Cabinet (545px -> x=68..613, y=178..244) -->
+        <!-- Left Drawer 75cm -->
+        <rect x="68" y="178" width="170" height="66" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+        <line x1="138" y1="194" x2="168" y2="194" stroke="var(--muted-foreground)" stroke-width="2" />
+        <text x="153" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">封闭抽屉 (75cm)</text>
+        <text x="153" y="232" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">手柄/卡带/暗充</text>
+
+        <!-- Center Ventilated Equipment Bay 90cm -->
+        <rect x="238" y="178" width="204" height="66" fill="var(--card)" stroke="var(--primary)" stroke-width="2" />
+        <!-- Grille lines -->
+        <g stroke="var(--primary)" stroke-opacity="0.22" stroke-width="2">
+          <line x1="252" y1="180" x2="252" y2="242" /><line x1="266" y1="180" x2="266" y2="242" />
+          <line x1="280" y1="180" x2="280" y2="242" /><line x1="294" y1="180" x2="294" y2="242" />
+          <line x1="308" y1="180" x2="308" y2="242" /><line x1="322" y1="180" x2="322" y2="242" />
+          <line x1="336" y1="180" x2="336" y2="242" /><line x1="350" y1="180" x2="350" y2="242" />
+          <line x1="364" y1="180" x2="364" y2="242" /><line x1="378" y1="180" x2="378" y2="242" />
+          <line x1="392" y1="180" x2="392" y2="242" /><line x1="406" y1="180" x2="406" y2="242" />
+          <line x1="420" y1="180" x2="420" y2="242" /><line x1="434" y1="180" x2="434" y2="242" />
+        </g>
+        <text x="340" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">格栅透气设备舱 (90cm)</text>
+        <text x="340" y="222" text-anchor="middle" font-size="12" fill="var(--foreground)">左:PS5卧放 ｜ 右:Switch抽拉板</text>
+        <text x="340" y="238" text-anchor="middle" font-size="12" fill="#ef4444">背板镂空藏 H101/L-02/A-02</text>
+
+        <!-- Right Drawer 75cm -->
+        <rect x="442" y="178" width="171" height="66" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+        <line x1="512" y1="194" x2="542" y2="194" stroke="var(--muted-foreground)" stroke-width="2" />
+        <text x="527" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">封闭抽屉 (75cm)</text>
+        <text x="527" y="232" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">遥控器/日用杂物</text>
+
+        <!-- Clean Tabletop Note -->
+        <text x="340" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="#16a34a">↑ 电视柜台面 100% 清空零杂物 ↑</text>
+
+        <!-- Floor & Robot Vacuum Space -->
+        <line x1="20" y1="278" x2="660" y2="278" stroke="var(--border)" stroke-width="2" />
+        <text x="340" y="266" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">悬空离地 16 cm · 扫地机器人全覆盖清扫区（永远免搬柜）</text>
+      </svg>
+    </div>
+
+    <!-- Dynamic concise takeaway caption -->
+    <div id="caption" class="text-xs text-[var(--muted-foreground)] pt-1.5 border-t border-[var(--card-border)] leading-relaxed">
+      <strong class="text-[var(--foreground)]">悬空柜烟囱对流（推荐）：</strong>冷风从前格栅门与底板开孔进入 PS5，热风经尾部大镂空背板向上从顶板后沿 3cm 隐形缝自然拔出，不回流、零噪音、免装风扇。
+    </div>
+  </div>
+
+  <script>
+    const captions = {
+      floating: '<strong class="text-[var(--foreground)]">悬空柜烟囱对流（推荐）：</strong>冷风从前格栅门与底板开孔进入 PS5，热风经尾部大镂空背板向上从顶板后沿 3cm 隐形缝自然拔出，不回流、零噪音、免装风扇。',
+      floor: '<strong class="text-[var(--foreground)]">落地柜主动排风：</strong>无底部进风口时，靠前门格栅进冷风 + 尾部顶沿加装 1 个低速静音 USB 温控排风扇（插 PS5 后端 USB，开机自转、噪音 &lt;20dB），强制把热风抽走。',
+      front: '<strong class="text-[var(--foreground)]">2.64m 西墙正立面：</strong>中间 90cm 格栅门区专放 PS5 + Switch（抽拉板），背板镂空正好对准 H101/L-02/A-02；左右各 75cm 封闭抽屉收杂物与手柄，台面彻底清空。'
+    };
+    const btns = document.querySelectorAll('.tab-btn');
+    const svgs = {
+      floating: document.getElementById('svg-floating'),
+      floor: document.getElementById('svg-floor'),
+      front: document.getElementById('svg-front')
+    };
+    const cap = document.getElementById('caption');
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = btn.dataset.view;
+        btns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        Object.entries(svgs).forEach(([k, el]) => {
+          el.classList.toggle('hidden', k !== v);
+          el.classList.toggle('block', k === v);
+        });
+        cap.innerHTML = captions[v];
+      });
+    });
+  </script>
+</body>
+</html>
