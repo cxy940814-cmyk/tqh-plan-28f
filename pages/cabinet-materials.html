@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全屋定制柜材料、母婴控味与品牌溢价可视化指南 · 天琴海 28F</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f5f5ef;
+      --card: #ffffff;
+      --content: #faf9f4;
+      --border: #e2dfd5;
+      --card-border: #ece9e0;
+      --foreground: #17332f;
+      --muted-foreground: #586f6a;
+      --primary: #0d7a6f;
+      --primary-foreground: #ffffff;
+      --secondary: #e8f2ee;
+      --secondary-foreground: #123d38;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0d7a6f;
+      --chart-2: #2563eb;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --chart-5: #dc2626;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .bar-seg {
+      transition: width 0.35s ease;
+    }
+    svg text {
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+              <span>天琴海 28F 专属</span>
+              <span>·</span>
+              <span>母婴安全 · 低味防潮 · 溢价透视</span>
+            </div>
+            <button type="button" onclick="window.parent&&window.parent!==window?window.parent.postMessage({type:'navigate',tab:'cabinets'},'*'):(location.href='cabinets.html')" class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer transition">← 返回全屋定制柜</button>
+            <button type="button" onclick="window.parent&&window.parent!==window?window.parent.postMessage({type:'navigate',tab:'board_anatomy'},'*'):(location.href='board-anatomy.html')" class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--primary)] hover:border-[var(--primary)] cursor-pointer transition">🧱 七大板材剖面科普 →</button>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            全屋定制柜材料、单价与国产/进口溢价可视化指南
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
+            结合厦门海边高湿回南天与本户型 <strong>21.53 ㎡</strong> 校准投影面积，直击三个核心决策：<strong>① 哪种板材真正母婴安全、味道最小？② 进口板与一线大牌的钱花在了哪里、溢价多少？③ 如何分区混搭把预算花在刀刃上？</strong>
+          </p>
+        </div>
+        <!-- Area Quick Selector -->
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 text-xs space-y-1.5 shrink-0 w-full sm:w-auto">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[var(--muted-foreground)] font-medium">测算面积基准</span>
+            <span id="areaBadge" class="font-mono font-bold text-sm text-[var(--primary)]">21.53 ㎡</span>
+          </div>
+          <div class="flex gap-1.5 flex-wrap">
+            <button type="button" data-area="20.07" class="area-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition">精简 20.1㎡</button>
+            <button type="button" data-area="21.53" class="area-btn pill-active px-2.5 py-1 rounded-lg border border-[var(--border)] cursor-pointer transition">默认 21.5㎡</button>
+            <button type="button" data-area="23.50" class="area-btn px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition">含下翻床 23.5㎡</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Key Takeaways Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-[var(--card-border)] text-xs">
+        <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">母婴安全第一铁律</div>
+          <div class="font-bold text-sm mt-0.5 text-[var(--success)]">MDI 无醛胶 + PUR/激光封边</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">比迷信进口标更关键：30℃ 高温稳、封死气味源</div>
+        </div>
+        <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">国产品牌门店溢价</div>
+          <div class="font-bold text-sm mt-0.5 text-[var(--warning)]">+35% ~ 55%（同基材）</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">主要买商场租金、广告与标准化售后兜底</div>
+        </div>
+        <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">进口爱格/可丽芙溢价</div>
+          <div class="font-bold text-sm mt-0.5 text-[var(--error)]">+50% ~ 150%+</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">核心买顶级花色质感与压纹，而非环保碾压 ENF</div>
+        </div>
+        <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">低味门板首选</div>
+          <div class="font-bold text-sm mt-0.5 text-[var(--primary)]">免漆双饰面 MFC / EB-PET</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">热压无油漆几乎零味；慎选油漆烤漆（TVOC 偏高）</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist" aria-label="功能视图切换">
+      <button type="button" role="tab" aria-selected="true" data-tab="premium" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition">
+        1. 国产 vs 进口溢价拆解
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="matrix" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition">
+        2. 材料安全·味道·单价矩阵
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="builder" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition">
+        3. 母婴分区混搭配比器
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="safety" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer transition">
+        4. 母婴控味避坑与合同条款
+      </button>
+    </nav>
+
+    <!-- TAB 1: PREMIUM & PRICE BREAKDOWN -->
+    <section id="panel-premium" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">钱花去哪了？5 条主流采购路线的单价构成与溢价解剖</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              以相同 <strong>ENF/F4星 母婴环保底线</strong> 测算每平米投影成本结构，并联动上方面积计算含常规增项（¥6,600）后的真实落地总价。
+            </p>
+          </div>
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--chart-1)"></span>板材+封边加工</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--chart-2)"></span>五金+测量安装</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--chart-4)"></span>合理工厂毛利</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--chart-5)"></span>品牌/商场/进口溢价</span>
+          </div>
+        </div>
+
+        <!-- Stacked Bar List -->
+        <div id="premiumBars" class="space-y-3.5"></div>
+
+        <!-- Insight Box -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[var(--card-border)] text-xs">
+          <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="font-bold text-sm text-[var(--foreground)]">为什么国产一线大牌比本地工厂贵 ~40%？</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              欧派/索菲亚/志邦等头部品牌的核心基材大量同样源自<strong>万华、大亚、露水河、鲁丽</strong>等上游大厂。多出来的 ¥400–600/㎡ 主要覆盖红星美凯龙/居然之家店租、全国广告、导购提成及标准化的售后兜底，<strong>环保纸面指标并不比合规本地厂的 ENF/HENF 更高</strong>。
+            </p>
+          </div>
+          <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+            <div class="font-bold text-sm text-[var(--foreground)]">进口爱格 / 可丽芙到底贵在哪里？</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              进口板本身含海运关税与原厂定价（爱格素板成本即比国产贵约 1.6–2 倍），叠加门店高定包装后终端可达 ¥2,000–3,500/㎡。<strong>它的核心优势是饰面花色高级、同步压纹逼真、表面耐磨抗老化</strong>；论“低甲醛安全”，国产 <strong>ENF / HENF（MDI 无醛胶）</strong>已经追平甚至在 30℃ 高温测试中表现更稳。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domestic vs Import Head-to-Head Summary -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-3">
+        <h3 class="text-base font-bold">国产环保尖子生 vs 欧洲进口王牌：核心维度直球对比</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 pr-3 font-semibold">对比维度</th>
+                <th class="py-2.5 px-3 font-semibold">国产头部（万华禾香 / 千年舟 / 兔宝宝 / 鲁丽）</th>
+                <th class="py-2.5 px-3 font-semibold">欧洲进口（爱格 EGGER / 克诺斯邦 / 可丽芙）</th>
+                <th class="py-2.5 pl-3 font-semibold">母婴家庭结论</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">环保标准与胶水</td>
+                <td class="py-2.5 px-3">全面普及 <strong>ENF（≤0.025 mg/m³）</strong> 与 <strong>HENF（30℃ 采暖级）</strong>，主力采用 <strong>MDI 无醛胶</strong></td>
+                <td class="py-2.5 px-3">日本 F4星 / 欧标 E0 / CARB NAF，环保工艺成熟稳定，部分批次仍用极低醛改性树脂</td>
+                <td class="py-2.5 pl-3 text-[var(--success)] font-semibold">国产 ENF/HENF（MDI 胶）已不输甚至更稳</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">开柜味道与 TVOC</td>
+                <td class="py-2.5 px-3">MDI 欧松/禾香板极淡木香或近无味；<strong>实木多层板务必认准无醛胶款</strong>，否则易有胶味</td>
+                <td class="py-2.5 px-3">纯松木/针叶木新鲜木料，<strong>味道极轻、批次一致性极佳</strong></td>
+                <td class="py-2.5 pl-3 font-semibold">均低味；决定最终气味的 50% 在 <strong>PUR/激光封边</strong></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">颜值质感与抗刮</td>
+                <td class="py-2.5 px-3">近两年钢板花色进步很大，素色/基础木纹已很耐看，高端同步对纹略逊一筹</td>
+                <td class="py-2.5 px-3"><strong>天花板级别</strong>：爱格 W1000/木纹、可丽芙立体压纹质感极细腻，长期不易发黄</td>
+                <td class="py-2.5 pl-3 text-[var(--primary)] font-semibold">最优解：柜体用国产 MDI，外露门板局部升爱格</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">厦门防潮表现</td>
+                <td class="py-2.5 px-3"><strong>多层实木板/全铝蜂窝板</strong>防潮最强，国产 LSB 欧松板抗弯防变形优于普通颗粒板</td>
+                <td class="py-2.5 px-3">爱格/克诺斯邦均属刨花颗粒体系，防潮依赖高密基材 + 激光/PUR 封边，泡水仍会膨胀</td>
+                <td class="py-2.5 pl-3 text-[var(--warning)] font-semibold">正南阳台与餐边水吧下柜必须用国产多层/全铝</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">假货与验真风险</td>
+                <td class="py-2.5 px-3">头部大厂均有扫码溯源与官方授权查询，但小厂混板仍需进场抽检防伪码</td>
+                <td class="py-2.5 px-3"><strong>重灾区！</strong>大量“国产芯贴进口爱格纸”冒充原装进口板，低价爱格必有猫腻</td>
+                <td class="py-2.5 pl-3 text-[var(--error)] font-semibold">买进口必查官方授权书 + 报关单 + 原厂钢印</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MATERIAL SAFETY, ODOR & PRICE MATRIX -->
+    <section id="panel-matrix" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">9 种主流板材「母婴低味安全 × 投影单价」定位图</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              越靠<strong>左上角</strong> = 母婴安全越高、味道越小、且单价越实惠（点击任意圆点或下方卡片查看详情）。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-filter="all" class="mat-filter pill-active px-3 py-1 rounded-full border border-[var(--border)] cursor-pointer">全部 (9)</button>
+            <button type="button" data-filter="domestic" class="mat-filter px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">国产品牌</button>
+            <button type="button" data-filter="import" class="mat-filter px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">欧洲进口</button>
+            <button type="button" data-filter="special" class="mat-filter px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">全铝/实木对照</button>
+          </div>
+        </div>
+
+        <!-- SVG Scatter Plot -->
+        <div class="w-full overflow-x-auto">
+          <svg id="scatterSvg" viewBox="0 0 760 320" class="w-full min-w-[580px] h-auto block" role="img" aria-label="板材价格与母婴安全散点图"></svg>
+        </div>
+
+        <!-- Selected Material Detail Banner -->
+        <div id="matDetailBox" class="rounded-xl p-4 bg-[var(--content)] border border-[var(--border)]"></div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="matCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- TAB 3: MIX & MATCH BUILDER -->
+    <section id="panel-builder" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">天琴海 28F · 母婴安全“分区混搭”交互配比器</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              把钱花在刀刃上：干区柜体、外露门板、湿区阳台水吧分别选材，实时对比总价、省下的溢价和母婴控味评分。
+            </p>
+          </div>
+          <!-- One-click Presets -->
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-preset="valueMom" class="preset-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold cursor-pointer">推荐① 务实母婴全 MDI</button>
+            <button type="button" data-preset="smartMix" class="preset-btn px-3 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">推荐② 国产柜体+爱格门板</button>
+            <button type="button" data-preset="brandEasy" class="preset-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold cursor-pointer">推荐③ 一线大牌省心套餐</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Controls -->
+          <div class="lg:col-span-7 space-y-3 text-xs">
+            <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+              <label class="font-bold text-sm block" for="selChannel">1. 采购渠道（决定品牌与渠道溢价）</label>
+              <select id="selChannel" class="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm">
+                <option value="factory">厦门本土口碑工厂 / 独立精工（溢价最低，需核对防伪与封边机）</option>
+                <option value="brand">国产一线大牌门店（索菲亚/欧派/志邦/兔宝宝，品牌溢价约 +40%）</option>
+                <option value="highStore">高端门店 / 进口品牌专卖（全案设计+高定售后，溢价约 +65%）</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+                <label class="font-bold text-sm block" for="selDryBody">2. 干区柜体（衣柜/书柜/餐边上柜）</label>
+                <select id="selDryBody" class="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-3 py-2 text-xs">
+                  <option value="lsb">国产 HENF/ENF 欧松板 LSB（MDI 胶 · 强推荐）</option>
+                  <option value="hexiang">万华禾香板（MDI 无醛胶 · ENF）</option>
+                  <option value="particle">国产 ENF 颗粒板（认准 MDI 胶）</option>
+                  <option value="plywood">国产 ENF 无醛实木多层板</option>
+                  <option value="egger">进口爱格板 EGGER（F4星）</option>
+                </select>
+              </div>
+
+              <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+                <label class="font-bold text-sm block" for="selDoor">3. 可见门板与饰面（决定颜值与气味）</label>
+                <select id="selDoor" class="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-3 py-2 text-xs">
+                  <option value="mfc">国产 ENF/LSB 双饰面 MFC（免漆零味 · 性价比高）</option>
+                  <option value="eggerDoor">进口爱格原装门板（花色天花板 · 低味抗刮）</option>
+                  <option value="pet">准分子/EB 抗指纹 PET 肤感门板（低味）</option>
+                  <option value="cleaf">进口可丽芙 CLEAF 立体压纹门板（高定颜值）</option>
+                  <option value="lacquer">油漆烤漆门板（造型强 · 注意 TVOC 散味期）</option>
+                </select>
+              </div>
+
+              <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+                <label class="font-bold text-sm block" for="selWet">4. 湿区柜体（正南阳台 2.26㎡ + 餐边水吧下柜）</label>
+                <select id="selWet" class="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-3 py-2 text-xs">
+                  <option value="wetPly">ENF 无醛实木多层板（防潮防胀 · 高性价比）</option>
+                  <option value="wetAlu">全铝蜂窝板（0 甲醛 0 味道 · 阳台暴晒不怕水）</option>
+                  <option value="wetPart">普通颗粒板（不推荐用于厦门阳台/水吧）</option>
+                </select>
+              </div>
+
+              <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+                <label class="font-bold text-sm block" for="selEdge">5. 封边工艺（控味与防潮的命门）</label>
+                <select id="selEdge" class="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-3 py-2 text-xs">
+                  <option value="pur">PUR 热熔胶封边（母婴防潮必选底线）</option>
+                  <option value="laser">德国豪迈激光封边（无缝极美 · 锁味天花板）</option>
+                  <option value="eva">普通 EVA 热熔胶封边（不推荐：遇湿易开胶漏味）</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Result Card -->
+          <div class="lg:col-span-5 bg-[var(--content)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-baseline justify-between border-b border-[var(--card-border)] pb-3">
+                <div>
+                  <div class="text-xs text-[var(--muted-foreground)]">当前配比预估落地总价（含 ¥6,600 常规增项）</div>
+                  <div id="builderTotal" class="text-2xl sm:text-3xl font-bold font-mono text-[var(--primary)] mt-0.5">¥32,005</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs text-[var(--muted-foreground)]">等效单价</div>
+                  <div id="builderUnit" class="text-base font-bold font-mono">¥1,180 / ㎡</div>
+                </div>
+              </div>
+
+              <div id="builderSavings" class="rounded-lg px-3 py-2 text-xs font-semibold bg-[var(--card)] border border-[var(--card-border)]"></div>
+
+              <!-- 3 Gauges -->
+              <div class="space-y-2.5 text-xs">
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="font-medium">母婴安全（甲醛/高温稳定性）</span>
+                    <span id="scoreSafeText" class="font-mono font-bold">96 / 100</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--card-border)]">
+                    <div id="scoreSafeBar" class="h-full rounded-full transition-all duration-300" style="width:96%; background: var(--success)"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="font-medium">低味指数（TVOC 与快入住友好度）</span>
+                    <span id="scoreOdorText" class="font-mono font-bold">94 / 100</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--card-border)]">
+                    <div id="scoreOdorBar" class="h-full rounded-full transition-all duration-300" style="width:94%; background: var(--chart-1)"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="font-medium">厦门回南天防潮耐用度</span>
+                    <span id="scoreMoistText" class="font-mono font-bold">95 / 100</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--card-border)]">
+                    <div id="scoreMoistBar" class="h-full rounded-full transition-all duration-300" style="width:95%; background: var(--chart-2)"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Warnings / Tips -->
+            <div id="builderAlerts" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MOM & BABY SAFETY GUIDE -->
+    <section id="panel-safety" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Myth Busters -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-base font-bold">母婴最容易踩的 4 个“环保与味道”误区</h2>
+          <div class="space-y-2.5 text-xs">
+            <div class="rounded-xl p-3 bg-[var(--content)] border-l-4" style="border-left-color: var(--error)">
+              <div class="font-bold text-sm">误区 1：「没闻到味道 = 没甲醛、立刻能住」</div>
+              <p class="text-[var(--muted-foreground)] mt-1 leading-relaxed">
+                低浓度甲醛<strong>无色无味</strong>（超标 2–3 倍时鼻子未必闻得出来）。真正刺鼻的往往是 <strong>TVOC（油漆溶剂、劣质胶、香精遮味剂）</strong>。母婴安全必须同时看<strong>甲醛（ENF/HENF）+ 低 TVOC（免漆双饰面 + PUR 封边）</strong>。
+              </p>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--content)] border-l-4" style="border-left-color: var(--warning)">
+              <div class="font-bold text-sm">误区 2：「实木多层板/纯实木一定比颗粒板更环保无味」</div>
+              <p class="text-[var(--muted-foreground)] mt-1 leading-relaxed">
+                <strong>不一定！</strong>多层板由多层木皮叠压，<strong>单位体积用胶量反而高于颗粒板</strong>；如果用了便宜的脲醛胶，味道重且释放久。选多层板必须指定 <strong>ENF 级 MDI / 大豆蛋白无醛胶</strong>。纯实木则要盯紧表面<strong>油漆工艺</strong>（木蜡油/水性漆味道远小于传统油性烤漆）。
+              </p>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--content)] border-l-4" style="border-left-color: var(--chart-1)">
+              <div class="font-bold text-sm">误区 3：「板材选 ENF 就万事大吉，忽略封边与现场打胶」</div>
+              <p class="text-[var(--muted-foreground)] mt-1 leading-relaxed">
+                柜体开柜异味三大隐形元凶：<strong>① 廉价 EVA 封边胶</strong>（遇厦门潮湿开胶漏味）；<strong>② 5mm 劣质杂牌背板</strong>（商家偷换非 ENF 背板）；<strong>③ 现场大量打劣质玻璃胶收口</strong>（母婴家庭收口必须自备防霉 MS 胶或 0 级净味中性硅酮胶）。
+              </p>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--content)] border-l-4" style="border-left-color: var(--chart-5)">
+              <div class="font-bold text-sm">误区 4：「低价买到“原装爱格板”，以为捡了大便宜」</div>
+              <p class="text-[var(--muted-foreground)] mt-1 leading-relaxed">
+                厦门市场上 <strong>¥1,100/㎡ 以下宣称“全屋进口爱格”</strong>基本都是国产杂牌颗粒芯贴了爱格花色饰面纸，不仅不是进口板，基材环保反而没保障。如果预算在 ¥900–1,200/㎡，买<strong>正品国产万华/千年舟/兔宝宝 ENF 欧松板</strong>远比买假爱格安全百倍！
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contract Checklist -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold">厦门签约必写的 6 条“母婴安全硬条款”</h2>
+            <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]" id="chkCount">0 / 6 已核对</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">谈价与签合同前逐条勾选写入补充协议，彻底锁死环保、味道与增项：</p>
+          <div id="contractChecks" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pb-2">
+      厦门湖里国贸天琴海 28F · 全屋定制柜材料与溢价参考（单价为厦门 2025–2026 市场估算，最终以实测复尺及批次检测报告为准）
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ADDON_BASE = 6600;
+      let currentArea = 21.53;
+      let currentFilter = 'all';
+      let selectedMatId = 'lsb';
+
+      // 1. 5 Procurement Routes for Stacked Premium Breakdown
+      const ROUTES = [
+        {
+          id: 'r1',
+          name: '路线 1 · 厦门本土口碑工厂（国产 ENF/HENF MDI 欧松+湿区多层）',
+          tag: '低溢价高环保首选',
+          tagTone: 'success',
+          mat: 680,
+          hw: 150,
+          profit: 90,
+          premium: 0,
+          note: '含 PUR 封边 + DTC/悍高阻尼五金；溢价几乎为 0，需自己验板材授权码与封边工艺。'
+        },
+        {
+          id: 'r2',
+          name: '路线 2 · 本土精工“母婴降维混搭”（国产 MDI 柜体 + 进口爱格门板 + 湿区多层/全铝）',
+          tag: '颜值 + 控味 + 性价比甜点',
+          tagTone: 'primary',
+          mat: 830,
+          hw: 170,
+          profit: 110,
+          premium: 70,
+          note: '外露面享受爱格顶级花色与耐磨，内部用国产 HENF MDI 欧松与防潮多层/全铝，兼顾母婴与质感。'
+        },
+        {
+          id: 'r3',
+          name: '路线 3 · 国产一线大牌门店（索菲亚/欧派/志邦/兔宝宝 ENF 套餐）',
+          tag: '省心售后 · 品牌溢价 ~36%',
+          tagTone: 'warning',
+          mat: 680,
+          hw: 180,
+          profit: 0,
+          premium: 490,
+          note: '基材与路线 1 同源，多出 ¥450–550/㎡ 为商场租金、广告及标准化售后成本；警惕套餐外抽屉/见光板加价。'
+        },
+        {
+          id: 'r4',
+          name: '路线 4 · 全屋进口爱格板（正规授权工厂加工 + 激光/PUR 封边）',
+          tag: '纯进口原装 · 关税+进口溢价 ~35%',
+          tagTone: 'warning',
+          mat: 1050,
+          hw: 200,
+          profit: 150,
+          premium: 250,
+          note: '奥地利原装素板+进口报关成本高，视觉一致性顶级；务必核验爱格官方授权与防伪，警惕假贴纸板。'
+        },
+        {
+          id: 'r5',
+          name: '路线 5 · 进口爱格/可丽芙（大牌门店 / 轻高定全案）',
+          tag: '双层溢价（进口+高定门店）',
+          tagTone: 'error',
+          mat: 1180,
+          hw: 260,
+          profit: 0,
+          premium: 910,
+          note: '板材进口溢价 + 商场高定溢价叠加；适合预算极宽松、追求可丽芙立体压纹与一站式设计落地的家庭。'
+        }
+      ];
+
+      // 2. 9 Materials Data for Scatter & Cards
+      const MATERIALS = [
+        {
+          id: 'lsb',
+          group: 'domestic',
+          name: '国产 ENF/HENF 欧松板（LSB）',
+          brands: '千年舟、兔宝宝、鲁丽、万华 LSB',
+          factoryPrice: [850, 1150],
+          storePrice: [1300, 1700],
+          midPrice: 980,
+          safetyScore: 96,
+          odorScore: 94,
+          moistScore: 86,
+          glue: 'MDI 无醛生态胶',
+          std: 'ENF / HENF（30℃ 高温稳）',
+          premiumPct: '工厂 0% ｜ 大牌门店 +40%~55%',
+          odorDesc: '几乎无刺鼻味，新板仅极淡天然松木/杨木清香，通风数日即散。',
+          bestFor: '全屋干区柜体 & 2.4m 一门到顶高门板（抗变形远优于多层板）',
+          caution: '认准大厂正品防伪码，配合 PUR 或激光封边锁味防潮。'
+        },
+        {
+          id: 'hexiang',
+          group: 'domestic',
+          name: '万华禾香板（无醛秸秆/木质）',
+          brands: '万华生态（多家大牌康纯/净醛同源）',
+          factoryPrice: [800, 1050],
+          storePrice: [1250, 1650],
+          midPrice: 920,
+          safetyScore: 97,
+          odorScore: 95,
+          moistScore: 76,
+          glue: 'MDI 聚氨酯无醛胶',
+          std: 'ENF 级（无醛添加鼻祖）',
+          premiumPct: '工厂 0% ｜ 一线大牌同源 +45%~60%',
+          odorDesc: '公认低味标杆，只有轻微禾草/木质本味，对敏感鼻与母婴极友好。',
+          bestFor: '主卧 A / 卧室 B 衣柜、书房 C 书柜等干区收纳',
+          caution: '防潮弱于多层板，严禁用于阳台与水槽下方；必须配 PUR 封边。'
+        },
+        {
+          id: 'particle',
+          group: 'domestic',
+          name: '国产 ENF 颗粒板（主流基座）',
+          brands: '露水河、大亚、兔宝宝、索菲亚/欧派主力',
+          factoryPrice: [700, 950],
+          storePrice: [1100, 1550],
+          midPrice: 820,
+          safetyScore: 88,
+          odorScore: 86,
+          moistScore: 74,
+          glue: 'MDI 胶或低醛改性胶（需甄别）',
+          std: 'ENF 级（23℃ 国标）',
+          premiumPct: '工厂 0% ｜ 一线大牌 +45%~65%',
+          odorDesc: '选 MDI 胶款味道很小；若买到低价杂牌脲醛胶款，闷热天仍有酸涩胶味。',
+          bestFor: '干区衣柜柜体、书柜、客厅悬空电视柜',
+          caution: '不同系列胶水差异大，签单必须明确写“ENF 级无醛添加（MDI 胶）”。'
+        },
+        {
+          id: 'plywood',
+          group: 'domestic',
+          name: '国产 ENF 实木多层板（防潮王）',
+          brands: '千年舟、兔宝宝、莫干山、本地大厂',
+          factoryPrice: [950, 1250],
+          storePrice: [1400, 1850],
+          midPrice: 1080,
+          safetyScore: 86,
+          odorScore: 80,
+          moistScore: 95,
+          glue: '必选 MDI / 大豆无醛胶（避坑脲醛胶）',
+          std: 'ENF 级（核验 CNAS 批次报告）',
+          premiumPct: '工厂 0% ｜ 大牌门店 +35%~50%',
+          odorDesc: '层间施胶量较大：买正品无醛胶款仅淡木香；杂牌多层板反而味道最重！',
+          bestFor: '厦门回南天必用：餐边水吧/50L 蒸烤下柜、正南阳台柜体',
+          caution: '超 2.2m 高门易变形弯曲，强烈建议「只做柜体、不做一门到顶高门」。'
+        },
+        {
+          id: 'alu',
+          group: 'special',
+          name: '全铝蜂窝板（0 胶水金属结构）',
+          brands: '专业全铝定制厂 / 品牌阳台系列',
+          factoryPrice: [1200, 1650],
+          storePrice: [1800, 2400],
+          midPrice: 1420,
+          safetyScore: 99,
+          odorScore: 99,
+          moistScore: 100,
+          glue: '几乎无醛胶（铝合金+蜂窝芯热复合）',
+          std: '0 甲醛释放 · 防水防晒防霉',
+          premiumPct: '工厂合理 ｜ 品牌门店 +40%~55%',
+          odorDesc: '基本 0 味道、0 甲醛，装完即用，母婴安全物理满分。',
+          bestFor: '正南封闭阳台 1240mm 洗烘伴侣柜 + 扫地机薄嵌柜',
+          caution: '金属质感偏冷、边角磕碰易留坑、关门声略脆，不建议全屋卧室使用。'
+        },
+        {
+          id: 'krono',
+          group: 'import',
+          name: '进口克诺斯邦 Kronospan',
+          brands: '欧洲进口原装（德/波/奥产区）',
+          factoryPrice: [1150, 1450],
+          storePrice: [1650, 2100],
+          midPrice: 1300,
+          safetyScore: 91,
+          odorScore: 91,
+          moistScore: 82,
+          glue: '欧洲高标低醛环保树脂',
+          std: '欧标 E0 / 部分系列 ENF 级',
+          premiumPct: '进口溢价 +25%~40% ｜ 门店再加 +30%',
+          odorDesc: '新鲜针叶木基材，气味轻且稳定，批次波动小。',
+          bestFor: '想要进口血统又觉得爱格偏贵的干区衣柜与门板',
+          caution: '认准欧洲原装产区授权，注意区分国产代工贴牌系列。'
+        },
+        {
+          id: 'egger',
+          group: 'import',
+          name: '进口爱格板 EGGER（花色标杆）',
+          brands: '奥地利原装进口（W980/W1000/木纹）',
+          factoryPrice: [1450, 1800],
+          storePrice: [2000, 2600],
+          midPrice: 1620,
+          safetyScore: 94,
+          odorScore: 95,
+          moistScore: 80,
+          glue: '欧洲高标低醛环保体系',
+          std: '日本 F4星 / CARB NAF',
+          premiumPct: '较国产 ENF 溢价 +55%~90%（门店更高）',
+          odorDesc: '开柜几乎无异味，表面抗污抗刮、长期不黄变，综合体验极稳。',
+          bestFor: '预算充足或“混搭方案”中的客厅餐边柜、主卧衣柜外露门板',
+          caution: '假货最多！低于 ¥1,300/㎡ 高度疑似国产芯贴爱格纸，必查授权与报关单。'
+        },
+        {
+          id: 'cleaf',
+          group: 'import',
+          name: '进口可丽芙 CLEAF（高定压纹）',
+          brands: '意大利原装进口（同步立体钢板）',
+          factoryPrice: [1900, 2400],
+          storePrice: [2800, 3800],
+          midPrice: 2150,
+          safetyScore: 93,
+          odorScore: 94,
+          moistScore: 80,
+          glue: '意系高标环保体系',
+          std: '欧标 E0 / CARB P2 / F4星级',
+          premiumPct: '高定奢侈溢价 +100%~180%',
+          odorDesc: '无油漆低味，但极高价格主要买“一花一钢板”的浮雕触摸质感。',
+          bestFor: '仅建议预算充裕时，小面积点缀客厅餐边柜或主卧门板',
+          caution: '做柜体极其浪费，性价比低；国内山寨仿纹多。'
+        },
+        {
+          id: 'solidLacquer',
+          group: 'special',
+          name: '纯实木 / 油漆烤漆门（母婴对照）',
+          brands: '实木定制厂 / 品牌烤漆系列',
+          factoryPrice: [1800, 2600],
+          storePrice: [2400, 3800],
+          midPrice: 2300,
+          safetyScore: 82,
+          odorScore: 66,
+          moistScore: 72,
+          glue: '指接胶 + 表面油漆/底漆/面漆',
+          std: '甲醛低，但油漆 TVOC 散味慢',
+          premiumPct: '工艺与材质溢价 +80%~150%',
+          odorDesc: '警惕！油漆/烤漆面的苯系物与溶剂味散味期常达数月，味道反大于免漆 ENF 板。',
+          bestFor: '对法式铣型造型有强执念且预留半年以上通风期的家庭',
+          caution: '厦门海边湿热交替易缩缝开裂；烤漆崩漆难补，母婴急住慎选。'
+        }
+      ];
+
+      // 3. Contract Checklist Items
+      const CHECKLIST = [
+        { id: 'k1', text: '写明全屋柜体、背板（≥9mm）、层板均达到国标 ENF（或采暖级 HENF）并指定 MDI 无醛胶，严禁商家偷换 5mm 非 ENF 杂牌背板。' },
+        { id: 'k2', text: '写明封边工艺为「PUR 热熔胶封边」或「德国豪迈激光封边」，合同明确违约退换条款，杜绝廉价 EVA 胶遇潮开胶漏味。' },
+        { id: 'k3', text: '进场验收前提供对应批次 CNAS 权威检测报告（核对甲醛与 TVOC 项）；买进口爱格/克诺斯邦须验官方授权书与报关单。' },
+        { id: 'k4', text: '厦门防潮分区写入合同：正南阳台 1240mm 伴侣柜与餐边水吧/50L 蒸烤下柜采用 ENF 无醛实木多层板或全铝蜂窝板。' },
+        { id: 'k5', text: '安装辅料自控：约定收口尽量用同色收口条减少打胶，必需打胶处使用业主自备或品牌 0 级防霉无味 MS 胶 / 中性净味硅酮胶。' },
+        { id: 'k6', text: '总价一口价包干明细：将见光板、抽屉数量、拉直器、50L 蒸烤开孔加固、铰链/导轨品牌（百隆/海蒂诗/DTC）全部写死，拒绝进场加价。' }
+      ];
+      let checkedSet = new Set();
+
+      // Helpers
+      function fmtMoney(n) {
+        return '¥' + Math.round(n).toLocaleString('zh-CN');
+      }
+
+      // Render Tab 1: Stacked Premium Bars
+      function renderPremiumBars() {
+        const container = document.getElementById('premiumBars');
+        const maxUnit = 2400;
+        container.innerHTML = ROUTES.map(r => {
+          const unit = r.mat + r.hw + r.profit + r.premium;
+          const total = Math.round(unit * currentArea) + ADDON_BASE;
+          const premShare = Math.round((r.premium / unit) * 100);
+          const premMoney = Math.round(r.premium * currentArea);
+          const wMat = (r.mat / maxUnit) * 100;
+          const wHw = (r.hw / maxUnit) * 100;
+          const wProf = (r.profit / maxUnit) * 100;
+          const wPrem = (r.premium / maxUnit) * 100;
+
+          const toneMap = {
+            success: 'var(--success)',
+            primary: 'var(--primary)',
+            warning: 'var(--warning)',
+            error: 'var(--error)'
+          };
+
+          return `
+            <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <span class="font-bold text-xs sm:text-sm">${r.name}</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)]" style="color:${toneMap[r.tagTone]}">${r.tag}</span>
+                </div>
+                <div class="flex items-baseline gap-3 font-mono shrink-0">
+                  <span class="text-xs text-[var(--muted-foreground)]">均价 <strong class="text-[var(--foreground)]">¥${unit}/㎡</strong></span>
+                  <span class="text-sm sm:text-base font-bold text-[var(--primary)]">${fmtMoney(total)}</span>
+                </div>
+              </div>
+
+              <!-- Stacked bar -->
+              <div class="w-full h-6 rounded-lg bg-[var(--card)] border border-[var(--card-border)] overflow-hidden flex text-xs">
+                <div class="bar-seg h-full flex items-center justify-center overflow-hidden px-1 font-mono font-semibold" style="width:${wMat}%; background: var(--chart-1); color: var(--primary-foreground);" title="板材+封边加工 ¥${r.mat}/㎡">¥${r.mat}</div>
+                <div class="bar-seg h-full flex items-center justify-center overflow-hidden px-1 font-mono" style="width:${wHw}%; background: var(--chart-2); color: var(--primary-foreground);" title="五金+测量安装 ¥${r.hw}/㎡">${r.hw >= 180 ? '¥' + r.hw : ''}</div>
+                ${r.profit > 0 ? `<div class="bar-seg h-full" style="width:${wProf}%; background: var(--chart-4);" title="合理工厂毛利 ¥${r.profit}/㎡"></div>` : ''}
+                ${r.premium > 0 ? `<div class="bar-seg h-full flex items-center justify-center overflow-hidden px-1 font-mono font-semibold" style="width:${wPrem}%; background: var(--chart-5); color: var(--primary-foreground);" title="品牌/商场/进口溢价 ¥${r.premium}/㎡">${r.premium >= 220 ? '溢价 ¥' + r.premium : ''}</div>` : ''}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                <span>${r.note}</span>
+                <span class="font-mono shrink-0">
+                  ${r.premium > 0
+                    ? `溢价占比 <strong style="color:${toneMap[r.tagTone]}">${premShare}%</strong>（按 ${currentArea.toFixed(1)}㎡ 约多花 ${fmtMoney(premMoney)}）`
+                    : `<strong style="color:var(--success)">无大牌渠道溢价</strong>`}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Tab 2: Scatter SVG + Cards
+      function renderScatter() {
+        const svg = document.getElementById('scatterSvg');
+        const list = currentFilter === 'all' ? MATERIALS : MATERIALS.filter(m => m.group === currentFilter);
+
+        const padL = 62, padR = 26, padT = 26, padB = 46;
+        const W = 760, H = 320;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const minX = 600, maxX = 2500;
+        const minY = 60, maxY = 102;
+        const xOf = p => padL + ((p - minX) / (maxX - minX)) * plotW;
+        const yOf = s => padT + ((maxY - s) / (maxY - minY)) * plotH;
+
+        const colorOf = g => g === 'domestic' ? 'var(--chart-1)' : (g === 'import' ? 'var(--chart-5)' : 'var(--chart-3)');
+
+        let out = '';
+        // Sweet spot highlight (top-left: price <= 1450, combined score >= 88)
+        const swX = padL;
+        const swW = xOf(1450) - padL;
+        const swY = yOf(102);
+        const swH = yOf(88) - swY;
+        out += `<rect x="${swX}" y="${swY}" width="${swW}" height="${swH}" rx="8" fill="var(--success)" fill-opacity="0.09" stroke="var(--success)" stroke-opacity="0.35" stroke-dasharray="4 4"/>`;
+        out += `<text x="${swX + 10}" y="${swY + 18}" fill="var(--success)" font-weight="700">母婴低味 · 高性价比甜点区</text>`;
+
+        // Gridlines Y
+        [70, 80, 90, 100].forEach(v => {
+          const y = yOf(v);
+          out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--card-border)" stroke-width="1"/>`;
+          out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)">${v}分</text>`;
+        });
+        // Gridlines X
+        [800, 1200, 1600, 2000, 2400].forEach(v => {
+          const x = xOf(v);
+          out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="var(--card-border)" stroke-width="1"/>`;
+          out += `<text x="${x}" y="${H - padB + 18}" text-anchor="middle" fill="var(--muted-foreground)">¥${v}</text>`;
+        });
+
+        // Axes labels
+        out += `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" fill="var(--muted-foreground)" font-weight="600">工厂/授权参考投影单价（元 / ㎡，大牌门店通常再上浮 35%–55%）</text>`;
+        out += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" fill="var(--muted-foreground)" font-weight="600" transform="rotate(-90 16 ${padT + plotH / 2})">母婴安全与低味综合分</text>`;
+
+        // Points
+        list.forEach(m => {
+          const comb = Math.round((m.safetyScore + m.odorScore) / 2);
+          const cx = xOf(m.midPrice);
+          const cy = yOf(comb);
+          const isSel = m.id === selectedMatId;
+          const r = isSel ? 12 : 9;
+          const labelY = cy < padT + 26 ? cy + 22 : cy - 14;
+          const shortName = m.name.replace(/（.*?）/g, '').replace('进口', '').replace('国产 ', '');
+
+          out += `<g class="mat-dot" data-mat="${m.id}" style="cursor:pointer">`;
+          if (isSel) {
+            out += `<circle cx="${cx}" cy="${cy}" r="${r + 5}" fill="${colorOf(m.group)}" fill-opacity="0.22"/>`;
+          }
+          out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${colorOf(m.group)}" stroke="var(--card)" stroke-width="2"/>`;
+          out += `<text x="${cx}" y="${labelY}" text-anchor="middle" fill="var(--foreground)" font-weight="${isSel ? '700' : '500'}">${shortName}</text>`;
+          out += `</g>`;
+        });
+
+        svg.innerHTML = out;
+        svg.querySelectorAll('.mat-dot').forEach(g => {
+          g.addEventListener('click', () => {
+            selectedMatId = g.dataset.mat;
+            renderScatter();
+            renderMatDetail();
+            renderMatCards();
+          });
+        });
+      }
+
+      function renderMatDetail() {
+        const m = MATERIALS.find(x => x.id === selectedMatId) || MATERIALS[0];
+        const factoryEst = Math.round(m.midPrice * currentArea) + ADDON_BASE;
+        const storeMid = Math.round((m.storePrice[0] + m.storePrice[1]) / 2);
+        const storeEst = Math.round(storeMid * currentArea) + ADDON_BASE;
+
+        const box = document.getElementById('matDetailBox');
+        box.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">${m.name}</h3>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">${m.std}</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${m.glue}</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">代表品牌：${m.brands}</div>
+            </div>
+            <div class="text-xs font-mono text-right shrink-0">
+              <div>工厂/授权：<strong class="text-[var(--primary)]">¥${m.factoryPrice[0]}–${m.factoryPrice[1]}/㎡</strong>（${currentArea.toFixed(1)}㎡ 约 ${fmtMoney(factoryEst)}）</div>
+              <div class="text-[var(--muted-foreground)]">品牌门店：¥${m.storePrice[0]}–${m.storePrice[1]}/㎡（约 ${fmtMoney(storeEst)}）</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 pt-3 border-t border-[var(--card-border)] text-xs">
+            <div><span class="text-[var(--muted-foreground)]">气味与母婴实感：</span><div class="mt-0.5 text-[var(--foreground)]">${m.odorDesc}</div></div>
+            <div><span class="text-[var(--muted-foreground)]">推荐落位：</span><div class="mt-0.5 text-[var(--foreground)]">${m.bestFor}</div></div>
+            <div><span class="text-[var(--muted-foreground)]">溢价与避坑：</span><div class="mt-0.5 text-[var(--warning)] font-medium">${m.premiumPct}。${m.caution}</div></div>
+          </div>
+        `;
+      }
+
+      function renderMatCards() {
+        const grid = document.getElementById('matCards');
+        const list = currentFilter === 'all' ? MATERIALS : MATERIALS.filter(m => m.group === currentFilter);
+        grid.innerHTML = list.map(m => {
+          const isSel = m.id === selectedMatId;
+          const groupLabel = m.group === 'domestic' ? '国产' : (m.group === 'import' ? '欧洲进口' : '特殊对照');
+          return `
+            <button type="button" data-mat-card="${m.id}" class="text-left rounded-xl p-3.5 bg-[var(--card)] border ${isSel ? 'border-[var(--primary)] ring-1 ring-[var(--primary)]' : 'border-[var(--border)]'} space-y-2 cursor-pointer transition hover:border-[var(--primary)]">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-xs sm:text-sm text-[var(--foreground)]">${m.name}</div>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] shrink-0">${groupLabel}</span>
+              </div>
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-[var(--muted-foreground)]">工厂 ¥${m.factoryPrice[0]}–${m.factoryPrice[1]}</span>
+                <span class="text-[var(--muted-foreground)]">门店 ¥${m.storePrice[0]}–${m.storePrice[1]}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-xs pt-1 border-t border-[var(--card-border)]">
+                <div><span class="text-[var(--muted-foreground)]">安全</span> <strong class="font-mono text-[var(--success)]">${m.safetyScore}</strong></div>
+                <div><span class="text-[var(--muted-foreground)]">低味</span> <strong class="font-mono text-[var(--primary)]">${m.odorScore}</strong></div>
+                <div><span class="text-[var(--muted-foreground)]">防潮</span> <strong class="font-mono">${m.moistScore}</strong></div>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] line-clamp-2">${m.odorDesc}</div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-mat-card]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedMatId = btn.dataset.matCard;
+            renderScatter();
+            renderMatDetail();
+            renderMatCards();
+          });
+        });
+      }
+
+      // Render Tab 3: Builder Calculator
+      function updateBuilder() {
+        const ch = document.getElementById('selChannel').value;
+        const dry = document.getElementById('selDryBody').value;
+        const door = document.getElementById('selDoor').value;
+        const wet = document.getElementById('selWet').value;
+        const edge = document.getElementById('selEdge').value;
+
+        const chMult = ch === 'factory' ? 1.0 : (ch === 'brand' ? 1.38 : 1.65);
+        const dryPrice = { lsb: 960, hexiang: 920, particle: 820, plywood: 1080, egger: 1580 }[dry];
+        const doorAdd = { mfc: 0, eggerDoor: 220, pet: 180, cleaf: 520, lacquer: 460 }[door];
+        const wetPrice = { wetPly: 1120, wetAlu: 1450, wetPart: 820 }[wet];
+        const edgeAdd = { pur: 40, laser: 140, eva: -30 }[edge];
+
+        // Wet area ~ 2.26 (balcony) + 2.4 (sideboard lower) = 4.66 sqm; dry = remaining
+        const wetArea = Math.min(currentArea, 4.66);
+        const dryArea = Math.max(0, currentArea - wetArea);
+
+        const unitDry = (dryPrice + doorAdd + edgeAdd) * chMult;
+        const unitWet = (wetPrice + (wet === 'wetAlu' ? 0 : doorAdd * 0.5 + edgeAdd)) * (ch === 'highStore' ? 1.45 : (ch === 'brand' ? 1.30 : 1.0));
+
+        const grandTotal = Math.round(dryArea * unitDry + wetArea * unitWet) + ADDON_BASE;
+        const effUnit = Math.round((grandTotal - ADDON_BASE) / currentArea);
+        const refHighTotal = Math.round(2350 * currentArea) + ADDON_BASE;
+        const saved = refHighTotal - grandTotal;
+
+        document.getElementById('builderTotal').textContent = fmtMoney(grandTotal);
+        document.getElementById('builderUnit').textContent = `¥${effUnit.toLocaleString('zh-CN')} / ㎡`;
+
+        const savBox = document.getElementById('builderSavings');
+        if (saved > 0) {
+          savBox.innerHTML = `<span style="color:var(--success)">相比「全屋进口大牌高定门店（约 ${fmtMoney(refHighTotal)}）」预计省下 <strong>${fmtMoney(saved)}</strong> 溢价！</span>`;
+        } else {
+          savBox.innerHTML = `<span style="color:var(--warning)">当前已处于高定旗舰预算带（较基准 ¥2,350/㎡ 高 ${fmtMoney(-saved)}）。</span>`;
+        }
+
+        // Compute scores
+        let safe = { lsb: 96, hexiang: 97, particle: 88, plywood: 88, egger: 94 }[dry];
+        let odor = { lsb: 94, hexiang: 95, particle: 86, plywood: 82, egger: 95 }[dry];
+        let moist = { wetPly: 94, wetAlu: 99, wetPart: 58 }[wet];
+
+        if (door === 'eggerDoor') { odor = Math.min(98, odor + 2); }
+        if (door === 'lacquer') { safe -= 6; odor -= 26; }
+        if (door === 'pet') { odor -= 2; }
+        if (wet === 'wetAlu') { safe = Math.min(99, safe + 2); odor = Math.min(99, odor + 2); }
+        if (edge === 'laser') { safe = Math.min(99, safe + 2); odor = Math.min(99, odor + 3); moist = Math.min(99, moist + 2); }
+        if (edge === 'eva') { safe -= 12; odor -= 16; moist -= 22; }
+        if (dry === 'lsb') { moist = Math.min(99, moist + 1); }
+
+        safe = Math.max(40, Math.min(99, safe));
+        odor = Math.max(40, Math.min(99, odor));
+        moist = Math.max(40, Math.min(99, moist));
+
+        document.getElementById('scoreSafeText').textContent = `${safe} / 100`;
+        document.getElementById('scoreSafeBar').style.width = `${safe}%`;
+        document.getElementById('scoreOdorText').textContent = `${odor} / 100`;
+        document.getElementById('scoreOdorBar').style.width = `${odor}%`;
+        document.getElementById('scoreMoistText').textContent = `${moist} / 100`;
+        document.getElementById('scoreMoistBar').style.width = `${moist}%`;
+
+        // Alerts
+        const alerts = [];
+        if (edge === 'eva') {
+          alerts.push({ tone: 'error', text: '高危警告：EVA 封边在厦门回南天易脱胶吸水并释放异味，母婴家庭请立刻切换为 PUR 或激光封边！' });
+        }
+        if (door === 'lacquer') {
+          alerts.push({ tone: 'warning', text: '控味提醒：油漆烤漆门板 TVOC 气味散味周期较长，母婴家庭建议改选免漆双饰面 MFC、进口爱格或准分子 PET。' });
+        }
+        if (wet === 'wetPart') {
+          alerts.push({ tone: 'error', text: '防潮警告：正南封闭阳台与水吧下柜潮湿暴晒，普通颗粒板极易鼓包发霉，请改选 ENF 无醛多层板或全铝蜂窝板。' });
+        }
+        if (ch === 'factory' && (door === 'eggerDoor' || dry === 'egger' || door === 'cleaf')) {
+          alerts.push({ tone: 'primary', text: '防伪必查：本土工厂混搭进口爱格/可丽芙门板性价比最高，但务必查验官方授权书、报关单与板材防伪钢印。' });
+        }
+        if (alerts.length === 0) {
+          alerts.push({ tone: 'success', text: '完美母婴配置：无醛添加基材 + 防潮湿区 + 高标锁味封边，安全、低味与厦门防潮全部达标！' });
+        }
+
+        const toneColor = { error: 'var(--error)', warning: 'var(--warning)', primary: 'var(--primary)', success: 'var(--success)' };
+        document.getElementById('builderAlerts').innerHTML = alerts.map(a => `
+          <div class="rounded-lg p-2.5 bg-[var(--card)] border border-[var(--card-border)] border-l-4" style="border-left-color:${toneColor[a.tone]}">
+            <span style="color:${toneColor[a.tone]}" class="font-semibold">${a.text}</span>
+          </div>
+        `).join('');
+      }
+
+      // Render Tab 4: Contract Checklist
+      function renderChecklist() {
+        const container = document.getElementById('contractChecks');
+        container.innerHTML = CHECKLIST.map(item => {
+          const done = checkedSet.has(item.id);
+          return `
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[var(--content)] border ${done ? 'border-[var(--success)]' : 'border-[var(--card-border)]'} cursor-pointer">
+              <input type="checkbox" data-chk="${item.id}" ${done ? 'checked' : ''} class="mt-0.5 accent-[var(--primary)] shrink-0" />
+              <span class="${done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'} leading-relaxed">${item.text}</span>
+            </label>
+          `;
+        }).join('');
+        document.getElementById('chkCount').textContent = `${checkedSet.size} / ${CHECKLIST.length} 已核对`;
+        container.querySelectorAll('[data-chk]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            if (cb.checked) checkedSet.add(cb.dataset.chk);
+            else checkedSet.delete(cb.dataset.chk);
+            renderChecklist();
+          });
+        });
+      }
+
+      // Events: Area buttons
+      document.querySelectorAll('.area-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentArea = parseFloat(btn.dataset.area) || 21.53;
+          document.getElementById('areaBadge').textContent = currentArea.toFixed(2) + ' ㎡';
+          document.querySelectorAll('.area-btn').forEach(b => {
+            b.classList.toggle('pill-active', b === btn);
+            b.classList.toggle('bg-[var(--card)]', b !== btn);
+            b.classList.toggle('text-[var(--foreground)]', b !== btn);
+          });
+          renderPremiumBars();
+          renderMatDetail();
+          updateBuilder();
+        });
+      });
+
+      // Events: Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+          ['premium', 'matrix', 'builder', 'safety'].forEach(t => {
+            document.getElementById('panel-' + t).classList.toggle('hidden', t !== target);
+          });
+        });
+      });
+
+      // Events: Material Filter
+      document.querySelectorAll('.mat-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('.mat-filter').forEach(b => {
+            b.classList.toggle('pill-active', b === btn);
+            b.classList.toggle('bg-[var(--card)]', b !== btn);
+            b.classList.toggle('text-[var(--foreground)]', b !== btn);
+          });
+          const visible = currentFilter === 'all' ? MATERIALS : MATERIALS.filter(m => m.group === currentFilter);
+          if (!visible.some(m => m.id === selectedMatId) && visible.length) {
+            selectedMatId = visible[0].id;
+          }
+          renderScatter();
+          renderMatDetail();
+          renderMatCards();
+        });
+      });
+
+      // Events: Builder selects & presets
+      ['selChannel', 'selDryBody', 'selDoor', 'selWet', 'selEdge'].forEach(id => {
+        document.getElementById(id).addEventListener('change', updateBuilder);
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.preset;
+          if (p === 'valueMom') {
+            document.getElementById('selChannel').value = 'factory';
+            document.getElementById('selDryBody').value = 'lsb';
+            document.getElementById('selDoor').value = 'mfc';
+            document.getElementById('selWet').value = 'wetPly';
+            document.getElementById('selEdge').value = 'pur';
+          } else if (p === 'smartMix') {
+            document.getElementById('selChannel').value = 'factory';
+            document.getElementById('selDryBody').value = 'lsb';
+            document.getElementById('selDoor').value = 'eggerDoor';
+            document.getElementById('selWet').value = 'wetAlu';
+            document.getElementById('selEdge').value = 'laser';
+          } else if (p === 'brandEasy') {
+            document.getElementById('selChannel').value = 'brand';
+            document.getElementById('selDryBody').value = 'hexiang';
+            document.getElementById('selDoor').value = 'mfc';
+            document.getElementById('selWet').value = 'wetPly';
+            document.getElementById('selEdge').value = 'pur';
+          }
+          updateBuilder();
+        });
+      });
+
+      // Initial render (default to Smart Mix preset)
+      document.getElementById('selChannel').value = 'factory';
+      document.getElementById('selDryBody').value = 'lsb';
+      document.getElementById('selDoor').value = 'eggerDoor';
+      document.getElementById('selWet').value = 'wetPly';
+      document.getElementById('selEdge').value = 'pur';
+
+      renderPremiumBars();
+      renderScatter();
+      renderMatDetail();
+      renderMatCards();
+      updateBuilder();
+      renderChecklist();
+    })();
+  </script>
+</body>
+</html>

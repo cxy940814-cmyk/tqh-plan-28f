@@ -363,7 +363,7 @@
   </div>
 
   <div class="hdr-actions">
-    <button class="btn ghost-dark" id="backNetBtn" type="button" onclick="window.parent && window.parent !== window ? window.parent.postMessage({type:'navigate', tab:'network'}, '*') : (location.href='network.html')">← 返回网络规划</button>
+    <button class="btn ghost-dark" id="backNetBtn" type="button" onclick="window.parent&&window.parent!==window?window.parent.postMessage({type:'navigate',tab:'network'},'*'):(location.href='network.html')">← 返回网络规划</button>
     <button class="btn primary" id="addNodeBtn">+ 添加节点</button>
     <button class="btn ghost-dark" id="exportBtn">导出 PNG</button>
   </div>
@@ -563,6 +563,17 @@ const BLE_COLORS = ['#059669', '#7c3aed', '#0284c7', '#ea580c', '#db2777'];
 
 const WIFI_PRESET_GROUPS = [
   {
+    label: '零改线 · 复用视频实拍既有 RJ45 / 吊顶',
+    items: [
+      { id: 'rj1', label: '★ 零改线单AP：玄关柜开放格 (300M+ 93.7%)', nodes: [{ name: 'AP1 玄关柜开放格', x: 4500, y: 5850, on: true }] },
+      { id: 'rj2a', label: '★ 零改线双AP：玄关柜 + 主卧A既有RJ45 (97.7%)', nodes: [{ name: 'AP1 玄关柜开放格', x: 4500, y: 5850, on: true }, { name: 'AP2 主卧A既有RJ45', x: 2550, y: 3450, on: true }] },
+      { id: 'rj2b', label: '★ 零改线双AP：玄关柜 + 卧室B既有RJ45 (80.9%超1G)', nodes: [{ name: 'AP1 玄关柜开放格', x: 4500, y: 5850, on: true }, { name: 'AP2 卧室B既有RJ45', x: 7950, y: 2150, on: true }] },
+      { id: 'rj2c', label: '零改线双AP：玄关柜 + 客厅电视柜RJ45 (97.6%)', nodes: [{ name: 'AP1 玄关柜开放格', x: 4500, y: 5850, on: true }, { name: 'AP2 客厅电视柜RJ45', x: 4500, y: 3400, on: true }] },
+      { id: 'rj2d', label: '零改线双AP：玄关柜 + 书房C既有RJ45 (95.2%)', nodes: [{ name: 'AP1 玄关柜开放格', x: 4500, y: 5850, on: true }, { name: 'AP2 书房C既有RJ45', x: 10450, y: 6750, on: true }] },
+      { id: 'rj2e', label: '边吊顶双AP：玄关柜 + 客厅北侧空调边吊顶 (96.8%)', nodes: [{ name: 'AP1 玄关柜开放格', x: 4500, y: 5850, on: true }, { name: 'AP2 客厅北侧边吊顶', x: 5600, y: 5050, on: true }] },
+    ],
+  },
+  {
     label: '我的候选方案',
     items: [
       { id: 'p1', label: '方案1：单AP (客厅电视墙)', nodes: [{ name: 'AP1 客厅电视墙', x: 4650, y: 3000, on: true }] },
@@ -572,39 +583,46 @@ const WIFI_PRESET_GROUPS = [
     ],
   },
   {
-    label: 'AI 贴墙最优方案',
+    label: 'AI 贴墙理论最优',
     items: [
-      { id: 'opt1', label: '★ AI贴墙单AP最优 (玄关西墙)', nodes: [{ name: 'AI贴墙 玄关西侧墙', x: 4500, y: 5850, on: true }] },
-      { id: 'opt2', label: '★ AI贴墙双AP全屋王 (98.3%)', nodes: [{ name: 'AI贴墙 主卧北墙', x: 3750, y: 5350, on: true }, { name: 'AI贴墙 东侧过道墙', x: 7750, y: 5350, on: true }] },
-      { id: 'opt2s', label: '★ AI贴墙双AP极速王 (82.3%超1G)', nodes: [{ name: 'AI贴墙 主卧东墙', x: 3750, y: 1350, on: true }, { name: 'AI贴墙 东侧过道墙', x: 7750, y: 5350, on: true }] },
+      { id: 'opt1', label: 'AI贴墙单AP最优 (玄关西墙)', nodes: [{ name: 'AI贴墙 玄关西侧墙', x: 4500, y: 5850, on: true }] },
+      { id: 'opt2', label: 'AI贴墙双AP全屋王 (98.3%)', nodes: [{ name: 'AI贴墙 主卧北墙', x: 3750, y: 5350, on: true }, { name: 'AI贴墙 东侧过道墙', x: 7750, y: 5350, on: true }] },
+      { id: 'opt2s', label: 'AI贴墙双AP极速王 (82.3%超1G)', nodes: [{ name: 'AI贴墙 主卧东墙', x: 3750, y: 1350, on: true }, { name: 'AI贴墙 东侧过道墙', x: 7750, y: 5350, on: true }] },
     ],
   },
 ];
 
 const BLE_PRESET_GROUPS = [
   {
-    label: '米家蓝牙 Mesh 贴墙方案',
+    label: '对齐 08 会话实际采购（无小爱音箱 · 零火开关中继）',
     items: [
       {
-        id: 'ble1',
-        label: '仅 1 台主中枢（玄关西墙开放格）',
-        nodes: [{ name: '主：小米中枢(有线)', x: 4500, y: 5850, on: true }],
-      },
-      {
-        id: 'ble2',
-        label: '1 主 + 1 从（主卧A小爱音箱 · 性价比推荐）',
+        id: 'ble08_mesh',
+        label: '★ 08方案：1台小米中枢(玄关柜) + 6个零火开关中继',
         nodes: [
-          { name: '主：小米中枢(有线)', x: 4500, y: 5850, on: true },
-          { name: '从1：主卧A小爱', x: 3550, y: 4450, on: true },
+          { name: '主：小米中枢(玄关柜)', x: 4500, y: 5850, on: true },
+          { name: '中继·客厅南开关', x: 7350, y: 2300, on: true },
+          { name: '中继·主卧A入口开关', x: 3900, y: 4550, on: true },
+          { name: '中继·走廊开关', x: 7650, y: 4700, on: true },
+          { name: '中继·主卫外开关', x: 3200, y: 4200, on: true },
+          { name: '中继·公卫外开关', x: 8500, y: 4750, on: true },
         ],
       },
       {
-        id: 'ble3',
-        label: '1 主 + 2 从（玄关+主卧A+客厅南 · 三角满血）',
+        id: 'ble1',
+        label: '仅 1 台小米中枢直连（不含零火开关中继对照）',
+        nodes: [{ name: '主：小米中枢(玄关柜)', x: 4500, y: 5850, on: true }],
+      },
+      {
+        id: 'ble_tv',
+        label: '备选：1台小米中枢放客厅电视柜 + 6个零火开关中继',
         nodes: [
-          { name: '主：小米中枢(有线)', x: 4500, y: 5850, on: true },
-          { name: '从1：主卧A小爱', x: 3550, y: 4450, on: true },
-          { name: '从2：客厅南侧', x: 6950, y: 2350, on: true },
+          { name: '主：小米中枢(电视柜)', x: 4500, y: 3400, on: true },
+          { name: '中继·玄关开关', x: 4550, y: 7300, on: true },
+          { name: '中继·客厅南开关', x: 7350, y: 2300, on: true },
+          { name: '中继·主卧A入口开关', x: 3900, y: 4550, on: true },
+          { name: '中继·走廊开关', x: 7650, y: 4700, on: true },
+          { name: '中继·公卫外开关', x: 8500, y: 4750, on: true },
         ],
       },
     ],
@@ -631,8 +649,8 @@ let draggingIdx = -1;
 
 const wsState = {
   wifi: {
-    nodes: findPresetNodes('wifi', 'p4'),
-    presetId: 'p4',
+    nodes: findPresetNodes('wifi', 'rj2a'),
+    presetId: 'rj2a',
     customLabel: '',
     viewMode: 'rssi5', // 'rssi5' | 'speed5' | 'rssi24'
     shearLoss: 20.0,
@@ -644,8 +662,8 @@ const wsState = {
     aiTopMeta: [],
   },
   ble: {
-    nodes: findPresetNodes('ble', 'ble3'),
-    presetId: 'ble3',
+    nodes: findPresetNodes('ble', 'ble08_mesh'),
+    presetId: 'ble08_mesh',
     customLabel: '',
     viewMode: 'ble',
     shearLoss: 14.0,

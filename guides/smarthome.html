@@ -188,7 +188,7 @@ button{font-size:13.5px}
         <div class="kpi-strip">
           <div class="kpi"><small>待定还需追加</small><b id="tbdSum"></b></div>
           <div class="kpi"><small>若待定全上</small><b id="allSum"></b></div>
-          <div class="kpi"><small>38 场景决策</small><b id="sceneStatMini"></b></div>
+          <div class="kpi"><small>41 场景决策</small><b id="sceneStatMini"></b></div>
         </div>
         <div id="bars"></div>
         <div>
@@ -316,21 +316,21 @@ button{font-size:13.5px}
 
   <!-- TAB 3: ③ 生态架构与施工核验 -->
   <section class="tab">
-    <h2>米家做设备入口，HA 做跨品牌编排，Apple 家庭做日常控制</h2>
-    <p>先让灯、窗帘、晾衣架在米家和实体按键上独立可用。再由 Home Assistant（HA）编排跨品牌场景（含海尔/卡萨帝洗烘与冰箱、美的蒸烤/迷你洗、电视 HDMI 切换等），只把常用功能交给 Apple 家庭。</p>
+    <h2>米家做设备入口，HA 做跨品牌编排与云端大模型语音核心，Apple 家庭做日常控制</h2>
+    <p>先让灯、窗帘、晾衣架在米家和实体按键上独立可用。蓝牙收敛<strong>只买 1 台小米中枢网关</strong>（放玄关开放格有线接星云 LAN3），无需买从网关或小爱音箱（零火开关免费自带蓝牙 Mesh 中继）。再由 Home Assistant（HA）统一编排跨品牌场景（含石头 G30 官方 Roborock、海尔和悦 625L / 云溪 77E、厨房灶下 50L–60L 纯蒸烤、阳台高温防晒降帘等），日常经 Apple 家庭 / Siri 控制，并兼容<strong>未来通过 HA 接云端 GPT / Google Gemini 大模型语音控全屋</strong>。</p>
     <div id="ecos" class="grid"></div>
     <article style="margin-top:16px"><h3>同一台设备只走一条展示路径</h3><div id="routes"></div></article>
     <div id="handoff" class="cols"></div>
     <article style="margin-top:16px" id="references"></article>
   </section>
 
-  <footer>天琴海　 /　 规划版 5.0（2026-12-29 · 纯智能增量预算 + 语音取代无线键 + 按房间拆细）　 ·　 示意与估价不代替现场复尺。离线可用，带走修改请点右上角「保存当前 HTML」。</footer>
+  <footer>天琴海　 /　 2026-12-29 修订（零改线单中枢 + 云端大模型语音兼容 + 阳台防晒与锂电高温联动）　 ·　 示意与估价不代替现场复尺。离线可用，带走修改请点右上角「保存当前 HTML」。</footer>
 </main>
 
 <script>
 const $=id=>document.getElementById(id),
       money=n=>'¥'+Math.round(n).toLocaleString('zh-CN'),
-      names=['全屋概览','① 场景增量决策 (40)','② 已批准清单与对比','③ 生态与施工核验'],
+      names=['全屋概览','① 场景增量决策 (41)','② 已批准清单与对比','③ 生态与施工核验'],
       rooms=['玄关与走廊','客餐厅','主卧 A（西南）','卧室 B（东南）','书房 C（东北）','封闭阳台（正南）','厨房与餐厨','主卫 / 公卫','全屋中枢与施工'],
       cats=['窗饰与晾晒','照明与感知','平台与控制','安全与环境','网络与运维','家电协同（另表计）','施工与辅材'],
       colors=['#e4ba79','#87cdb1','#b8c3eb','#ed9f80','#9dcad9','#ded79d','#b0b5ae'];
@@ -376,17 +376,19 @@ dim_bed_a|2|1|主卧 A · 调光灯具及驱动|1|300|0|睡前助眠渐变调光
 cab_entry|0|1|玄关鞋柜底 · 感应灯带及驱动|1|150|0|进门鞋柜底微光渐亮，预留 24V 变压器检修位
 cab_dining|6|1|餐边柜 · 感应灯带及驱动|1|150|0|餐边柜台面/开放格夜间柔和补光
 cab_wardrobe|2|1|主卧衣柜 · 感应灯带及驱动|1|150|0|衣柜开门即亮，可纳入晚安氛围
-gw|8|2|小米中枢网关|1|379|0|放客厅南侧或玄关开阔位，避开西墙 200mm 剪力墙，本地规则兜底
-ha|8|2|HA 常开主机套件|1|900|0|HA Green 或低功耗主机；若确认复用玄关柜绿联 NAS 容器则单价改 0
-apple|8|2|Apple 家庭中枢（兼 Thread 路由）|1|749|0|HomePod mini / Apple TV，兼作 Thread 边界路由与 Siri 语音入口；已有改 0
-voice|1|2|客餐厅 · 小爱音箱（中文语音入口）|1|199|0|直接用小爱同学喊全屋米家灯光/窗帘/离家/晚安，省去所有多余无线按键
+gw|8|2|小米中枢网关（全屋唯一 · 玄关开放格接星云 LAN3）|1|379|0|02/08 拍板：全屋蓝牙收敛只买 1 台小米中枢网关，放玄关开放格有线直连星云 LAN3，无需买从网关或小爱音箱（零火开关免费自带中继）
+ha|8|2|HA 常开主机套件（兼云端 GPT/Gemini 语音桥）|1|900|0|优先复用玄关柜绿联 NAS Docker（则单价改 0）；运行官方 Roborock/Xiaomi Home/海尔智家集成，未来经 HA 接云端 GPT/Gemini 大模型语音控全屋
+apple|8|2|Apple 家庭中枢（Siri / Matter / Thread 路由）|1|749|0|HomePod mini / Apple TV，兼作日常 Siri 入口、原生 Matter 接收石头 G30 与 Thread 路由；已有改 0
+voice|1|2|小爱音箱（02/05 已拍板不买 · 仅保留对照）|1|199|0|无需购买：02/05 已明确不依赖小爱音箱，蓝牙中继由 08 零火开关免费承担，语音走 Siri + 未来 HA 接云端 GPT/Gemini
 panel|1|2|餐厅墙面 · 米家中控屏|1|699|0|餐厅墙面，核零火底盒与可控设备，已有语音+手机时非刚需
-haapp|8|2|米家 / 海尔智家 / 美的 / HA 集成|1|0|1|软件栈（免费开源/官方集成），打通米家、海尔/卡萨帝、美的与 Apple 家庭
-leak_balcony|5|3|正南阳台（洗烘/基站地面）· 漏水传感器|1|69|0|放阳台洗烘排水三通与扫地机基站地面，靠客厅南侧中继穿 TM2225 上报
-leak_r1_sink|5|3|正南阳台 R1（扫地机上方洗手池）· 漏水传感器|1|69|0|07 号定案：置于 R1 扫地机薄嵌舱上方洗手池下水弯头/角阀处，防上层渗水滴淋下方基站与电源
+haapp|8|2|HA 生态集成（Roborock / Xiaomi / 海尔 / GPT·Gemini）|1|0|1|免费开源/官方集成：打通石头 G30（Roborock+Matter）、米家、海尔智家与未来云端 GPT/Gemini 大模型语音控全屋
+honeycomb_balcony|5|0|正南阳台 · 分幅铝箔电动蜂巢帘（07 防晒包另表计）|1|0|1|另表计（07 防晒隔热包 ¥1,000–2,000 含浅色陶瓷隔热膜 + 分幅铝箔电动蜂巢帘）：接入米家，≥33℃ 联动自动降帘
+lux_balcony|5|3|正南阳台 · 米家光照传感器（防晒联控）|1|59|0|07 防晒联动：配合正南阳台温湿度计判别正午暴晒强光，≥33℃ 且强光自动降铝箔电动蜂巢帘，避免阴天误触发
+leak_balcony|5|3|正南阳台（洗烘/基站地面）· 漏水传感器|1|69|0|放阳台洗烘排水三通与石头 G30 基站地面，靠客厅南侧零火开关免费自带中继穿 TM2225 上报
+leak_r1_sink|5|3|正南阳台 R1（石头 G30 上方 870mm 浅盆）· 漏水传感器|1|69|0|07 号定案：置于 R1 石头 G30 舱上方 870mm 浅盆洗手池下水弯头/角阀处，防上层渗水滴淋下方基站与电源
 leak_kitchen|6|3|厨房水槽下 · 漏水传感器|1|69|0|监测水槽、净水器与洗碗机进排水管路渗漏
 leak_bath|7|3|卫生间备用点 · 漏水传感器|1|69|0|放主卫/公卫角阀或检修口易漏点
-th_balcony|5|3|正南封闭阳台 · 温湿度计|1|59|0|监测回南天潮湿与夏季暴晒高温，选可上报网关型号
+th_balcony|5|3|正南封闭阳台 · 米家温湿度计（防晒 + 锂电高温告警）|1|59|0|07 联动核心：监测正南暴晒温度（≥33℃ 降蜂巢帘、≥40℃ 推送石头 G30 锂电高温告警）与回南天潮湿
 th_bed_a|2|3|西南主卧 A · 温湿度计|1|59|0|主卧舒适温湿度监测，协同空调/除湿提醒
 th_nas|0|3|玄关柜 NAS 格 / 次卧 B · 温湿度计|1|59|0|监测玄关柜 NAS 散热温度（或移作次卧 B 老人儿童房监测）
 door_entry|0|3|入户门 FDM1124乙 · 门窗传感器|1|59|0|回家开门补光与早安出门播报，留足防火门金属框磁体间隙
@@ -406,19 +408,19 @@ plug16_oven|6|3|餐边柜（50L 蒸烤箱）· 16A 计量插座|1|89|0|老板 50
 dry|5|3|正南阳台 · 独立除湿机（另表家电）|1|0|1|另表按需家电：实测空调除湿不足再买
 sos_bed_b|3|3|卧室 B 床头 · 无线应急呼叫按钮|1|59|0|仅预留未来老人/儿童防跌倒一键求助（非日常开关）
 sos_bath|7|3|卫生间马桶旁 · 无线应急呼叫按钮|1|59|0|仅预留卫生间突发情况一键求助（非日常开关）
-nas|0|4|玄关柜 · 绿联 NAS 及硬盘（复用）|1|0|1|另表/复用：玄关柜透气格，评估 Docker 跑 HA 与摄像头本地录像
-ap_l03|1|4|客厅偏南 · Wi-Fi 7 主 AP（L-03）|1|0|1|另表计：直视覆盖正南阳台（≥-65dBm）并穿东侧 100mm 轻质墙
-ap_l04|2|4|西南主卧入口 · Wi-Fi 7 副 AP（L-04）|1|0|1|另表计：绕开西墙 200mm 剪力墙，覆盖主卧 A 与主卫
+nas|0|4|玄关柜 · 绿联 NAS（HA + v2rayA 石头直连）|1|0|1|另表/复用：玄关柜透气格，Docker 跑 HA 与录像；v2rayA 须给石头 G30 静态 IP 与国内域名直连
+ap_l03|0|4|玄关开放格 · Wi-Fi 7 主 AP（02 零改线单 AP 首测）|1|0|1|另表计：02 零改线策略复用既有 RJ45，单 AP 放玄关开放格仿真 98.3% 流畅；星云 LAN3 直连唯一小米中枢网关
+ap_l04|2|4|主卧 A 既有 RJ45 · Wi-Fi 7 副 AP（双 AP 稳妥补强）|1|0|1|另表计：02 零改线双 AP 最稳方案，复用主卧 A 既有 RJ45 绕开西墙 200mm 剪力墙，补强主卧 A 与主卫
 nasfan|0|4|玄关柜 · 5V 静音排风扇+智能 USB 开关|1|80|0|厦门高温高湿季节超 38℃ 自动排热保护 NAS
 ups|0|4|玄关柜 · NAS 小型 UPS 电源|1|380|0|停电前通知绿联 NAS 安全关机，保护数据与 HA
-bot|5|5|正南阳台 · 薄嵌自动上下水扫地机|1|0|1|另表必购（家电表 ¥3,000）：米家 5 / 6 Max，净空 500×600×400mm
-wash|5|5|正南阳台 · 海尔/卡萨帝洗烘套装|1|0|1|另表必购（家电表 ¥8,200 起）：1240mm 净深，评估 HACS 海尔智家入 HA
-miniwash|5|5|正南阳台 · 独立双筒迷你洗|1|0|1|另表备选（路线二 ¥3,699）：若选海尔一机四筒则取消
-fridge|6|5|餐区/玄关 · 600L 超薄零嵌冰箱|1|0|1|另表必购（家电表 ¥6,800 起）：海尔/卡萨帝 594mm 零嵌，顺带入 HA
-oven|6|5|餐边柜 · 50L 嵌入式蒸烤箱|1|0|1|另表必购（家电表 ¥8,500）：老板 50L / 美的 GN8
-tv|1|5|客厅西墙 · 75″/85″ 低反电视（不装回音壁）|1|0|1|另表必购（家电表 ¥6,500）：04 号定案不装回音壁，直用电视音响；配 15–20m 光纤 HDMI 2.1
-game|1|5|客厅电视柜 · PS5 / Switch 游戏主机|1|0|1|既有/另表盘点：短 HDMI 直连电视，配合 04 号游戏模式联动客厅灯光与布帘
-toilet|7|5|主卫+公卫 · 无水压限制智能马桶×2|2|0|1|另表必购：两卫全换整机，配合存在传感与排风除味
+bot|5|5|正南阳台 R1 · 石头 G30 国行超薄自动上下水扫地机|1|0|1|另表必购（参考 ¥4,800，唯一备选 G30S Ultra）：裸机 409×442×300mm、机身 79.8mm，走 HA 官方 Roborock + 原生 Matter 进 Apple Home
+wash|5|5|正南阳台（北列）· 10kg 独立热泵洗烘叠放|1|0|1|另表必购（海尔云溪 77E ¥5–6k / 卡萨帝揽光 ¥9–12k）：北列叠放，评估 HACS 海尔智家入 HA
+miniwash|5|5|正南阳台（H94 预留）· 壁挂洗烘小机（暂缓）|1|0|1|另表暂缓：07 拍板当前暂缓第 3 台小机，仅在 H94 预留水电位，未来按需增补
+fridge|6|5|玄关北墙/餐区 · 海尔和悦 625L 云肤白零嵌冰箱|1|0|1|另表必购（BCD-625WLHTD2BW4U1，目标 ¥6,800–7,200，W≥915mm）：海尔智家入 HA 忘关门提醒
+oven|6|5|厨房灶下 · 50L–60L 纯蒸烤一体机 + 20L 独立微波炉|1|0|1|另表必购（¥3,500–5,950，放弃微蒸烤一体机）：凯度 ZD Pro 60L / 老板线上款 / 米家 S1 58L
+tv|1|5|客厅西墙 · 75″/85″ 低反电视（不装回音壁）|1|0|1|另表必购（家电表 ¥6,500）：04 号定案不装回音壁，配离地 16cm 悬空柜（外深 40cm/内深 ≥35cm）
+game|1|5|客厅电视柜 · PS5 / Switch 游戏主机|1|0|1|既有/另表盘点：离地 16cm 悬空柜隐蔽散热，短 HDMI 直连电视，联动客厅灯光与布帘
+toilet|7|5|主卫+公卫 · 实用档智能马桶整机×2（不要求入米家）|2|0|1|另表必购（实用档两台 ¥5,500–7,800）：配合存在传感与排风除味
 existing|6|5|厨房/全屋 · 精装留用六项家电|1|0|1|既有留用 ¥0：烟机、灶具、洗碗机、净水器、空调、热水器
 fit|8|6|全屋 · 窗帘布纱基础安装（软装另表）|1|0|1|基础软装另表计（套餐含安装或与窗帘布同报）
 wire|8|6|全屋 · 智能电工点位核查与开关安装|1|800|0|纯智能施工增量：现场核零线、窗侧电源、存在传感器供电与晾衣架承重固定
@@ -432,8 +434,8 @@ const by=id=>data.find(x=>x.id===id);
 const scenes=[
   {id:'s_living_day',cat:'客餐厅',title:'日间自然光与防对视',desc:'早晨自动拉开客厅布帘，保持高密纱帘遮挡对楼视线；家人手拉调节后暂停本轮定时。',check:'对齐 TM2225（宽 2200mm）门洞双轨；只计布帘电机直轨增量，布纱另表计。',items:['cloth','gauze','motor','rail','fit'],p1:'yes',p2:'yes',p3:'yes'},
   {id:'s_living_sunset',cat:'客餐厅',title:'日落前自动拉帘防隐私',desc:'日落前 15 分钟自动合拢客厅与主卧布帘，避免夜间室内开灯后对楼直视。',check:'需核对是否有人在阳台活动，必要时改为语音触发。',items:['motor','bm','gw'],p1:'yes',p2:'yes',p3:'yes'},
-  {id:'s_living_movie',cat:'客餐厅',title:'语音观影模式（降反光）',desc:'喊一声小爱/Siri“看电影”，自动把客厅布帘收至 25% 或全合、关主灯、留走廊微光。',check:'语音直接触发，省去茶几无线按键；04 号定案不装回音壁，直接用西墙低反电视自带音响。',items:['voice','motor','sw_living','sw_corridor','tv'],p1:'yes',p2:'yes',p3:'yes'},
-  {id:'s_console_game',cat:'客餐厅',title:'PS5 / Switch 游戏模式联动灯光（不装回音壁）',desc:'打开 PS5/Switch 或喊小爱/Siri“玩游戏”，电视切游戏 HDMI 口（直用电视音响，不装回音壁）+ 拉合客厅布帘防反光 + 关主灯留走廊柔和微光。',check:'对齐 04 号最新定案：不装回音壁，省去 eARC 联动复杂性；纯复用已有电机、零火开关与语音，¥0 硬件增项。',items:['tv','game','motor','sw_living','sw_corridor','voice','ha'],p1:'tbd',p2:'yes',p3:'yes'},
+  {id:'s_living_movie',cat:'客餐厅',title:'语音观影模式（降反光 · Siri / 未来 HA 接云端大模型）',desc:'用 Siri 或未来经 HA 接云端 GPT/Gemini 语音指令“看电影”，自动把客厅布帘收至 25% 或全合、关主灯、留走廊微光。',check:'不依赖小爱音箱与茶几无线按键；04 号定案不装回音壁，直接用西墙低反电视自带音响。',items:['apple','ha','motor','sw_living','sw_corridor','tv'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_console_game',cat:'客餐厅',title:'PS5 / Switch 游戏模式联动灯光（不装回音壁）',desc:'打开 PS5/Switch 或经 Siri / 未来 HA 云端 GPT·Gemini 喊“玩游戏”，电视切游戏 HDMI 口（直用电视音响）+ 拉合客厅布帘防反光 + 关主灯留走廊柔和微光。',check:'对齐 04 号最新定案：不装回音壁，不依赖小爱音箱；纯复用电机、零火开关与 HA/Apple 语音，¥0 硬件增项。',items:['tv','game','motor','sw_living','sw_corridor','apple','ha'],p1:'tbd',p2:'yes',p3:'yes'},
   {id:'s_study_cast',cat:'客餐厅',title:'书房 Mac mini / 游戏机语音切客厅大屏',desc:'喊 Siri“切换电脑/游戏”，自动开电视切对应 HDMI 口（15–20m 光纤 HDMI 2.1）+ 拉帘降反光 + 关主灯。',check:'跨 02 影音与 04 电视专项，纯语音+HA 联动，零新增硬件。',items:['apple','tv','motor','sw_living','ha'],p1:'tbd',p2:'yes',p3:'yes'},
   {id:'s_ac_geofence',cat:'客餐厅',title:'回家提前制冷除湿 & 离家防忘关空调',desc:'下班距家 2km（iPhone 地理围栏）自动提前开客厅空调制冷除湿；离家全关防忘关，半夜微调防着凉。',check:'收房先核精装既有空调是否支持原生联网或 485 网关，不支持再配红外/空调伴侣。',items:['ac_living','ac_bed_a','th_bed_a','gw','existing','apple'],p1:'tbd',p2:'tbd',p3:'yes'},
   {id:'s_living_sun',cat:'客餐厅',title:'夏季强光高温自动遮阳',desc:'正南阳台与客厅白天温度偏高且照度充足时自动半合布帘，降温后延时恢复。',check:'需要带照度上报的传感器与阳台温湿度计，设置回差防止反复开合。',items:['motor','th_balcony','pir_corridor','gw'],p1:'no',p2:'tbd',p3:'yes'},
@@ -444,14 +446,15 @@ const scenes=[
   {id:'s_oven_done',cat:'厨房与餐厨',title:'餐边柜 50L 嵌入式蒸烤箱完成播报',desc:'蒸鱼、海鲜、包子或烤肉程序一结束，自动手机推送 + 音箱播报，避免闷过头。',check:'美的 GN8 可评估美的 HA 集成（省插座）；老板 50L 可配餐边柜 16A 计量插座判功率归零。',items:['oven','plug16_oven','ha','apple'],p1:'no',p2:'tbd',p3:'yes'},
   {id:'s_kitchen_filter',cat:'厨房与餐厨',title:'既有洗碗机完成提醒 & 净水器滤芯到期卡',desc:'精装既有洗碗机通过计量插座判停机推送，水槽下净水器在 HA 记周期提醒换芯。',check:'充分利用原有 6 项留用家电，与厨房水槽下漏水传感共建厨房守护。',items:['existing','plug_dishwasher','leak_kitchen','ha'],p1:'no',p2:'tbd',p3:'yes'},
 
-  {id:'s_living_laundry',cat:'封闭阳台',title:'晾晒语音遮挡与电动升降',desc:'喊小爱“我要晾衣服”，自动合上客厅电动纱帘遮挡衣物区，同时降下正南阳台超薄晾衣架。',check:'核正南阳台 C2122b（宽 2100mm）窗扇与 1240mm 净深洗烘避让；不要电动纱帘可省 ¥800。',items:['second','gauze','rack','voice','sw_living','wire'],p1:'tbd',p2:'yes',p3:'yes'},
-  {id:'s_wash_ha',cat:'封闭阳台',title:'海尔/卡萨帝洗烘完成提醒与跨生态联动',desc:'洗衣或烘干完成时，由 HA 抓取状态并触发手机推送 / HomePod 播报 / 提醒晾晒。',check:'海尔/卡萨帝经 HACS 海尔智家集成入 HA；洗涤程序保留原厂 App。',items:['wash','nas','ha','apple','haapp','ap_l03'],p1:'no',p2:'yes',p3:'yes'},
-  {id:'s_mini_wash',cat:'封闭阳台',title:'独立双筒迷你洗完成防闷臭提醒',desc:'内衣/袜子小筒洗完 15 分钟未取出，循环提醒防闷味（路线二配套）。',check:'若选海尔一机四筒则与主洗烘合并可放弃本项；路线二小天鹅/COLMO 走美的 HA 或 10A 计量插座。',items:['miniwash','plug_miniwash','ha','apple'],p1:'no',p2:'tbd',p3:'tbd'},
-  {id:'s_r1_sink_leak',cat:'封闭阳台',title:'R1 扫地机上方洗手池漏水专项监测',desc:'在正南阳台 R1 扫地机薄嵌基站正上方的洗手池下水弯头与角阀处专设漏水传感器，一旦渗漏立即本地响铃 + 手机高优推送 + 音箱播报。',check:'对齐 07 号最新定案：防洗手池上层渗水滴淋下方扫地机基站与电源；靠客厅南侧零火中继穿 TM2225 门稳定上报。',items:['leak_r1_sink','bot','gw','sw_living','voice'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_living_laundry',cat:'封闭阳台',title:'晾晒语音遮挡与电动升降',desc:'经 Siri 或未来 HA 云端 GPT/Gemini 语音“我要晾衣服”，自动合上客厅电动纱帘遮挡衣物区，同时降下正南阳台超薄晾衣架。',check:'不依赖小爱音箱；核正南阳台 C2122b（宽 2100mm）窗扇与 1240mm 净深洗烘避让；不要电动纱帘可省 ¥800。',items:['second','gauze','rack','apple','ha','sw_living','wire'],p1:'tbd',p2:'yes',p3:'yes'},
+  {id:'s_balcony_sun_battery',cat:'封闭阳台',title:'正南阳台防晒降帘 & 石头 G30 锂电高温告警（07 新增）',desc:'米家温湿度计 + 光照传感器联动监测正南阳台暴晒热积聚：温度 ≥33℃（伴随强光）自动降下分幅铝箔电动蜂巢帘隔热；若温度达到 ≥40℃，立即推送石头 G30 扫地机锂电池高温告警并联动提醒通风/检查遮阳。',check:'对齐 07/05 拍板：正南阳台配浅色纳米陶瓷隔热膜 + 分幅铝箔电动蜂巢帘 + 全铝蜂窝伴侣柜南侧遮光封板（防晒包 ¥1,000–2,000）；客厅南侧零火开关免费自带中继回传玄关开放格唯一小米中枢网关。',items:['th_balcony','lux_balcony','honeycomb_balcony','bot','gw','sw_living','ha','apple'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_wash_ha',cat:'封闭阳台',title:'北列 10kg 叠放洗烘完成提醒与跨生态联动',desc:'海尔云溪 77E / 卡萨帝揽光洗衣或烘干完成时，由 HA 抓取状态并触发手机推送 / HomePod 播报 / 提醒晾晒。',check:'海尔/卡萨帝经 HACS 海尔智家集成入 HA；02 零改线单 AP（玄关开放格）或双 AP 保障阳台连网。',items:['wash','nas','ha','apple','haapp','ap_l03'],p1:'no',p2:'yes',p3:'yes'},
+  {id:'s_mini_wash',cat:'封闭阳台',title:'H94 预留壁挂洗烘小机完成防闷臭提醒（当前暂缓）',desc:'未来三大一小加装壁挂洗烘小机后，洗完 15 分钟未取出自动提醒防闷味。',check:'07 已拍板当前暂缓第 3 台小机（仅在 H94 预留水电位），默认放弃，未来加装再启用。',items:['miniwash','plug_miniwash','ha','apple'],p1:'no',p2:'no',p3:'tbd'},
+  {id:'s_r1_sink_leak',cat:'封闭阳台',title:'R1 石头 G30 上方 870mm 浅盆洗手池漏水专项监测',desc:'在正南阳台 R1 石头 G30 舱正上方的 870mm 浅盆洗手池下水弯头与角阀处专设漏水传感器，一旦渗漏立即本地响铃 + 手机高优推送 + HomePod 播报。',check:'对齐 07/05 定案：防上层渗水滴淋石头 G30 基站与电源；靠客厅南侧零火开关免费自带中继稳定回传玄关开放格唯一小米中枢网关。',items:['leak_r1_sink','bot','gw','sw_living','apple'],p1:'yes',p2:'yes',p3:'yes'},
   {id:'s_balcony_rain',cat:'封闭阳台',title:'厦门台风/降雨「阳台忘关窗」高优告警',desc:'离家或 HA 捕获降雨/大风预警时，若正南 C2122b 外窗未关立即高优弹窗提醒。',check:'防台风季飘雨淋坏正南阳台洗烘与扫地机基站；仅需 1 枚门窗传感贴外窗开启扇。',items:['door_balcony','gw','ha','sw_living'],p1:'tbd',p2:'yes',p3:'yes'},
 
   {id:'s_bed_wake',cat:'卧室与书房',title:'主卧 A 07:10 自然光分段唤醒',desc:'工作日按 10% → 40% → 100% 分段拉开西南主卧 A 布帘、保留纱帘，温柔唤醒。',check:'西南主卧 A 为 R550 弧形转角窗，只计 R550 电动弯轨及电机增量，布纱另表计。',items:['bm','bedset','fit'],p1:'yes',p2:'yes',p3:'yes'},
-  {id:'s_bed_night',cat:'卧室与书房',title:'主卧 A 语音晚安与睡前一键关灯合帘',desc:'喊一声小爱/Siri“晚安”，自动合拢主卧 R550 弯轨布帘、关全屋指定灯、留低亮夜灯（不断网不断冰箱）。',check:'语音直接触发，省去床头无线按键；西南主卧 A 入口零火开关兼作蓝牙 Mesh 中继。',items:['voice','sw_bed_a','bm','night_bed_a','wire'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_bed_night',cat:'卧室与书房',title:'主卧 A 语音晚安与睡前一键关灯合帘',desc:'经 Siri 或未来 HA 云端 GPT/Gemini 喊“晚安”，自动合拢主卧 R550 弯轨布帘、关全屋指定灯、留低亮夜灯（不断网不断冰箱）。',check:'不依赖小爱音箱与床头无线按键；西南主卧 A 入口零火开关免费自带蓝牙 Mesh 中继。',items:['apple','ha','sw_bed_a','bm','night_bed_a','wire'],p1:'yes',p2:'yes',p3:'yes'},
   {id:'s_corridor_night',cat:'卧室与书房',title:'夜间起身走廊柔光指引',desc:'睡眠时段走廊感应到移动自动亮低位夜灯，无人 2 分钟后自动熄灭，不刺眼。',check:'实走测试感应角度，确保床上翻身不误触、走到卫生间途中不断灯。',items:['pir_corridor','night_corridor','gw'],p1:'yes',p2:'yes',p3:'yes'},
   {id:'s_bc_motor',cat:'卧室与书房',title:'卧室 B & 书房 C 电动窗帘升级',desc:'为卧室 B（R400+C1822b反）与书房 C（C1015）加装电动轨道/管状电机，纳入全屋定时与语音。',check:'仅计电机升级增量（布纱另表计）；建议等长辈/儿童常住或书房高频防眩再上，默认「待定」。',items:['bset','bmot','cset','cmot','wire'],p1:'no',p2:'tbd',p3:'yes'},
   {id:'s_study_focus',cat:'卧室与书房',title:'书房 C 专注办公与久坐站立提醒',desc:'毫米波感知入座自动开书房灯，连续久坐 1 小时温和闪灯/播报提醒升降桌起身活动。',check:'无需无线按键，靠存在传感器自动感知；关联 09 定制柜书房 C 升降书桌。',items:['sw_study','cset','rad_study'],p1:'no',p2:'tbd',p3:'yes'},
@@ -459,7 +462,7 @@ const scenes=[
   {id:'s_family_care',cat:'卧室与书房',title:'未来「三大一小」老人/儿童关怀与一键求助',desc:'次卧 B 室温异常提醒；次卧床头与卫生间马桶旁应急按钮（紧急求助比语音更可靠）一键推送全家人。',check:'预留未来三大一小家庭结构，仅紧急求助保留实体无线按钮。',items:['sos_bed_b','sos_bath','th_nas','night_corridor','gw','apple'],p1:'no',p2:'tbd',p3:'yes'},
 
   {id:'s_entry_light',cat:'玄关与安防',title:'回家开门自动补光',desc:'夜间打开入户门并检测到玄关移动时自动亮玄关灯，白天光线充足不触发。',check:'入户门为 FDM1124乙 金属防火门，门磁安装需留足金属框磁体间隙。',items:['door_entry','pir_entry','sw_entry','gw'],p1:'yes',p2:'yes',p3:'yes'},
-  {id:'s_leave_clean',cat:'玄关与安防',title:'最后一人离家语音/围栏全屋关灯与自动清扫',desc:'出门喊一声小爱/Siri“我出门了”（或全员离开地理围栏），自动关指定灯、合窗帘并启动阳台薄嵌扫地机清扫。',check:'无需玄关无线按键；扫地机依赖客厅南侧零火中继与 L-03 主 AP 穿 TM2225 门。',items:['voice','sw_entry','sw_living','motor','bm','bot','ap_l03'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_leave_clean',cat:'玄关与安防',title:'最后一人离家语音/围栏全屋关灯与石头 G30 自动清扫',desc:'出门经 Siri / 未来 HA 云端 GPT·Gemini 喊“我出门了”（或全员离开地理围栏），自动关指定灯、合窗帘并经 HA 官方 Roborock 启动石头 G30 清扫。',check:'不依赖小爱音箱；石头 G30 需在绿联 NAS v2rayA 设静态 IP 与国内域名直连，02 玄关单 AP（或双 AP）保障阳台 2.4GHz ≥ -65 dBm。',items:['apple','ha','sw_entry','sw_living','motor','bm','bot','ap_l03','nas'],p1:'yes',p2:'yes',p3:'yes'},
   {id:'s_smart_lock',cat:'玄关与安防',title:'入户智能门锁换新（米家 / HomeKey）',desc:'支持指纹/密码/Apple HomeKey 碰一碰解锁与离家状态上报（禁止语音免密远程解锁）。',check:'入户门 FDM1124乙（1100×2400mm 乙级防火门）：收房必查门厚、锁体、天地钩、开门方向与物业合规。',items:['lock'],p1:'tbd',p2:'tbd',p3:'yes'},
   {id:'s_vacation_sim',cat:'玄关与安防',title:'出差 / 度假「模拟在家」安防模式',desc:'全家远行开启度假模式，每天傍晚随机时段自动开合客厅窗帘与短时亮灯，营造有人在家的效果。',check:'纯 HA 自动化脚本，完全复用已选窗帘电机与客厅零火开关，零新增硬件。',items:['motor','sw_living','ha','gw'],p1:'tbd',p2:'yes',p3:'yes'},
   {id:'s_camera',cat:'玄关与安防',title:'离家公共区看护与 NAS 本地录像',desc:'离家开启公共区看护并优先写入绿联 NAS 局域网录像，回家自动物理遮蔽进入隐私模式。',check:'仅布公共区且须同住者同意，实测摄像头协议与绿联 NAS 写入/检索能力。',items:['cam','sd','nas'],p1:'no',p2:'tbd',p3:'yes'},
@@ -471,9 +474,9 @@ const scenes=[
   {id:'s_leak',cat:'安全与环境',title:'全屋漏水实时告警（阳台 + 厨房 + 卫浴）',desc:'阳台洗烘/扫地机排水三通、厨房水槽下、卫浴备用点任一浸水即本地响铃并推送定位。',check:'客厅南侧零火中继保障阳台传感器穿 TM2225 门稳定上报；默认只通知不强行关阀。',items:['leak_balcony','leak_kitchen','leak_bath','gw','sw_living'],p1:'yes',p2:'yes',p3:'yes'},
   {id:'s_safety_alarm',cat:'安全与环境',title:'燃气 / 烟雾报警与电动总水阀（进阶）',desc:'独立声警优先，联网转发手机告警；可选漏水联动自动关总水阀。',check:'须先核对既有物业消防/燃气报警系统，电动总水阀需专业水电核口径与旁通。',items:['gas','smoke','valve'],p1:'no',p2:'tbd',p3:'tbd'},
 
-  {id:'s_ble_mesh_hub',cat:'全屋中枢与运维',title:'全屋米家蓝牙中枢网关覆盖与本地容灾',desc:'小米中枢网关有线直连核心网络（避开西墙 200mm 剪力墙），协同客厅南侧近阳台与西南主卧 A 入口两处零火开关做蓝牙 Mesh 中继，确保正南阳台与西南主卧断外网仍本地稳定执行。',check:'对齐 02 号最新定案：主路由预留千兆口接中枢网关，两处零火中继分别协同 L-03/L-04 消除 TM2225 金属框与 200mm 剪力墙死角。',items:['gw','sw_living','sw_bed_a','ap_l03','ap_l04'],p1:'yes',p2:'yes',p3:'yes'},
-  {id:'s_apple_ha',cat:'全屋中枢与运维',title:'Siri / Apple 家庭全屋统一语音与远程控制',desc:'米家设备与 HA 跨品牌场景经 HomeKit Bridge 暴露给 Apple 家庭，支持 Siri 与离家远程控制。',check:'同一设备只走一条路径；若复用绿联 NAS 跑 HA 且已有 HomePod/Apple TV，两项预算可改 0。',items:['ha','apple','gw','haapp','nas','ap_l04'],p1:'tbd',p2:'yes',p3:'yes'},
-  {id:'s_morning_brief',cat:'全屋中枢与运维',title:'早安出门天气 & 厦门降雨带伞播报',desc:'工作日早晨玄关开门触发，HomePod / 小爱自动播报厦门天气、降雨概率与是否带伞。',check:'纯 HA + 音箱自动化，零新增硬件。',items:['door_entry','apple','ha','gw'],p1:'no',p2:'yes',p3:'yes'},
+  {id:'s_ble_mesh_hub',cat:'全屋中枢与运维',title:'02 零改线网络 + 唯一小米中枢网关本地容灾',desc:'零改线复用既有 RJ45（玄关开放格单 AP 首测 98.3% 流畅；双 AP 最稳走玄关柜 + 主卧 A 既有 RJ45）；蓝牙收敛只买 1 台小米中枢网关放玄关开放格有线直连星云 LAN3，由客厅南侧与主卧 A 零火开关免费自带蓝牙 Mesh 中继，断外网仍本地稳定执行。',check:'对齐 02/08 最新定案：无需买从网关或小爱音箱，实测各房既有 RJ45 8 芯通断与玄关开放格单 AP 穿墙表现后再定是否补主卧 A 副 AP。',items:['gw','sw_living','sw_bed_a','ap_l03','ap_l04'],p1:'yes',p2:'yes',p3:'yes'},
+  {id:'s_apple_ha',cat:'全屋中枢与运维',title:'Siri / Apple 家庭 + 未来 HA 接云端 GPT/Gemini 语音控全屋',desc:'米家设备、石头 G30（Roborock + 原生 Matter）与 HA 跨品牌场景经 HomeKit Bridge 暴露给 Apple 家庭，同时在 HA 预留 Assist / Conversation 管道接入云端 GPT / Google Gemini 大模型自然语言控全屋（不依赖小爱音箱）。',check:'对齐 05 拍板：同一设备只走一条路径；绿联 NAS Docker 跑 HA（并配 v2rayA 石头国内域名直连）且若已有 HomePod/Apple TV，两项硬件预算可改 0。',items:['ha','apple','gw','haapp','nas','bot','ap_l04'],p1:'tbd',p2:'yes',p3:'yes'},
+  {id:'s_morning_brief',cat:'全屋中枢与运维',title:'早安出门天气 & 厦门降雨带伞播报',desc:'工作日早晨玄关开门触发，HomePod / 手机推送自动播报厦门天气、降雨概率与是否带伞。',check:'纯 HA + Apple 生态自动化，不依赖小爱音箱，零新增硬件。',items:['door_entry','apple','ha','gw'],p1:'no',p2:'yes',p3:'yes'},
   {id:'s_nas_guard',cat:'全屋中枢与运维',title:'玄关柜绿联 NAS 高温散热与 UPS 断电守护',desc:'监测玄关柜设备格与 NAS 硬盘温度，超 38℃ 自动开静音排风扇；停电前 UPS 通知安全关机。',check:'关联 02 网络专项厦门高湿散热方案，保护全屋 HA 中枢与私有存储。',items:['nas','th_nas','nasfan','ups','ha'],p1:'no',p2:'tbd',p3:'yes'},
   {id:'s_wall_panel',cat:'全屋中枢与运维',title:'餐厅墙面米家中控屏（可选大屏控制）',desc:'在餐厅墙面装一块触控中控屏，集中控制全屋灯光、窗帘与场景，方便来客或老人直观操作。',check:'已有小爱+Siri+手机时非刚需，默认「放弃」，需核餐厅墙面零火底盒。',items:['panel'],p1:'no',p2:'no',p3:'tbd'}
 ];
@@ -512,35 +515,35 @@ $('opening').oninput=$('sheer').onchange=draw;
 // 静态卡片
 function cards(id,arr){$(id).innerHTML=arr.map(([t,d],i)=>'<div class=box><span class=eyebrow>0'+(i+1)+'</span><h3>'+t+'</h3><p style="margin:0;font-size:14px">'+d+'</p></div>').join('')}
 cards('decisions',[
-  ['主卧 A R550 弧形弯轨与各房轨型','西南主卧 A 为 R550 弧形转角窗，须选支持 R550 弯曲半径电动弯轨 + 足扭矩电机；客厅/阳台交界 TM2225（宽 2200mm）双轨，第二台纱帘电机可省；东南卧室 B（R400 转角 + C1822b反 宽 1800mm）与东北书房 C（C1015 宽 1000mm）先留电保手动。'],
-  ['绕开 200mm 剪力墙布无线中继','客厅西墙（电视墙）为 200mm 剪力墙强衰减，东墙（沙发墙）为 100mm 轻质隔墙易穿透，阳台隔 TM2225 金属框门。在客厅南侧近阳台处与西南主卧 A 入口布零火开关（蓝牙 Mesh 中继）/ 中枢或 Thread 路由，配合双 AP 消除死角。'],
-  ['门锁核验与跨生态家电顺手联动','入户门 FDM1124乙 换锁前必查门厚/锁体/天地钩/开门方向；海尔/卡萨帝洗烘与 600L 冰箱同属海尔智家可一并入 HA；书房 Mac mini 光纤 HDMI 2.1、两卫智能马桶排风、50L 蒸烤箱均可低成本纳入统一联动。']
+  ['02 零改线复用 RJ45 + 唯一小米中枢网关','零改线复用空房视频既有 RJ45/边吊顶（单 AP 首测玄关开放格 98.3% 流畅；双 AP 最稳玄关柜 + 主卧 A 既有 RJ45）。蓝牙收敛只买 1 台小米中枢网关放玄关开放格有线接星云 LAN3，无需买从网关或小爱音箱，由全屋零火开关免费自带蓝牙 Mesh 中继。'],
+  ['Siri + 未来 HA 接云端 GPT/Gemini 语音架构','05/08 统一不依赖小爱音箱：日常走 Apple 家庭 / Siri，跨品牌编排与未来自然语言控全屋走绿联 NAS 上的 Home Assistant（HA）接入云端 GPT / Google Gemini；石头 G30 走 HA 官方 Roborock + 原生 Matter，NAS v2rayA 给石头静态 IP 与国内域名直连。'],
+  ['正南阳台防晒高温联动 + 东户弯轨约束','07 新增正南阳台防晒与锂电高温告警（米家温湿度+光照传感 ≥33℃ 降铝箔电动蜂巢帘、≥40℃ 推送石头 G30 锂电告警）；西南主卧 A 须配 R550 电动弯轨；入户门 FDM1124乙 换锁前必核四项尺寸。']
 ]);
 cards('rooms',[
-  ['玄关与走廊','入户门 FDM1124乙 先清原锁权限并核四项尺寸。玄关弱电箱+玄关柜安置主路由、2.5G 交换机与绿联 NAS（跑 HA + 散热与 UPS 守护）。'],
-  ['客餐厅（东轻西剪）','西墙 200mm 剪力墙挂低反电视，东墙 100mm 轻质墙；双轨靠 TM2225，客厅南侧布零火中继与主 AP（L-03）；餐边柜嵌入 50L 蒸烤与 600L 冰箱。'],
-  ['西南主卧 A（R550 弯轨）','R550 弧形转角窗配足扭矩电动弯轨 + 手动纱轨；入口处布零火 Mesh 中继/Thread 节点与副 AP（L-04），绕开 200mm 剪力墙。'],
-  ['东南卧室 B & 东北书房 C','卧室 B（R400+C1822b反）预留老人/儿童关怀；书房 C（C1015）配升降桌久坐提醒、可选下翻床防扫地机夹困及 15–20m 光纤 HDMI 投屏。'],
-  ['正南封闭阳台（1240mm 深）','外窗 C2122b 加防雨忘关窗传感，统筹米家薄嵌扫地机、海尔/卡萨帝洗烘（+可选迷你洗）、漏水/温湿度传感与超薄晾衣架。'],
-  ['厨房与两卫','厨房水槽下防漏 + 既有洗碗机/净水器提醒；两卫全换智能马桶整机，存在传感联动既有排风除味与主卫起夜柔光。']
+  ['玄关与走廊（核心中枢位）','玄关开放格放唯一 1 台小米中枢网关（有线接星云 LAN3）与单 AP 首测位；玄关柜安置主路由、交换机与绿联 NAS（跑 HA + v2rayA 石头直连 + 散热与 UPS）。入户门 FDM1124乙 核四项尺寸。'],
+  ['客餐厅（东轻西剪）','西墙 200mm 剪力墙挂低反电视（不装回音壁）+ 离地 16cm 悬空电视柜；客厅南侧零火开关免费自带中继；玄关北墙锁定海尔和悦 625L（W≥915mm）。'],
+  ['西南主卧 A（R550 弯轨）','R550 弧形转角窗配足扭矩电动弯轨 + 手动纱轨；入口处零火开关自带蓝牙中继，若单 AP 穿西墙衰减大则复用主卧 A 既有 RJ45 补双 AP。'],
+  ['东南卧室 B & 东北书房 C','卧室 B（R400+C1822b反）预留老人/儿童关怀；书房 C（C1015）配升降桌久坐提醒、可选下翻床防扫地机夹困及光纤 HDMI 投屏。'],
+  ['正南封闭阳台（1240mm 深）','北列 10kg 叠放洗烘 + 南列 R1 石头 G30 舱 + 870mm 浅盆洗手池 + H94 预留壁挂小机位（暂缓第 3 台）；加浅色陶瓷膜 + 铝箔电动蜂巢帘，米家温湿度/光照传感实现 ≥33℃ 降帘与 ≥40℃ 锂电告警。'],
+  ['厨房与两卫','厨房灶下主选 50L–60L 纯蒸烤 + 20L 独立微波炉 + 水槽防漏；两卫实用档智能马桶整机（不要求入米家），存在传感联动既有排风除味与主卫起夜柔光。']
 ]);
 cards('ecos',[
-  ['米家 · 单机与传感底座','大陆区账号配对，先测墙上开关、窗帘遥控、漏水/温湿度传感及本地中枢规则。零火开关在客厅南侧与主卧入口兼作蓝牙 Mesh 中继。'],
-  ['HA · 跨品牌编排核心','优先复用玄关柜绿联 NAS Docker 常开部署，装官方 Xiaomi Home、HACS 海尔智家、美的与电视集成，实现全屋跨品牌白嫖联动。'],
-  ['Apple 家庭 · 日常语音入口','HA 开启 HomeKit Bridge 精选实体暴露给 Apple 家庭，支持 Siri 控制全屋（含小米与海尔）。HomePod mini / Apple TV 兼作远程中枢与 Thread 路由。']
+  ['米家 · 单中枢与零火中继底座','大陆区账号配对，全屋只买 1 台小米中枢网关（玄关开放格有线接星云 LAN3），不买从网关/小爱音箱；客厅南侧与主卧入口零火开关免费自带蓝牙 Mesh 中继。'],
+  ['HA · 跨品牌与云端 GPT/Gemini 语音核心','复用玄关柜绿联 NAS Docker 常开部署，装官方 Roborock、Xiaomi Home、HACS 海尔智家集成，并预留 Assist / Conversation 接云端 GPT / Google Gemini 大模型语音控全屋；NAS v2rayA 配石头国内域名直连。'],
+  ['Apple 家庭 · 日常 Siri 与 Matter 入口','HA 经 HomeKit Bridge 精选实体暴露给 Apple 家庭，石头 G30 亦可经原生 Matter 直进；HomePod mini / Apple TV 兼作日常 Siri、远程中枢与 Thread 路由。']
 ]);
 $('routes').innerHTML=[
-  ['原生 HomeKit / Matter & Thread','型号明确兼容时直接进 Apple 家庭，不再从 HA 重复发布。HomePod mini / Apple TV 兼作 Thread 边界路由器，布于客厅南侧或主卧入口。'],
-  ['米家设备（含薄嵌扫地机/窗帘/开关）','米家 → 官方 Xiaomi Home 集成 → HA 实体 → HomeKit Bridge → Apple 家庭。客厅南侧与西南主卧入口用零火开关做蓝牙 Mesh 中继。'],
-  ['海尔 / 卡萨帝（洗烘 + 600L 冰箱）','海尔智家 App → HACS 海尔智家集成 → HA（洗烘完成播报 + 冰箱忘关门提醒）→ 按需暴露通知给 Apple 家庭；洗涤程序保留原厂 App。'],
-  ['美的 / 老板厨电与电视影音','美的 GN8 / 小天鹅迷你洗评估美的 HA 集成，老板 50L / 既有洗碗机可用计量插座判完成；电视通过 HA/CEC 联动实现一键切源+拉帘。'],
+  ['石头 G30（Roborock + Matter + 云端大模型）','石头 G30 国行超薄自动上下水版经 HA 官方 Roborock 集成编排（离家清扫、≥40℃ 高温告警、未来云端 GPT/Gemini 语音控全屋），并支持原生 Matter 进 Apple 家庭；NAS v2rayA 给石头静态 IP 与国内域名直连。'],
+  ['米家设备（窗帘 / 零火开关 / 蜂巢帘 / 传感）','米家 → 唯一玄关小米中枢网关（零火开关免费中继）→ 官方 Xiaomi Home 集成 → HA → HomeKit Bridge → Apple 家庭。'],
+  ['海尔 / 卡萨帝（云溪 77E 洗烘 + 和悦 625L 冰箱）','海尔智家 App → HACS 海尔智家集成 → HA（洗烘完成播报 + 冰箱忘关门提醒）→ 按需暴露通知给 Apple 家庭；洗涤程序保留原厂 App。'],
+  ['厨房灶下纯蒸烤与电视影音','米家 S1 58L / 凯度 / 老板纯蒸烤（可选 16A 计量插座判完成）；客厅电视不装回音壁，通过 HA/CEC 联动切源+拉帘。'],
   ['门锁、摄像头与故障回退','FDM1124乙 门锁解锁与摄像头视频默认不跨平台桥接（选 HomeKey 款可原生进 Apple 钱包）。断外网、停 HA 时墙键、手拉帘、独立报警仍可用。']
 ].map(([a,b])=>'<div class=line><b>'+a+'</b><br>'+b+'</div>').join('');
 cards('handoff',[
-  ['订轨与窗型复尺（东户 CAD）','主卧 A（西南）R550 弧形窗须核 R550 电动弯轨半径、电机扭矩与加工费；卧室 B（东南）核 R400 转角 + C1822b反（1800mm）；正南阳台核 TM2225（2200×2500mm）与外窗 C2122b（2100mm）；书房 C（东北）核 C1015（1000mm）。'],
-  ['墙体中继与电工交底','客厅西墙 200mm 剪力墙禁暴力横槽且强衰减无线；客厅南侧近阳台与西南主卧入口优先配零火开关（蓝牙 Mesh 中继）并协同双 AP（L-03/L-04）。两卫排风回路接入零火开关，定制柜灯带预留 24V 变压器检修位。'],
-  ['入户门锁与收房必查','入户门 FDM1124乙（1100×2400mm 乙级防火门）：交接先清原授权，选米家/HomeKey 锁前必测门厚、锁体规格（6068/霸王/防火专用）、天地钩（及物业合规）与开门方向。'],
-  ['入住首周与联调','先买一套开关、弯轨样机与传感器试接；实测正南阳台 TM2225 关门状态下 2.4GHz（≥-65dBm）与蓝牙 Mesh 上报，以及绿联 NAS 跑 HA 接入米家与海尔智家的稳定性。']
+  ['02 零改线测线与单/双 AP 核验','收房先用测线仪逐房验既有 RJ45 8 芯通断；优先玄关开放格单 AP 实测（仿真 98.3% 流畅），若主卧 A 穿西墙衰减大直接启用玄关柜 + 主卧 A 既有 RJ45 双 AP 最稳方案；星云 LAN3 预留给唯一小米中枢网关。'],
+  ['正南阳台防晒与高温联动交底','收房核原窗玻璃材质配浅色纳米陶瓷膜，定分幅铝箔电动蜂巢帘电源与全铝蜂窝伴侣柜南侧遮光封板；布米家温湿度计 + 光照传感落实 ≥33℃ 自动降帘、≥40℃ 石头 G30 锂电高温告警。'],
+  ['入户门锁与订轨复尺','入户门 FDM1124乙（1100×2400mm 乙级防火门）换锁前必测门厚/锁体/天地钩/开门方向；西南主卧 A 核 R550 电动弯轨扭矩与窗帘盒深度。'],
+  ['入住首周与联调','核验 NAS Docker 跑 HA、v2rayA 石头国内域名直连（防 Roborock 掉线）、阳台 TM2225 关门 2.4GHz ≥ -65 dBm 与零火开关蓝牙中继上报稳定性，预调 HA 云端 GPT/Gemini 语音接口。']
 ]);
 const sources=[
   ['小米官方 HA 集成','https://github.com/XiaoMi/ha_xiaomi_home'],
@@ -982,7 +985,7 @@ function csvScenes(){
       let info=analyzeScene(s,map);
       return [stLabel(s.state),s.cat,s.title,s.desc,info.covered.map(x=>x.d.n).join(' + '),info.needed.map(d=>'['+rooms[d.r]+']'+d.n+'(¥'+d.q*d.p+')').join(' + '),info.needCost,s.check];
     })];
-  saveFile('\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),'天琴海智能家居_38场景增量决策表.csv','text/csv;charset=utf-8');
+  saveFile('\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),'天琴海智能家居_全屋场景增量决策表.csv','text/csv;charset=utf-8');
 }
 const embedded=null;/*saved*/
 function downloadPlan(){

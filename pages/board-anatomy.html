@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一图看懂定制柜 7 种板材区别 · 剖面结构与母婴避坑指南</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f5f5ef;
+      --card: #ffffff;
+      --content: #faf9f4;
+      --border: #e2dfd5;
+      --card-border: #ece9e0;
+      --foreground: #17332f;
+      --muted-foreground: #586f6a;
+      --primary: #0d7a6f;
+      --primary-foreground: #ffffff;
+      --secondary: #e8f2ee;
+      --secondary-foreground: #123d38;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0d7a6f;
+      --chart-2: #2563eb;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --chart-5: #dc2626;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .board-card[data-active="true"] {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    svg text {
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          <span>板材零基础科普</span>
+          <span>·</span>
+          <span>看懂剖面结构，不再被销售名词绕晕</span>
+        </div>
+        <button type="button" onclick="window.parent&&window.parent!==window?window.parent.postMessage({type:'navigate',tab:'cabinets'},'*'):(location.href='cabinets.html')" class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer transition">← 返回全屋定制柜</button>
+        <button type="button" onclick="window.parent&&window.parent!==window?window.parent.postMessage({type:'navigate',tab:'cabinet_materials'},'*'):(location.href='cabinet-materials.html')" class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--primary)] hover:border-[var(--primary)] cursor-pointer transition">🛡️ 定制板材与母婴溢价 →</button>
+      </div>
+      <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
+        颗粒板、欧松板、多层板、纯实木……到底有什么区别？
+      </h1>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+        板材名字五花八门，其实本质区别只有两个：<strong>① 里面木头切得多大块</strong>（木粉 → 碎颗粒 → 大刨片 → 薄木皮 → 实木条 → 整块原木）；<strong>② 粘合它们用了什么胶、用了多少胶</strong>。点击下方任意板材，直接看它的内部剖面和母婴安全真相。
+      </p>
+
+      <!-- Size Spectrum Bar -->
+      <div class="pt-2 border-t border-[var(--card-border)]">
+        <div class="text-xs text-[var(--muted-foreground)] mb-2 font-medium">按内部木材形态从“细”到“整”（越往右木头越完整，但并不代表一定更环保或更抗变形）：</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 text-xs text-center">
+          <button type="button" data-pick="mdf" class="spec-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer transition hover:border-[var(--primary)]">
+            <div class="font-bold">密度板</div>
+            <div class="text-[var(--muted-foreground)]">木粉压制</div>
+          </button>
+          <button type="button" data-pick="particle" class="spec-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer transition hover:border-[var(--primary)]">
+            <div class="font-bold">颗粒板</div>
+            <div class="text-[var(--muted-foreground)]">碎木颗粒</div>
+          </button>
+          <button type="button" data-pick="lsb" class="spec-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer transition hover:border-[var(--primary)]">
+            <div class="font-bold">欧松板 LSB</div>
+            <div class="text-[var(--muted-foreground)]">纵横大刨片</div>
+          </button>
+          <button type="button" data-pick="plywood" class="spec-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer transition hover:border-[var(--primary)]">
+            <div class="font-bold">实木多层板</div>
+            <div class="text-[var(--muted-foreground)]">多层薄木皮</div>
+          </button>
+          <button type="button" data-pick="blockboard" class="spec-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer transition hover:border-[var(--primary)]">
+            <div class="font-bold">生态板/大芯</div>
+            <div class="text-[var(--muted-foreground)]">实木条拼接</div>
+          </button>
+          <button type="button" data-pick="solid" class="spec-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer transition hover:border-[var(--primary)]">
+            <div class="font-bold">纯实木</div>
+            <div class="text-[var(--muted-foreground)]">整料原木拼</div>
+          </button>
+          <button type="button" data-pick="alu" class="spec-btn px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer transition hover:border-[var(--primary)]">
+            <div class="font-bold">全铝蜂窝</div>
+            <div class="text-[var(--muted-foreground)]">无木铝蜂窝</div>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Interactive Inspector: Cross Section + Metrics -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Left: Visual Cross-Section Card -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="rounded-xl p-4 bg-[var(--content)] border border-[var(--card-border)] space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">内部剖面结构示意（18mm 标准厚）</span>
+              <span id="detailBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">主推干区/高门</span>
+            </div>
+            <div id="anatomySvgWrap" class="w-full"></div>
+            <p id="anatomyCaption" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+          </div>
+
+          <!-- Room Fit Pill -->
+          <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-1.5">
+            <div class="font-bold text-sm text-[var(--foreground)]">在天琴海 28F 怎么用最合适？</div>
+            <div class="flex items-start gap-2">
+              <span class="font-bold shrink-0" style="color:var(--success)">✓ 适合：</span>
+              <span id="detailBest" class="text-[var(--foreground)]"></span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="font-bold shrink-0" style="color:var(--error)">✕ 避开：</span>
+              <span id="detailAvoid" class="text-[var(--muted-foreground)]"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Detailed Breakdown & 5 Scores -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="detailTitle" class="text-lg sm:text-xl font-bold"></h2>
+              <span id="detailPrice" class="font-mono text-sm font-bold text-[var(--primary)]"></span>
+            </div>
+            <p id="detailAlias" class="text-xs text-[var(--muted-foreground)]"></p>
+            <p id="detailOneLiner" class="text-xs sm:text-sm font-medium text-[var(--foreground)] pt-1"></p>
+          </div>
+
+          <!-- 5 Capability Bars -->
+          <div id="detailBars" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+
+          <!-- Mom & Baby Glue / Odor Truth -->
+          <div class="rounded-xl p-3.5 bg-[var(--content)] border border-[var(--card-border)] border-l-4 space-y-1 text-xs" id="detailMomBox">
+            <div class="font-bold text-sm" id="detailMomTitle">母婴环保与气味真相</div>
+            <p id="detailMomDesc" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+          </div>
+
+          <!-- Pros & Cons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+              <div class="font-bold" style="color:var(--success)">核心优点</div>
+              <ul id="detailPros" class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]"></ul>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+              <div class="font-bold" style="color:var(--warning)">短板与隐患</div>
+              <ul id="detailCons" class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 7 Boards Horizontal Comparison Table -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold">7 种板材一表横向对比（点击任意行可联动上方剖面图）</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">★ 越多表现越强</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse min-w-[740px]">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2.5 pr-3 font-semibold">板材名称</th>
+              <th class="py-2.5 px-2 font-semibold">本质结构</th>
+              <th class="py-2.5 px-2 font-semibold">用胶量 / 味道风险</th>
+              <th class="py-2.5 px-2 font-semibold">厦门防潮</th>
+              <th class="py-2.5 px-2 font-semibold">2.4m 抗变形</th>
+              <th class="py-2.5 px-2 font-semibold">握钉力</th>
+              <th class="py-2.5 pl-2 font-semibold">工厂参考单价</th>
+            </tr>
+          </thead>
+          <tbody id="compareTbody" class="divide-y divide-[var(--card-border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sales Jargon Decoder + Room Recipe -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Sales Jargon Trap Decoder -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-base font-bold">销售最爱玩的 4 个「板材文字游戏」</h2>
+        <div class="space-y-2.5 text-xs">
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="font-bold">1. “实木颗粒板” ≠ 实木</div>
+            <p class="text-[var(--muted-foreground)] mt-1">它就是<strong>刨花板</strong>。加“实木”二字只说明原料是木头打碎的，本质还是颗粒板。好用与否看<strong>品牌+MDI 胶+PUR 封边</strong>，别被名字唬住。</p>
+          </div>
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="font-bold">2. “实木多层板” ≠ 用胶少、最环保</div>
+            <p class="text-[var(--muted-foreground)] mt-1">多层板由 9–11 层薄木皮每层刷胶压合，<strong>实际用胶面积大于颗粒板</strong>！防潮确实最强，但<strong>母婴安全必须认准 ENF 级无醛胶（MDI/大豆胶）</strong>，杂牌多层板味道很重。</p>
+          </div>
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="font-bold">3. “纯实木” ≠ 没味道、不变形</div>
+            <p class="text-[var(--muted-foreground)] mt-1">纯实木柜通常需要涂刷<strong>底漆 + 面漆</strong>（油漆 TVOC 味道可能散好几个月），而且厦门海边回南天湿热交替，大面积实木门板极易<strong>膨胀、开裂、变形</strong>。</p>
+          </div>
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="font-bold">4. “欧松板（OSB）” vs “可饰面欧松板（LSB）”</div>
+            <p class="text-[var(--muted-foreground)] mt-1">传统 OSB 表面坑洼不平不能直接贴饰面纸；定制柜要认准 <strong>LSB（表层铺细料、芯层大刨片）</strong>，平整度和抗变形兼具，是目前做 2.4m 一门到顶的明星板材。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tianqinhai 28F One-Glance Board Map -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-base font-bold">天琴海 28F · 抄作业配板地图（防潮 + 抗弯 + 零味）</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">没有一种板材是全能冠军，懂行的人全屋都是<strong>分区混搭</strong>：</p>
+        <div class="space-y-2.5 text-xs">
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)] flex items-start justify-between gap-3">
+            <div>
+              <div class="font-bold text-sm">正南封闭阳台（2.26㎡）</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">日晒 + 洗烘潮气 + 扫地机上下水，湿度最高</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-bold shrink-0 bg-[var(--card)] border border-[var(--border)]" style="color:var(--success)">全铝蜂窝 / ENF 多层板</span>
+          </div>
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)] flex items-start justify-between gap-3">
+            <div>
+              <div class="font-bold text-sm">餐边柜水吧 & 50L 蒸烤下柜（4.8㎡）</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">咖啡/水汽 + 蒸烤箱承重发热</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-bold shrink-0 bg-[var(--card)] border border-[var(--border)]" style="color:var(--success)">下柜 ENF 多层板 · 上柜 LSB</span>
+          </div>
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)] flex items-start justify-between gap-3">
+            <div>
+              <div class="font-bold text-sm">主卧 A / 卧室 B / 书房 C 柜体（~13.5㎡）</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">卧室最看重母婴低味、无甲醛释放与结构稳定</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-bold shrink-0 bg-[var(--card)] border border-[var(--border)]" style="color:var(--primary)">HENF/ENF 欧松板 LSB / 禾香板</span>
+          </div>
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)] flex items-start justify-between gap-3">
+            <div>
+              <div class="font-bold text-sm">全屋 2.4m 一门到顶高门板</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">最怕门板拉弯变形、油漆味重、手印难擦</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-bold shrink-0 bg-[var(--card)] border border-[var(--border)]" style="color:var(--primary)">欧松板 LSB / 爱格（双饰面免漆）</span>
+          </div>
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)] flex items-start justify-between gap-3">
+            <div>
+              <div class="font-bold text-sm">全屋绝对红线（不管选哪种木板）</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">锁住异味、隔绝厦门海风潮气的最后一道防线</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-bold shrink-0 bg-[var(--card)] border border-[var(--border)]" style="color:var(--warning)">MDI 胶 + PUR/激光封边 + ≥9mm 背板</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pb-2">
+      厦门湖里国贸天琴海 28F · 定制柜板材结构科普与配板指南（点击上方任意板材切换剖面详情）
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const BOARDS = [
+        {
+          id: 'lsb',
+          name: '欧松板（可饰面 LSB / OSB）',
+          alias: '常见叫法：LSB 高能家居板、定向结构刨花板、超级欧松板（代表：千年舟、鲁丽、兔宝宝、万华 LSB）',
+          badge: '干区 + 2.4m 高门全能王',
+          badgeTone: 'success',
+          shortStruct: '纵横交错大刨片 + 表层细料',
+          priceRange: '工厂 ¥850–1,150/㎡ ｜ 大牌 ¥1,300–1,700/㎡',
+          factoryShort: '¥850–1,150',
+          oneLiner: '颗粒板的“结构升级版”：把碎木屑换成大块长木片纵横铺装，既抗变形又普遍用 MDI 无醛胶，是目前全屋定制最均衡的尖子生。',
+          caption: '上下表层为细腻木粉确保饰面平整，中间芯层是大块定向长刨片纵横交错热压，物理拉力极强。',
+          glueRisk: 'MDI 无醛胶为主 · 极低味',
+          scores: {
+            safety: { label: '母婴环保（低醛）', val: 96, stars: 5 },
+            odor: { label: '低味表现（低 TVOC）', val: 94, stars: 5 },
+            moist: { label: '厦门防潮抗胀', val: 85, stars: 4 },
+            warp: { label: '2.4m 高门抗变形', val: 96, stars: 5 },
+            nail: { label: '握钉力（铰链牢固）', val: 90, stars: 4 }
+          },
+          momTone: 'success',
+          momTitle: '母婴安全评级：极力推荐（ENF / HENF 30℃ 高温稳）',
+          momDesc: '国内头部 LSB 几乎全线采用无醛 MDI 胶，胶水本身不含甲醛；配合免漆双饰面和 PUR/激光封边，装完几乎只有极淡的新木清香，非常适合母婴卧室。',
+          pros: ['纵向抗弯强度最高，做 2.4m 一门到顶高柜门最不易翘曲', '主流大厂普遍配 MDI 无醛胶，ENF/HENF 环保天花板', '防潮和握钉力均明显优于普通颗粒板'],
+          cons: ['价格比普通国产颗粒板贵约 ¥100–200/㎡', '极少数小厂用普通 OSB 直接贴面，表面会透出橘皮纹（务必认准 LSB）'],
+          bestFor: '主卧 A / 卧室 B 衣柜柜体与一门到顶高门板、书房 C 书柜/下翻床侧板、餐边上柜',
+          avoid: '正南阳台直接沾水暴晒区（建议改用全铝或 ENF 多层板）'
+        },
+        {
+          id: 'particle',
+          name: '颗粒板（实木颗粒板 / 刨花板）',
+          alias: '常见叫法：实木颗粒板、刨花板、爱格板/克诺斯邦/禾香板均属此类体系',
+          badge: '市占率最高 · 极看品牌与胶水',
+          badgeTone: 'primary',
+          shortStruct: '木质碎颗粒热压（均匀各向同性）',
+          priceRange: '国产工厂 ¥700–1,050/㎡ ｜ 进口爱格 ¥1,450–2,600/㎡',
+          factoryShort: '¥700–1,050（爱格 ¥1,450+）',
+          oneLiner: '把木材打成均匀碎颗粒后加胶压制。不要被网上“颗粒板=垃圾”误导：杂牌颗粒板确实差，但爱格、万华禾香、露水河等大牌颗粒板极其平整稳定。',
+          caption: '内部为均匀分布的木质颗粒，中间略粗、两面略细，外面热压三聚氰胺双饰面，内部应力最均衡。',
+          glueRisk: 'MDI/进口款极低味 · 杂牌风险高',
+          scores: {
+            safety: { label: '母婴环保（低醛）', val: 90, stars: 4 },
+            odor: { label: '低味表现（低 TVOC）', val: 90, stars: 4 },
+            moist: { label: '厦门防潮抗胀', val: 74, stars: 3 },
+            warp: { label: '2.4m 高门抗变形', val: 90, stars: 4 },
+            nail: { label: '握钉力（铰链牢固）', val: 78, stars: 3 }
+          },
+          momTone: 'primary',
+          momTitle: '母婴安全评级：选对大牌（MDI 胶/爱格）非常稳，选杂牌最踩坑',
+          momDesc: '颗粒板两极分化极大！万华禾香板（MDI 无醛胶）和原装进口爱格板（F4星）都非常低味安全；但三无小厂用廉价脲醛胶+碎废木料压的颗粒板，甲醛和异味会持续数年。',
+          pros: ['板面最平整、内部应力均匀，大牌款做柜体和高门都很稳', '国产性价比极高，进口爱格花色质感更是全行业天花板', '免漆热压双饰面，本身没有油漆味'],
+          cons: ['怕泡水！封边一旦用廉价 EVA 开胶，遇水颗粒会像饼干一样发胀', '反复拧螺丝容易滑丝（二次拆装握钉力不如多层板和实木）'],
+          bestFor: '干区衣柜柜体、书柜、客厅悬空电视柜；进口爱格非常适合做全屋可见门板',
+          avoid: '正南封闭阳台、餐边水吧下柜、水槽下方等高湿遇水区域'
+        },
+        {
+          id: 'plywood',
+          name: '实木多层板（胶合板）',
+          alias: '常见叫法：实木多层板、海洋板、胶合板（代表：千年舟、兔宝宝、莫干山）',
+          badge: '厦门防潮承重王 · 忌做高门',
+          badgeTone: 'warning',
+          shortStruct: '9–11 层薄木皮纵横垂直叠压',
+          priceRange: '工厂 ¥950–1,250/㎡ ｜ 大牌 ¥1,400–1,850/㎡',
+          factoryShort: '¥950–1,250',
+          oneLiner: '像“威化饼干”一样把奇数层薄木皮纵横交错粘在一起。防潮耐湿和握钉力在木质板材里排第一，但层层刷胶决定了环保极度依赖无醛胶。',
+          caption: '9–11 层实木单板按木纹 90° 纵横交错叠压，相邻两层互相牵制防水胀，侧面可见清晰层纹。',
+          glueRisk: '施胶层多！必须指定 ENF 无醛胶',
+          scores: {
+            safety: { label: '母婴环保（低醛）', val: 86, stars: 4 },
+            odor: { label: '低味表现（低 TVOC）', val: 80, stars: 4 },
+            moist: { label: '厦门防潮抗胀', val: 95, stars: 5 },
+            warp: { label: '2.4m 高门抗变形', val: 65, stars: 2 },
+            nail: { label: '握钉力（铰链牢固）', val: 95, stars: 5 }
+          },
+          momTone: 'warning',
+          momTitle: '母婴安全提醒：千万别信“多层板一定比颗粒板环保”！',
+          momDesc: '多层板每两层木皮之间都要涂胶，单位用胶面积并不小！买多层板给母婴用，必须买大厂明确标注「ENF 级 + MDI/大豆蛋白无醛胶」的正品；杂牌多层板开柜胶味很冲。',
+          pros: ['防潮耐水胀性能在木质板材中最强，极度适配厦门回南天', '承重和握钉力极佳，重物隔板（如 50L 蒸烤箱底板）和铰链拧得死死的', '不怕潮湿环境受潮发软'],
+          cons: ['天然木皮各层含水率略有差异，做超过 2.2m 的一门到顶高门容易“香蕉弯”变形', '非无醛胶款气味明显，且对热压平整度要求高'],
+          bestFor: '厦门防潮刚需位：餐边柜水吧下柜、50L 嵌入式蒸烤箱承重柜、正南阳台伴侣柜体',
+          avoid: '全屋 2.4m 一门到顶高门板（容易变形，即使装拉直器风险也高于欧松/颗粒板）'
+        },
+        {
+          id: 'blockboard',
+          name: '生态板（细木工板 / 大芯板）',
+          alias: '常见叫法：实木生态板、马六甲板、杉木芯板、香杉木大芯板（木工现场打柜常用）',
+          badge: '现场木工多用 · 工厂定制少用',
+          badgeTone: 'warning',
+          shortStruct: '中间拼木条 + 上下薄木皮饰面',
+          priceRange: '木工/工厂 ¥750–1,100/㎡',
+          factoryShort: '¥750–1,100',
+          oneLiner: '中间是一根根实木小木条（如杉木、马六甲）拼成的“大芯”，两面贴薄木皮和饰面纸。听起来很“实木”，但其实质地偏软、易空洞、不适合大型数控定制。',
+          caption: '芯部由多根软木方条并排拼接，上下各压一层薄单板与饰面，断面常可见微小拼缝。',
+          glueRisk: '木芯气味明显（马六甲有酸味）',
+          scores: {
+            safety: { label: '母婴环保（低醛）', val: 84, stars: 4 },
+            odor: { label: '低味表现（低 TVOC）', val: 72, stars: 3 },
+            moist: { label: '厦门防潮抗胀', val: 76, stars: 3 },
+            warp: { label: '2.4m 高门抗变形', val: 62, stars: 2 },
+            nail: { label: '握钉力（铰链牢固）', val: 72, stars: 3 }
+          },
+          momTone: 'warning',
+          momTitle: '母婴气味避坑：特别注意“马六甲芯”和“香杉木”的味道！',
+          momDesc: '马六甲木本身自带刺鼻酸臭味（不是甲醛但闻着极难受），香杉木则有很浓的木头味；且木工现场手工封边密封差，味道容易持续散出。如今工厂化全屋定制已很少用它。',
+          pros: ['方便木工现场手锯裁切、现场调整收口', '重量轻，大牌香杉木芯款（如兔宝宝）基础环保尚可'],
+          cons: ['木条软、横向握钉力差，铰链打在木条拼缝上容易松动脱落', '封边工艺多不如大厂 PUR/激光封边严密，极易崩边变形'],
+          bestFor: '仅限非常信赖的老师傅现场做局部简单木作（本房不推荐主力使用）',
+          avoid: '高门板、需要精细封边和长期低味防潮的现代全屋定制'
+        },
+        {
+          id: 'mdf',
+          name: '密度板（中纤板 MDF / 纤维板）',
+          alias: '常见叫法：中纤板、高密度板、烤漆门/模压吸塑门基材',
+          badge: '母婴慎选 · 仅用于造型门',
+          badgeTone: 'error',
+          shortStruct: '木纤维打成细粉 + 大量胶压制',
+          priceRange: '烤漆/吸塑成品 ¥1,300–2,200/㎡',
+          factoryShort: '¥1,300–2,200（含造型面）',
+          oneLiner: '把木头打磨成极细的木纤维粉末，靠大量胶水粘压成型。像“泥巴”一样好雕花铣型，但最怕水、握钉最差、用胶量也最大。',
+          caption: '内部为均质细密粉末压制，无明显木纤维结构，易于机器雕刻线条，但吸水后呈海绵状不可逆膨胀。',
+          glueRisk: '用胶量最大 + 烤漆易含 TVOC',
+          scores: {
+            safety: { label: '母婴环保（低醛）', val: 68, stars: 2 },
+            odor: { label: '低味表现（低 TVOC）', val: 64, stars: 2 },
+            moist: { label: '厦门防潮抗胀', val: 45, stars: 1 },
+            warp: { label: '2.4m 高门抗变形', val: 78, stars: 3 },
+            nail: { label: '握钉力（铰链牢固）', val: 58, stars: 2 }
+          },
+          momTone: 'error',
+          momTitle: '母婴与厦门气候双重红灯：绝不用做柜体，尽量少用做门板！',
+          momDesc: '密度板本身用胶量在所有人造板中最高，且通常表面还要做油漆烤漆或 PVC 吸塑膜，叠加了较高的 TVOC 味道风险；加上厦门海边高湿，一旦破漆进水立刻鼓包报废。',
+          pros: ['表面极其细腻，唯一能轻松做复杂法式雕花、圆弧铣型线条的基材', '烤漆面视觉无封边一体感强'],
+          cons: ['用胶量最大，环保门槛和成本高；烤漆面 TVOC 散味慢且怕磕碰崩漆', '防潮性能垫底，在厦门绝对禁止做柜体或靠近湿区', '握钉力最差，大重门铰链久了易下沉'],
+          bestFor: '仅限极度喜爱法式线条造型时，小面积选用 ENF 级+水性烤漆门板并延长通风',
+          avoid: '全屋柜体、阳台/餐边湿区、以及希望快速低味入住的母婴家庭'
+        },
+        {
+          id: 'solid',
+          name: '纯实木（指接板 / 原木直拼）',
+          alias: '常见叫法：北美白蜡木、樱桃木、橡木、黑胡桃木、橡木指接板',
+          badge: '天然质感 · 贵且怕湿热开裂',
+          badgeTone: 'warning',
+          shortStruct: '天然原木整料直拼或齿接',
+          priceRange: '指接 ¥1,800–2,600/㎡ ｜ 直拼 ¥2,800–4,500+/㎡',
+          factoryShort: '¥1,800–3,500+',
+          oneLiner: '货真价实的天然木头直接拼成板，但为了防开裂和耐脏，表面必须刷漆或涂木蜡油。适合做活动家具（床、餐桌），做通顶定制柜性价比低且娇气。',
+          caption: '整块天然实木条拼合，保留真实年轮木纹；表面涂覆封闭漆或木蜡油保护层。',
+          glueRisk: '板身几乎无醛 · 警惕油漆 TVOC 味',
+          scores: {
+            safety: { label: '母婴环保（低醛）', val: 85, stars: 4 },
+            odor: { label: '低味表现（低 TVOC）', val: 68, stars: 3 },
+            moist: { label: '厦门防潮抗胀', val: 72, stars: 3 },
+            warp: { label: '2.4m 高门抗变形', val: 60, stars: 2 },
+            nail: { label: '握钉力（铰链牢固）', val: 95, stars: 5 }
+          },
+          momTone: 'warning',
+          momTitle: '母婴真相：木头本身安全，但“表面油漆”往往比免漆板味大得多！',
+          momDesc: '纯实木定制柜很多采用 PU/NC 油性漆喷涂，苯系物与 TVOC 味道可能持续 3–6 个月；若要低味必须要求「进口水性漆或环保木蜡油」，同时还要面对厦门回南天吸湿膨胀和夏季空调房干裂的风险。',
+          pros: ['天然原木触感与温润纹理无可替代，心理安全感高', '结构结实、承重和握钉力极强，可修复翻新'],
+          cons: ['价格是国产 ENF 板材的 2–4 倍（21.5㎡ 轻松 ¥5–9 万）', '木材有“呼吸”干缩湿胀特性，做 2.4m 通顶柜门极易开裂翘曲', '若非环保水性漆，油漆气味反而是全屋最慢散完的'],
+          bestFor: '活动家具首选（主次卧床架、餐桌椅、床头柜），定制柜仅建议局部做实木开放格或拉手',
+          avoid: '预算敏感或追求极简一门到顶的厦门海边通顶定制大柜'
+        },
+        {
+          id: 'alu',
+          name: '全铝蜂窝板（无木金属结构）',
+          alias: '常见叫法：全铝蜂窝大板、铝蜂窝阳台柜',
+          badge: '0 甲醛 0 味道 · 阳台救星',
+          badgeTone: 'success',
+          shortStruct: '上下铝合金面板 + 中间六边形铝蜂窝芯',
+          priceRange: '工厂 ¥1,200–1,650/㎡ ｜ 大牌 ¥1,800–2,400/㎡',
+          factoryShort: '¥1,200–1,650',
+          oneLiner: '完全不含木头、基本零甲醛释放的航空蜂窝铝结构。泡水十年都不烂、暴晒不开裂，是厦门正南封闭阳台洗烘+扫地机柜的物理外挂。',
+          caption: '双面覆膜/烤漆铝合金板夹六边形铝箔蜂窝芯，轻质高强，完全防水防晒防白蚁发霉。',
+          glueRisk: '0 甲醛释放 · 近乎 0 味道',
+          scores: {
+            safety: { label: '母婴环保（低醛）', val: 99, stars: 5 },
+            odor: { label: '低味表现（低 TVOC）', val: 99, stars: 5 },
+            moist: { label: '厦门防潮抗胀', val: 100, stars: 5 },
+            warp: { label: '2.4m 高门抗变形', val: 95, stars: 5 },
+            nail: { label: '握钉力（铰链牢固）', val: 82, stars: 4 }
+          },
+          momTone: 'success',
+          momTitle: '母婴物理满分：真正 0 甲醛、装完零散味，但质感偏冷',
+          momDesc: '金属结构彻底跳出木质板材的胶水与受潮发霉问题。正南阳台既有太阳暴晒又有洗衣机/扫地机上下水，用全铝蜂窝板（仅 2.26㎡）总价多不了几百元，却能用一辈子不鼓包。',
+          pros: ['真正 0 甲醛、近 0 味道、完全防水防晒防霉防虫', '重量轻、不发胀、不开裂，极适合厦门海边高湿阳台'],
+          cons: ['手感冰冷、金属回声略脆，缺乏木头的家居温馨感', '尖锐硬物重磕容易凹陷且无法修复，不宜用于卧室衣柜'],
+          bestFor: '天琴海 28F 正南封闭阳台 1240mm 洗烘伴侣柜 + 扫地机薄嵌柜',
+          avoid: '主卧/次卧衣柜、客厅电视柜等需要温润家居触感的区域'
+        }
+      ];
+
+      let activeId = 'lsb';
+
+      // Draw crisp thematic cross-section SVG for each board
+      function buildAnatomySvg(id) {
+        const W = 380, H = 136;
+        // Common outer top & bottom melamine/finish skin
+        const topSkin = `<rect x="20" y="24" width="340" height="8" rx="2" fill="var(--primary)" fill-opacity="0.82"/>`;
+        const botSkin = `<rect x="20" y="100" width="340" height="8" rx="2" fill="var(--primary)" fill-opacity="0.82"/>`;
+        const coreBox = `<rect x="20" y="32" width="340" height="68" fill="var(--card)" stroke="var(--border)" stroke-width="1"/>`;
+        let inner = '';
+        let topLabel = '饰面层（双饰面 / PET）';
+        let coreLabel = '';
+
+        if (id === 'lsb') {
+          coreLabel = '芯层：定向大刨片纵横交错（+表层细料）';
+          // Fine top & bottom sub-layers
+          inner += `<rect x="21" y="33" width="338" height="10" fill="var(--chart-2)" fill-opacity="0.22"/>`;
+          inner += `<rect x="21" y="89" width="338" height="10" fill="var(--chart-2)" fill-opacity="0.22"/>`;
+          // Large oriented flakes
+          const flakes = [
+            [30,47,58,7],[96,46,66,8],[170,48,54,7],[232,46,64,8],[304,47,46,7],
+            [42,58,72,8],[122,59,56,7],[186,57,74,8],[268,58,68,7],
+            [28,70,52,8],[88,71,76,7],[172,69,62,8],[242,70,58,7],[308,71,44,8],
+            [50,80,68,7],[126,80,64,7],[198,80,70,7],[276,80,64,7]
+          ];
+          flakes.forEach(([x,y,w,h], idx) => {
+            const col = idx % 2 === 0 ? 'var(--chart-1)' : 'var(--chart-2)';
+            inner += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${col}" fill-opacity="0.58"/>`;
+          });
+        } else if (id === 'particle') {
+          coreLabel = '芯层：均匀碎木颗粒 + 环保胶热压';
+          // Deterministic wood chips scatter
+          for (let r = 0; r < 5; r++) {
+            for (let c = 0; c < 18; c++) {
+              const x = 26 + c * 18.2 + ((r * 7) % 6);
+              const y = 37 + r * 12.2 + ((c * 5) % 4);
+              const w = 7 + ((r + c) % 5);
+              const h = 4 + ((r * c) % 4);
+              const col = (r + c) % 3 === 0 ? 'var(--chart-2)' : 'var(--chart-4)';
+              inner += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w}" height="${h}" rx="1.5" fill="${col}" fill-opacity="0.62"/>`;
+            }
+          }
+        } else if (id === 'plywood') {
+          coreLabel = '芯层：9 层薄实木单板 90° 纵横胶合';
+          const layers = 9;
+          const lh = 66 / layers;
+          for (let i = 0; i < layers; i++) {
+            const y = 33 + i * lh;
+            const even = i % 2 === 0;
+            inner += `<rect x="21" y="${y.toFixed(1)}" width="338" height="${(lh - 1.1).toFixed(1)}" fill="${even ? 'var(--chart-2)' : 'var(--chart-4)'}" fill-opacity="${even ? '0.68' : '0.35'}"/>`;
+            if (even) {
+              for (let g = 34; g < 350; g += 26) {
+                inner += `<line x1="${g}" y1="${(y + lh/2).toFixed(1)}" x2="${g + 12}" y2="${(y + lh/2).toFixed(1)}" stroke="var(--card)" stroke-opacity="0.45" stroke-width="1"/>`;
+              }
+            }
+          }
+        } else if (id === 'blockboard') {
+          coreLabel = '芯层：软木实木方条拼接（木条间有拼缝）';
+          inner += `<rect x="21" y="33" width="338" height="7" fill="var(--chart-4)" fill-opacity="0.45"/>`;
+          inner += `<rect x="21" y="92" width="338" height="7" fill="var(--chart-4)" fill-opacity="0.45"/>`;
+          const strips = 8;
+          const sw = 336 / strips;
+          for (let i = 0; i < strips; i++) {
+            const x = 22 + i * sw;
+            inner += `<rect x="${(x + 1).toFixed(1)}" y="41" width="${(sw - 2.2).toFixed(1)}" height="50" rx="1" fill="var(--chart-2)" fill-opacity="${i % 2 === 0 ? '0.52' : '0.38'}" stroke="var(--border)" stroke-width="0.8"/>`;
+          }
+        } else if (id === 'mdf') {
+          coreLabel = '芯层：极细木纤维粉 + 高比例胶水压制';
+          inner += `<rect x="21" y="33" width="338" height="66" fill="var(--chart-3)" fill-opacity="0.28"/>`;
+          for (let r = 0; r < 6; r++) {
+            for (let c = 0; c < 30; c++) {
+              const x = 26 + c * 11.2 + (r % 2) * 4;
+              const y = 38 + r * 10.5;
+              inner += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.4" fill="var(--chart-3)" fill-opacity="0.65"/>`;
+            }
+          }
+          topLabel = '常见饰面：油漆烤漆 / PVC 吸塑膜';
+        } else if (id === 'solid') {
+          coreLabel = '芯层：天然原木直拼/指接（保留木纹）';
+          topLabel = '表面涂装：油漆（封闭漆）或木蜡油';
+          inner += `<rect x="21" y="33" width="338" height="66" fill="var(--chart-2)" fill-opacity="0.48"/>`;
+          // Natural grain waves
+          [44, 56, 68, 80, 91].forEach((y, idx) => {
+            inner += `<path d="M 22 ${y} Q 105 ${y + (idx%2?4:-4)}, 190 ${y} T 358 ${y}" fill="none" stroke="var(--foreground)" stroke-opacity="0.22" stroke-width="1.3"/>`;
+          });
+          // Finger joint vertical seam hint
+          inner += `<line x1="188" y1="33" x2="188" y2="99" stroke="var(--foreground)" stroke-opacity="0.25" stroke-dasharray="3 3"/>`;
+        } else if (id === 'alu') {
+          coreLabel = '芯层：六边形航空铝蜂窝（无木 · 0 甲醛）';
+          topLabel = '上下铝合金面板（防水防晒）';
+          inner += `<rect x="21" y="33" width="338" height="66" fill="var(--chart-1)" fill-opacity="0.12"/>`;
+          for (let x = 28; x < 350; x += 24) {
+            inner += `<polygon points="${x},36 ${x+12},42 ${x+12},56 ${x},62 ${x-12},56 ${x-12},42" fill="none" stroke="var(--chart-1)" stroke-opacity="0.7" stroke-width="1.4"/>`;
+            inner += `<polygon points="${x+12},66 ${x+24},72 ${x+24},86 ${x+12},92 ${x},86 ${x},72" fill="none" stroke="var(--chart-1)" stroke-opacity="0.7" stroke-width="1.4"/>`;
+          }
+        }
+
+        return `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block" role="img" aria-label="${coreLabel}">
+            <text x="20" y="16" fill="var(--muted-foreground)" font-weight="600">${topLabel}</text>
+            ${coreBox}
+            ${inner}
+            ${topSkin}
+            ${botSkin}
+            <text x="20" y="128" fill="var(--foreground)" font-weight="600">${coreLabel}</text>
+          </svg>
+        `;
+      }
+
+      function starsStr(n) {
+        return '★'.repeat(n) + '☆'.repeat(5 - n);
+      }
+
+      function renderDetail() {
+        const b = BOARDS.find(x => x.id === activeId) || BOARDS[0];
+        const toneColor = {
+          success: 'var(--success)',
+          primary: 'var(--primary)',
+          warning: 'var(--warning)',
+          error: 'var(--error)'
+        };
+
+        document.getElementById('detailTitle').textContent = b.name;
+        document.getElementById('detailPrice').textContent = b.priceRange;
+        document.getElementById('detailAlias').textContent = b.alias;
+        document.getElementById('detailOneLiner').textContent = b.oneLiner;
+
+        const badge = document.getElementById('detailBadge');
+        badge.textContent = b.badge;
+        badge.style.color = toneColor[b.badgeTone];
+
+        document.getElementById('anatomySvgWrap').innerHTML = buildAnatomySvg(b.id);
+        document.getElementById('anatomyCaption').textContent = b.caption;
+        document.getElementById('detailBest').textContent = b.bestFor;
+        document.getElementById('detailAvoid').textContent = b.avoid;
+
+        const momBox = document.getElementById('detailMomBox');
+        momBox.style.borderLeftColor = toneColor[b.momTone];
+        const momTitle = document.getElementById('detailMomTitle');
+        momTitle.textContent = b.momTitle;
+        momTitle.style.color = toneColor[b.momTone];
+        document.getElementById('detailMomDesc').textContent = b.momDesc;
+
+        // Bars
+        const barColors = {
+          safety: 'var(--success)',
+          odor: 'var(--chart-1)',
+          moist: 'var(--chart-2)',
+          warp: 'var(--chart-4)',
+          nail: 'var(--chart-5)'
+        };
+        document.getElementById('detailBars').innerHTML = Object.entries(b.scores).map(([k, s]) => `
+          <div class="rounded-lg p-2.5 bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="flex justify-between items-center mb-1">
+              <span class="font-medium text-[var(--foreground)]">${s.label}</span>
+              <span class="font-mono font-bold" style="color:${barColors[k]}">${s.val}分</span>
+            </div>
+            <div class="h-2 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--card-border)]">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${s.val}%; background:${barColors[k]}"></div>
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('detailPros').innerHTML = b.pros.map(p => `<li>${p}</li>`).join('');
+        document.getElementById('detailCons').innerHTML = b.cons.map(c => `<li>${c}</li>`).join('');
+
+        // Highlight spectrum buttons
+        document.querySelectorAll('.spec-btn').forEach(btn => {
+          const isAct = btn.dataset.pick === activeId;
+          btn.style.borderColor = isAct ? 'var(--primary)' : '';
+          btn.style.background = isAct ? 'var(--primary)' : '';
+          btn.style.color = isAct ? 'var(--primary-foreground)' : '';
+          const sub = btn.querySelector('div:last-child');
+          if (sub) sub.style.color = isAct ? 'var(--primary-foreground)' : '';
+        });
+
+        renderTable();
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('compareTbody');
+        tbody.innerHTML = BOARDS.map(b => {
+          const isAct = b.id === activeId;
+          return `
+            <tr data-row="${b.id}" class="cursor-pointer transition hover:bg-[var(--content)] ${isAct ? 'bg-[var(--content)] font-semibold' : ''}">
+              <td class="py-2.5 pr-3">
+                <span class="${isAct ? 'text-[var(--primary)] font-bold' : 'font-semibold'}">${b.name.split('（')[0]}</span>
+              </td>
+              <td class="py-2.5 px-2 text-[var(--muted-foreground)]">${b.shortStruct}</td>
+              <td class="py-2.5 px-2">${b.glueRisk}</td>
+              <td class="py-2.5 px-2 font-mono">${starsStr(b.scores.moist.stars)}</td>
+              <td class="py-2.5 px-2 font-mono">${starsStr(b.scores.warp.stars)}</td>
+              <td class="py-2.5 px-2 font-mono">${starsStr(b.scores.nail.stars)}</td>
+              <td class="py-2.5 pl-2 font-mono text-[var(--primary)]">${b.factoryShort}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('tr[data-row]').forEach(tr => {
+          tr.addEventListener('click', () => {
+            activeId = tr.dataset.row;
+            renderDetail();
+          });
+        });
+      }
+
+      document.querySelectorAll('.spec-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeId = btn.dataset.pick;
+          renderDetail();
+        });
+      });
+
+      renderDetail();
+    })();
+  </script>
+</body>
+</html>

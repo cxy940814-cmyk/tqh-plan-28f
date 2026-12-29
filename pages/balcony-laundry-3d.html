@@ -174,26 +174,56 @@
           </div>
         </div>
 
-        <!-- VIEW 3: UNIFIED-SCALE EAST WALL (H94) ELEVATION & ERGONOMICS -->
+        <!-- VIEW 3: UNIFIED-SCALE EAST WALL (H94) ELEVATION + PHOTOREALISTIC RENDER -->
         <div id="tab-elev" class="tab-panel hidden">
           <div class="px-4 py-2.5 border-b border-[var(--border)] text-xs flex flex-wrap items-center justify-between gap-2">
-            <span class="font-medium">东端墙 H94（200mm 剪力墙）正视立面与人体工学高度对比</span>
-            <span class="text-[var(--muted-foreground)]">标准层高 2750 / 板底 ~2600 / 窗顶 2420 / 窗台 220 mm</span>
-          </div>
-          <div class="p-3 sm:p-4 grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-4 bg-[var(--background)]/40">
-            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span id="elev-title-a" class="font-semibold">当前选中方案 · 东端墙 H94 立面（左北右南）</span>
-                <span id="elev-badge-a" class="text-[var(--primary)] font-medium">实时联动</span>
-              </div>
-              <svg id="elev-svg-main" viewBox="0 0 520 385" class="w-full h-auto"></svg>
+            <span class="font-medium">东端墙 H94 立面对照：严格 1:1 线稿简笔画（精准尺寸）+ 实景立面渲染图（材质光影）</span>
+            <div class="inline-flex p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <button data-emode="both" data-active="true" class="emode-btn seg-btn px-2.5 py-1 rounded-md font-medium">双图对照</button>
+              <button data-emode="sketch" data-active="false" class="emode-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">仅 1:1 简笔画</button>
+              <button data-emode="render" data-active="false" class="emode-btn seg-btn px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)]">仅实景渲染</button>
             </div>
-            <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-semibold">水电三通与高度工学解剖（防倒灌核心）</span>
-                <span class="text-[var(--warning)] font-medium">H94 禁横槽</span>
+          </div>
+          <div class="p-3 sm:p-4 space-y-4 bg-[var(--background)]/40">
+            <!-- Top Comparison Row: 1:1 Sketch + Photorealistic Render -->
+            <div id="elev-visual-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+              <div id="card-elev-sketch" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span id="elev-title-a" class="font-semibold">1:1 等比线稿简笔画（精准毫米尺寸 · 随方案实时变）</span>
+                  <span id="elev-badge-a" class="text-[var(--primary)] font-medium">X=Y 严格等比</span>
+                </div>
+                <svg id="elev-svg-main" viewBox="0 0 580 540" class="w-full h-auto"></svg>
               </div>
-              <svg id="elev-svg-mep" viewBox="0 0 420 385" class="w-full h-auto"></svg>
+              <div id="card-elev-render" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-semibold">东端墙实景立面渲染图（首推：10kg叠放 + R1 + 870洗手池 + 3kg壁挂）</span>
+                  <span class="text-[var(--success)] font-medium">实景材质参考</span>
+                </div>
+                <div class="rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+                  <img src="../assets/balcony/east-wall-elevation.jpg" alt="天琴海28F正南阳台东端墙H94立面实景渲染图" class="w-full h-auto block" />
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                  <strong>看图校对：</strong>本渲染图用于直观感受材质与空间氛围（最终定制以左侧 1:1 线稿尺寸与收房实测为准）——实做时：① 左右吊柜上沿将完全齐平吊顶；② 05 会话米家 5/6 Max 薄嵌基站仅 280–290mm 高，舱内上方缝隙会比图中更宽裕；③ COLMO 3kg 壁挂机实宽 550mm，横向占比略宽于图中示意。
+                </p>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Exact Model Specs + MEP Anatomy -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold">当前方案引用具体型号与精确尺寸（mm）</span>
+                  <span class="text-[var(--success)] font-medium">官方标称值</span>
+                </div>
+                <div id="elev-model-list" class="space-y-1.5 text-xs"></div>
+              </div>
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold">水电三通与 Φ100 防倒灌要点</span>
+                  <span class="text-[var(--warning)] font-medium">H94 禁横槽</span>
+                </div>
+                <svg id="elev-svg-mep" viewBox="0 0 420 305" class="w-full h-auto"></svg>
+              </div>
             </div>
           </div>
         </div>
@@ -274,6 +304,15 @@
           </div>
 
           <!-- Contextual sub-options -->
+          <div id="box-stackbrand" class="pt-0.5 text-xs space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[var(--muted-foreground)]">常规叠放具体参考型号</span>
+            </div>
+            <div class="grid grid-cols-2 p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-center">
+              <button data-sb="yunxi" data-active="true" class="sb-btn seg-btn py-1 rounded-md font-medium">海尔云溪 4.0 77E</button>
+              <button data-sb="languang" data-active="false" class="sb-btn seg-btn py-1 rounded-md font-medium text-[var(--muted-foreground)]">卡萨帝揽光 10kg</button>
+            </div>
+          </div>
           <div class="pt-0.5 text-xs space-y-2">
             <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
               <span>扫地机 R1 上方加装洗手池 (870高)</span>
@@ -373,6 +412,7 @@
     let balconyDepth = 1240;         // 1240 | 1360 | 1600
     let trimDeduct = 40;             // 0 | 40 | 80 (total north TM2225 trim + south C2122b sill lip)
     let fourDrumWidth = 600;         // 600 | 690
+    let stackBrand = 'yunxi';        // 'yunxi' | 'languang'
     let geomDirty = true;
     let cachedGeom = null;
 
@@ -381,8 +421,60 @@
     const swWasherDoor = document.getElementById('sw-washer-door');
     const swScreen = document.getElementById('sw-screen');
     const swGuides = document.getElementById('sw-guides');
+    const boxStackBrand = document.getElementById('box-stackbrand');
     const boxWallMount = document.getElementById('box-wallmount');
     const boxFourWidth = document.getElementById('box-fourwidth');
+
+    const MODELS = {
+      yunxi: {
+        name: '海尔云溪 4.0 77E（10+10 套装）',
+        code: '洗 XQG100-BLE77EU1 + 烘 GA100-STF77EU1',
+        washDim: [595, 557, 850],
+        dryDim:  [595, 571, 850],
+        stackH: 1710,
+        note: '60/95℃ 煮洗 + 90℃ 筒自洁 + 双擎 1:1 烘；含装参考 ¥5,000–6,000'
+      },
+      languang: {
+        name: '卡萨帝揽光 10kg 套装（WB 系）',
+        code: '洗 CE B10LWBU1 + 烘 CG S10FWBU1',
+        washDim: [595, 594, 850],
+        dryDim:  [595, 558, 850],
+        stackH: 1705,
+        note: '60/95℃ 煮洗 + 养护湿洗 + 双擎柔烘；含装参考 ¥9,000–12,000'
+      },
+      fourDrum: {
+        name: '海尔 Seeker 融合·洗护家 一机四筒',
+        code: 'H1210-MBLNE/QT98TU1（172 kg）',
+        dim: [600, 592, 1800],
+        note: '10kg 烘 + 双 1kg 袜/内衣 + 10/12kg 洗；标价 ¥23,998（封顶补 ~¥22,498）'
+      },
+      robot: {
+        name: '米家扫拖机器人 5 / 6 Max 薄嵌上下水版',
+        code: '本体约 450×420×280（6 Max 高 290）',
+        dim: [450, 420, 280],
+        bay: [500, 600, 400],
+        note: '05 会话锁定；预留 500×600×400 净空，基站顶留 ~110mm 维护余量'
+      },
+      sink: {
+        name: '浅盆台下陶瓷小洗衣池 + 后置扁平下水',
+        code: '参考台下盆 420×350×155 + 后置下水器 ~85mm',
+        dim: [420, 350, 155],
+        counterH: 870,
+        note: '台面高 870mm 与洗衣机齐平；R1 顶加 30mm 防水接水托盘防滴漏'
+      },
+      colmoWall: {
+        name: 'COLMO 图灵 3kg 壁挂洗烘一体机',
+        code: 'CD3L-T1（量子灰）/ CD3W-X1（云璃白）· 31 kg',
+        dim: [550, 305, 592],
+        note: '95℃ 煮洗 + 1.5kg 低温柔烘；直挂 H94 200mm 剪力墙承重无忧'
+      },
+      littleSwan: {
+        name: '小天鹅坐式双筒迷你洗衣机（对照）',
+        code: 'TNQQ40-05AID（实拍）/ 同系 TNDD20-08AIDE',
+        dim: [595, 484, 455],
+        note: '官方预留 630×530×500；在 1240mm 东端墙与 R1/洗手池互斥'
+      }
+    };
 
     // Compute exact spatial metrics along East shear wall H94 (North -> South)
     function computeMetrics() {
@@ -489,6 +581,7 @@
     }
 
     function refreshAll() {
+      boxStackBrand.classList.toggle('hidden', activePlan === 'fourDrum');
       boxWallMount.classList.toggle('hidden', activePlan !== 'wallReserve');
       boxFourWidth.classList.toggle('hidden', activePlan !== 'fourDrum');
       document.getElementById('lbl-depth').textContent = `${balconyDepth} mm`;
@@ -568,6 +661,38 @@
           b.classList.toggle('text-[var(--muted-foreground)]', !on);
         });
         refreshAll();
+      });
+    });
+
+    document.querySelectorAll('.sb-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stackBrand = btn.dataset.sb;
+        document.querySelectorAll('.sb-btn').forEach(b => {
+          const on = b.dataset.sb === stackBrand;
+          b.dataset.active = on ? 'true' : 'false';
+          b.classList.toggle('text-[var(--muted-foreground)]', !on);
+        });
+        refreshAll();
+      });
+    });
+
+    // Elevation Dual-View Switcher (both | sketch | render)
+    document.querySelectorAll('.emode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.emode;
+        document.querySelectorAll('.emode-btn').forEach(b => {
+          const on = b.dataset.emode === mode;
+          b.dataset.active = on ? 'true' : 'false';
+          b.classList.toggle('text-[var(--muted-foreground)]', !on);
+        });
+        const grid = document.getElementById('elev-visual-grid');
+        const cSketch = document.getElementById('card-elev-sketch');
+        const cRender = document.getElementById('card-elev-render');
+        cSketch.classList.toggle('hidden', mode === 'render');
+        cRender.classList.toggle('hidden', mode === 'sketch');
+        grid.classList.toggle('md:grid-cols-2', mode === 'both');
+        grid.classList.toggle('max-w-[660px]', mode !== 'both');
+        grid.classList.toggle('mx-auto', mode !== 'both');
       });
     });
 
@@ -1207,141 +1332,242 @@
       });
     });
 
-    // ==================== TAB 3: EAST WALL H94 ELEVATION & MEP ANATOMY ====================
+    // ==================== TAB 3: STRICT 1:1 ISOTROPIC EAST WALL H94 ELEVATION ====================
     function drawElevSVGs() {
       const C = getTheme();
       const M = computeMetrics();
       const D = balconyDepth;
-      const s = 0.125; // 1 mm = 0.125 px -> 2600mm height = 325px, 1240mm width = 155px (use horizontal scale 0.25 for clarity!)
-      const sx = Math.min(0.24, 340 / D);
-      const sy = 0.118; // 2600mm = 307px
-      const x0 = 92;
-      const fy = 342;
-      const ex = mm => x0 + mm * sx;
-      const ey = mm => fy - mm * sy;
+      const sb = MODELS[stackBrand];
+
+      // STRICT 1:1 ISOTROPIC SCALE: sx === sy === s!
+      // Ensures washers (595x850), portholes (true circles), sink, R1, guardrail & 165cm human are 100% true-to-life proportion.
+      const s = D > 1400 ? 0.16 : 0.17; // 1 mm = 0.17 px -> 2600mm = 442px, 1240mm = 211px
+      const x0 = 188;                   // North face of East wall H94
+      const fy = 492;                   // Floor finish level (0 mm)
+      const ex = mm => x0 + mm * s;
+      const ey = mm => fy - mm * s;
 
       const cabBg = C.isLight ? '#e8e2d7' : '#354457';
       const machBg = C.isLight ? '#24343a' : '#16202b';
+      const wallBg = C.isLight ? '#f6f8fa' : '#0f172a';
 
       let a = '';
-      // Floor & Slab Ceiling (2600mm)
-      a += `<line x1="25" y1="${fy}" x2="495" y2="${fy}" stroke="${C.fg}" stroke-width="2"/>`;
-      a += `<line x1="${x0}" y1="${ey(2600)}" x2="${ex(D)}" y2="${ey(2600)}" stroke="${C.muted}" stroke-width="1.5" stroke-dasharray="5 3"/>`;
-      a += `<text x="${x0-8}" y="${ey(2600)+4}" text-anchor="end" fill="${C.muted}" font-size="12">板底~2600</text>`;
-      // North TM2225 edge & South C2122b edge
-      a += `<rect x="${x0-16}" y="${ey(2500)}" width="16" height="${2500*sy}" fill="${C.border}"/>`;
-      a += `<text x="${x0-22}" y="${ey(1300)}" text-anchor="end" fill="${C.primary}" font-size="12">北 TM2225</text>`;
-      a += `<rect x="${ex(D)}" y="${ey(2420)}" width="16" height="${2200*sy}" fill="#38bdf8" fill-opacity="0.3" stroke="#0284c7"/>`;
-      a += `<rect x="${ex(D)}" y="${ey(220)}" width="16" height="${220*sy}" fill="${C.warning}" fill-opacity="0.45"/>`;
-      a += `<text x="${ex(D)+22}" y="${ey(1332)}" fill="${C.warning}" font-size="12">护栏 1332</text>`;
-      a += `<line x1="${ex(D)}" y1="${ey(1332)}" x2="${ex(D)+18}" y2="${ey(1332)}" stroke="${C.warning}" stroke-width="2"/>`;
-      a += `<text x="${ex(D)+22}" y="${ey(220)}" fill="${C.muted}" font-size="12">窗台 220</text>`;
+      // H94 wall background rectangle (0..D x 0..2600)
+      a += `<rect x="${ex(0)}" y="${ey(2600)}" width="${D*s}" height="${2600*s}" fill="${wallBg}" stroke="${C.border}" stroke-dasharray="4 3"/>`;
 
-      // Main Laundry Column (North side)
+      // Floor line & Structural Slab Ceiling (2600 mm)
+      a += `<line x1="18" y1="${fy}" x2="562" y2="${fy}" stroke="${C.fg}" stroke-width="2"/>`;
+      a += `<line x1="${ex(0)-18}" y1="${ey(2600)}" x2="${ex(D)+24}" y2="${ey(2600)}" stroke="${C.muted}" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+      a += `<text x="${ex(0)-22}" y="${ey(2600)+4}" text-anchor="end" fill="${C.muted}" font-size="12">板底~2600</text>`;
+
+      // Left-side 165 cm (1650 mm) TRUE 1:1 Adult Human Reference Silhouette (x center = 72)
+      const hx = 72;
+      const headR = 105 * s; // ~18px radius (head height ~210mm)
+      const headCy = ey(1650 - 105);
+      a += `<g opacity="0.72">`;
+      a += `<circle cx="${hx}" cy="${headCy}" r="${headR}" fill="none" stroke="${C.muted}" stroke-width="1.8"/>`;
+      // Neck & shoulders (1420mm) -> Waist (980mm) -> Hip (860mm) -> Feet (0mm)
+      a += `<line x1="${hx}" y1="${ey(1440)}" x2="${hx}" y2="${ey(920)}" stroke="${C.muted}" stroke-width="2.2"/>`;
+      a += `<line x1="${hx-18}" y1="${ey(1390)}" x2="${hx+18}" y2="${ey(1390)}" stroke="${C.muted}" stroke-width="2"/>`;
+      a += `<line x1="${hx-18}" y1="${ey(1390)}" x2="${hx-22}" y2="${ey(960)}" stroke="${C.muted}" stroke-width="1.8"/>`;
+      a += `<line x1="${hx+18}" y1="${ey(1390)}" x2="${hx+34}" y2="${ey(1080)}" stroke="${C.muted}" stroke-width="1.8"/>`; // Reaching arm toward sink/controls
+      a += `<line x1="${hx}" y1="${ey(920)}" x2="${hx-13}" y2="${fy}" stroke="${C.muted}" stroke-width="2.2"/>`;
+      a += `<line x1="${hx}" y1="${ey(920)}" x2="${hx+13}" y2="${fy}" stroke="${C.muted}" stroke-width="2.2"/>`;
+      a += `</g>`;
+      // Eye level (1530mm) & Waist/Sink reference dashed ticks
+      a += `<line x1="${hx+22}" y1="${ey(1530)}" x2="${ex(0)-6}" y2="${ey(1530)}" stroke="${C.muted}" stroke-width="1" stroke-dasharray="3 3"/>`;
+      a += `<text x="${hx}" y="${ey(1715)}" text-anchor="middle" fill="${C.muted}" font-size="12" font-weight="600">165cm</text>`;
+      a += `<text x="${hx}" y="${ey(1830)}" text-anchor="middle" fill="${C.muted}" font-size="12">真人参照</text>`;
+      // Height ruler ticks along left of TM2225 jamb
+      [400, 870, 1710, 2420].forEach(h => {
+        a += `<line x1="${ex(0)-22}" y1="${ey(h)}" x2="${ex(0)-14}" y2="${ey(h)}" stroke="${C.muted}" stroke-width="1.2"/>`;
+        a += `<text x="${ex(0)-26}" y="${ey(h)+4}" text-anchor="end" fill="${C.muted}" font-size="12">${h}</text>`;
+      });
+
+      // North edge: TM2225 Sliding Door Jamb (2500mm tall)
+      a += `<rect x="${ex(0)-14}" y="${ey(2500)}" width="14" height="${2500*s}" fill="${C.border}"/>`;
+      if (M.northTrim > 0) a += `<rect x="${ex(0)}" y="${ey(2500)}" width="${M.northTrim*s}" height="${2500*s}" fill="${C.warning}" fill-opacity="0.25"/>`;
+
+      // South edge: C2122b Window Section (220mm sill, 1332mm JT-09 guardrail, 2420mm window top)
+      a += `<rect x="${ex(D)}" y="${ey(2420)}" width="14" height="${2200*s}" fill="#38bdf8" fill-opacity="0.26" stroke="#0284c7"/>`;
+      a += `<rect x="${ex(D)}" y="${ey(220)}" width="14" height="${220*s}" fill="${C.warning}" fill-opacity="0.5"/>`;
+      if (M.southLip > 0) a += `<rect x="${ex(D-M.southLip)}" y="${ey(225)}" width="${M.southLip*s}" height="${30*s}" fill="${C.warning}"/>`;
+      // JT-09 guardrail top rail at 1332mm
+      a += `<line x1="${ex(D)}" y1="${ey(1332)}" x2="${ex(D)+20}" y2="${ey(1332)}" stroke="${C.warning}" stroke-width="2.2"/>`;
+      a += `<text x="${ex(D)+24}" y="${ey(2420)+4}" fill="#0284c7" font-size="12">窗顶 2420</text>`;
+      a += `<text x="${ex(D)+24}" y="${ey(1332)+4}" fill="${C.warning}" font-size="12">护栏 1332</text>`;
+      a += `<text x="${ex(D)+24}" y="${ey(220)+4}" fill="${C.muted}" font-size="12">窗台 220</text>`;
+
+      // ==================== NORTH COLUMN: MAIN LAUNDRY ====================
       const xm0 = M.northTrim, xm1 = xm0 + M.mainW;
       if (activePlan === 'fourDrum') {
-        a += `<rect x="${ex(xm0+10)}" y="${ey(1800)}" width="${M.mainBodyW*sx}" height="${1800*sy}" rx="4" fill="${machBg}" stroke="${C.primary}" stroke-width="2"/>`;
-        a += `<circle cx="${ex(xm0+10+M.mainBodyW/2)}" cy="${ey(1430)}" r="24" fill="none" stroke="#93c5fd" stroke-width="2"/>`;
-        a += `<text x="${ex(xm0+10+M.mainBodyW/2)}" y="${ey(1430)+4}" text-anchor="middle" fill="#fff" font-size="12">10烘</text>`;
-        a += `<rect x="${ex(xm0+25)}" y="${ey(1030)}" width="${(M.mainBodyW/2-22)*sx}" height="${240*sy}" rx="3" fill="#1e3a44" stroke="#5eead4"/>`;
-        a += `<rect x="${ex(xm0+15+M.mainBodyW/2)}" y="${ey(1030)}" width="${(M.mainBodyW/2-22)*sx}" height="${240*sy}" rx="3" fill="#1e3a44" stroke="#5eead4"/>`;
-        a += `<text x="${ex(xm0+10+M.mainBodyW/2)}" y="${ey(880)}" text-anchor="middle" fill="#ccfbf1" font-size="12">双1kg小筒</text>`;
-        a += `<circle cx="${ex(xm0+10+M.mainBodyW/2)}" cy="${ey(390)}" r="24" fill="none" stroke="#5eead4" stroke-width="2"/>`;
-        a += `<text x="${ex(xm0+10+M.mainBodyW/2)}" y="${ey(390)+4}" text-anchor="middle" fill="#fff" font-size="12">10洗</text>`;
-        a += `<text x="${ex(xm0+M.mainW/2)}" y="${ey(1860)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">总高 1800</text>`;
+        const bx = ex(xm0 + 10), bw = M.mainBodyW * s, cxm = bx + bw / 2;
+        a += `<rect x="${bx}" y="${ey(1800)}" width="${bw}" height="${1800*s}" rx="4" fill="${machBg}" stroke="${C.primary}" stroke-width="2"/>`;
+        // Top 10kg dryer drum (true circle, r=210mm)
+        a += `<circle cx="${cxm}" cy="${ey(1430)}" r="${210*s}" fill="#0f1b20" stroke="#93c5fd" stroke-width="2"/>`;
+        a += `<text x="${cxm}" y="${ey(1430)+4}" text-anchor="middle" fill="#fff" font-size="12">10烘</text>`;
+        // Middle dual 1kg mini drums (left + right pods)
+        const podW = (M.mainBodyW * 0.42) * s, podH = 260 * s;
+        a += `<rect x="${bx + 6}" y="${ey(1060)}" width="${podW}" height="${podH}" rx="4" fill="#18343d" stroke="#5eead4"/>`;
+        a += `<rect x="${bx + bw - 6 - podW}" y="${ey(1060)}" width="${podW}" height="${podH}" rx="4" fill="#18343d" stroke="#5eead4"/>`;
+        a += `<circle cx="${bx + 6 + podW/2}" cy="${ey(930)}" r="${82*s}" fill="none" stroke="#99f6e4" stroke-width="1.4"/>`;
+        a += `<circle cx="${bx + bw - 6 - podW/2}" cy="${ey(930)}" r="${82*s}" fill="none" stroke="#99f6e4" stroke-width="1.4"/>`;
+        // Bottom 10/12kg main wash drum (true circle, r=210mm)
+        a += `<circle cx="${cxm}" cy="${ey(390)}" r="${210*s}" fill="#0f1b20" stroke="#5eead4" stroke-width="2"/>`;
+        a += `<text x="${cxm}" y="${ey(390)+4}" text-anchor="middle" fill="#fff" font-size="12">10洗</text>`;
+        // Top storage cabinet above 1860..2480
+        a += `<rect x="${ex(xm0)}" y="${ey(2480)}" width="${M.mainW*s}" height="${(2480-1860)*s}" fill="${cabBg}" stroke="${C.border}"/>`;
+        a += `<text x="${ex(xm0+M.mainW/2)}" y="${ey(2160)}" text-anchor="middle" fill="${C.muted}" font-size="12">吊柜</text>`;
+        a += `<text x="${cxm}" y="${ey(1825)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">1800</text>`;
       } else {
-        a += `<rect x="${ex(xm0+20)}" y="${ey(850)}" width="${595*sx}" height="${850*sy}" rx="3" fill="${machBg}" stroke="${C.border}" stroke-width="1.5"/>`;
-        a += `<rect x="${ex(xm0+20)}" y="${ey(1710)}" width="${595*sx}" height="${840*sy}" rx="3" fill="${machBg}" stroke="${C.primary}" stroke-width="2"/>`;
-        a += `<text x="${ex(xm0+20+297)}" y="${ey(1290)}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">10kg 热泵烘</text>`;
-        a += `<text x="${ex(xm0+20+297)}" y="${ey(425)}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">10kg 60℃洗</text>`;
-        a += `<text x="${ex(xm0+M.mainW/2)}" y="${ey(1770)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">叠放 1710</text>`;
+        const bx = ex(xm0 + 20), bw = 595 * s, cxm = bx + bw / 2;
+        const topH = sb.stackH;
+        // Bottom 10kg Washer (595 x 850)
+        a += `<rect x="${bx}" y="${ey(850)}" width="${bw}" height="${850*s}" rx="3" fill="${machBg}" stroke="${C.border}" stroke-width="1.5"/>`;
+        a += `<rect x="${bx+5}" y="${ey(835)}" width="${bw-10}" height="${110*s}" rx="2" fill="#182329"/>`; // Control panel
+        a += `<circle cx="${cxm}" cy="${ey(400)}" r="${205*s}" fill="#0f1b20" stroke="#5eead4" stroke-width="2"/>`;
+        a += `<text x="${cxm}" y="${ey(400)+4}" text-anchor="middle" fill="#fff" font-size="12">10洗</text>`;
+        // Stacking kit (850..860)
+        a += `<rect x="${bx}" y="${ey(860)}" width="${bw}" height="${10*s}" fill="${C.warning}"/>`;
+        // Top 10kg Dryer (595 x 850 -> top at 1710)
+        a += `<rect x="${bx}" y="${ey(topH)}" width="${bw}" height="${850*s}" rx="3" fill="${machBg}" stroke="${C.primary}" stroke-width="2"/>`;
+        a += `<rect x="${bx+5}" y="${ey(topH-15)}" width="${bw-10}" height="${110*s}" rx="2" fill="#182329"/>`;
+        a += `<circle cx="${cxm}" cy="${ey(1260)}" r="${205*s}" fill="#0f1b20" stroke="#93c5fd" stroke-width="2"/>`;
+        a += `<text x="${cxm}" y="${ey(1260)+4}" text-anchor="middle" fill="#fff" font-size="12">10烘</text>`;
+        // Top storage cabinet above 1780..2480
+        a += `<rect x="${ex(xm0)}" y="${ey(2480)}" width="${M.mainW*s}" height="${(2480-1780)*s}" fill="${cabBg}" stroke="${C.border}"/>`;
+        a += `<text x="${ex(xm0+M.mainW/2)}" y="${ey(2120)}" text-anchor="middle" fill="${C.muted}" font-size="12">吊柜</text>`;
+        a += `<text x="${cxm}" y="${ey(topH+22)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">${topH}</text>`;
       }
 
-      // South Zone
+      // ==================== SOUTH COLUMN: R1 + SINK + WALL-MOUNT / CABINET ====================
       const xs0 = xm1, xs1 = D - M.southLip, sw = Math.max(0, xs1 - xs0);
-      // Upper吊柜 (raise bottom edge to 1960mm when sink + wall-mount stack is active, skip for fourDrum+sink which draws its own taller cabinet)
+      const sxm = ex(xs0 + sw / 2);
+
+      // Upper storage cabinet
       if (!(activePlan === 'fourDrum' && M.hasSink)) {
         const upBot = (activePlan === 'wallReserve' && M.hasSink) ? 1960 : 1820;
-        const upH = 2480 - upBot;
-        a += `<rect x="${ex(xs0)}" y="${ey(2480)}" width="${sw*sx}" height="${upH*sy}" fill="${cabBg}" stroke="${C.border}"/>`;
-        a += `<text x="${ex(xs0+sw/2)}" y="${ey(upBot + upH/2 - 20)}" text-anchor="middle" fill="${C.muted}" font-size="12">顶部储物吊柜</text>`;
+        a += `<rect x="${ex(xs0)}" y="${ey(2480)}" width="${sw*s}" height="${(2480-upBot)*s}" fill="${cabBg}" stroke="${C.border}"/>`;
+        a += `<text x="${sxm}" y="${ey((2480+upBot)/2)}" text-anchor="middle" fill="${C.muted}" font-size="12">吊柜</text>`;
       }
 
+      // Bottom R1 bay (500x400) with TRUE-SCALE Mijia 5 Base Station (450x280) drawn inside!
       if (M.hasR1) {
         const col = M.r1Pass ? C.success : C.error;
-        a += `<rect x="${ex(xs0)}" y="${ey(400)}" width="${sw*sx}" height="${400*sy}" fill="${col}" fill-opacity="0.18" stroke="${col}" stroke-width="2"/>`;
-        a += `<text x="${ex(xs0+sw/2)}" y="${ey(190)}" text-anchor="middle" fill="${col}" font-size="12" font-weight="600">R1 扫地机</text>`;
+        a += `<rect x="${ex(xs0)}" y="${ey(400)}" width="${sw*s}" height="${400*s}" fill="${col}" fill-opacity="0.10" stroke="${col}" stroke-width="1.8"/>`;
+        // Actual Mijia 5 thin recessed base station (450 wide x 280 tall)
+        const baseW = Math.min(450, sw - 20);
+        a += `<rect x="${ex(xs0 + (sw - baseW)/2)}" y="${ey(280)}" width="${baseW*s}" height="${280*s}" rx="4" fill="${C.card}" stroke="${col}" stroke-width="1.8"/>`;
+        a += `<rect x="${ex(xs0 + (sw - 350)/2)}" y="${ey(95)}" width="${Math.min(350, baseW-14)*s}" height="${95*s}" rx="3" fill="${machBg}"/>`;
+        a += `<text x="${sxm}" y="${ey(325)}" text-anchor="middle" fill="${col}" font-size="12" font-weight="600">R1 (基站280)</text>`;
       }
 
       if (activePlan === 'wallReserve') {
         if (M.hasSink) {
-          // Waterproof tray 400..430 + Under-sink rear offset drain & valves 430..670 + Shallow basin 670..870 + Faucet 870..1110
-          a += `<rect x="${ex(xs0)}" y="${ey(435)}" width="${sw*sx}" height="${35*sy}" fill="${C.primary}" fill-opacity="0.45"/>`;
-          a += `<rect x="${ex(xs0)}" y="${ey(670)}" width="${sw*sx}" height="${235*sy}" fill="${cabBg}" stroke="${C.primary}" stroke-dasharray="4 3"/>`;
-          a += `<text x="${ex(xs0+sw/2)}" y="${ey(540)}" text-anchor="middle" fill="${C.primary}" font-size="12">后置下水+球阀</text>`;
-          a += `<rect x="${ex(xs0)}" y="${ey(870)}" width="${sw*sx}" height="${200*sy}" fill="#38bdf8" fill-opacity="0.24" stroke="#0284c7" stroke-width="1.8"/>`;
-          a += `<text x="${ex(xs0+sw/2)}" y="${ey(760)}" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="600">870 浅洗手池</text>`;
-          a += `<line x1="${ex(xs0+sw/2)}" y1="${ey(870)}" x2="${ex(xs0+sw/2)}" y2="${ey(1110)}" stroke="${C.fg}" stroke-width="3"/>`;
-          a += `<line x1="${ex(xs0+sw/2)}" y1="${ey(1110)}" x2="${ex(xs0+sw/2-60)}" y2="${ey(1110)}" stroke="${C.fg}" stroke-width="3"/>`;
+          // 400..430 waterproof tray
+          a += `<rect x="${ex(xs0)}" y="${ey(430)}" width="${sw*s}" height="${30*s}" fill="${C.primary}" fill-opacity="0.55"/>`;
+          // 430..850 cabinet housing rear-offset drain (~85mm below 155mm basin) + valves
+          a += `<rect x="${ex(xs0)}" y="${ey(850)}" width="${sw*s}" height="${420*s}" fill="${cabBg}" stroke="${C.border}"/>`;
+          // Shallow undermount basin profile (420 wide x 155 deep: 695..850) + rear flat trap (610..695)
+          const bW = Math.min(420, sw - 40);
+          a += `<rect x="${ex(xs0 + (sw - bW)/2)}" y="${ey(850)}" width="${bW*s}" height="${155*s}" rx="4" fill="#38bdf8" fill-opacity="0.28" stroke="#0284c7" stroke-width="1.6"/>`;
+          a += `<rect x="${ex(xs0 + sw/2 - 55)}" y="${ey(695)}" width="${110*s}" height="${80*s}" rx="2" fill="${C.primary}" fill-opacity="0.32" stroke="${C.primary}"/>`;
+          // Quartz countertop (850..870) + faucet (870..1090)
+          a += `<rect x="${ex(xs0)}" y="${ey(870)}" width="${sw*s}" height="${20*s}" fill="${C.card}" stroke="${C.fg}"/>`;
+          a += `<line x1="${sxm}" y1="${ey(870)}" x2="${sxm}" y2="${ey(1090)}" stroke="${C.fg}" stroke-width="2.5"/>`;
+          a += `<line x1="${sxm}" y1="${ey(1090)}" x2="${sxm-12}" y2="${ey(1090)}" stroke="${C.fg}" stroke-width="2.5"/>`;
+          a += `<text x="${sxm}" y="${ey(760)}" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="600">浅盆155</text>`;
+          a += `<text x="${sxm}" y="${ey(515)}" text-anchor="middle" fill="${C.primary}" font-size="12">球阀检修</text>`;
+          // Optional COLMO 3kg wall-mount (550 x 592) at 1300..1892
           const on = swWallMount.checked;
           const ww = Math.min(550, sw);
-          a += `<rect x="${ex(xs0+(sw-ww)/2)}" y="${ey(1892)}" width="${ww*sx}" height="${592*sy}" rx="6" fill="${on?C.card:'none'}" stroke="${C.primary}" stroke-width="2" ${on?'':'stroke-dasharray="5 3"'}/>`;
-          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1635)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">${on?'COLMO 3kg':'预留 H94'}</text>`;
-          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1490)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">${on?'1300高避龙头':'壁挂位(1300起)'}</text>`;
+          a += `<rect x="${ex(xs0 + (sw - ww)/2)}" y="${ey(1892)}" width="${ww*s}" height="${592*s}" rx="8" fill="${on?C.card:'none'}" stroke="${C.primary}" stroke-width="2" ${on?'':'stroke-dasharray="5 3"'}/>`;
+          if (on) {
+            a += `<circle cx="${sxm}" cy="${ey(1596)}" r="${165*s}" fill="#0f1b20" stroke="${C.primary}" stroke-width="2"/>`;
+            a += `<text x="${sxm}" y="${ey(1596)+4}" text-anchor="middle" fill="#fff" font-size="12">3kg</text>`;
+          } else {
+            a += `<text x="${sxm}" y="${ey(1620)}" text-anchor="middle" fill="${C.primary}" font-size="12">预留壁挂</text>`;
+            a += `<text x="${sxm}" y="${ey(1500)}" text-anchor="middle" fill="${C.primary}" font-size="12">550×592</text>`;
+          }
         } else {
-          a += `<rect x="${ex(xs0)}" y="${ey(780)}" width="${sw*sx}" height="${360*sy}" fill="${cabBg}" stroke="${C.primary}" stroke-dasharray="4 3"/>`;
-          a += `<text x="${ex(xs0+sw/2)}" y="${ey(590)}" text-anchor="middle" fill="${C.primary}" font-size="12">水电检修舱</text>`;
+          a += `<rect x="${ex(xs0)}" y="${ey(780)}" width="${sw*s}" height="${380*s}" fill="${cabBg}" stroke="${C.primary}" stroke-dasharray="4 3"/>`;
+          a += `<text x="${sxm}" y="${ey(580)}" text-anchor="middle" fill="${C.primary}" font-size="12">水电检修</text>`;
           const on = swWallMount.checked;
           const ww = Math.min(550, sw);
-          a += `<rect x="${ex(xs0+(sw-ww)/2)}" y="${ey(1512)}" width="${ww*sx}" height="${592*sy}" rx="6" fill="${on?C.card:'none'}" stroke="${C.primary}" stroke-width="2" ${on?'':'stroke-dasharray="5 3"'}/>`;
-          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1265)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">${on?'COLMO 3kg':'预留 H94'}</text>`;
-          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1125)}" text-anchor="middle" fill="${C.primary}" font-size="12" font-weight="600">${on?'直挂 H94':'壁挂小机位'}</text>`;
+          a += `<rect x="${ex(xs0 + (sw - ww)/2)}" y="${ey(1512)}" width="${ww*s}" height="${592*s}" rx="8" fill="${on?C.card:'none'}" stroke="${C.primary}" stroke-width="2" ${on?'':'stroke-dasharray="5 3"'}/>`;
+          if (on) {
+            a += `<circle cx="${sxm}" cy="${ey(1216)}" r="${165*s}" fill="#0f1b20" stroke="${C.primary}" stroke-width="2"/>`;
+            a += `<text x="${sxm}" y="${ey(1216)+4}" text-anchor="middle" fill="#fff" font-size="12">3kg</text>`;
+          } else {
+            a += `<text x="${sxm}" y="${ey(1220)}" text-anchor="middle" fill="${C.primary}" font-size="12">预留壁挂</text>`;
+          }
         }
       } else if (activePlan === 'fourDrum') {
         if (M.hasSink) {
-          a += `<rect x="${ex(xs0)}" y="${ey(435)}" width="${sw*sx}" height="${35*sy}" fill="${C.primary}" fill-opacity="0.45"/>`;
-          a += `<rect x="${ex(xs0)}" y="${ey(670)}" width="${sw*sx}" height="${235*sy}" fill="${cabBg}" stroke="${C.primary}" stroke-dasharray="4 3"/>`;
-          a += `<text x="${ex(xs0+sw/2)}" y="${ey(540)}" text-anchor="middle" fill="${C.primary}" font-size="12">后置下水+球阀</text>`;
-          a += `<rect x="${ex(xs0)}" y="${ey(870)}" width="${sw*sx}" height="${200*sy}" fill="#38bdf8" fill-opacity="0.24" stroke="#0284c7" stroke-width="1.8"/>`;
-          a += `<text x="${ex(xs0+sw/2)}" y="${ey(760)}" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="600">870 浅洗手池</text>`;
-          a += `<line x1="${ex(xs0+sw/2)}" y1="${ey(870)}" x2="${ex(xs0+sw/2)}" y2="${ey(1110)}" stroke="${C.fg}" stroke-width="3"/>`;
-          a += `<rect x="${ex(xs0)}" y="${ey(2480)}" width="${sw*sx}" height="${960*sy}" fill="${cabBg}" stroke="${C.border}"/>`;
-          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1980)}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">上部储物吊柜</text>`;
+          a += `<rect x="${ex(xs0)}" y="${ey(430)}" width="${sw*s}" height="${30*s}" fill="${C.primary}" fill-opacity="0.55"/>`;
+          a += `<rect x="${ex(xs0)}" y="${ey(850)}" width="${sw*s}" height="${420*s}" fill="${cabBg}" stroke="${C.border}"/>`;
+          const bW = Math.min(420, sw - 40);
+          a += `<rect x="${ex(xs0 + (sw - bW)/2)}" y="${ey(850)}" width="${bW*s}" height="${155*s}" rx="4" fill="#38bdf8" fill-opacity="0.28" stroke="#0284c7" stroke-width="1.6"/>`;
+          a += `<rect x="${ex(xs0)}" y="${ey(870)}" width="${sw*s}" height="${20*s}" fill="${C.card}" stroke="${C.fg}"/>`;
+          a += `<line x1="${sxm}" y1="${ey(870)}" x2="${sxm}" y2="${ey(1090)}" stroke="${C.fg}" stroke-width="2.5"/>`;
+          a += `<text x="${sxm}" y="${ey(760)}" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="600">浅盆155</text>`;
+          a += `<rect x="${ex(xs0)}" y="${ey(2480)}" width="${sw*s}" height="${(2480-1520)*s}" fill="${cabBg}" stroke="${C.border}"/>`;
+          a += `<text x="${sxm}" y="${ey(1980)}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">储物吊柜</text>`;
         } else {
-          a += `<rect x="${ex(xs0)}" y="${ey(1800)}" width="${sw*sx}" height="${1380*sy}" fill="${cabBg}" stroke="${C.border}"/>`;
-          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1180)}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">防潮伴侣柜</text>`;
-          a += `<text x="${ex(xs0+sw/2)}" y="${ey(1030)}" text-anchor="middle" fill="${C.muted}" font-size="12">+ 水电检修舱</text>`;
+          a += `<rect x="${ex(xs0)}" y="${ey(1820)}" width="${sw*s}" height="${1420*s}" fill="${cabBg}" stroke="${C.border}"/>`;
+          a += `<text x="${sxm}" y="${ey(1150)}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">伴侣柜</text>`;
+          a += `<text x="${sxm}" y="${ey(1020)}" text-anchor="middle" fill="${C.muted}" font-size="12">水电检修</text>`;
         }
       } else {
         const bz = M.hasR1 ? 440 : 0;
-        if (M.hasR1) a += `<line x1="${ex(xs0)}" y1="${ey(430)}" x2="${ex(xs1)}" y2="${ey(430)}" stroke="${C.warning}" stroke-width="4"/>`;
+        if (M.hasR1) a += `<line x1="${ex(xs0)}" y1="${ey(430)}" x2="${ex(xs1)}" y2="${ey(430)}" stroke="${C.warning}" stroke-width="3.5"/>`;
         const over = 595 > sw || M.sinkConflict;
-        a += `<rect x="${ex(xs0)}" y="${ey(bz+455)}" width="${595*sx}" height="${455*sy}" rx="3" fill="${over?C.error:machBg}" fill-opacity="${over?0.3:1}" stroke="${C.warning}" stroke-width="2"/>`;
-        a += `<text x="${ex(xs0+297)}" y="${ey(bz+225)}" text-anchor="middle" fill="${over?C.error:'#fff'}" font-size="12" font-weight="600">${M.sinkConflict?'与洗手池互斥!':(595>sw?'595超界!':'坐式双筒')}</text>`;
+        a += `<rect x="${ex(xs0)}" y="${ey(bz+455)}" width="${595*s}" height="${455*s}" rx="3" fill="${over?C.error:machBg}" fill-opacity="${over?0.3:1}" stroke="${C.warning}" stroke-width="2"/>`;
+        a += `<circle cx="${ex(xs0+165)}" cy="${ey(bz+225)}" r="${105*s}" fill="none" stroke="#fff" stroke-width="1.5"/>`;
+        a += `<circle cx="${ex(xs0+430)}" cy="${ey(bz+225)}" r="${105*s}" fill="none" stroke="#fff" stroke-width="1.5"/>`;
+        a += `<text x="${ex(xs0+297)}" y="${ey(bz+495)}" text-anchor="middle" fill="${over?C.error:C.warning}" font-size="12" font-weight="600">${M.sinkConflict?'与洗手池互斥!':(595>sw?'595超界!':'坐式双筒 595×455')}</text>`;
       }
 
-      // Bottom dimension text
-      a += `<text x="${ex(D/2)}" y="${fy+26}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">东端墙 H94 净深 ${D} mm（主 ${M.mainW} + 南侧 ${sw}）</text>`;
+      // Bottom true-scale dimension chain
+      a += `<line x1="${ex(0)}" y1="${fy+20}" x2="${ex(D)}" y2="${fy+20}" stroke="${C.fg}" stroke-width="1.2"/>`;
+      [0, xm1, D].forEach(x => a += `<line x1="${ex(x)}" y1="${fy+15}" x2="${ex(x)}" y2="${fy+25}" stroke="${C.fg}" stroke-width="1.2"/>`);
+      a += `<text x="${ex(D/2)}" y="${fy+40}" text-anchor="middle" fill="${C.fg}" font-size="12" font-weight="600">东端墙 H94 净深 ${D} mm（北 ${M.mainW} + 南 ${sw} · 1:1 真比例）</text>`;
       document.getElementById('elev-svg-main').innerHTML = a;
 
-      // Right SVG: MEP Water/Drain/Power Diagram
+      // Populate Concrete Model Reference Cards
+      const list = [];
+      if (activePlan === 'fourDrum') list.push(MODELS.fourDrum);
+      else list.push(sb);
+      if (M.hasR1) list.push(MODELS.robot);
+      if (M.hasSink && !M.sinkConflict) list.push(MODELS.sink);
+      if (activePlan === 'wallReserve' && swWallMount.checked) list.push(MODELS.colmoWall);
+      if (activePlan === 'dualConflict' || activePlan === 'dualR2') list.push(MODELS.littleSwan);
+
+      document.getElementById('elev-model-list').innerHTML = list.map(item => `
+        <div class="p-2 rounded-md bg-[var(--background)] border border-[var(--border)]">
+          <div class="font-semibold text-[var(--foreground)]">${item.name}</div>
+          <div class="text-[var(--primary)] font-mono mt-0.5">${item.code}</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">${item.note}</div>
+        </div>
+      `).join('');
+
+      // Compact MEP Card
       let b = '';
-      b += `<rect x="14" y="16" width="392" height="96" rx="8" fill="${C.bg}" stroke="${C.border}"/>`;
-      b += `<text x="28" y="40" fill="${C.primary}" font-size="13" font-weight="700">① 冷水上水：${M.waterPorts}</text>`;
-      b += `<text x="28" y="64" fill="${C.fg}" font-size="12">• 全部装在伴侣柜 ≥200×200 mm 检修舱内（独立开关球阀）</text>`;
-      b += `<text x="28" y="88" fill="${C.muted}" font-size="12">• 首推方案第 3 路先拧铜堵头，未来挂壁挂机零拆改直连</text>`;
+      b += `<rect x="10" y="10" width="400" height="86" rx="8" fill="${C.bg}" stroke="${C.border}"/>`;
+      b += `<text x="24" y="32" fill="${C.primary}" font-size="12" font-weight="700">① 冷水上水：${M.waterPorts}</text>`;
+      b += `<text x="24" y="54" fill="${C.fg}" font-size="12">• 独立铜球阀分水器全置台盆下 ≥200×200 检修舱内</text>`;
+      b += `<text x="24" y="76" fill="${C.muted}" font-size="12">• 若无热水管且冬天怕凉，台盆下可留 1 个 10A 接小厨宝</text>`;
 
-      b += `<rect x="14" y="128" width="392" height="114" rx="8" fill="${C.bg}" stroke="${C.warning}"/>`;
-      b += `<text x="28" y="152" fill="${C.warning}" font-size="13" font-weight="700">② Φ100 贴面过水洞 + ${M.drainType}</text>`;
-      b += `<text x="28" y="176" fill="${C.fg}" font-size="12">• 收房必测 Φ100 贴完成面标高与现有地漏存水弯深度</text>`;
-      b += `<text x="28" y="200" fill="${C.fg}" font-size="12">• 主洗强排与 R1 排污分岔且带单向硅胶止回瓣，防倒灌</text>`;
-      b += `<text x="28" y="224" fill="${C.muted}" font-size="12">• 烘干冷凝水直排；另留地面防臭应急地漏 + 独立水浸感应</text>`;
+      b += `<rect x="10" y="108" width="400" height="94" rx="8" fill="${C.bg}" stroke="${C.warning}"/>`;
+      b += `<text x="24" y="130" fill="${C.warning}" font-size="12" font-weight="700">② Φ100 贴面过水洞 + ${M.drainType}</text>`;
+      b += `<text x="24" y="152" fill="${C.fg}" font-size="12">• 浅盆配后置扁平下水器(高~85mm)，R1 顶必加防水接水盘</text>`;
+      b += `<text x="24" y="174" fill="${C.fg}" font-size="12">• 主洗强排与 R1 排污分岔止回防倒灌；核 Φ100 标高/存水弯</text>`;
+      b += `<text x="24" y="194" fill="${C.muted}" font-size="12">• 保留地面防臭应急地漏 + 独立 HA/Apple 水浸传感器</text>`;
 
-      b += `<rect x="14" y="258" width="392" height="112" rx="8" fill="${C.bg}" stroke="${C.error}"/>`;
-      b += `<text x="28" y="282" fill="${C.error}" font-size="13" font-weight="700">③ 独立电源：${M.sockets}</text>`;
-      b += `<text x="28" y="306" fill="${C.fg}" font-size="12">• 铁律：插座严禁留 600mm 机位正后方（防顶占 50–70mm）</text>`;
-      b += `<text x="28" y="330" fill="${C.fg}" font-size="12">• H94 剪力墙严禁暴力开横槽！统移伴侣柜防溅盒（离地≥400）</text>`;
-      b += `<text x="28" y="354" fill="${C.muted}" font-size="12">• 电工实测阳台空开（16A/25A）与线径，防 60℃ 加热并发跳闸</text>`;
+      b += `<rect x="10" y="214" width="400" height="82" rx="8" fill="${C.bg}" stroke="${C.error}"/>`;
+      b += `<text x="24" y="236" fill="${C.error}" font-size="12" font-weight="700">③ 独立电源：${M.sockets}</text>`;
+      b += `<text x="24" y="258" fill="${C.fg}" font-size="12">• 插座严禁放 600mm 机位正后方，且 H94 剪力墙禁暴力横槽</text>`;
+      b += `<text x="24" y="280" fill="${C.muted}" font-size="12">• 统移侧柜防溅盒（离地≥400）；核空开防 60℃ 加热并发跳闸</text>`;
 
       document.getElementById('elev-svg-mep').innerHTML = b;
     }
