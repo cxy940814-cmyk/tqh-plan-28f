@@ -108,6 +108,48 @@
       fixedDesc: '固定：天琴海 28F 南向封闭阳台采光面与客厅主家具，只对比窗帘材质与色系',
       left:  { img: 'pairs/p8_a.jpg', label: '暖白/燕麦棉麻柔光纱 + 哑光米灰遮光帘', desc: '白天柔化强光、拉高空间透气感，与浅灰砖自然衔接。', traits: { warmth: 'neutral', decor: 'minimal', lightTemp: 'neutral' } },
       right: { img: 'pairs/p8_b.jpg', label: '浅咖/焦糖哑光厚绒垂坠窗帘', desc: '垂坠感与暖度更强，强化傍晚松弛包裹的中古/暖居氛围。', traits: { warmth: 'warm', decor: 'rich', lightTemp: 'warm' } }
+    },
+    {
+      id: 'tqh_wood_tone',
+      title: '深化 1 / 6 · 天琴海灰砖上的精准木色（左沙发右电视 · 高脚/悬空家具）',
+      fixedDesc: '固定：天琴海 28F 东户实景（左东墙沙发、右西墙电视、正南阳台、保留灰砖与弧角吊顶、全高脚/悬空利好扫地机）',
+      left:  { img: 'pairs/r3_1a.jpg', label: '中性灰棕木（栖月橡木调，不发红不发黄）', desc: '白天干净、晚上开灯不发红发黄，与浅灰亮面砖高度协调。', traits: { wood: 'light', warmth: 'neutral' } },
+      right: { img: 'pairs/r3_1b.jpg', label: '深胡桃木（温润深褐中古调）', desc: '色彩对比更沉稳浓郁，压住浅灰亮面砖冷感，意式/中古质感更强。', traits: { wood: 'dark', warmth: 'warm' } }
+    },
+    {
+      id: 'tqh_tvwall_layout',
+      title: '深化 2 / 6 · 右侧 2.64m 西墙剪力墙轻改（绝不开槽 · 全悬空利好扫地机）',
+      fixedDesc: '固定：右侧 2.64m 200mm 剪力墙、85″ 薄挂、离地 ≥20cm 悬空电视柜（扫地机畅通无死角）',
+      left:  { img: 'pairs/r3_2a.jpg', label: '电视墙靠餐区侧 45cm 悬空深木开放展示格 + 暖灯', desc: '与悬空电视柜齐平离地不落地，补足收纳与氛围灯光，靠阳台侧留白通透。', traits: { decor: 'moderate', wood: 'dark' } },
+      right: { img: 'pairs/r3_2b.jpg', label: '电视墙靠阳台侧 55cm 竖向胡桃木格栅 + 洗墙灯带', desc: '顺势隐藏西墙电视接线面板区，竖向线条拉高层高，视觉利落不占地面。', traits: { decor: 'minimal', wood: 'dark' } }
+    },
+    {
+      id: 'tqh_sofa_style',
+      title: '深化 3 / 6 · 左侧 2.35m 东墙高脚沙发与单椅（离地 ≥13cm 扫地机畅通）',
+      fixedDesc: '固定：左侧 2.35m 东墙沙发位、高细脚离地 ≥13–15cm（拒绝贴地卫生死角）',
+      left:  { img: 'pairs/r3_3a.jpg', label: '奶白/燕麦高脚极简低背布艺沙发 + 高脚轻盈茶几', desc: '利落横向低背不压 3.175m 开间，高细脚底部全通透、扫地机直进直出。', traits: { sofa: 'minimal_low', warmth: 'warm' } },
+      right: { img: 'pairs/r3_3b.jpg', label: '浅灰米高脚低背布艺 + 阳台侧高脚焦糖中古皮单椅', desc: '主沙发耐脏耐看，配高细脚焦糖皮单椅提暖并强化轻中古层次，全程不挡扫地机。', traits: { sofa: 'leather_straight', warmth: 'warm' } }
+    },
+    {
+      id: 'tqh_rug_ratio',
+      title: '深化 4 / 6 · 保留灰砖的超薄平织地毯比例（≤6–8mm 防卷边 · 扫地机友好）',
+      fixedDesc: '固定：不砸浅灰亮面砖，仅考虑超薄无流苏平织毯（扫地机可顺滑上下或完全避让）',
+      left:  { img: 'pairs/r3_4a.jpg', label: '大面积超薄燕麦平织毯（覆盖约 70% 核心区）', desc: '最大化柔化亮面砖反光与冰凉感，无流苏薄边方便扫地机顺滑爬坡清扫。', traits: { warmth: 'warm', decor: 'moderate' } },
+      right: { img: 'pairs/r3_4b.jpg', label: '紧凑尺寸超薄米灰平织毯（茶几下为主 · 留宽灰砖通道）', desc: '保留亮面砖通透显大优势，扫地机日常巡航与回洗基站零阻碍、维护最省心。', traits: { warmth: 'neutral', decor: 'minimal' } }
+    },
+    {
+      id: 'tqh_wall_color',
+      title: '深化 5 / 6 · 客厅墙面调色与亮面砖反光控制（实景同视角）',
+      fixedDesc: '固定：天琴海 28F 东户实景（左高脚沙发、右悬空深木电视柜、保留灰砖与弧角吊顶）',
+      left:  { img: 'pairs/r3_5a.jpg', label: '珍珠暖白低光泽哑光漆（明亮通透显大）', desc: '让 3.175m 开间视觉最大化，白天采光清透、适配多种木色。', traits: { warmth: 'neutral', decor: 'minimal' } },
+      right: { img: 'pairs/r3_5b.jpg', label: '浅暖咖/可可蛋奶哑光漆（意式静奢包裹感）', desc: '有效压低亮面砖反光，空间更有温润高级的意式静奢氛围。', traits: { warmth: 'warm', decor: 'moderate' } }
+    },
+    {
+      id: 'tqh_ceiling_light',
+      title: '深化 6 / 6 · 保留原装弧角灯槽吊顶的夜景灯光方案（拒冷白防眩）',
+      fixedDesc: '固定：保留天琴海 28F 现状弧角回字形灯槽吊顶与空调出风口，只对比主灯去留与分层暖光',
+      left:  { img: 'pairs/r3_6a.jpg', label: '取消中心吸顶灯 · 改为防眩筒灯 + 3000K 原灯槽/柜底灯 + 钓鱼灯', desc: '不动原有吊顶结构，去掉中心吸顶灯彻底消除地砖眩光，傍晚氛围极佳。', traits: { decor: 'minimal', lightTemp: 'warm' } },
+      right: { img: 'pairs/r3_6b.jpg', label: '保留原位极简超薄低眩光主灯（3500K）+ 3000K 原灯槽补光', desc: '几乎零电工改位、预算最省，日常基础照明均匀明亮且色温柔和。', traits: { decor: 'moderate', lightTemp: 'neutral' } }
     }
   ];
 
@@ -121,8 +163,9 @@
       customStyles: [],
       constraints: {
         grayTile:      { label: '现有浅灰亮面地砖', status: 'lock',   note: '天琴海 28F 现状保留，优先不砸砖' },
-        wallStructure: { label: '户型与墙体结构（200mm 剪力墙 / 100mm 轻质墙）', status: 'lock', note: '不拆改承重与主要结构墙' },
+        wallStructure: { label: '户型与墙体结构（左东墙沙发 / 右西墙 200mm 剪力墙电视）', status: 'lock', note: '不拆改承重与主要结构墙，严守实景左右布局' },
         noColdGlare:   { label: '拒绝冷白光与直射眩光（客 3000–3500K / 书房先试 3500K / 卧 2700–3000K）', status: 'lock', note: '避免 5000K+ 冷白与亮面砖眩光' },
+        robotVacuum:   { label: '扫地机器人全屋畅通刚需（所有家具离地 ≥12–15cm 或壁挂悬空）', status: 'lock', note: '无法让扫地机通过的低矮落地家具一律不考虑；地毯须超薄无流苏 ≤6–8mm' },
         ceilingMEP:    { label: '吊顶与既有水电', status: 'adjust', note: '尽量少改，优先利用现有点位' },
         wallColor:     { label: '墙面颜色', status: 'adjust', note: '可以调整（如暖白 / 燕麦浅灰）' },
         mainFurniture: { label: '沙发、茶几、电视柜', status: 'adjust', note: '重点发挥（可逆软装核心）' },
@@ -236,7 +279,7 @@
   let inspireScope = 'both';
   let quizScope = 'both';
   let swipeScope = currentUser ? 'mine' : 'both';
-  let planTab = 'couple';
+  let planTab = (currentUser && !hasMeaningfulData(loadUserStateFromLocal(otherUserId(currentUser)))) ? 'mine' : 'couple';
   let pendingTargetMode = '';
   let modalSelectedUser = currentUser || 'CXY';
 
@@ -296,7 +339,7 @@
   let privateDeckCatalog = null;
   let privateDeckLoading = false;
   let privateDeckError = '';
-  let swipeDeckFilter = 'auto'; // 'auto' | 'xhs' | 'all' | 'builtin'
+  let swipeDeckFilter = 'auto'; // 'auto' | 'xhs' | 'all' | 'builtin' | 'tqh_r3'
   let swipeFramingQueue = 'wide'; // 'wide' | 'detail'
   const privateImgUrlCache = new Map(); // imgPath -> objectUrl
   const privateImgPending = new Map();  // imgPath -> Promise<string>
@@ -1296,8 +1339,11 @@
   }
 
   function buildSwipeDeckCards(targetState, opts) {
-    // 1. 16 张天琴海 28F 灰砖写实摄影卡（左右错开排列，避免同题连续出现）
-    const pairLefts = AB_QUESTIONS.map(q => ({
+    // 1. 16 张基础天琴海 28F 灰砖写实摄影卡（左右错开排列，避免同题连续出现）
+    const baseAbQuestions = AB_QUESTIONS.filter(q => !q.id.startsWith('tqh_'));
+    const tqhR3Questions = AB_QUESTIONS.filter(q => q.id.startsWith('tqh_'));
+
+    const pairLefts = baseAbQuestions.map(q => ({
       cardId: 'pair_' + q.id + '_left',
       kind: 'img',
       deckGroup: 'builtin',
@@ -1311,8 +1357,8 @@
       grayTileFit: 92,
       sourceLabel: '天琴海灰砖写实'
     }));
-    const pairRights = AB_QUESTIONS.map((_, idx) => {
-      const q = AB_QUESTIONS[(idx + 3) % AB_QUESTIONS.length];
+    const pairRights = baseAbQuestions.map((_, idx) => {
+      const q = baseAbQuestions[(idx + 3) % baseAbQuestions.length];
       return {
         cardId: 'pair_' + q.id + '_right',
         kind: 'img',
@@ -1329,6 +1375,40 @@
       };
     });
     const pairsOrdered = pairLefts.concat(pairRights); // 16 张
+
+    // 1b. 12 张天琴海 28F 东户可行轻改造精准定制卡（Round 3）
+    const tqhLefts = tqhR3Questions.map(q => ({
+      cardId: 'pair_' + q.id + '_left',
+      kind: 'img',
+      deckGroup: 'tqh_r3',
+      framing: 'wide',
+      img: q.left.img,
+      title: q.left.label,
+      subtitle: q.title,
+      desc: q.left.desc,
+      traits: q.left.traits || {},
+      tags: [q.left.label],
+      grayTileFit: 96,
+      sourceLabel: '天琴海28F定制'
+    }));
+    const tqhRights = tqhR3Questions.map((_, idx) => {
+      const q = tqhR3Questions[(idx + 2) % tqhR3Questions.length];
+      return {
+        cardId: 'pair_' + q.id + '_right',
+        kind: 'img',
+        deckGroup: 'tqh_r3',
+        framing: 'wide',
+        img: q.right.img,
+        title: q.right.label,
+        subtitle: q.title,
+        desc: q.right.desc,
+        traits: q.right.traits || {},
+        tags: [q.right.label],
+        grayTileFit: 96,
+        sourceLabel: '天琴海28F定制'
+      };
+    });
+    const tqhR3Deck = tqhLefts.concat(tqhRights); // 12 张
 
     // 2. 40 张内置客厅风格卡（20 种风格 × 2 套示例，确定性洗牌且同风格不相邻）
     const makeStyleCard = (id, setIdx) => ({
@@ -1420,12 +1500,17 @@
       ? 'all'
       : ((opts && opts.forceFilter) ? opts.forceFilter : getEffectiveSwipeDeckFilter());
     let fullDeck;
-    if (!xhsDeck.length || activeFilter === 'builtin') {
+    if (activeFilter === 'tqh_r3') {
+      fullDeck = tqhR3Deck;
+    } else if (activeFilter === 'builtin') {
       fullDeck = builtinDeck.concat(mineDeck);
     } else if (activeFilter === 'xhs') {
-      fullDeck = xhsDeck;
+      fullDeck = xhsDeck.length ? xhsDeck : builtinDeck.concat(mineDeck);
+    } else if (!xhsDeck.length) {
+      // 'all' 且无私有小红书牌堆：合并天琴海 28F 定制 12 张 + 内置 56 张 + 个人灵感卡
+      fullDeck = tqhR3Deck.concat(builtinDeck, mineDeck);
     } else {
-      // 全部牌堆：每 2 张小红书实景卡交错 1 张内置精选卡，末尾追加个人灵感卡
+      // 全部牌堆：天琴海 28F 定制 12 张 + 每 2 张小红书实景卡交错 1 张内置精选卡，末尾追加个人灵感卡
       const interleaved = [];
       let xIdx = 0;
       let bIdx = 0;
@@ -1434,7 +1519,7 @@
         if (xIdx < xhsDeck.length) interleaved.push(xhsDeck[xIdx++]);
         if (bIdx < builtinDeck.length) interleaved.push(builtinDeck[bIdx++]);
       }
-      fullDeck = interleaved.concat(mineDeck);
+      fullDeck = tqhR3Deck.concat(interleaved, mineDeck);
     }
 
     if (opts && opts.ignoreFraming) {
@@ -1548,6 +1633,7 @@
         if (t.warmth === 'neutral') pref.warmth.neutral += 10 * sign;
         if (t.sofa === 'fabric_round') pref.sofa.fabric_round += 14 * sign;
         if (t.sofa === 'leather_straight') pref.sofa.leather_straight += 14 * sign;
+        if (t.sofa === 'minimal_low') pref.sofa.minimal_low += 14 * sign;
         if (t.decor === 'minimal') pref.decor.minimal += 14 * sign;
         if (t.decor === 'moderate') pref.decor.moderate += 12 * sign;
         if (t.decor === 'rich') pref.decor.rich += 14 * sign;
@@ -2003,6 +2089,42 @@
       compromise: '采用「双轨双层方案」：内层挂暖白/燕麦棉麻柔光纱保白天采光通透，外层选浅咖/燕麦深一度的哑光垂坠遮光帘，拉上即有傍晚包裹暖感。',
       agreeLeft: '双方一致偏好暖白/燕麦棉麻柔光纱 + 哑光米灰遮光帘，白天清爽透气且与浅灰砖自然衔接。',
       agreeRight: '双方一致偏好浅咖/焦糖哑光厚绒垂坠窗帘，垂感与傍晚暖度更出彩，建议配轻透白纱平衡白天光线。'
+    },
+    tqh_wood_tone: {
+      dim: '天琴海灰砖上的精准木色',
+      compromise: '大面积定制柜/电视柜采用中性灰棕橡木（栖月橡木调）确保白天清爽不发红黄，局部茶几或边柜点缀深胡桃木压住亮面灰砖冷感。',
+      agreeLeft: '双方一致偏好中性灰棕木（栖月橡木调），白天干净、晚间开暖光不发红发黄，与天琴海浅灰亮面砖高度协调。',
+      agreeRight: '双方一致偏好深胡桃木温润深褐中古调，色彩对比沉稳高级，直接压住亮面灰砖冷感。'
+    },
+    tqh_tvwall_layout: {
+      dim: '右侧 2.64m 西墙剪力墙轻改（全悬空利好扫地机）',
+      compromise: '西墙剪力墙绝不开槽，保留 85″ 超薄壁挂与离地 ≥20cm 一字悬空柜主体，靠阳台侧用 55cm 窄幅胡桃木格栅顺势隐藏接线面板，靠餐区侧保持暖白留白，地面零遮挡。',
+      agreeLeft: '双方一致偏好电视墙靠餐区侧 45cm 悬空深木开放展示格 + 暖灯，既补收纳与氛围光，又保持底部全悬空方便扫地机通行。',
+      agreeRight: '双方一致偏好电视墙靠阳台侧 55cm 竖向胡桃木格栅 + 洗墙灯带，顺势隐藏接线面板并拉高层高视觉。'
+    },
+    tqh_sofa_style: {
+      dim: '左侧 2.35m 东墙高脚沙发与单椅（离地 ≥13cm）',
+      compromise: '东墙主沙发严选高细脚（离地 ≥13–15cm）低背浅灰米/燕麦布艺兼顾耐脏、通透与扫地机畅通，阳台侧再配一把高脚焦糖棕中古皮单椅作为视觉暖点。',
+      agreeLeft: '双方一致偏好奶白/燕麦高脚极简低背布艺沙发 + 高脚轻盈茶几，底部全通透方便扫地机直进直出。',
+      agreeRight: '双方一致偏好浅灰米高脚低背布艺 + 阳台侧高脚焦糖中古皮单椅，兼顾耐脏、中古质感与扫地机全屋通行。'
+    },
+    tqh_rug_ratio: {
+      dim: '保留灰砖的超薄平织地毯比例（扫地机友好）',
+      compromise: '仅选厚度 ≤6–8mm、无流苏防卷边的超薄燕麦/米灰平织毯，沙发茶几区适度铺设并四周留出扫地机顺畅通道，兼顾脚感柔化与日常免维护。',
+      agreeLeft: '双方一致偏好大面积超薄燕麦平织毯（覆盖约 70% 核心区），最大化柔化亮面灰砖反光与冰凉感，同时薄边不卡扫地机。',
+      agreeRight: '双方一致偏好紧凑尺寸超薄米灰平织毯，保留亮面砖通透显大优势，扫地机日常巡航与回洗基站零阻碍。'
+    },
+    tqh_wall_color: {
+      dim: '客厅墙面调色与亮面砖反光控制',
+      compromise: '大面墙与顶面刷珍珠暖白低光泽哑光漆保 3.175m 开间通透明亮，仅在沙发背景墙或电视墙局部试刷浅一度的暖灰咖（可可蛋奶调）柔化亮面砖反光。',
+      agreeLeft: '双方一致偏好珍珠暖白低光泽哑光漆，白天采光清透、显大百搭，适配多种木色家具。',
+      agreeRight: '双方一致偏好浅暖咖/可可蛋奶哑光漆，有效压低亮面砖反光，营造温润包裹的意式静奢感。'
+    },
+    tqh_ceiling_light: {
+      dim: '保留原装弧角灯槽吊顶的夜景灯光方案',
+      compromise: '完整保留天琴海 28F 原装弧角回字形灯槽吊顶与空调出风口，优先以 3000K 灯槽 + 悬空柜底灯 + 落地钓鱼灯营造无眩光夜景，顶部按需保留超薄低眩光主灯或改为极简防眩筒灯。',
+      agreeLeft: '双方一致偏好取消中心吸顶灯、保留原装弧角灯槽 + 防眩筒灯/柜底灯/钓鱼灯，彻底消除亮面地砖眩光。',
+      agreeRight: '双方一致偏好保留原装弧角灯槽与原位极简超薄低眩光主灯（3500K），几乎零电工改位且基础照明均匀。'
     }
   };
 
@@ -2761,6 +2883,7 @@
               </div>` : ''}
           </div>
           <p>批量收集效果图、平面图纸与小红书/网页链接，拆解 6 维设计元素并逐项评价（喜欢 / 不喜欢 / 忽略），支持合并查看 CXY 与 CJJ 双方灵感。</p>
+          <div class="insp-rule-note" style="margin:10px 0 12px;padding:10px 14px;border-radius:10px;background:rgba(196,112,75,.08);border:1px solid rgba(196,112,75,.25);font-size:13px;color:var(--adv-ink);line-height:1.55">📌 规则说明：导入小红书链接或图片仅作素材归档，不会默认视为您喜欢；仅在您主动点选 6 维「👍 喜欢 / 👎 不喜欢」后才计入偏好打分。</div>
           ${scopeTabsHtml}
         </div>
 
@@ -3076,13 +3199,16 @@
         });
       }
 
+      const soloReady = (cxyWrap.hasData !== cjjWrap.hasData) && (maxAB >= 8 || maxSwipe >= 30);
+
       return {
         total,
+        soloReady,
         dims: [
           { title: '① 现状底线锁定', score: dim1, max: 20, sub: `核心 3 项已确认 ${coreDecided}/3` },
           { title: '② 有效灵感与元素评价', score: dim2, max: 25, sub: `双方已评价实景图 ${votedInsps.length}/3 张` },
           { title: '③ 写实对比与快刷校准', score: dim3, max: 35, sub: `CXY ${cxyAB}/${totalAB} (刷${cxySwipe}) · CJJ ${cjjAB}/${totalAB}${cjjSwipe ? ` (刷${cjjSwipe})` : ''}` },
-          { title: '④ CXY × CJJ 双人共识核对', score: dim4, max: 20, sub: cxyWrap.hasData && cjjWrap.hasData ? `双方均有记录` : (cxyWrap.hasData ? '待 CJJ 加入' : '待 CXY / CJJ 加入') }
+          { title: '④ CXY × CJJ 双人共识核对', score: dim4, max: 20, sub: cxyWrap.hasData && cjjWrap.hasData ? `双方均有记录` : (cxyWrap.hasData ? '待 CJJ 加入（单人侧可先出方案）' : '待 CXY / CJJ 加入') }
         ],
         nextActions: nextActions.slice(0, 3)
       };
@@ -3178,7 +3304,7 @@
     if (!peerWrap.hasData || (peerAB < totalAB && peerSwipes < 30)) {
       nextActions.push({
         text: !peerWrap.hasData
-          ? `等待 ${peerId} 登录完成偏好测试，即可解锁「CXY × CJJ 双人折中方案」`
+          ? `${peerId} 尚未加入（不阻塞您当前单独出方案）；后续 ${peerId} 完成后将自动解锁双人折中`
           : `${peerId} 已完成 ${peerAB}/${totalAB} 组对比（快刷 ${peerSwipes} 张），完成后双人共识核对即可达满`,
         action: `RoomAdvisor.openAccountModal()`,
         btn: `切换 ${peerId} / 同步`
@@ -3192,13 +3318,16 @@
       });
     }
 
+    const soloReady = !peerWrap.hasData && (abDone >= 8 || validSwipes >= 30);
+
     return {
       total,
+      soloReady,
       dims: [
         { title: '① 现状底线锁定', score: dim1, max: 20, sub: `核心 3 项已确认 ${coreDecided}/3` },
         { title: '② 有效灵感与元素评价', score: dim2, max: 25, sub: `已评价实景图 ${votedInsps.length}/3 张` },
         { title: '③ 写实对比与快刷校准', score: dim3, max: 35, sub: `写实对比 ${abDone}/${totalAB}${validSwipes ? ` · 快刷 ${validSwipes} 张` : ''}${conflict ? (conflict.resolved ? ' · 冲突已解' : ' · 冲突待解') : ''}` },
-        { title: '④ CXY × CJJ 双人共识核对', score: dim4, max: 20, sub: peerWrap.hasData ? `${peerId} 对比 ${peerAB}/${totalAB} · 快刷 ${peerSwipes} 张` : `待 ${peerId} 加入` }
+        { title: '④ CXY × CJJ 双人共识核对', score: dim4, max: 20, sub: peerWrap.hasData ? `${peerId} 对比 ${peerAB}/${totalAB} · 快刷 ${peerSwipes} 张` : `待 ${peerId} 加入（不阻塞单人出方案）` }
       ],
       nextActions: nextActions.slice(0, 3)
     };
@@ -3233,6 +3362,11 @@
         <div class="conv-next">
           <div class="conv-next-title">下一轮最值得收敛的动作：</div>
           <div class="conv-actions">
+            ${cv.soloReady ? `
+              <button class="conv-action-chip" style="border-color:rgba(63,115,82,.45);background:rgba(63,115,82,.08)" onclick="RoomAdvisor.openDesignerBriefModal('balanced')">
+                <span>• ✅ 当前单人侧已就绪，可直接导出《人工设计师移交简报》（不等待另一位）</span>
+                <strong style="color:#2f6844">导出移交简报 →</strong>
+              </button>` : ''}
             ${cv.nextActions.map(a => `
               <button class="conv-action-chip" onclick="${a.action}">
                 <span>• ${esc(a.text)}</span>
@@ -3749,7 +3883,7 @@
   }
 
   function setSwipeDeckFilter(filter) {
-    swipeDeckFilter = ['auto', 'all', 'xhs', 'builtin'].includes(filter) ? filter : 'auto';
+    swipeDeckFilter = ['auto', 'all', 'xhs', 'builtin', 'tqh_r3'].includes(filter) ? filter : 'auto';
     render();
   }
 
@@ -4043,26 +4177,27 @@
       const hasPrivateDeck = !!(privateDeckCatalog && Array.isArray(privateDeckCatalog.cards) && privateDeckCatalog.cards.length);
       const effectiveFilter = getEffectiveSwipeDeckFilter();
       const xhsCount = hasPrivateDeck ? privateDeckCatalog.cards.length : 0;
+      const tqhR3Count = buildSwipeDeckCards(state, { forceFilter: 'tqh_r3', ignoreFraming: true }).length;
       const allCount = buildSwipeDeckCards(state, { ignoreFilter: true, ignoreFraming: true }).length;
       const builtinCount = buildSwipeDeckCards(state, { forceFilter: 'builtin', ignoreFraming: true }).length;
-      const deckFilterRowHtml = hasPrivateDeck
-        ? `
+      const privateHintHtml = !hasPrivateDeck
+        ? (!getPAT()
+          ? `<button type="button" class="btn-xs" style="color:var(--adv-muted)" onclick="RoomAdvisor.openAccountModal()">💡 配置私有云 PAT 后可解锁 150+ 套小红书全谱系实景训练牌堆</button>`
+          : (privateDeckLoading
+            ? `<span style="font-size:12px;color:var(--adv-muted)">⏳ 正在从私有云加载小红书全谱系实景训练牌堆…</span>`
+            : (privateDeckError
+              ? `<button type="button" class="btn-xs" onclick="RoomAdvisor.loadPrivateSwipeDeck(true)">⚠️ 私有实景牌堆加载失败（点击重试）</button>`
+              : '')))
+        : '';
+      const deckFilterRowHtml = `
           <div class="adv-inline" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-border);flex-wrap:wrap;gap:6px">
             <span style="font-size:12px;color:var(--adv-muted)">牌堆来源：</span>
-            <button class="btn-xs ${effectiveFilter === 'xhs' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('xhs')">高清实景牌堆 (${xhsCount})</button>
+            ${hasPrivateDeck ? `<button class="btn-xs ${effectiveFilter === 'xhs' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('xhs')">高清实景牌堆 (${xhsCount})</button>` : ''}
+            <button class="btn-xs ${effectiveFilter === 'tqh_r3' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('tqh_r3')">🎯 天琴海28F定制题 (${tqhR3Count})</button>
             <button class="btn-xs ${effectiveFilter === 'all' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('all')">全部合并 (${allCount})</button>
             <button class="btn-xs ${effectiveFilter === 'builtin' ? 'btn-primary' : ''}" onclick="RoomAdvisor.setSwipeDeckFilter('builtin')">内置基础图 (${builtinCount})</button>
-          </div>`
-        : (!getPAT()
-          ? `
-            <div class="adv-inline" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-border)">
-              <button type="button" class="btn-xs" style="color:var(--adv-muted)" onclick="RoomAdvisor.openAccountModal()">💡 配置私有云 PAT 后可解锁 150+ 套小红书全谱系实景训练牌堆</button>
-            </div>`
-          : (privateDeckLoading
-            ? `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-border);font-size:12px;color:var(--adv-muted)">⏳ 正在从私有云加载小红书全谱系实景训练牌堆…</div>`
-            : (privateDeckError
-              ? `<div class="adv-inline" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-border)"><button type="button" class="btn-xs" onclick="RoomAdvisor.loadPrivateSwipeDeck(true)">⚠️ 私有实景牌堆加载失败（点击重试）</button></div>`
-              : '')));
+            ${privateHintHtml}
+          </div>`;
 
       const framingQueueTabsHtml = `
         <div class="plan-tabs" role="tablist" style="margin-bottom:14px">
@@ -4979,6 +5114,7 @@
     swipeScope = 'mine';
     localStorage.setItem(CURRENT_USER_KEY, currentUser);
     state = loadUserStateFromLocal(currentUser);
+    planTab = getUserStateForCompare(otherUserId(currentUser)).hasData ? 'couple' : 'mine';
     expandedIds.clear();
     const origDlgClose = dlg.onclose;
     dlg.onclose = () => {
@@ -5007,6 +5143,7 @@
     clearTimeout(syncDebounceTimer);
     currentUser = '';
     swipeScope = 'both';
+    planTab = 'couple';
     localStorage.removeItem(CURRENT_USER_KEY);
     state = defaultState('');
     expandedIds.clear();
