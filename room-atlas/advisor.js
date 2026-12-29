@@ -2098,7 +2098,7 @@
     },
     tqh_tvwall_layout: {
       dim: '右侧 2.64m 西墙剪力墙轻改（全悬空利好扫地机）',
-      compromise: '西墙剪力墙绝不开槽，保留 85″ 超薄壁挂与离地 ≥20cm 一字悬空柜主体，靠阳台侧用 55cm 窄幅胡桃木格栅顺势隐藏接线面板，靠餐区侧保持暖白留白，地面零遮挡。',
+      compromise: '西墙剪力墙绝不开槽，主体做离地 ≥20cm 一字悬空电视柜（扫地机畅通）：靠阳台侧用窄幅竖向胡桃木格栅顺势隐藏接线面板并加洗墙灯带，靠餐区侧按需留 35–45cm 极简悬空深木开放展示格 + 暖灯，兼顾理线、收纳与通透留白。',
       agreeLeft: '双方一致偏好电视墙靠餐区侧 45cm 悬空深木开放展示格 + 暖灯，既补收纳与氛围光，又保持底部全悬空方便扫地机通行。',
       agreeRight: '双方一致偏好电视墙靠阳台侧 55cm 竖向胡桃木格栅 + 洗墙灯带，顺势隐藏接线面板并拉高层高视觉。'
     },
@@ -2127,6 +2127,58 @@
       agreeRight: '双方一致偏好保留原装弧角灯槽与原位极简超薄低眩光主灯（3500K），几乎零电工改位且基础照明均匀。'
     }
   };
+
+  function getEffectiveAbChoiceMap(st) {
+    const map = {};
+    const sources = {};
+    const swipePairStatus = {};
+    const rawAnswers = (st && st.abTest && Array.isArray(st.abTest.answers)) ? st.abTest.answers : [];
+    rawAnswers.forEach(a => {
+      if (a && a.qId && a.choice && a.choice !== 'skip') {
+        map[a.qId] = a.choice;
+        sources[a.qId] = 'ab';
+      }
+    });
+
+    const hist = (st && st.swipeDeck && Array.isArray(st.swipeDeck.history)) ? st.swipeDeck.history : [];
+    hist.forEach(entry => {
+      if (!entry || !entry.action || entry.action === 'skip') return;
+      const m = String(entry.cardId || '').match(/^pair_([a-z0-9_]+)_(left|right)$/i);
+      if (!m) return;
+      const qId = m[1];
+      const side = m[2].toLowerCase();
+      if (!swipePairStatus[qId]) swipePairStatus[qId] = {};
+      swipePairStatus[qId][side] = entry.action;
+    });
+
+    const rankOf = act => (act === 'superlike' ? 3 : act === 'like' ? 2 : act === 'style_ok' ? 1 : act === 'dislike' ? -1 : 0);
+    AB_QUESTIONS.forEach(q => {
+      if (map[q.id]) return;
+      const ps = swipePairStatus[q.id];
+      if (!ps) return;
+      const lRank = rankOf(ps.left);
+      const rRank = rankOf(ps.right);
+      if (lRank === 0 && rRank === 0) return;
+      if (lRank >= 2 && rRank >= 2) {
+        map[q.id] = 'both';
+        sources[q.id] = 'swipe';
+      } else if (lRank === 1 && rRank === 1) {
+        map[q.id] = 'both';
+        sources[q.id] = 'swipe';
+      } else if (lRank === -1 && rRank === -1) {
+        map[q.id] = 'neither';
+        sources[q.id] = 'swipe';
+      } else if (lRank >= 1 && lRank > rRank && (lRank >= 2 || rRank <= 0)) {
+        map[q.id] = 'left';
+        sources[q.id] = 'swipe';
+      } else if (rRank >= 1 && rRank > lRank && (rRank >= 2 || lRank <= 0)) {
+        map[q.id] = 'right';
+        sources[q.id] = 'swipe';
+      }
+    });
+
+    return { map, sources, swipePairStatus };
+  }
 
   function computeCoupleComparison() {
     const cxyWrap = getUserStateForCompare('CXY');
@@ -2163,32 +2215,32 @@
     const lockWall = unionConstraints.wallStructure.status === 'lock';
     const lockCeiling = unionConstraints.ceilingMEP.status === 'lock';
 
-    // 2. 分析 6 组单变量测试与灵感元素评价的共识与分歧
+    // 2. 分析写实单变量对比 + 快刷同场景成对卡的共识与分歧
     const consensus = [];
     const conflicts = [];
 
-    const cxyAbMap = {};
-    ((cxySt.abTest && cxySt.abTest.answers) || []).forEach(a => { cxyAbMap[a.qId] = a.choice; });
-    const cjjAbMap = {};
-    ((cjjSt.abTest && cjjSt.abTest.answers) || []).forEach(a => { cjjAbMap[a.qId] = a.choice; });
+    const cxyEff = getEffectiveAbChoiceMap(cxySt);
+    const cjjEff = getEffectiveAbChoiceMap(cjjSt);
+    const cxyAbMap = cxyEff.map;
+    const cjjAbMap = cjjEff.map;
 
     AB_QUESTIONS.forEach(q => {
       const a1 = cxyAbMap[q.id];
       const a2 = cjjAbMap[q.id];
       const meta = AB_COMPROMISE_MAP[q.id];
-      if (!a1 || !a2 || a1 === 'skip' || a2 === 'skip') return;
+      if (!a1 || !a2 || a1 === 'skip' || a2 === 'skip' || !meta) return;
 
-      const labelOf = ch => ch === 'left' ? q.left.label : ch === 'right' ? q.right.label : ch === 'both' ? '两者都喜欢' : '两者都不喜欢';
+      const labelOf = ch => ch === 'left' ? q.left.label : ch === 'right' ? q.right.label : ch === 'both' ? '两者都喜欢/可接受' : '两者都不喜欢';
 
       if (a1 === a2) {
         if (a1 === 'left') {
-          consensus.push({ dim: meta.dim, choice: q.left.label, tip: meta.agreeLeft });
+          consensus.push({ qId: q.id, dim: meta.dim, choice: q.left.label, tip: meta.agreeLeft });
         } else if (a1 === 'right') {
-          consensus.push({ dim: meta.dim, choice: q.right.label, tip: meta.agreeRight });
+          consensus.push({ qId: q.id, dim: meta.dim, choice: q.right.label, tip: meta.agreeRight });
         } else if (a1 === 'both') {
-          consensus.push({ dim: meta.dim, choice: `均接受「${q.left.label}」与「${q.right.label}」`, tip: meta.compromise });
+          consensus.push({ qId: q.id, dim: meta.dim, choice: `均接受「${q.left.label}」与「${q.right.label}」`, tip: meta.compromise });
         } else if (a1 === 'neither') {
-          consensus.push({ dim: meta.dim, choice: '双方均排除当前两个选项', tip: '建议在「我的灵感」补充双方共同认可的替代参考图。' });
+          consensus.push({ qId: q.id, dim: meta.dim, choice: '双方均排除当前两个选项', tip: '建议在「我的灵感」补充双方共同认可的替代参考图，或直接由设计师给出第 3 种折中样本。' });
         }
       } else if ((a1 === 'left' && a2 === 'right') || (a1 === 'right' && a2 === 'left')) {
         conflicts.push({
@@ -2202,6 +2254,7 @@
         const picked = a1 === 'both' ? a2 : a1;
         if (picked === 'left' || picked === 'right') {
           consensus.push({
+            qId: q.id,
             dim: meta.dim,
             choice: `可优先采纳「${picked === 'left' ? q.left.label : q.right.label}」（另一方两者皆可）`,
             tip: picked === 'left' ? meta.agreeLeft : meta.agreeRight
@@ -2210,20 +2263,23 @@
       }
     });
 
-    // 额外检查灵感元素评价中的共同喜欢（若单变量未覆盖）
+    // 额外检查偏好积累中的共同倾向（仅作未覆盖维度补充）
     const p1 = cxyRec.pref;
     const p2 = cjjRec.pref;
-    if (p1.warmth.warm > 0 && p2.warmth.warm > 0 && !consensus.some(c => /暖/.test(c.dim + c.choice))) {
-      consensus.push({ dim: '整体色温与暖感', choice: '双方在灵感评价中均偏好暖色调', tip: '全屋以暖白墙面 + 暖木家具 + 3000–3500K 暖光统一基调。' });
+    const hasWoodCovered = consensus.some(c => c.qId === 'wood' || c.qId === 'tqh_wood_tone') || conflicts.some(c => c.qId === 'wood' || c.qId === 'tqh_wood_tone');
+    const hasSofaCovered = consensus.some(c => c.qId === 'sofa' || c.qId === 'tqh_sofa_style') || conflicts.some(c => c.qId === 'sofa' || c.qId === 'tqh_sofa_style');
+    if (p1.warmth.warm > 0 && p2.warmth.warm > 0 && !consensus.some(c => /暖|灯/.test(c.dim + c.choice))) {
+      consensus.push({ dim: '整体色温与暖感', choice: '双方在偏好记录（灵感/快刷）中均倾向暖色调', tip: '全屋以暖白墙面 + 暖木家具 + 3000–3500K 暖光统一基调。' });
     }
-    if (p1.wood.dark > 0 && p2.wood.dark > 0 && !consensus.some(c => c.dim === '木色基调') && !conflicts.some(c => c.qId === 'wood')) {
-      consensus.push({ dim: '灵感木色倾向', choice: '双方在灵感拆解中均点赞了胡桃/暖深木色', tip: AB_COMPROMISE_MAP.wood.agreeRight });
+    if (!hasWoodCovered) {
+      if (p1.wood.dark > 0 && p2.wood.dark > 0) {
+        consensus.push({ dim: '木色倾向补充', choice: '双方偏好记录中均含胡桃/暖深木色倾向', tip: AB_COMPROMISE_MAP.wood.agreeRight });
+      } else if (p1.wood.light > 0 && p2.wood.light > 0) {
+        consensus.push({ dim: '木色倾向补充', choice: '双方偏好记录中均含浅橡木/原木色倾向', tip: AB_COMPROMISE_MAP.wood.agreeLeft });
+      }
     }
-    if (p1.wood.light > 0 && p2.wood.light > 0 && !consensus.some(c => c.dim === '木色基调') && !conflicts.some(c => c.qId === 'wood')) {
-      consensus.push({ dim: '灵感木色倾向', choice: '双方在灵感拆解中均点赞了浅橡木/原木色', tip: AB_COMPROMISE_MAP.wood.agreeLeft });
-    }
-    if (p1.sofa.fabric_round > 0 && p2.sofa.fabric_round > 0 && !consensus.some(c => c.dim === '主沙发材质与轮廓') && !conflicts.some(c => c.qId === 'sofa')) {
-      consensus.push({ dim: '灵感沙发倾向', choice: '双方在灵感拆解中均点赞了奶油/圆润布艺沙发', tip: AB_COMPROMISE_MAP.sofa.agreeLeft });
+    if (!hasSofaCovered && p1.sofa.fabric_round > 0 && p2.sofa.fabric_round > 0) {
+      consensus.push({ dim: '沙发倾向补充', choice: '双方偏好记录中均倾向奶油/圆润布艺沙发', tip: AB_COMPROMISE_MAP.sofa.agreeLeft });
     }
 
     // 3. 双人综合推荐风格 Top-4 评分表（基于 20 种公共风格 + 双方并集约束）
@@ -3260,8 +3316,8 @@
     if (abDone < totalAB) {
       nextActions.push({
         text: validSwipes > 0
-          ? `已完成 ${validSwipes} 张快刷校准，还差 ${totalAB - abDone} 组天琴海同场景单变量对比（锁定 2.64m 西墙/茶几/窗帘细节）`
-          : `还差 ${totalAB - abDone} 组写实单变量对比测试（完成 8 组可精准锁定木色/沙发/茶几/窗帘）`,
+          ? `已完成 ${validSwipes} 张快刷校准，还差 ${totalAB - abDone} 组天琴海同场景单变量对比（锁定木色/西墙/高脚沙发/地毯/墙漆/弧角吊顶细节）`
+          : `还差 ${totalAB - abDone} 组写实单变量对比测试（完成全部 ${totalAB} 组可精准锁定软硬装细节）`,
         action: `RoomAdvisor.setQuizScope('mine');go('quiz')`,
         btn: '去完成对比'
       });
@@ -3451,10 +3507,10 @@
     const baseConstraints = defaultState().constraints;
     const cKeys = Object.keys(baseConstraints);
 
-    const cxyAbMap = {};
-    ((cxySt.abTest && cxySt.abTest.answers) || []).forEach(a => { cxyAbMap[a.qId] = a.choice; });
-    const cjjAbMap = {};
-    ((cjjSt.abTest && cjjSt.abTest.answers) || []).forEach(a => { cjjAbMap[a.qId] = a.choice; });
+    const cxyEff = getEffectiveAbChoiceMap(cxySt);
+    const cjjEff = getEffectiveAbChoiceMap(cjjSt);
+    const cxyAbMap = cxyEff.map;
+    const cjjAbMap = cjjEff.map;
 
     const cxyConflict = detectWoodFloorConflict(cxySt);
     const cjjConflict = detectWoodFloorConflict(cjjSt);
@@ -3521,8 +3577,8 @@
                 </div>
               </div>
               <div class="quiz-choice-row">
-                <div><span class="pill pill-green">CXY</span> ${esc(abChoiceText(q, a1))}</div>
-                <div><span class="pill pill-terra">CJJ</span> ${esc(abChoiceText(q, a2))}</div>
+                <div><span class="pill ${cxyEff.sources[q.id] === 'swipe' ? 'pill-muted' : 'pill-green'}">CXY${cxyEff.sources[q.id] === 'swipe' ? '·快刷' : ''}</span> ${esc(abChoiceText(q, a1))}</div>
+                <div><span class="pill ${cjjEff.sources[q.id] === 'swipe' ? 'pill-muted' : 'pill-terra'}">CJJ${cjjEff.sources[q.id] === 'swipe' ? '·快刷' : ''}</span> ${esc(abChoiceText(q, a2))}</div>
               </div>
             </div>`;
         }).join('')}
@@ -4455,11 +4511,11 @@
         </div>`;
     };
 
-    const woodConflict = cmp.conflicts.find(c => c.qId === 'wood');
-    const sofaConflict = cmp.conflicts.find(c => c.qId === 'sofa');
-    const lightConflict = cmp.conflicts.find(c => c.qId === 'lighting');
-    const tvConflict = cmp.conflicts.find(c => c.qId === 'tvwall');
-    const warmthConflict = cmp.conflicts.find(c => c.qId === 'warmth');
+    const woodConflict = cmp.conflicts.find(c => c.qId === 'wood' || c.qId === 'tqh_wood_tone');
+    const sofaConflict = cmp.conflicts.find(c => c.qId === 'sofa' || c.qId === 'tqh_sofa_style');
+    const lightConflict = cmp.conflicts.find(c => c.qId === 'lighting' || c.qId === 'tqh_ceiling_light');
+    const tvConflict = cmp.conflicts.find(c => c.qId === 'tvwall' || c.qId === 'tqh_tvwall_layout');
+    const warmthConflict = cmp.conflicts.find(c => c.qId === 'warmth' || c.qId === 'tqh_rug_ratio');
 
     return `
       <section class="adv-section">
@@ -5190,18 +5246,26 @@
       });
     });
 
-    const abMap = {};
+    const abEffActive = getEffectiveAbChoiceMap(activeSt);
+    const abMap = { ...abEffActive.map };
+    const swipePairStatus = abEffActive.swipePairStatus;
+    const peerIdActive = isGuest() ? 'CJJ' : otherUserId(currentUser || 'CXY');
+    const peerAbMap = bothHaveData ? getEffectiveAbChoiceMap(cmp[peerIdActive.toLowerCase()].state).map : {};
+
     ((activeSt.abTest && activeSt.abTest.answers) || []).forEach(ans => {
-      abMap[ans.qId] = ans.choice;
       if (ans.choice === 'skip') return;
       const q = AB_QUESTIONS.find(x => x.id === ans.qId);
       if (!q) return;
+      const ps = swipePairStatus[q.id] || {};
+      const peerCh = peerAbMap[q.id];
+      const skipLeftAvoid = ps.left === 'like' || ps.left === 'superlike' || peerCh === 'left';
+      const skipRightAvoid = ps.right === 'like' || ps.right === 'superlike' || peerCh === 'right';
       if (ans.choice === 'left') {
         doList.push(`${q.left.label}（来源：写实对比「${q.title.split('·')[1]?.trim() || q.id}」）`);
-        dontList.push(`尽量避免：${q.right.label}`);
+        if (!skipRightAvoid) dontList.push(`尽量避免：${q.right.label}`);
       } else if (ans.choice === 'right') {
         doList.push(`${q.right.label}（来源：写实对比「${q.title.split('·')[1]?.trim() || q.id}」）`);
-        dontList.push(`尽量避免：${q.left.label}`);
+        if (!skipLeftAvoid) dontList.push(`尽量避免：${q.left.label}`);
       } else if (ans.choice === 'both') {
         doList.push(`${q.left.label} 与 ${q.right.label} 均可接受（来源：写实对比）`);
       } else if (ans.choice === 'neither') {
@@ -5209,22 +5273,13 @@
       }
     });
 
-    // 若写实单变量未作答，则从快刷训练中的「天琴海灰砖写实」卡与高频风格簇提炼证据
+    // 若写实单变量未作答，则从快刷训练中的「天琴海灰砖写实 / 28F定制」卡与高频风格簇提炼证据
     const swipeHistoryActive = (activeSt.swipeDeck && Array.isArray(activeSt.swipeDeck.history)) ? activeSt.swipeDeck.history : [];
-    const swipePairStatus = {};
     const swipeClusterCounts = {};
     swipeHistoryActive.forEach(entry => {
       if (!entry || !entry.action || entry.action === 'skip') return;
-      const cid = String(entry.cardId || '');
-      const m = cid.match(/^pair_([a-z0-9_]+)_(left|right)$/i);
-      if (m) {
-        const qId = m[1];
-        const side = m[2];
-        if (!swipePairStatus[qId]) swipePairStatus[qId] = {};
-        swipePairStatus[qId][side] = entry.action;
-      }
       const clusterLabel = entry.sourceLabel || '';
-      if (clusterLabel && clusterLabel !== '天琴海灰砖写实' && !clusterLabel.startsWith('图鉴示例')) {
+      if (clusterLabel && clusterLabel !== '天琴海灰砖写实' && clusterLabel !== '天琴海28F定制' && !clusterLabel.startsWith('图鉴示例')) {
         if (!swipeClusterCounts[clusterLabel]) swipeClusterCounts[clusterLabel] = { like: 0, dislike: 0 };
         if (entry.action === 'like' || entry.action === 'superlike') swipeClusterCounts[clusterLabel].like += (entry.action === 'superlike' ? 2 : 1);
         else if (entry.action === 'dislike') swipeClusterCounts[clusterLabel].dislike += 1;
@@ -5232,27 +5287,27 @@
     });
 
     AB_QUESTIONS.forEach(q => {
-      if (abMap[q.id] && abMap[q.id] !== 'skip') return;
+      if (abEffActive.sources[q.id] === 'ab') return;
       const ps = swipePairStatus[q.id];
       if (!ps) return;
+      const peerCh = peerAbMap[q.id];
       const lPos = ps.left === 'like' || ps.left === 'superlike';
       const rPos = ps.right === 'like' || ps.right === 'superlike';
       const lNeg = ps.left === 'dislike';
       const rNeg = ps.right === 'dislike';
       if (lPos && !rPos) {
-        abMap[q.id] = 'left';
         doList.push(`${q.left.label}（来源：快刷写实卡右滑喜欢）`);
-        if (rNeg) dontList.push(`尽量避免：${q.right.label}（来源：快刷写实卡左滑排除）`);
+        if (rNeg && peerCh !== 'right') dontList.push(`尽量避免：${q.right.label}（来源：快刷写实卡左滑排除）`);
       } else if (rPos && !lPos) {
-        abMap[q.id] = 'right';
         doList.push(`${q.right.label}（来源：快刷写实卡右滑喜欢）`);
-        if (lNeg) dontList.push(`尽量避免：${q.left.label}（来源：快刷写实卡左滑排除）`);
+        if (lNeg && peerCh !== 'left') dontList.push(`尽量避免：${q.left.label}（来源：快刷写实卡左滑排除）`);
       } else if (lPos && rPos) {
-        abMap[q.id] = 'both';
         doList.push(`${q.left.label} 与 ${q.right.label} 在快刷中均获喜欢（建议按折中或二选一复核）`);
-      } else if (lNeg && !rNeg && !rPos) {
+      } else if (lNeg && rNeg) {
+        dontList.push(`双方/快刷排除现行两案：${q.left.label} / ${q.right.label}（待补充第 3 种替代小样）`);
+      } else if (lNeg && !rNeg && !rPos && peerCh !== 'left') {
         dontList.push(`尽量避免：${q.left.label}（来源：快刷写实卡左滑排除）`);
-      } else if (rNeg && !lNeg && !lPos) {
+      } else if (rNeg && !lNeg && !lPos && peerCh !== 'right') {
         dontList.push(`尽量避免：${q.right.label}（来源：快刷写实卡左滑排除）`);
       }
     });
@@ -5283,12 +5338,12 @@
     const cAnsActive = (activeSt.abTest && activeSt.abTest.conflictAnswers) || [];
     const hasWoodFloorFeel = cAnsActive.includes('wood_floor_feel');
     const swipeProfActive = computeSwipeProfile(activeSt);
-    const specColor = S[p1.id][4] + '（墙面建议暖白/燕麦哑光漆柔化亮面灰砖）';
-    const specWood = abMap.wood === 'left' ? '浅橡木/白蜡木清爽原木系（可局部点缀深木）' : abMap.wood === 'right' ? '胡桃深木温润中古系（压住浅灰亮面砖）' : '胡桃深木与浅暖木按「大件浅/小件深」原则搭配（侧板与茶几走胡桃木，大柜走暖白/浅木）';
-    const baseMat = S[p1.id][5] + (abMap.sofa === 'left' && (p1.id === 6 || p1.id === 2) ? '（结合实测偏好：主体改走棉麻/奶油布艺与暖木，弱化大面积冰冷金属）' : '');
+    const specColor = S[p1.id][4] + (abMap.tqh_wall_color === 'left' ? '（墙面选珍珠暖白低光泽哑光漆，明亮显大）' : abMap.tqh_wall_color === 'right' ? '（墙面选浅暖咖/可可蛋奶哑光漆，压低灰砖反光）' : abMap.tqh_wall_color === 'neither' ? '（墙漆需在珍珠暖白与浅暖咖之间重新现场试刷小样定色）' : '（墙面建议暖白/燕麦哑光漆柔化亮面灰砖）');
+    const specWood = abMap.tqh_wood_tone === 'left' ? '中性灰棕木（栖月橡木调，不发红不发黄，白天清爽适配灰砖）' : abMap.tqh_wood_tone === 'right' ? '深胡桃木温润中古调（压住浅灰亮面砖冷感）' : abMap.wood === 'left' ? '浅橡木/白蜡木清爽原木系（可局部点缀深木）' : abMap.wood === 'right' ? '胡桃深木温润中古系（压住浅灰亮面砖）' : '中性灰棕橡木与局部深胡桃木搭配（大柜走中性暖白/栖月橡木，局部点缀胡桃木）';
+    const baseMat = S[p1.id][5] + ((abMap.sofa === 'left' || abMap.tqh_sofa_style === 'left') && (p1.id === 6 || p1.id === 2) ? '（结合实测偏好：主体改走棉麻/奶油布艺与暖木，弱化大面积冰冷金属）' : '');
     const specMat = baseMat + (abMap.curtain === 'right' ? '；窗帘选浅咖/焦糖哑光厚绒垂坠感' : '；窗帘选暖白/燕麦棉麻柔光纱 + 哑光米灰遮光帘');
-    const specFurn = (abMap.sofa === 'right' ? '焦糖皮质直排沙发' : p1.id === 2 && !abMap.sofa ? '意式低背利落沙发（或奶油布艺圆润款）' : '奶油布艺圆润主沙发') + ' + ' + (abMap.table === 'right' ? '胡桃木外撇细腿中古长几' : abMap.table === 'both' ? '奶白洞石/岩板圆几 + 胡桃木中古边几子母组合' : '圆润奶白洞石/岩板低矮圆几');
-    const specLight = abMap.lighting === 'right' ? '客厅 3500K 暖中性防眩光日常主灯 + 局部 2700K 落地灯/观影背光' : abMap.lighting === 'both' ? '可调色温防眩光主灯（日常 3500K 明亮通透，观影切 3000K + 2700K 电视背光）' : '客厅 3000–3200K 暖柔防眩光主灯 + 2700K 观影电视背光';
+    const specFurn = (abMap.tqh_sofa_style === 'left' ? '奶白/燕麦高脚极简低背布艺沙发（离地 ≥13–15cm 扫地机畅通）' : abMap.tqh_sofa_style === 'right' ? '浅灰米高脚低背布艺 + 阳台侧高脚焦糖中古皮单椅' : abMap.sofa === 'right' ? '焦糖皮质直排沙发' : p1.id === 2 && !abMap.sofa ? '意式低背利落沙发（或奶油布艺圆润款）' : '奶油布艺圆润主沙发') + ' + ' + (abMap.table === 'right' ? '胡桃木外撇细腿中古长几' : abMap.table === 'both' ? '奶白洞石/岩板圆几 + 胡桃木中古边几子母组合（均选高细脚利好扫地机）' : '圆润奶白洞石/岩板低矮圆几');
+    const specLight = abMap.tqh_ceiling_light === 'left' ? '保留原装弧角灯槽 + 取消中心吸顶灯，改为防眩筒灯 + 3000K 灯槽/柜底灯 + 钓鱼灯' : abMap.tqh_ceiling_light === 'both' ? '保留原装弧角灯槽 + 3000K 柜底/灯槽暖光为主（主灯改为极简防眩或取消中心吸顶灯二选一）' : abMap.lighting === 'right' ? '客厅 3500K 暖中性防眩光日常主灯 + 局部 2700K 落地灯/观影背光' : abMap.lighting === 'both' ? '可调色温防眩光主灯（日常 3500K 明亮通透，观影切 3000K + 2700K 电视背光）' : '客厅 3000–3200K 暖柔防眩光主灯 + 2700K 观影电视背光';
     const specDecor = abMap.density === 'right'
       ? '复古混搭松弛陈设（挂画/绿植/落地灯/中古摆件集中于角落与边柜）'
       : abMap.density === 'both'
@@ -5340,8 +5395,13 @@
     ];
 
     if (bothHaveData) {
+      const cxySwipeTotal = getValidSwipeCount(cmp.cxy.state);
+      const cjjSwipeTotal = getValidSwipeCount(cmp.cjj.state);
+      const cxyAbCnt = ((cmp.cxy.state.abTest && cmp.cxy.state.abTest.answers) || []).length;
+      const cjjAbCnt = ((cmp.cjj.state.abTest && cmp.cjj.state.abTest.answers) || []).length;
       lines.push(
         `## 四、CXY × CJJ 双人共识与分歧折中策略`,
+        `- **双人样本覆盖**：CXY（灵感 ${(cmp.cxy.state.inspirations || []).length} 条 · 写实对比 ${cxyAbCnt}/${AB_QUESTIONS.length} · 快刷 ${cxySwipeTotal} 张）｜ CJJ（写实对比 ${cjjAbCnt}/${AB_QUESTIONS.length} · 快刷 ${cjjSwipeTotal} 张）`,
         `- **双人综合最佳折中风格**：${cmp.top4.slice(0, 2).map((r, i) => `#${i + 1} ${r.name}（CXY ${r.cxyScore}% / CJJ ${r.cjjScore}% / 综合 ${r.coupleScore}%）`).join('；')}`,
         `### 共同共识（直接落地）`,
         ...(cmp.consensus.length ? cmp.consensus.map(c => `- **${c.dim}**：${c.choice} → ${c.tip}`) : ['- 双方在当前已完成维度上无冲突，均遵守保留灰砖与防眩暖光底线。']),
