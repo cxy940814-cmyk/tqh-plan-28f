@@ -297,6 +297,7 @@
   let privateDeckLoading = false;
   let privateDeckError = '';
   let swipeDeckFilter = 'auto'; // 'auto' | 'xhs' | 'all' | 'builtin'
+  let swipeFramingQueue = 'wide'; // 'wide' | 'detail'
   const privateImgUrlCache = new Map(); // imgPath -> objectUrl
   const privateImgPending = new Map();  // imgPath -> Promise<string>
 
@@ -318,6 +319,7 @@
     privateDeckLoading = false;
     privateDeckError = '';
     swipeDeckFilter = 'auto';
+    swipeFramingQueue = 'wide';
   }
 
   async function loadPrivateSwipeDeck(force) {
@@ -599,6 +601,174 @@
     return null;
   }
 
+  function mergeUserStates(localSt, remoteSt, userId) {
+    const local = normalizeStateObject(localSt, userId);
+    const remote = normalizeStateObject(remoteSt, userId);
+    const localTs = local.updatedAt ? (Date.parse(local.updatedAt) || 0) : 0;
+    const remoteTs = remote.updatedAt ? (Date.parse(remote.updatedAt) || 0) : 0;
+    const localNewer = localTs > remoteTs;
+    const newer = localNewer ? local : remote;
+
+    // 1. Inspirations: union by id and normalizedUrl, preferring imageDataUrl and more element votes
+    const countElementVotes = item => {
+      if (!item || !item.elements || typeof item.elements !== 'object') return 0;
+      return Object.values(item.elements).filter(el => el && el.vote && el.vote !== 'ignore').length;
+    };
+    const pickBetterInspiration = (a, b) => {
+      const hasImgA = Boolean(a && a.imageDataUrl);
+      const hasImgB = Boolean(b && b.imageDataUrl);
+      const votesA = countElementVotes(a);
+      const votesB = countElementVotes(b);
+      let primary;
+      let secondary;
+      if (hasImgA !== hasImgB) {
+        primary = hasImgA ? a : b;
+        secondary = hasImgA ? b : a;
+      } else if (votesA !== votesB) {
+        primary = votesA > votesB ? a : b;
+        secondary = votesA > votesB ? b : a;
+      } else {
+        primary = localNewer ? a : b;
+        secondary = localNewer ? b : a;
+      }
+      const merged = { ...primary };
+      if (!merged.imageDataUrl && secondary && secondary.imageDataUrl) {
+        merged.imageDataUrl = secondary.imageDataUrl;
+      }
+      if (secondary && secondary.elements && typeof secondary.elements === 'object') {
+        const baseEls = { ...(merged.elements || {}) };
+        if (countElementVotes(secondary) > countElementVotes(primary)) {
+          merged.elements = { ...baseEls, ...secondary.elements };
+        } else {
+          Object.keys(secondary.elements).forEach(k => {
+            const secEl = secondary.elements[k];
+            const curEl = baseEls[k];
+            if (secEl && secEl.vote && secEl.vote !== 'ignore' && (!curEl || !curEl.vote || curEl.vote === 'ignore')) {
+              baseEls[k] = secEl;
+            }
+          });
+          merged.elements = baseEls;
+        }
+      }
+      return merged;
+    };
+
+    const mergedInspirations = [];
+    const inspById = new Map();
+    const inspByUrl = new Map();
+    const ingestInspirations = (list, isLocal) => {
+      (Array.isArray(list) ? list : []).forEach(item => {
+        if (!item || typeof item !== 'object') return;
+        const idKey = item.id ? String(item.id) : '';
+        const urlKey = item.normalizedUrl ? String(item.normalizedUrl) : '';
+        let existingIdx = -1;
+        if (idKey && inspById.has(idKey)) existingIdx = inspById.get(idKey);
+        else if (urlKey && inspByUrl.has(urlKey)) existingIdx = inspByUrl.get(urlKey);
+
+        if (existingIdx >= 0) {
+          const existing = mergedInspirations[existingIdx];
+          const chosen = isLocal ? pickBetterInspiration(item, existing) : pickBetterInspiration(existing, item);
+          mergedInspirations[existingIdx] = chosen;
+          if (chosen.id) inspById.set(String(chosen.id), existingIdx);
+          if (chosen.normalizedUrl) inspByUrl.set(String(chosen.normalizedUrl), existingIdx);
+        } else {
+          const idx = mergedInspirations.length;
+          mergedInspirations.push({ ...item });
+          if (idKey) inspById.set(idKey, idx);
+          if (urlKey) inspByUrl.set(urlKey, idx);
+        }
+      });
+    };
+    ingestInspirations(remote.inspirations, false);
+    ingestInspirations(local.inspirations, true);
+
+    // 2. abTest: keep side with more answers (or newer timestamp if tied), union conflictAnswers
+    const localAns = Array.isArray(local.abTest && local.abTest.answers) ? local.abTest.answers : [];
+    const remoteAns = Array.isArray(remote.abTest && remote.abTest.answers) ? remote.abTest.answers : [];
+    const useLocalAb = localAns.length > remoteAns.length || (localAns.length === remoteAns.length && localNewer);
+    const baseAb = useLocalAb ? local.abTest : remote.abTest;
+    const conflictSet = new Set([
+      ...((remote.abTest && Array.isArray(remote.abTest.conflictAnswers)) ? remote.abTest.conflictAnswers : []),
+      ...((local.abTest && Array.isArray(local.abTest.conflictAnswers)) ? local.abTest.conflictAnswers : [])
+    ]);
+    const mergedAbTest = {
+      step: Number(baseAb && baseAb.step) || 0,
+      answers: Array.isArray(baseAb && baseAb.answers) ? baseAb.answers.slice() : [],
+      conflictAnswers: Array.from(conflictSet)
+    };
+
+    // 3. swipeDeck.history: union by cardId (preserve order, keep latest ts), keep newer blindMode
+    const remoteHist = Array.isArray(remote.swipeDeck && remote.swipeDeck.history) ? remote.swipeDeck.history : [];
+    const localHist = Array.isArray(local.swipeDeck && local.swipeDeck.history) ? local.swipeDeck.history : [];
+    const histOrder = [];
+    const histByCardId = new Map();
+    const ingestHist = (list, isLocal) => {
+      list.forEach(entry => {
+        if (!entry || !entry.cardId) return;
+        const existing = histByCardId.get(entry.cardId);
+        if (!existing) {
+          histOrder.push(entry.cardId);
+          histByCardId.set(entry.cardId, { ...entry });
+        } else {
+          const exTs = existing.ts ? (Date.parse(existing.ts) || 0) : 0;
+          const curTs = entry.ts ? (Date.parse(entry.ts) || 0) : 0;
+          if (curTs > exTs || (curTs === exTs && isLocal && localNewer)) {
+            histByCardId.set(entry.cardId, { ...entry });
+          }
+        }
+      });
+    };
+    ingestHist(remoteHist, false);
+    ingestHist(localHist, true);
+    const mergedSwipeDeck = {
+      history: histOrder.map(id => histByCardId.get(id)),
+      blindMode: (newer.swipeDeck && typeof newer.swipeDeck.blindMode === 'boolean')
+        ? newer.swipeDeck.blindMode
+        : true
+    };
+
+    // 4. customStyles: union by id
+    const csMap = new Map();
+    const csOrder = [];
+    const ingestCustom = (list, overwrite) => {
+      (Array.isArray(list) ? list : []).forEach(cs => {
+        if (!cs) return;
+        const key = cs.id || cs.atlasId || cs.name;
+        if (!key) return;
+        if (!csMap.has(key)) {
+          csOrder.push(key);
+          csMap.set(key, { ...cs });
+        } else if (overwrite) {
+          csMap.set(key, { ...cs });
+        }
+      });
+    };
+    ingestCustom(remote.customStyles, false);
+    ingestCustom(local.customStyles, localNewer);
+    const mergedCustomStyles = csOrder.map(k => csMap.get(k));
+
+    // 5. constraints: take from side with newer updatedAt
+    const mergedConstraints = { ...(newer.constraints || defaultState(userId).constraints) };
+
+    // 6. aiConfig: preserve local apiKey
+    const mergedAiConfig = {
+      ...(newer.aiConfig || defaultState(userId).aiConfig),
+      apiKey: (local.aiConfig && local.aiConfig.apiKey) || (remote.aiConfig && remote.aiConfig.apiKey) || ''
+    };
+
+    return normalizeStateObject({
+      ...newer,
+      userId: userId || newer.userId || '',
+      updatedAt: new Date(Math.max(localTs, remoteTs) || Date.now()).toISOString(),
+      inspirations: mergedInspirations,
+      customStyles: mergedCustomStyles,
+      constraints: mergedConstraints,
+      abTest: mergedAbTest,
+      swipeDeck: mergedSwipeDeck,
+      aiConfig: mergedAiConfig
+    }, userId);
+  }
+
   async function syncFromCloud(userId, opts) {
     const targetUser = userId || currentUser;
     const pat = getPAT();
@@ -625,12 +795,10 @@
         if (state.aiConfig && state.aiConfig.apiKey && (!remoteState.aiConfig || !remoteState.aiConfig.apiKey)) {
           remoteState.aiConfig = { ...remoteState.aiConfig, apiKey: state.aiConfig.apiKey };
         }
-        const remoteTs = remoteState.updatedAt ? Date.parse(remoteState.updatedAt) : 0;
-        const localTs = state.updatedAt ? Date.parse(state.updatedAt) : 0;
         const remoteHasData = hasMeaningfulData(remoteState);
         const localHasData = hasMeaningfulData(state);
 
-        if (remoteHasData && (!localHasData || remoteTs >= localTs || (opts && opts.forceRemote))) {
+        if (remoteHasData && (!localHasData || (opts && opts.forceRemote))) {
           state = remoteState;
           saveState({ skipCloud: true, preserveUpdatedAt: true });
           syncStatus = { state: 'synced', lastSyncedAt: formatHHMM(), error: '' };
@@ -638,7 +806,37 @@
           render();
           if (opts && opts.notify) toast(`已从云端拉取 ${targetUser} 与 ${peerId} 的最新数据`);
           return true;
-        } else if (localHasData && localTs > remoteTs) {
+        } else if (remoteHasData && localHasData) {
+          const merged = mergeUserStates(state, remoteState, targetUser);
+          const comparable = stObj => {
+            const p = buildCloudPayload(stObj, targetUser);
+            return JSON.stringify({
+              inspirations: p.inspirations,
+              customStyles: p.customStyles,
+              constraints: p.constraints,
+              abTest: p.abTest,
+              swipeDeck: p.swipeDeck,
+              aiConfig: p.aiConfig
+            });
+          };
+          const needsPush = comparable(merged) !== comparable(remoteState);
+          if (needsPush) {
+            merged.updatedAt = new Date().toISOString();
+            state = merged;
+            saveState({ skipCloud: true, preserveUpdatedAt: true });
+            render();
+            if (opts && opts.notify) toast('检测到多端增量数据，已字段级无损合并并同步至云端…');
+            return await pushUserToCloud(targetUser, false);
+          } else {
+            state = merged;
+            saveState({ skipCloud: true, preserveUpdatedAt: true });
+            syncStatus = { state: 'synced', lastSyncedAt: formatHHMM(), error: '' };
+            updateHeaderUserPill();
+            render();
+            if (opts && opts.notify) toast(`已从云端拉取 ${targetUser} 与 ${peerId} 的最新数据`);
+            return true;
+          }
+        } else if (localHasData) {
           if (opts && opts.notify) toast('检测到本地数据较新，正在推送至云端…');
           return await pushUserToCloud(targetUser, false);
         }
@@ -1084,12 +1282,26 @@
     return tr;
   }
 
+  const FRAMING_WEIGHTS = {
+    wide:   { warmth: 1.0, wood: 0.8, sofa: 1.0, decor: 1.0, lightTemp: 1.0, style: 1.0 },
+    detail: { warmth: 0.7, wood: 1.2, sofa: 0.3, decor: 0.3, lightTemp: 1.0, style: 0.3 }
+  };
+
+  function getEntryFraming(entry, cardMap) {
+    if (entry && (entry.framing === 'detail' || entry.framing === 'wide')) {
+      return entry.framing;
+    }
+    const card = entry && cardMap && cardMap[entry.cardId];
+    return (card && card.framing === 'detail') ? 'detail' : 'wide';
+  }
+
   function buildSwipeDeckCards(targetState, opts) {
     // 1. 16 张天琴海 28F 灰砖写实摄影卡（左右错开排列，避免同题连续出现）
     const pairLefts = AB_QUESTIONS.map(q => ({
       cardId: 'pair_' + q.id + '_left',
       kind: 'img',
       deckGroup: 'builtin',
+      framing: 'wide',
       img: q.left.img,
       title: q.left.label,
       subtitle: q.title,
@@ -1105,6 +1317,7 @@
         cardId: 'pair_' + q.id + '_right',
         kind: 'img',
         deckGroup: 'builtin',
+        framing: 'wide',
         img: q.right.img,
         title: q.right.label,
         subtitle: q.title,
@@ -1122,6 +1335,7 @@
       cardId: 'style_' + id + '_s' + setIdx,
       kind: 'canvas',
       deckGroup: 'builtin',
+      framing: 'wide',
       styleId: id,
       setIdx,
       title: S[id][0],
@@ -1168,6 +1382,7 @@
           cardId: 'insp_' + item.id,
           kind: 'img',
           deckGroup: 'mine',
+          framing: 'wide',
           img: item.imageDataUrl,
           title: item.title || '我的灵感图',
           subtitle: item.sourceType || '灵感参考',
@@ -1188,6 +1403,7 @@
         kind: 'gh_private_img',
         imgPath: c.imgPath,
         deckGroup: 'xhs',
+        framing: c.framing === 'detail' ? 'detail' : 'wide',
         title: c.title || '小红书实景',
         subtitle: c.sourceLabel || '小红书实景',
         desc: c.author ? '小红书实景 · ' + c.author : (c.sourceLabel || '小红书实景'),
@@ -1203,28 +1419,34 @@
     const activeFilter = (opts && opts.ignoreFilter)
       ? 'all'
       : ((opts && opts.forceFilter) ? opts.forceFilter : getEffectiveSwipeDeckFilter());
+    let fullDeck;
     if (!xhsDeck.length || activeFilter === 'builtin') {
-      return builtinDeck.concat(mineDeck);
-    }
-    if (activeFilter === 'xhs') {
-      return xhsDeck;
+      fullDeck = builtinDeck.concat(mineDeck);
+    } else if (activeFilter === 'xhs') {
+      fullDeck = xhsDeck;
+    } else {
+      // 全部牌堆：每 2 张小红书实景卡交错 1 张内置精选卡，末尾追加个人灵感卡
+      const interleaved = [];
+      let xIdx = 0;
+      let bIdx = 0;
+      while (xIdx < xhsDeck.length || bIdx < builtinDeck.length) {
+        if (xIdx < xhsDeck.length) interleaved.push(xhsDeck[xIdx++]);
+        if (xIdx < xhsDeck.length) interleaved.push(xhsDeck[xIdx++]);
+        if (bIdx < builtinDeck.length) interleaved.push(builtinDeck[bIdx++]);
+      }
+      fullDeck = interleaved.concat(mineDeck);
     }
 
-    // 全部牌堆：每 2 张小红书实景卡交错 1 张内置精选卡，末尾追加个人灵感卡
-    const interleaved = [];
-    let xIdx = 0;
-    let bIdx = 0;
-    while (xIdx < xhsDeck.length || bIdx < builtinDeck.length) {
-      if (xIdx < xhsDeck.length) interleaved.push(xhsDeck[xIdx++]);
-      if (xIdx < xhsDeck.length) interleaved.push(xhsDeck[xIdx++]);
-      if (bIdx < builtinDeck.length) interleaved.push(builtinDeck[bIdx++]);
+    if (opts && opts.ignoreFraming) {
+      return fullDeck;
     }
-    return interleaved.concat(mineDeck);
+    const targetFraming = (opts && opts.forceFraming) ? opts.forceFraming : swipeFramingQueue;
+    return fullDeck.filter(c => (c.framing || 'wide') === targetFraming);
   }
 
   function buildSwipeCardMap(st) {
     const map = {};
-    buildSwipeDeckCards(st, { ignoreFilter: true }).forEach(c => { map[c.cardId] = c; });
+    buildSwipeDeckCards(st, { ignoreFilter: true, ignoreFraming: true }).forEach(c => { map[c.cardId] = c; });
     if (st && Array.isArray(st.inspirations)) {
       st.inspirations.forEach(item => {
         if (!item || item.sourceType === '平面图纸' || !item.imageDataUrl) return;
@@ -1233,6 +1455,7 @@
           map[key] = {
             cardId: key,
             kind: 'img',
+            framing: 'wide',
             img: item.imageDataUrl,
             title: item.title || '灵感图',
             subtitle: item.sourceType || '灵感参考',
@@ -1381,37 +1604,39 @@
         else if (act === 'dislike') dislikeCnt++;
 
         const card = cardMap[entry.cardId];
+        const framing = getEntryFraming(entry, cardMap);
+        const fw = FRAMING_WEIGHTS[framing] || FRAMING_WEIGHTS.wide;
         const styleId = entry.styleId || (card && card.styleId) || null;
         const t = (entry.traits && Object.keys(entry.traits).length ? entry.traits : (card && card.traits)) ||
           (styleId && STYLE_TRAITS[styleId]) || {};
         const isPairCard = String(entry.cardId || '').startsWith('pair_');
         const traitDelta = (act === 'dislike' && !isPairCard) ? (4 * w * 0.35) : (4 * w);
 
-        if (t.warmth === 'warm') pref.warmth.warm += traitDelta;
-        else if (t.warmth === 'neutral') pref.warmth.neutral += traitDelta;
-        else if (t.warmth === 'cool') pref.warmth.cool += traitDelta;
+        if (t.warmth === 'warm') pref.warmth.warm += traitDelta * fw.warmth;
+        else if (t.warmth === 'neutral') pref.warmth.neutral += traitDelta * fw.warmth;
+        else if (t.warmth === 'cool') pref.warmth.cool += traitDelta * fw.warmth;
 
-        if (t.wood === 'dark') pref.wood.dark += traitDelta;
-        else if (t.wood === 'light') pref.wood.light += traitDelta;
-        else if (t.wood === 'none') pref.wood.none += traitDelta;
+        if (t.wood === 'dark') pref.wood.dark += traitDelta * fw.wood;
+        else if (t.wood === 'light') pref.wood.light += traitDelta * fw.wood;
+        else if (t.wood === 'none') pref.wood.none += traitDelta * fw.wood;
 
         if (!isStyleOk) {
-          if (t.sofa === 'fabric_round') pref.sofa.fabric_round += traitDelta;
-          else if (t.sofa === 'leather_straight') pref.sofa.leather_straight += traitDelta;
-          else if (t.sofa === 'minimal_low') pref.sofa.minimal_low += traitDelta;
+          if (t.sofa === 'fabric_round') pref.sofa.fabric_round += traitDelta * fw.sofa;
+          else if (t.sofa === 'leather_straight') pref.sofa.leather_straight += traitDelta * fw.sofa;
+          else if (t.sofa === 'minimal_low') pref.sofa.minimal_low += traitDelta * fw.sofa;
 
-          if (t.decor === 'minimal') pref.decor.minimal += traitDelta;
-          else if (t.decor === 'moderate') pref.decor.moderate += traitDelta;
-          else if (t.decor === 'rich') pref.decor.rich += traitDelta;
+          if (t.decor === 'minimal') pref.decor.minimal += traitDelta * fw.decor;
+          else if (t.decor === 'moderate') pref.decor.moderate += traitDelta * fw.decor;
+          else if (t.decor === 'rich') pref.decor.rich += traitDelta * fw.decor;
         }
 
-        if (t.lightTemp === 'warm') pref.light.warm += traitDelta;
-        else if (t.lightTemp === 'neutral') pref.light.neutral += traitDelta;
+        if (t.lightTemp === 'warm') pref.light.warm += traitDelta * fw.lightTemp;
+        else if (t.lightTemp === 'neutral') pref.light.neutral += traitDelta * fw.lightTemp;
 
         if (styleId) {
-          if (isStyleOk) pref.likedStyleBoost[styleId] = (pref.likedStyleBoost[styleId] || 0) + 1;
-          else if (w > 0) pref.likedStyleBoost[styleId] = (pref.likedStyleBoost[styleId] || 0) + 4 * w;
-          else pref.dislikedStylePenalty[styleId] = (pref.dislikedStylePenalty[styleId] || 0) + 4 * Math.abs(w);
+          if (isStyleOk) pref.likedStyleBoost[styleId] = (pref.likedStyleBoost[styleId] || 0) + 1 * fw.style;
+          else if (w > 0) pref.likedStyleBoost[styleId] = (pref.likedStyleBoost[styleId] || 0) + 4 * w * fw.style;
+          else pref.dislikedStylePenalty[styleId] = (pref.dislikedStylePenalty[styleId] || 0) + 4 * Math.abs(w) * fw.style;
         }
       });
 
@@ -1430,12 +1655,13 @@
 
   function computeSwipeProfile(targetState) {
     const st = targetState || state;
-    const deck = buildSwipeDeckCards(st);
+    const deck = buildSwipeDeckCards(st, { ignoreFraming: true });
     const cardMap = buildSwipeCardMap(st);
     const history = (st && st.swipeDeck && Array.isArray(st.swipeDeck.history)) ? st.swipeDeck.history : [];
     const swipedSet = new Set(history.map(h => h.cardId));
 
     let liked = 0, superliked = 0, styleOk = 0, disliked = 0, skipped = 0;
+    let wideCount = 0, detailCount = 0;
     const scores = {
       warm: 0, neutralCool: 0,
       darkWood: 0, lightNoWood: 0,
@@ -1461,29 +1687,37 @@
       else if (act === 'dislike') disliked++;
 
       const card = cardMap[entry.cardId];
+      const framing = getEntryFraming(entry, cardMap);
+      const fw = FRAMING_WEIGHTS[framing] || FRAMING_WEIGHTS.wide;
+      if (framing === 'detail') detailCount++;
+      else wideCount++;
+
       const styleId = entry.styleId || (card && card.styleId) || null;
       const t = (entry.traits && Object.keys(entry.traits).length ? entry.traits : (card && card.traits)) ||
         (styleId && STYLE_TRAITS[styleId]) || {};
       const isPairCard = String(entry.cardId || '').startsWith('pair_');
       const tw = (act === 'dislike' && !isPairCard) ? (w * 0.35) : w;
 
-      if (t.warmth === 'warm') scores.warm += tw;
-      else if (t.warmth === 'neutral' || t.warmth === 'cool') scores.neutralCool += tw;
+      if (t.warmth === 'warm') scores.warm += tw * fw.warmth;
+      else if (t.warmth === 'neutral' || t.warmth === 'cool') scores.neutralCool += tw * fw.warmth;
 
-      if (t.wood === 'dark') scores.darkWood += tw;
-      else if (t.wood === 'light' || t.wood === 'none') scores.lightNoWood += tw;
+      if (t.wood === 'dark') scores.darkWood += tw * fw.wood;
+      else if (t.wood === 'light' || t.wood === 'none') scores.lightNoWood += tw * fw.wood;
 
       if (!isStyleOk) {
-        if (t.sofa === 'fabric_round') scores.fabricRound += tw;
-        else if (t.sofa === 'leather_straight' || t.sofa === 'minimal_low') scores.leatherLow += tw;
+        if (t.sofa === 'fabric_round') scores.fabricRound += tw * fw.sofa;
+        else if (t.sofa === 'leather_straight' || t.sofa === 'minimal_low') scores.leatherLow += tw * fw.sofa;
 
-        if (t.decor === 'minimal') scores.decorMin += tw;
-        else if (t.decor === 'rich') scores.decorRich += tw;
-        else if (t.decor === 'moderate') { scores.decorMin += 0.25 * tw; scores.decorRich += 0.25 * tw; }
+        if (t.decor === 'minimal') scores.decorMin += tw * fw.decor;
+        else if (t.decor === 'rich') scores.decorRich += tw * fw.decor;
+        else if (t.decor === 'moderate') {
+          scores.decorMin += 0.25 * tw * fw.decor;
+          scores.decorRich += 0.25 * tw * fw.decor;
+        }
       }
 
-      if (t.lightTemp === 'warm') scores.lightWarm += tw;
-      else if (t.lightTemp === 'neutral') scores.lightNeutral += tw;
+      if (t.lightTemp === 'warm') scores.lightWarm += tw * fw.lightTemp;
+      else if (t.lightTemp === 'neutral') scores.lightNeutral += tw * fw.lightTemp;
 
       const tags = (Array.isArray(entry.tags) && entry.tags.length ? entry.tags : (card && card.tags)) || [];
       tags.forEach(tag => {
@@ -1534,6 +1768,8 @@
     return {
       total,
       deckTotal: deck.length,
+      wideCount,
+      detailCount,
       liked,
       superliked,
       styleOk,
@@ -3429,6 +3665,7 @@
         cardId: nextCard.cardId,
         action: 'skip',
         decision: 'skip',
+        framing: nextCard.framing || 'wide',
         ts: new Date().toISOString(),
         traits: {},
         styleId: null,
@@ -3442,6 +3679,7 @@
     sd.history.push({
       cardId: nextCard.cardId,
       action: decision,
+      framing: nextCard.framing || 'wide',
       ts: new Date().toISOString(),
       styleId: nextCard.styleId || null,
       title: nextCard.title,
@@ -3460,21 +3698,41 @@
       toast('还没有可撤回的快刷记录');
       return;
     }
-    sd.history.pop();
+    const cardMap = buildSwipeCardMap(state);
+    let targetIdx = -1;
+    for (let i = sd.history.length - 1; i >= 0; i--) {
+      if (getEntryFraming(sd.history[i], cardMap) === swipeFramingQueue) {
+        targetIdx = i;
+        break;
+      }
+    }
+    if (targetIdx === -1) {
+      targetIdx = sd.history.length - 1;
+    }
+    const removed = sd.history[targetIdx];
+    const removedFraming = getEntryFraming(removed, cardMap);
+    sd.history.splice(targetIdx, 1);
     saveState();
     render();
-    toast('已撤回上一张卡片');
+    toast(`已撤回上一张${removedFraming === 'detail' ? '局部特写' : '全屋广角'}卡片`);
   }
 
   function resetSwipe() {
     if (!requireLoginForEdit('清空快刷记录')) return;
     const sd = getSwipeDeckState(state);
     if (!sd.history.length) return;
-    if (!confirm('确认清空当前账号的全部快刷训练记录并重新开始吗？')) return;
-    sd.history = [];
+    const cardMap = buildSwipeCardMap(state);
+    const queueLabel = swipeFramingQueue === 'detail' ? '「局部特写专场」' : '「全屋广角主队列」';
+    const queueCount = sd.history.filter(h => getEntryFraming(h, cardMap) === swipeFramingQueue).length;
+    if (!queueCount) {
+      toast(`当前${queueLabel}还没有已刷记录`);
+      return;
+    }
+    if (!confirm(`确认仅清空${queueLabel}的 ${queueCount} 条快刷记录并重新开始吗？（另一队列的记录会完整保留）`)) return;
+    sd.history = sd.history.filter(h => getEntryFraming(h, cardMap) !== swipeFramingQueue);
     saveState();
     render();
-    toast('已清空快刷记录，可以重新开始训练');
+    toast(`已清空${queueLabel}记录，另一队列已完整保留`);
   }
 
   function toggleSwipeBlindMode() {
@@ -3492,6 +3750,11 @@
 
   function setSwipeDeckFilter(filter) {
     swipeDeckFilter = ['auto', 'all', 'xhs', 'builtin'].includes(filter) ? filter : 'auto';
+    render();
+  }
+
+  function setSwipeFramingQueue(queue) {
+    swipeFramingQueue = queue === 'detail' ? 'detail' : 'wide';
     render();
   }
 
@@ -3565,7 +3828,7 @@
         <div class="row" style="flex-wrap:wrap;gap:8px">
           <div>
             <strong style="font-size:16px">${esc(title)}</strong>
-            <div style="font-size:12px;color:var(--adv-muted)">已刷 ${profile.total} / ${profile.deckTotal} 张 · 置信度 ${profile.confidencePct}%</div>
+            <div style="font-size:12px;color:var(--adv-muted)">已刷 ${profile.total} / ${profile.deckTotal} 张${profile.detailCount ? `（广角 ${profile.wideCount} · 特写 ${profile.detailCount}）` : ''} · 置信度 ${profile.confidencePct}%</div>
           </div>
           <div class="adv-inline">
             <span class="pill pill-green">♡ 喜欢 ${profile.liked}</span>
@@ -3731,13 +3994,20 @@
     } else {
       const sd = getSwipeDeckState(state);
       const deck = buildSwipeDeckCards(state);
+      const wideDeck = buildSwipeDeckCards(state, { forceFraming: 'wide' });
+      const detailDeck = buildSwipeDeckCards(state, { forceFraming: 'detail' });
       const swipedSet = new Set(sd.history.map(h => h.cardId));
+      const wideTotal = wideDeck.length;
+      const wideDone = wideDeck.filter(c => swipedSet.has(c.cardId)).length;
+      const detailTotal = detailDeck.length;
+      const detailDone = detailDeck.filter(c => swipedSet.has(c.cardId)).length;
+      const queueDone = swipeFramingQueue === 'detail' ? detailDone : wideDone;
       const remainingCards = deck.filter(c => !swipedSet.has(c.cardId));
       const topCard = remainingCards[0] || null;
       const nextCard = remainingCards[1] || null;
       const profile = computeSwipeProfile(state);
       const likedItems = getLikedSwipeItems(state);
-      const cardNumber = sd.history.length + 1;
+      const cardNumber = queueDone + 1;
 
       const renderCardInner = (card, isTop) => {
         const cardIndex = isTop ? cardNumber : cardNumber + 1;
@@ -3773,8 +4043,8 @@
       const hasPrivateDeck = !!(privateDeckCatalog && Array.isArray(privateDeckCatalog.cards) && privateDeckCatalog.cards.length);
       const effectiveFilter = getEffectiveSwipeDeckFilter();
       const xhsCount = hasPrivateDeck ? privateDeckCatalog.cards.length : 0;
-      const allCount = buildSwipeDeckCards(state, { ignoreFilter: true }).length;
-      const builtinCount = buildSwipeDeckCards(state, { forceFilter: 'builtin' }).length;
+      const allCount = buildSwipeDeckCards(state, { ignoreFilter: true, ignoreFraming: true }).length;
+      const builtinCount = buildSwipeDeckCards(state, { forceFilter: 'builtin', ignoreFraming: true }).length;
       const deckFilterRowHtml = hasPrivateDeck
         ? `
           <div class="adv-inline" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-border);flex-wrap:wrap;gap:6px">
@@ -3794,7 +4064,26 @@
               ? `<div class="adv-inline" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-border)"><button type="button" class="btn-xs" onclick="RoomAdvisor.loadPrivateSwipeDeck(true)">⚠️ 私有实景牌堆加载失败（点击重试）</button></div>`
               : '')));
 
+      const framingQueueTabsHtml = `
+        <div class="plan-tabs" role="tablist" style="margin-bottom:14px">
+          <button class="${swipeFramingQueue === 'wide' ? 'on' : ''}" role="tab" onclick="RoomAdvisor.setSwipeFramingQueue('wide')">📐 全屋广角主队列 (${wideDone}/${wideTotal})</button>
+          <button class="${swipeFramingQueue === 'detail' ? 'on' : ''}" role="tab" onclick="RoomAdvisor.setSwipeFramingQueue('detail')">🔍 局部特写专场 (${detailDone}/${detailTotal})</button>
+        </div>`;
+
+      const ruleTipText = swipeFramingQueue === 'detail'
+        ? '🔍 局部特写口诀：忽略空间大小，只看「木色、材质、柜体与灯光质感」喜不喜欢（特写队列重点计入木色与灯光权重，不误杀整体风格）。'
+        : '💡 全屋广角口诀：只看「愿不愿意每天住进这间客厅」——整体顺眼右滑，风格对但搭配一般点「方向对·搭配差」，整体不喜欢左滑。';
+
+      const otherQueueKey = swipeFramingQueue === 'detail' ? 'wide' : 'detail';
+      const otherQueueLabel = swipeFramingQueue === 'detail'
+        ? `切换到 📐 全屋广角主队列 (${wideDone}/${wideTotal})`
+        : `切换到 🔍 局部特写专场 (${detailDone}/${detailTotal})`;
+      const otherQueueHasRemaining = swipeFramingQueue === 'detail'
+        ? wideDone < wideTotal
+        : detailDone < detailTotal;
+
       bodyHtml = `
+        ${framingQueueTabsHtml}
         <div class="adv-box" style="margin-bottom:14px">
           <div class="row" style="flex-wrap:wrap;gap:10px;align-items:center">
             <label class="adv-inline" style="cursor:pointer;font-size:13.5px;font-weight:600">
@@ -3802,10 +4091,10 @@
               <span>盲测模式（隐藏风格名，凭第一眼直觉刷）</span>
             </label>
             <div class="adv-inline">
-              <span class="pill pill-terra">已刷 ${profile.total} / ${deck.length}</span>
+              <span class="pill pill-terra">当前队列 ${queueDone} / ${deck.length}</span>
               <button class="btn-xs" onclick="RoomAdvisor.swipeCard('skip')" title="快捷键 S · 跳过广告/文字多的干扰图，不计入偏好" ${topCard ? '' : 'disabled'}>🚫 干扰图跳过</button>
               <button class="btn-xs" onclick="RoomAdvisor.undoSwipe()" ${sd.history.length ? '' : 'disabled'}>↩ 撤回上一张</button>
-              <button class="btn-xs btn-danger" onclick="RoomAdvisor.resetSwipe()" ${sd.history.length ? '' : 'disabled'}>清空重刷</button>
+              <button class="btn-xs btn-danger" onclick="RoomAdvisor.resetSwipe()" ${queueDone ? '' : 'disabled'}>清空当前队列</button>
             </div>
           </div>
           ${deckFilterRowHtml}
@@ -3813,7 +4102,7 @@
 
         <div class="swipe-layout">
           <div class="swipe-stage">
-            <div class="swipe-rule-tip">💡 判断口诀：只看「愿不愿意每天住进去」——整体顺眼右滑，风格对但具体搭配一般点「方向对·搭配差」，整体不喜欢左滑。</div>
+            <div class="swipe-rule-tip">${ruleTipText}</div>
             ${topCard ? `
               <div class="swipe-card-stack">
                 ${nextCard ? `<div class="swipe-card is-next">${renderCardInner(nextCard, false)}</div>` : ''}
@@ -3829,18 +4118,28 @@
               <div style="font-size:12px;color:var(--adv-muted);text-align:center">
                 支持触屏/鼠标拖拽卡片，或按键盘 ← 不喜欢 · → 喜欢 · ↑ 超喜欢 · ↓ 方向对·搭配差 · S 跳过干扰图 · Z 撤回
               </div>
-            ` : `
+            ` : (deck.length === 0 ? `
               <div style="text-align:center;padding:42px 18px">
-                <span class="pill pill-green" style="margin-bottom:10px">全部 ${deck.length} 张卡片已完成</span>
-                <h3>🎉 快刷直觉画像已完整建立</h3>
-                <p style="font-size:13.5px;margin:8px 0 18px">你的每一次左滑/右滑/超喜欢均已实时写入个人推荐引擎与双人折中模型。</p>
+                <span class="pill pill-muted" style="margin-bottom:10px">当前牌堆暂无局部特写卡片</span>
+                <h3>🔍 当前牌堆来源没有「局部特写」卡片</h3>
+                <p style="font-size:13.5px;margin:8px 0 18px">局部特写卡片来自私有小红书高清实景牌堆，可先刷全屋广角主队列，或切换上方牌堆来源为「高清实景牌堆」。</p>
                 <div class="adv-inline" style="justify-content:center">
-                  <button class="solid" onclick="go('plan')">进入「我的方案」查看完整推荐 →</button>
-                  <button class="soft" onclick="RoomAdvisor.undoSwipe()">↩ 撤回上一张</button>
-                  <button class="soft" onclick="RoomAdvisor.resetSwipe()">清空重刷</button>
+                  <button class="solid" onclick="RoomAdvisor.setSwipeFramingQueue('wide')">📐 返回全屋广角主队列 (${wideDone}/${wideTotal})</button>
                 </div>
               </div>
-            `}
+            ` : `
+              <div style="text-align:center;padding:42px 18px">
+                <span class="pill pill-green" style="margin-bottom:10px">当前队列全部 ${deck.length} 张卡片已完成</span>
+                <h3>🎉 ${swipeFramingQueue === 'detail' ? '局部特写专场' : '全屋广角主队列'}已全部刷完</h3>
+                <p style="font-size:13.5px;margin:8px 0 18px">你的每一次左滑/右滑/超喜欢均已按构图权重实时写入个人推荐引擎与双人折中模型。</p>
+                <div class="adv-inline" style="justify-content:center;flex-wrap:wrap;gap:8px">
+                  ${otherQueueHasRemaining ? `<button class="solid" onclick="RoomAdvisor.setSwipeFramingQueue('${otherQueueKey}')">${otherQueueLabel} →</button>` : ''}
+                  <button class="${otherQueueHasRemaining ? 'soft' : 'solid'}" onclick="go('plan')">进入「我的方案」查看完整推荐 →</button>
+                  <button class="soft" onclick="RoomAdvisor.undoSwipe()">↩ 撤回上一张</button>
+                  <button class="soft" onclick="RoomAdvisor.resetSwipe()">清空当前队列</button>
+                </div>
+              </div>
+            `)}
           </div>
 
           ${renderSwipeRadarCard(profile, { title: `${selfId} 实时偏好画像雷达`, blindMode: sd.blindMode })}
@@ -5235,6 +5534,8 @@
     },
     setSwipeScope,
     setSwipeDeckFilter,
+    setSwipeFramingQueue,
+    mergeUserStates,
     loadPrivateSwipeDeck,
     getPrivateDeckInfo: () => ({
       loaded: !!privateDeckCatalog,
