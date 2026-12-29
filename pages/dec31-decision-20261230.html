@@ -1,0 +1,2258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12.31 国补节点与家电采购决策专刊 · 国贸天琴海 28F</title>
+  <link rel="stylesheet" href="../assets/tqh-theme.css">
+  <script src="../assets/tqh-embed.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 64px;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      background: var(--tqh-bg);
+      color: var(--tqh-ink);
+      font: 14.5px/1.68 var(--tqh-font-sans);
+      overflow-x: clip;
+    }
+
+    /* Standalone topbar (auto-hidden inside portal iframe) */
+    .standalone-bar {
+      background: rgba(246, 245, 240, 0.95);
+      border-bottom: 1px solid var(--tqh-border);
+    }
+    .standalone-inner {
+      max-width: var(--tqh-container);
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      font-family: var(--tqh-font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--tqh-primary);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+    .standalone-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Sticky jump navigation */
+    .jump-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--tqh-border);
+    }
+    .jump-inner {
+      max-width: var(--tqh-container);
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .jump-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .jump-links::-webkit-scrollbar { display: none; }
+    .jump-links a {
+      text-decoration: none;
+      color: var(--tqh-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .jump-links a:hover {
+      color: var(--tqh-primary);
+      background: var(--tqh-primary-soft);
+      border-color: rgba(21, 62, 56, 0.16);
+    }
+    .save-status {
+      font-size: 11.5px;
+      color: var(--tqh-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Main container */
+    main {
+      max-width: var(--tqh-container);
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    html.tqh-embedded main {
+      padding-top: 14px;
+      padding-bottom: 36px;
+    }
+
+    /* Typography & common utilities */
+    h1, h2, h3, h4, p { margin: 0; }
+    h1 {
+      font-size: clamp(22px, 2.8vw, 30px);
+      line-height: 1.26;
+      color: var(--tqh-primary);
+      font-weight: 700;
+    }
+    h2 {
+      font-size: clamp(18.5px, 2.2vw, 23px);
+      line-height: 1.32;
+      color: var(--tqh-primary);
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 15.5px;
+      line-height: 1.38;
+      color: var(--tqh-primary);
+      font-weight: 700;
+    }
+    code {
+      background: var(--tqh-surface-soft);
+      color: var(--tqh-primary);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+    button, input, select {
+      font: inherit;
+      accent-color: var(--tqh-primary);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--tqh-border-strong);
+      border-radius: var(--tqh-radius-sm);
+      padding: 7px 13px;
+      background: var(--tqh-surface);
+      color: var(--tqh-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--tqh-primary-soft);
+      border-color: var(--tqh-primary);
+    }
+    .btn-primary {
+      background: var(--tqh-primary);
+      border-color: var(--tqh-primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--tqh-primary-hover);
+      border-color: var(--tqh-primary-hover);
+      color: #ffffff;
+    }
+    .btn-accent {
+      background: var(--tqh-accent);
+      border-color: var(--tqh-accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover {
+      background: var(--tqh-accent-hover);
+      border-color: var(--tqh-accent-hover);
+      color: #ffffff;
+    }
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 12px;
+      border-radius: 999px;
+    }
+
+    /* Section shell */
+    .sec-card {
+      background: var(--tqh-surface);
+      border: 1px solid var(--tqh-border);
+      border-radius: var(--tqh-radius);
+      box-shadow: var(--tqh-shadow);
+      padding: 20px 22px;
+      min-width: 0;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--tqh-border);
+    }
+    .sec-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--tqh-accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .sec-sub {
+      font-size: 13px;
+      color: var(--tqh-muted);
+      margin-top: 4px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--tqh-ok-soft); color: var(--tqh-ok); border: 1px solid rgba(31, 109, 82, 0.24); }
+    .badge-warn { background: var(--tqh-warn-soft); color: var(--tqh-warn); border: 1px solid rgba(176, 110, 38, 0.28); }
+    .badge-bad { background: var(--tqh-bad-soft); color: var(--tqh-bad); border: 1px solid rgba(181, 63, 52, 0.26); }
+    .badge-primary { background: var(--tqh-primary-soft); color: var(--tqh-primary); border: 1px solid rgba(21, 62, 56, 0.2); }
+    .badge-accent { background: var(--tqh-accent-soft); color: var(--tqh-accent); border: 1px solid rgba(168, 111, 68, 0.28); }
+
+    /* Hero Masthead */
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #faf8f2 100%);
+      border: 1px solid var(--tqh-border);
+      border-top: 3px solid var(--tqh-accent);
+      border-radius: var(--tqh-radius);
+      box-shadow: var(--tqh-shadow);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .hero-desc {
+      color: var(--tqh-muted);
+      font-size: 13.5px;
+      margin-top: 6px;
+      max-width: 820px;
+    }
+    .hero-desc strong { color: var(--tqh-primary); }
+
+    /* Verdict 3-column grid */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .verdict-box {
+      border-radius: 12px;
+      padding: 14px 15px;
+      border: 1px solid var(--tqh-border);
+      background: var(--tqh-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+    .verdict-box.is-ok { border-left: 4px solid var(--tqh-ok); background: #f8fcf9; }
+    .verdict-box.is-warn { border-left: 4px solid var(--tqh-warn); background: #fdfaf4; }
+    .verdict-box.is-bad { border-left: 4px solid var(--tqh-bad); background: #fdf7f6; }
+    .verdict-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--tqh-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .verdict-body {
+      font-size: 13px;
+      color: var(--tqh-ink);
+      line-height: 1.6;
+    }
+    .verdict-body strong { color: var(--tqh-primary); }
+
+    /* Compliance Alert Strip */
+    .alert-strip {
+      border-radius: 12px;
+      padding: 13px 15px;
+      border: 1px solid rgba(181, 63, 52, 0.3);
+      background: var(--tqh-bad-soft);
+      color: #6b221b;
+      font-size: 13px;
+      line-height: 1.62;
+    }
+    .alert-strip strong { color: #8c231a; }
+
+    /* CloudPay 30s Check Box */
+    .cloudpay-box {
+      border-radius: 12px;
+      border: 1px solid rgba(21, 62, 56, 0.22);
+      background: linear-gradient(180deg, #f3f7f5 0%, #ffffff 100%);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .step-item {
+      background: #ffffff;
+      border: 1px solid var(--tqh-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      min-width: 0;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tqh-accent);
+      margin-bottom: 3px;
+    }
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .scenario-card {
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.8px;
+      border: 1px solid var(--tqh-border);
+      background: #ffffff;
+    }
+    .scenario-card.sc-a { border-left: 3px solid var(--tqh-ok); }
+    .scenario-card.sc-b { border-left: 3px solid var(--tqh-bad); }
+
+    /* Interactive Calculator */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill-btn {
+      border: 1px solid var(--tqh-border-strong);
+      background: var(--tqh-surface-soft);
+      color: var(--tqh-ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--tqh-primary);
+      color: var(--tqh-primary);
+      background: var(--tqh-primary-soft);
+    }
+    .pill-btn.active {
+      background: var(--tqh-primary);
+      border-color: var(--tqh-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(21, 62, 56, 0.2);
+    }
+    .preset-btn {
+      border: 1px solid var(--tqh-border);
+      background: #ffffff;
+      color: var(--tqh-ink);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover {
+      border-color: var(--tqh-accent);
+      color: var(--tqh-accent);
+      background: var(--tqh-accent-soft);
+    }
+    .preset-btn.active {
+      border-color: var(--tqh-accent);
+      background: var(--tqh-accent);
+      color: #ffffff;
+    }
+
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 16px;
+      margin-top: 14px;
+      align-items: start;
+    }
+    .calc-panel {
+      background: var(--tqh-bg);
+      border: 1px solid var(--tqh-border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .field label {
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--tqh-muted);
+    }
+    .field input[type="number"] {
+      width: 100%;
+      height: 40px;
+      padding: 0 11px;
+      border: 1px solid var(--tqh-border-strong);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--tqh-ink);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .field input[type="range"] {
+      width: 100%;
+      margin: 4px 0 0;
+      cursor: pointer;
+    }
+    .anchor-note {
+      background: var(--tqh-accent-soft);
+      border: 1px solid rgba(168, 111, 68, 0.28);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: #6b4122;
+      line-height: 1.55;
+    }
+    .voucher-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .voucher-opt {
+      flex: 1 1 180px;
+      border: 1px solid var(--tqh-border-strong);
+      border-radius: 10px;
+      padding: 8px 11px;
+      background: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--tqh-ink);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .voucher-opt.active {
+      border-color: var(--tqh-primary);
+      background: var(--tqh-primary-soft);
+      color: var(--tqh-primary);
+    }
+    .check-inline {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--tqh-ink);
+      cursor: pointer;
+      background: #ffffff;
+      border: 1px solid var(--tqh-border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .check-inline input { margin-top: 3px; flex-shrink: 0; }
+
+    /* Calculator Output Card */
+    .result-card {
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 2px solid var(--tqh-border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .result-card.light-green { border-color: var(--tqh-ok); background: linear-gradient(180deg, #eff8f3 0%, #ffffff 65%); }
+    .result-card.light-yellow { border-color: var(--tqh-warn); background: linear-gradient(180deg, #fdf5e8 0%, #ffffff 65%); }
+    .result-card.light-red { border-color: var(--tqh-bad); background: linear-gradient(180deg, #fcf0ee 0%, #ffffff 65%); }
+
+    .light-headline {
+      font-family: var(--tqh-font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .light-green .light-headline { color: var(--tqh-ok); }
+    .light-yellow .light-headline { color: var(--tqh-warn); }
+    .light-red .light-headline { color: var(--tqh-bad); }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .metric-box {
+      background: var(--tqh-surface-soft);
+      border: 1px solid var(--tqh-border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .metric-label { font-size: 11.5px; color: var(--tqh-muted); }
+    .metric-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--tqh-primary);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-val.pos { color: var(--tqh-ok); }
+    .metric-val.neg { color: var(--tqh-bad); }
+
+    .result-reason {
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--tqh-ink);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--tqh-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .threshold-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    /* 9 Models Review Cards */
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .model-card {
+      border: 1px solid var(--tqh-border);
+      border-radius: 13px;
+      background: #ffffff;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .model-card:hover {
+      border-color: var(--tqh-border-strong);
+      box-shadow: var(--tqh-shadow-md);
+    }
+    .model-card[hidden] { display: none !important; }
+    .model-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--tqh-border);
+      padding-bottom: 9px;
+    }
+    .model-name {
+      font-family: var(--tqh-font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--tqh-primary);
+      line-height: 1.3;
+    }
+    .model-code {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--tqh-muted);
+    }
+    .model-specs {
+      background: var(--tqh-surface-soft);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12.2px;
+      color: var(--tqh-ink);
+      line-height: 1.52;
+    }
+    .price-strip {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #f4f8f6;
+      border: 1px solid rgba(21, 62, 56, 0.14);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+    .price-main {
+      font-weight: 800;
+      color: var(--tqh-primary);
+      font-size: 14px;
+    }
+    .price-sub {
+      font-size: 11.5px;
+      color: var(--tqh-muted);
+    }
+    .review-block {
+      font-size: 12.6px;
+      line-height: 1.56;
+    }
+    .review-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .review-label.pro { color: var(--tqh-ok); }
+    .review-label.con { color: var(--tqh-bad); }
+    .review-block ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .review-block li {
+      margin-bottom: 4px;
+    }
+    .review-block li:last-child { margin-bottom: 0; }
+    .mask-tip {
+      margin-top: auto;
+      background: var(--tqh-accent-soft);
+      border-left: 3px solid var(--tqh-accent);
+      border-radius: 0 8px 8px 0;
+      padding: 8px 10px;
+      font-size: 12.2px;
+      color: #623c1f;
+      line-height: 1.52;
+    }
+
+    /* 3-Min SOP & Red-Yellow-Green Table */
+    .ask-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .ask-card {
+      background: var(--tqh-surface-soft);
+      border: 1px solid var(--tqh-border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.8px;
+      line-height: 1.58;
+    }
+    .ask-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--tqh-accent);
+      margin-bottom: 4px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--tqh-border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    table.decision-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 13px;
+    }
+    table.decision-tbl th, table.decision-tbl td {
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--tqh-border);
+      line-height: 1.58;
+    }
+    table.decision-tbl tr:last-child td { border-bottom: 0; }
+    table.decision-tbl th {
+      background: var(--tqh-surface-soft);
+      color: var(--tqh-primary);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    .row-green td:first-child { border-left: 4px solid var(--tqh-ok); }
+    .row-yellow td:first-child { border-left: 4px solid var(--tqh-warn); }
+    .row-red td:first-child { border-left: 4px solid var(--tqh-bad); background: #fef9f8; }
+
+    /* 6 Iron Clauses */
+    .clause-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0 12px;
+    }
+    .clause-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .clause-item {
+      border: 1px solid var(--tqh-border);
+      border-radius: 12px;
+      background: #fcfbf7;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .clause-item.checked {
+      border-color: var(--tqh-ok);
+      background: #f2f9f5;
+    }
+    .clause-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .clause-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tqh-primary);
+      margin-bottom: 4px;
+    }
+    .clause-text {
+      font-size: 12.6px;
+      color: var(--tqh-ink);
+      line-height: 1.58;
+    }
+
+    /* March Roadmap & 28F Inspection Checklist */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .roadmap-col {
+      border: 1px solid var(--tqh-border);
+      border-radius: 12px;
+      background: var(--tqh-bg);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .check-card {
+      background: #ffffff;
+      border: 1px solid var(--tqh-border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.7px;
+      line-height: 1.56;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .check-card.checked {
+      border-color: var(--tqh-ok);
+      background: #f3faf6;
+    }
+    .check-card input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--tqh-muted);
+      padding: 6px 0 12px;
+      line-height: 1.65;
+    }
+
+    /* Copy toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--tqh-primary);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(21, 62, 56, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 980px) {
+      .verdict-grid,
+      .model-grid,
+      .roadmap-grid,
+      .ask-grid {
+        grid-template-columns: 1fr;
+      }
+      .calc-layout,
+      .clause-list,
+      .scenario-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      main {
+        padding: 14px 12px 40px;
+        gap: 16px;
+      }
+      .sec-card, .hero-card {
+        padding: 15px 14px;
+      }
+      .jump-inner {
+        padding: 7px 12px;
+      }
+      .save-status {
+        display: none;
+      }
+      .field-grid,
+      .metric-row,
+      .step-strip {
+        grid-template-columns: 1fr;
+      }
+      table.decision-tbl {
+        min-width: 540px;
+        font-size: 12.2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="standalone-bar tqh-embed-hide">
+    <div class="standalone-inner">
+      <a class="brand-link" href="../index.html">国贸天琴海 28F · 家装工作台</a>
+      <div class="standalone-actions">
+        <a class="btn btn-sm" href="total-budget.html">← 全屋总账试算</a>
+        <a class="btn btn-sm" href="checklist.html">现场复尺单</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="jump-bar" aria-label="专刊章节跳转">
+    <div class="jump-inner">
+      <div class="jump-links">
+        <a href="#sec-verdict">① 终极裁决与云闪付复核</a>
+        <a href="#sec-calc">② 线下临界算价器</a>
+        <a href="#sec-models">③ 九款机型口碑与防马甲</a>
+        <a href="#sec-clauses">④ 谈单红绿灯与公章条款</a>
+        <a href="#sec-roadmap">⑤ 三月路线与 28F 验机</a>
+      </div>
+      <span class="save-status" id="saveStatus">勾选已自动保存</span>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ================= MODULE 1: VERDICT & CLOUDPAY CHECK ================= -->
+    <section id="sec-verdict" class="hero-card">
+      <div class="hero-top">
+        <div>
+          <div class="hero-meta-row">
+            <span class="badge badge-primary">2026-12-30 决策专刊</span>
+            <span class="badge badge-accent">厦门收官 · 2027 新政核验</span>
+            <span class="badge badge-warn">预计 2027 年 3 月进场</span>
+          </div>
+          <h1>12.31 国补收官与家电采购终极裁决</h1>
+          <p class="hero-desc">
+            依据 <strong>发改环资〔2026〕1897 号文</strong>（2027 冰洗视退出全国统补，<strong>扫地机器人首次入补、1 级水效马桶保留统补</strong>）及厦门市商务局收官硬规（<strong>12-31 开票 / 2027-01-15 强制实物交付并拍 SN 码核销</strong>）：对未收房复尺的天琴海 28F，<strong>默认全品类等 3 月</strong>；唯一极窄例外仅限“明早确认有干衣机券 + 双票拆单 + 击穿绿灯底价 + 公章全签条款”的洗烘纯双机。
+          </p>
+        </div>
+      </div>
+
+      <div class="verdict-grid">
+        <article class="verdict-box is-ok">
+          <div class="verdict-title">
+            <span>稳等 2027 年 3 月</span>
+            <span class="badge badge-ok">坚决 ¥0 不抢</span>
+          </div>
+          <div class="verdict-body">
+            <strong>扫地机（石头 G30）+ 双智能马桶</strong>：2027 全国统补直接利好（G30 补 15% 顶 ¥500；两台 1 级水效马桶夫妻分买合补最高 ¥1,000）。<br>
+            <strong>蒸烤箱 + 20L 微波炉</strong>：2026/2027 均无国补，无抢单窗口。<br>
+            <strong>客厅彩电（75″/85″）</strong>：未清场贴框定尺 + 3 月 AWE 换代降价抹平国补 + 85″ 二次搬运破屏与坏点抽奖风险极高，坚决不碰。
+          </div>
+        </article>
+
+        <article class="verdict-box is-warn">
+          <div class="verdict-title">
+            <span>唯一极窄可谈窗口</span>
+            <span class="badge badge-warn">仅限洗烘纯双机</span>
+          </div>
+          <div class="verdict-body">
+            <strong>海尔云溪 4.0 77E / 583 · 卡萨帝揽光 10kg WB</strong>：阳台东端北列叠放尺寸确定度高。<br>
+            仅当<strong>同时满足</strong>：明早确认厦门干衣机券有余量 + 机型带 13 位国标码入白名单 + <strong>拆两笔独立订单开两张发票吃双 15%</strong> + 价格击穿下方算价器绿灯线 + 盖门店公章签全书面条款才考虑；若仅能单洗补（仅省 ¥480–¥825），直接转身等 3 月。
+          </div>
+        </article>
+
+        <article class="verdict-box is-bad">
+          <div class="verdict-title">
+            <span>默认不锁 · 高危慎碰</span>
+            <span class="badge badge-bad">905mm 冰箱</span>
+          </div>
+          <div class="verdict-body">
+            <strong>海尔和悦 625L（905mm 宽）</strong>：玄关北墙扣门吸尚未激光复尺（须 ≥915mm，加围板 ≥955mm），跨年装不进退单会致国补蒸发；且已核实为<strong>单蒸发器无制冰 + 2026.11 传下市换代</strong>。<br>
+            绝不单锁冰箱；仅在冰洗联购冰箱压到极低价且<strong>公章签死第 4 条（&lt;915mm 无损换 892mm）</strong>时才作特例评估。
+          </div>
+        </article>
+      </div>
+
+      <div class="alert-strip">
+        <strong>⚠️ 线下寄存两大现实雷区（真实买单踩坑实锤）：</strong>
+        ① <strong>库存挪卖断货只退款</strong>：部分线下大卖场收全款寄存后先把库存卖给现款客户，次年 3 月提货告知停产断货、仅原路退本金（痛失国补 + 白压 2.5 个月资金）；
+        ② <strong>提前拆箱拍 SN 码 = 彻底失权</strong>：厦门规定最迟 <strong>2027-01-15</strong> 实物交付采 SN 码并严禁滞留订单与伪造签收；一旦提前拆箱激活 SN 码，<strong>直接丧失 7 天无理由退货权</strong>，且 15 天换新与三包质保自 1 月起算，3 月入住通电若遇烘干机报错、电视坏点抽奖等开箱即坏（DOA）故障，<strong>只能维修不能换新</strong>！
+      </div>
+
+      <!-- CloudPay 30s Check -->
+      <div class="cloudpay-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h3>📱 明早 9:00 后 30 秒必查：厦门云闪付「智能干衣机」券入口谜底</h3>
+            <p class="sec-sub" style="margin-top:3px;">
+              国家“家电以旧换新”确仅含 6 类大家电（冰/洗/视/空/电脑/热水器，15% 封顶 ¥1,500）；<strong>智能干衣机藏在厦门地方二级「智能家居产品购新补贴」专区</strong>（<code>厦商务〔2026〕68/175号</code> 及 2026.08 扩围，同享 15% 封顶 ¥1,500）。23:00 没看到主因进错专区 + 恰逢每日领券截止（常规 9:00–23:00）。
+            </p>
+          </div>
+          <span class="badge badge-primary">开票截止 2026-12-31</span>
+        </div>
+
+        <div class="step-strip">
+          <div class="step-item">
+            <span class="step-num">STEP 1 · 定位</span>
+            <div>打开 <strong>云闪付 App</strong>，左上角确认定位切换为 <strong>厦门</strong>（9:00 后刷新）。</div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">STEP 2 · 搜索</span>
+            <div>顶部搜索栏直接搜 <strong>「厦门以旧换新」</strong> 或 <strong>「智能家居」</strong>。</div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">STEP 3 · 进二级专区</span>
+            <div>跳过国家 6 类入口，点进 <strong>「智能家居产品购新补贴」</strong> 专区（核对线上/线下通道）。</div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">STEP 4 · 查余券与编码</span>
+            <div>查看 <strong>「智能干衣机」</strong> 实时余券，并让门店核验机型是否带 <strong>13 位国标码</strong> 在白名单内。</div>
+          </div>
+        </div>
+
+        <div class="scenario-grid">
+          <div class="scenario-card sc-a">
+            <strong>🟢 情景 A（有干衣机券 + 白名单 + 拆 2 单开 2 票）</strong><br>
+            洗、烘各享 15%（独立订单、两张厦门发票）：云溪 77E 省约 <strong>¥1,020–¥1,100</strong>，卡萨帝揽光 WB 省约 <strong>¥1,350–¥1,650</strong> → 带入下方算价器核对是否击穿绿灯底价。
+          </div>
+          <div class="scenario-card sc-b">
+            <strong>🔴 情景 B（干衣机券额满 / 非白名单 / 拒绝拆单）</strong><br>
+            退回仅洗衣机单补 15%（仅省 <strong>¥480–¥825</strong>），直接低于 2.5 个月寄存失权与搬运摩擦成本（¥700–¥1,000）→ <strong>净收益为负，立刻放弃赶单、稳等 3 月！</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODULE 2: INTERACTIVE CALCULATOR ================= -->
+    <section id="sec-calc" class="sec-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">INTERACTIVE DECISION CALCULATOR</div>
+          <h2>② 12.30 线下现场临界算价器（防虚标收割）</h2>
+          <p class="sec-sub">绝不按线下虚高挂牌价算折扣！输入门店国补后落地一口价，自动对照 2026 年末全网真实行情与 2027 年 3 月无补预期，扣除寄存风险成本后实时亮灯。</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="resetCalcBtn">重置当前型号默认值</button>
+      </div>
+
+      <!-- Category switcher -->
+      <div class="pill-row" role="tablist" aria-label="算价器品类切换">
+        <button type="button" class="pill-btn active" data-calc-cat="laundry" role="tab" aria-selected="true">🧺 洗烘套装（唯一可谈）</button>
+        <button type="button" class="pill-btn" data-calc-cat="fridge" role="tab" aria-selected="false">🧊 冰箱（未复尺高危）</button>
+        <button type="button" class="pill-btn" data-calc-cat="tv" role="tab" aria-selected="false">📺 客厅彩电（原则禁区）</button>
+      </div>
+
+      <!-- Model presets -->
+      <div style="margin-top:10px;">
+        <div style="font-size:12px;color:var(--tqh-muted);font-weight:600;margin-bottom:6px;">一键填入代表型号真实锚点：</div>
+        <div class="pill-row" id="presetBar"></div>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Left inputs -->
+        <div class="calc-panel">
+          <div class="anchor-note" id="anchorNote"></div>
+
+          <!-- Dryer voucher toggle (shown for laundry) -->
+          <div id="voucherWrap">
+            <div style="font-size:12.2px;font-weight:700;color:var(--tqh-muted);margin-bottom:6px;">厦门「智能干衣机」地方券核查状态：</div>
+            <div class="voucher-switch">
+              <button type="button" class="voucher-opt active" data-voucher="1" id="voucherYesBtn">
+                🟢 情景 A：有干衣机券 + 拆 2 单开 2 票<br>
+                <span style="font-weight:500;font-size:11.5px;color:var(--tqh-muted);">洗+烘双机各享 15% 国补</span>
+              </button>
+              <button type="button" class="voucher-opt" data-voucher="0" id="voucherNoBtn">
+                🔴 情景 B：券额满 / 非白名单 / 拒拆单<br>
+                <span style="font-weight:500;font-size:11.5px;color:var(--tqh-muted);">退回仅洗衣机单补（省 ¥480–¥825）</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="inpStorePrice">线下今日国补后落地报价（元）</label>
+              <input id="inpStorePrice" type="number" min="1000" max="30000" step="50" value="5400">
+            </div>
+            <div class="field">
+              <label for="inpMarchPrice">2027 年 3 月无补预期价（元）</label>
+              <input id="inpMarchPrice" type="number" min="1000" max="30000" step="50" value="6200">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inpRiskCost" style="display:flex;justify-content:space-between;">
+              <span>提前 2.5 个月寄存隐性风险折价</span>
+              <strong id="riskValLabel" style="color:var(--tqh-accent);">¥800</strong>
+            </label>
+            <input id="inpRiskCost" type="range" min="400" max="2500" step="50" value="800">
+            <div style="font-size:11.5px;color:var(--tqh-muted);line-height:1.5;">
+              含资金占用利息 + 丧失 7 天无理由/15 天换新权益 + 保修空转折损 + 核销/断货/尺寸摩擦（洗烘参考 ¥700–1,000，未复尺冰箱参考 ¥1,200–1,800，彩电 ≥¥1,300）。
+            </div>
+          </div>
+
+          <label class="check-inline">
+            <input type="checkbox" id="chkStamp">
+            <span>门店同意<strong>加盖门店公章/财务章</strong>签全书面防坑条款，且<strong>不要求虚拟签收或向回访电话撒谎</strong></span>
+          </label>
+
+          <label class="check-inline" id="clause4Wrap" hidden>
+            <input type="checkbox" id="chkClause4">
+            <span><strong>[锁冰箱必填]</strong> 门店同意公章签死第 4 条（3 月复尺 &lt;915mm 无损平权换 892mm 机型，绝不追讨原补贴）</span>
+          </label>
+        </div>
+
+        <!-- Right live verdict -->
+        <div class="result-card light-yellow" id="calcResultCard">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-primary" id="calcModelBadge">海尔云溪 4.0 77E</span>
+            <span class="badge badge-accent" id="calcVoucherBadge">双 15% 情景 A</span>
+          </div>
+
+          <div class="light-headline" id="calcVerdictTitle">🟡 黄灯慎审</div>
+
+          <div class="metric-row">
+            <div class="metric-box">
+              <div class="metric-label">账面价差（3月预期 − 今日实付）</div>
+              <div class="metric-val" id="metricGross">+¥800</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">扣寄存风险后真实净盈余</div>
+              <div class="metric-val" id="metricNet">¥0</div>
+            </div>
+          </div>
+
+          <div class="threshold-bar" id="thresholdBar"></div>
+
+          <div class="result-reason" id="calcReason"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MODULE 3: 9 MODELS REAL REVIEWS & ANTI-MASK ================= -->
+    <section id="sec-models" class="sec-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">VERIFIED BUYER REVIEWS · DEC 2026 STREET PRICE · ANTI-MASK</div>
+          <h2>③ 三大品类 9 款主力机型：真实口碑 × 年末实付行情 × 防马甲清单</h2>
+          <p class="sec-sub">汇总全网已入住买家长期反馈与 2026 年 12 月最新团购/实付行情，彻底避开线下虚标挂牌价与改后缀减配马甲。</p>
+        </div>
+      </div>
+
+      <div class="pill-row" role="tablist" aria-label="机型分类筛选" id="modelTabBar">
+        <button type="button" class="pill-btn active" data-model-filter="all" role="tab" aria-selected="true">全部 9 款 (9)</button>
+        <button type="button" class="pill-btn" data-model-filter="fridge" role="tab" aria-selected="false">🧊 冰箱组 (3)</button>
+        <button type="button" class="pill-btn" data-model-filter="laundry" role="tab" aria-selected="false">🧺 洗烘组 (3)</button>
+        <button type="button" class="pill-btn" data-model-filter="tv" role="tab" aria-selected="false">📺 彩电组 (3)</button>
+      </div>
+
+      <div class="model-grid" id="modelGrid">
+
+        <!-- 1. Haier Heyue 625L -->
+        <article class="model-card" data-cat="fridge">
+          <div class="model-head">
+            <div>
+              <div class="model-name">海尔和悦 625L 云肤白</div>
+              <div class="model-code"><code>BCD-625WLHTD2BW4U1</code></div>
+            </div>
+            <span class="badge badge-warn">原主选·慎单锁</span>
+          </div>
+          <div class="model-specs">
+            <strong>尺寸架构：</strong>905×594×1900mm（毛重 161kg+），洞口需 ≥915mm（加围板 ≥955mm）；<strong>实锤单蒸发器+多风路（非真双系统）· 无自动制冰</strong>。
+          </div>
+          <div class="price-strip">
+            <span class="price-main">实付 ¥6,735–¥8,000</span>
+            <span class="price-sub">福建常 ¥8,000 · 官方虚标 ¥13,999</span>
+          </div>
+          <div class="review-block">
+            <div class="review-label pro">👍 真实好评 TOP2</div>
+            <ul>
+              <li>594mm 超薄零嵌齐平 600mm 橱柜，云肤白哑光玻璃抗指纹、颜值抗打。</li>
+              <li>底置恒温冷冻血水少、阻氧干湿分储绿叶菜保鲜稳，日常稳态运行安静。</li>
+            </ul>
+          </div>
+          <div class="review-block">
+            <div class="review-label con">⚠️ 踩坑雷点 TOP2</div>
+            <ul>
+              <li><strong>单蒸发器无制冰 + 2026.11 传下市换代</strong>（替代款大海鲸 / 带制冰云溪 625），重味食材仍有串味概率。</li>
+              <li><strong>正面不能吸冰箱贴</strong> + 福建潮湿期除露致<strong>横纵梁发烫</strong> + 极窄零嵌偶发嗡嗡共振/敲击异响 + 905mm 宽进户拆门风险。</li>
+            </ul>
+          </div>
+          <div class="mask-tip">
+            <strong>🛡️ 防马甲铁律：</strong>线下常推山茶花/麦浪/博观渠道后缀款；必文字追问「几个独立蒸发器？」，绝不按 ¥13,999 虚标买单系统机（超 ¥8,500 性价比崩塌）。
+          </div>
+        </article>
+
+        <!-- 2. Midea Xiongdundun Pro 600L -->
+        <article class="model-card" data-cat="fridge">
+          <div class="model-head">
+            <div>
+              <div class="model-name">美的熊墩墩 Pro 600L</div>
+              <div class="model-code"><code>BCD-600WUFIPZM</code></div>
+            </div>
+            <span class="badge badge-ok">892 窄口性价比王</span>
+          </div>
+          <div class="model-specs">
+            <strong>尺寸架构：</strong>892×595–600×1910mm（留位 ≥900mm，适配 900–912mm 窄口）；<strong>真双系统二代（双蒸发器双风机）+ PST+ 净味 + UV 自动制冰</strong>。
+          </div>
+          <div class="price-strip">
+            <span class="price-main">实付 ¥4,800–¥5,400</span>
+            <span class="price-sub">神价 ¥4.5k–4.8k · 挂牌 ¥6.5k–9.7k</span>
+          </div>
+          <div class="review-block">
+            <div class="review-label pro">👍 真实好评 TOP2</div>
+            <ul>
+              <li>五千档集齐真双系统、600mm 纯平全嵌、-30℃ 深冷与自动制冰，配置性价比碾压同价。</li>
+              <li>日常约 33dB 静音稳定，冷藏果蔬与冷冻海鲜跨舱物理不串味口碑稳。</li>
+            </ul>
+          </div>
+          <div class="review-block">
+            <div class="review-label con">⚠️ 踩坑雷点 TOP2</div>
+            <ul>
+              <li>近看钣金接缝、内胆塑料卡扣与滑轨阻尼质感不如万元机厚重，法式大抽屉深易堆底难找。</li>
+              <li>制冰水路需勤洗防垢、夜间落冰有机械脆响，靠死墙侧仍需留意开门余量。</li>
+            </ul>
+          </div>
+          <div class="mask-tip">
+            <strong>🛡️ 防马甲铁律：</strong>严防线下 <code>MR-</code> 开头马甲（如 <code>MR-600WUF...</code> / <code>MR-628...</code>），导购常借“线下用料更厚”加价，实则同底子；同时避开无制冰基础版。
+          </div>
+        </article>
+
+        <!-- 3. Toshiba Dabalil 638/639 -->
+        <article class="model-card" data-cat="fridge">
+          <div class="model-head">
+            <div>
+              <div class="model-name">东芝大白梨 638 / 639</div>
+              <div class="model-code"><code>GR-RF638WI-PM1</code> / <code>639WI-PM1</code></div>
+            </div>
+            <span class="badge badge-primary">892 窄口质感备选</span>
+          </div>
+          <div class="model-specs">
+            <strong>尺寸架构：</strong>892×600×1910mm（638 法式 / 639 十字）；<strong>真双系统双循环 + 雾化保湿 + 60 分钟急速自动制冰</strong>。
+          </div>
+          <div class="price-strip">
+            <span class="price-main">实付 ¥8,300–¥8,800</span>
+            <span class="price-sub">常态 ¥9.0k–9.8k · 挂牌 ¥10k–11.2k</span>
+          </div>
+          <div class="review-block">
+            <div class="review-label pro">👍 真实好评 TOP2</div>
+            <ul>
+              <li>真双系统+雾化保鲜绿叶菜放一周不蔫，白玻纯平全嵌颜值极高、运行约 33–34dB 安静。</li>
+              <li>60 分钟急速自动制冰带抗菌储冰盒与管路自清洁，冷饮咖啡党评价“用过回不去”。</li>
+            </ul>
+          </div>
+          <div class="review-block">
+            <div class="review-label con">⚠️ 踩坑雷点 TOP2</div>
+            <ul>
+              <li><strong>致命注意：贴死墙 90° 开门会卡死抽屉！</strong>靠墙侧<strong>必留 5–10cm 余量</strong>（开门至 105°–120° 才能顺抽，639 十字门更敏感）。</li>
+              <li><strong>国内售后由美的体系承接且整机仅 1 年质保</strong>，过保换主板/制冰总成动辄数千元，夜间落冰声较明显——<strong>必买官方延保！</strong></li>
+            </ul>
+          </div>
+          <div class="mask-tip">
+            <strong>🛡️ 防马甲铁律：</strong>线下常用 <code>-PG1</code> / <code>-CZ</code> 后缀或 635/636 变体防比价；紧盯双蒸发器 + 600mm 深 + 自动制冰三标，且谈单必锁官方延保。
+          </div>
+        </article>
+
+        <!-- 4. Haier Yunxi 4.0 77E vs 583 -->
+        <article class="model-card" data-cat="laundry">
+          <div class="model-head">
+            <div>
+              <div class="model-name">海尔云溪 4.0 77E vs 583</div>
+              <div class="model-code"><code>BLE77EU1+STF77EU1</code> / <code>583HU1</code></div>
+            </div>
+            <span class="badge badge-ok">阳台叠放首选</span>
+          </div>
+          <div class="model-specs">
+            <strong>尺寸架构：</strong>洗 595×557×850 / 烘 595×571×850（叠高 ~1710mm）；10+10kg，<strong>DD 直驱 + 精华洗 + 双擎 1:1 全时正反转</strong> + 60/90℃ 高温杀菌。
+          </div>
+          <div class="price-strip">
+            <span class="price-main">77E ¥4,999–¥5,599</span>
+            <span class="price-sub">583 ¥4,500–¥5,500（双投放更香）</span>
+          </div>
+          <div class="review-block">
+            <div class="review-label pro">👍 真实好评 TOP2</div>
+            <ul>
+              <li>独立双擎 1:1 全时正反转 + 3D 透视判干，烘厚四件套/棉被套几乎不缠绕不“包饺子”。</li>
+              <li>DD 直驱静音 + 39 分钟精华洗净比 1.21；机身深 ≤571mm 轻松平嵌 600mm 全铝蜂窝柜；583 带双智投常比 77E 便宜 ¥500–¥1,000。</li>
+            </ul>
+          </div>
+          <div class="review-block">
+            <div class="review-label con">⚠️ 踩坑雷点 TOP2</div>
+            <ul>
+              <li>四层毛屑滤网需高频清理（基本一炉一清），细绒易卡边角；冷凝器自清洁仍需定期维护。</li>
+              <li>1400 转叠放强依赖原厂支架调平与<strong>拆净 4 颗运输螺栓</strong>，直驱对单件大物偏载敏感，部分 77E 子款仅单路投放。</li>
+            </ul>
+          </div>
+          <div class="mask-tip">
+            <strong>🛡️ 防马甲铁律：</strong>同源马甲含 582/595/77S 等；严防线下拿皮带机冒充直驱或单擎冒充双擎——核准铭牌 <code>BLE</code>/<code>BLD</code> 直驱 + <code>STF</code>/<code>STQ</code> 独立双擎。
+          </div>
+        </article>
+
+        <!-- 5. Casarte Languang WB -->
+        <article class="model-card" data-cat="laundry">
+          <div class="model-head">
+            <div>
+              <div class="model-name">卡萨帝揽光 10kg WB</div>
+              <div class="model-code"><code>CE B10LWBU1</code> + <code>CG S10FWBU1</code></div>
+            </div>
+            <span class="badge badge-primary">品质升级·防虚价</span>
+          </div>
+          <div class="model-specs">
+            <strong>尺寸架构：</strong>箱深 570–594mm（含门极限 <strong>600–607mm</strong>）；FPA 直驱 + 双擎 1:1 热泵 + 养护湿洗/空气洗 + 四重净滤 + 羊毛绿标。
+          </div>
+          <div class="price-strip">
+            <span class="price-main">年末团购 ¥4,451–¥7,100</span>
+            <span class="price-sub">线下常报 ¥8k–10.5k · 12kg 约 ¥5.4k</span>
+          </div>
+          <div class="review-block">
+            <div class="review-label pro">👍 真实好评 TOP2</div>
+            <ul>
+              <li>丝绸肤感面板与纯平玻璃门质感高级，525mm 大筒径好取放，真丝/羊毛护衣与微蒸汽去味出色。</li>
+              <li>2026 年末线上/团购价大幅下探，若能 5k–7k 档拿下即从“高溢价”逆袭为“越级真香”。</li>
+            </ul>
+          </div>
+          <div class="review-block">
+            <div class="review-label con">⚠️ 踩坑雷点 TOP2</div>
+            <ul>
+              <li><strong>600mm 柜体平嵌必须水电侧置</strong>（水龙头/排水/插座留在正后方必顶出柜面 3–5cm 毁平嵌）。</li>
+              <li><strong>拆穿话术：“十年包修”针对空调，洗烘官方基础质保为整机 3 年！</strong>智能投放仅认低泡液，线下易按万元虚价收割。</li>
+            </ul>
+          </div>
+          <div class="mask-tip">
+            <strong>🛡️ 防马甲铁律：</strong>同系有 WB/W2/WD/W5/GLD 衍生款（部分中低配减配自清洁或 3D 判干）；绝不按线下 ¥9k–12k 原价买单，质保延保须白纸黑字写进合同。
+          </div>
+        </article>
+
+        <!-- 6. Little Swan Xiaowumei 3.0 -->
+        <article class="model-card" data-cat="laundry">
+          <div class="model-head">
+            <div>
+              <div class="model-name">小天鹅小乌梅 3.0 套装</div>
+              <div class="model-code"><code>TG10VE40</code> + <code>TH10VE40</code></div>
+            </div>
+            <span class="badge badge-warn">标准版非双擎</span>
+          </div>
+          <div class="model-specs">
+            <strong>尺寸架构：</strong>595×565×850mm（叠高 &gt;1700mm）；水魔方冷水洗 + 超微净泡 + 95℃ 煮洗 + 535mm 大筒径；<strong>标准版烘干机为单电机热泵</strong>。
+          </div>
+          <div class="price-strip">
+            <span class="price-main">实付 ¥5,000–¥6,500</span>
+            <span class="price-sub">标准版 ¥5k–5.6k · 驭风高配 ¥5.8k–6.5k</span>
+          </div>
+          <div class="review-block">
+            <div class="review-label pro">👍 真实好评 TOP2</div>
+            <ul>
+              <li>水魔方冷水洗+超微净泡去渍护色口碑稳（1.21 洗净比），衬衫深色衣防褪色变形优秀。</li>
+              <li>白色系极简纯平外观颜值高，42℃ 低温热泵柔烘日常衣物与羽绒服表现不错。</li>
+            </ul>
+          </div>
+          <div class="review-block">
+            <div class="review-label con">⚠️ 踩坑雷点 TOP2</div>
+            <ul>
+              <li><strong>单电机热泵烘大四件套易缠绕“包饺子”</strong>、外干内潮，常需中途手动抖散（须加钱上双转子驭风版/小乌梅 5.0 或直接选海尔双擎）。</li>
+              <li>蒸汽免熨需手动加纯净水；部分第三方售后收费不透明，且无法与海尔冰箱走套购满减。</li>
+            </ul>
+          </div>
+          <div class="mask-tip">
+            <strong>🛡️ 防马甲铁律：</strong>线下常以 C3 系列 / 本色 / 纯臻等后缀避比价；现场务必核死烘干机是单电机标准版还是双转子驭风版，别花高配钱买单电机。
+          </div>
+        </article>
+
+        <!-- 7. Xiaomi S Pro Mini LED 2026 vs 2027 RGB -->
+        <article class="model-card" data-cat="tv">
+          <div class="model-head">
+            <div>
+              <div class="model-name">小米 S Pro Mini LED 2026 / 2027</div>
+              <div class="model-code"><code>MC-SP</code>（2026） / <code>MD-SP</code>（2027 RGB）</div>
+            </div>
+            <span class="badge badge-ok">3 月主力首选</span>
+          </div>
+          <div class="model-specs">
+            <strong>尺寸架构：</strong>2026 款 85″ 2880 分区/5200nits/3×HDMI 2.1；2027 RGB 3744 控色分区/4×HDMI 2.1/薄 52mm；<strong>0.5% LR 低反膜（整机反射率约 1.8%）</strong>+ 4+64GB + 哈曼 2.1.2。
+          </div>
+          <div class="price-strip">
+            <span class="price-main">2026：75″ ¥3.5k–4.8k · 85″ ¥4.3k–5.9k</span>
+            <span class="price-sub">2027 RGB：75″ ¥5.1k–5.5k · 85″ ¥7.2k–7.6k</span>
+          </div>
+          <div class="review-block">
+            <div class="review-label pro">👍 真实好评 TOP2</div>
+            <ul>
+              <li>1.8% 整机低反膜在正南强侧光白天不拉窗帘也通透不反光；3.0–3.4m 客厅普遍反馈 75″ 越看越小、85″ 沉浸感更爽。</li>
+              <li>澎湃 OS 流畅 + 米家/HA 生态无缝联动 + 4K 高刷低延迟，85″ 两代差价 ¥1.7k–2k，2026 款性价比极猛。</li>
+            </ul>
+          </div>
+          <div class="review-block">
+            <div class="review-label con">⚠️ 踩坑雷点 TOP2</div>
+            <ul>
+              <li><strong>85″ 坏点抽奖 + ¥600 安装刺客：</strong>签收必须<strong>通电红绿蓝黑白纯色屏验坏点</strong> + 提前核死挂架安装费（线下常收 ¥200 安装 + ¥400 支架）+ 必量 28F 电梯。</li>
+              <li><strong>2026/2027 全系有线网口仅百兆</strong>（NAS 原盘务必走 Wi-Fi 6 或外接盒子）；VA 屏开 VRR 偶发暗场微闪；开机广告需致电客服按 MAC 永久关闭。</li>
+            </ul>
+          </div>
+          <div class="mask-tip">
+            <strong>🛡️ 防马甲铁律：</strong>小米直营无改名马甲，但防把无低反膜、分区腰斩的 <strong>S Mini LED（非 Pro）</strong> 当 S Pro 买；线下直营常比线上大促贵 ¥500–¥1,000。
+          </div>
+        </article>
+
+        <!-- 8. TCL T7M Pro -->
+        <article class="model-card" data-cat="tv">
+          <div class="model-head">
+            <div>
+              <div class="model-name">TCL T7M Pro（75″ / 85″）</div>
+              <div class="model-code"><code>75T7M Pro</code> / <code>85T7M Pro</code></div>
+            </div>
+            <span class="badge badge-primary">3 月最强平替</span>
+          </div>
+          <div class="model-specs">
+            <strong>尺寸架构：</strong>SQD-Mini LED 万象分区（75″ 760 / 85″ 1056）+ 绚彩 XDR 2500nits + <strong>华星蝶翼星曜 HVA 低反屏</strong> + <strong>4 口满血 HDMI 2.1</strong> + 安桥 2.1.2。
+          </div>
+          <div class="price-strip">
+            <span class="price-main">75″ ¥5.0k–6.0k · 85″ ¥6.5k–7.8k</span>
+            <span class="price-sub">85″ 挂牌 ¥8,999 · 3 月 AWE 让路期</span>
+          </div>
+          <div class="review-block">
+            <div class="review-label pro">👍 真实好评 TOP2</div>
+            <ul>
+              <li><strong>灵控桌面 3.0 真·零开机广告</strong>，卡片高度自定义；安桥 2.1.2 音响人声扎实、环绕感强。</li>
+              <li>华星 HVA 7000:1 原生高对比度 + 低反膜光晕收敛干净，给满 4 口满血 HDMI 2.1 多主机不打架。</li>
+            </ul>
+          </div>
+          <div class="review-block">
+            <div class="review-label con">⚠️ 踩坑雷点 TOP2</div>
+            <ul>
+              <li>HVA 软屏<strong>大角度侧视色彩偏白衰减</strong>；多批次有线网口同样仅百兆（NAS 原盘走 Wi-Fi 6）。</li>
+              <li>灵控桌面长待机偶发微掉帧、语音生态不如米家；85″ 外箱大，28F 电梯轿厢对角线须提前实测。</li>
+            </ul>
+          </div>
+          <div class="mask-tip">
+            <strong>🛡️ 防马甲铁律：</strong>线下双轨马甲重灾区，常推 <strong>C / Q / P 系列</strong> 换壳高价款；下单锁死三硬标：万象分区数（85″=1056 / 75″=760）、2500nits、华星 HVA 低反屏。
+          </div>
+        </article>
+
+        <!-- 9. Skyworth 75Q7K -->
+        <article class="model-card" data-cat="tv">
+          <div class="model-head">
+            <div>
+              <div class="model-name">创维壁纸 75Q7K（75″）</div>
+              <div class="model-code"><code>75Q7K</code> · 39mm 一体壁纸</div>
+            </div>
+            <span class="badge badge-bad">不推荐为主选</span>
+          </div>
+          <div class="model-specs">
+            <strong>尺寸架构：</strong>39mm 超薄纯平贴墙、圆偏振屏（双重 LR + AG25 雾面防眩）、哈曼 7.1.2 音响；<strong>仅 2 口 HDMI 2.1（另 1 口为标准 HDMI）</strong>。
+          </div>
+          <div class="price-strip">
+            <span class="price-main">实付 ¥6,999–¥7,999</span>
+            <span class="price-sub">75″ 卖主流 85″ 价 · 挂牌 ¥8.9k–10.9k</span>
+          </div>
+          <div class="review-block">
+            <div class="review-label pro">👍 真实好评 TOP2</div>
+            <ul>
+              <li>39mm 背部纯平四等边上墙如艺术画框，免回音壁自带哈曼 7.1.2 声场在壁纸形态下亮眼。</li>
+              <li>圆偏振自然画境屏缓解长时间观影视疲劳，客厅高亮环境色彩鲜活。</li>
+            </ul>
+          </div>
+          <div class="review-block">
+            <div class="review-label con">⚠️ 踩坑雷点 TOP2</div>
+            <ul>
+              <li><strong>仅 2 口 HDMI 2.1</strong>（eARC 占 1 口后只剩 1 口给游戏机）+ <strong>AG25 雾面层暗室/侧光易发灰</strong> + 39mm 无缝贴墙背板发热明显。</li>
+              <li><strong>挂架/打孔二次加价重灾区</strong>，墙面未做 86 底盒下沉壁龛仍留 4–5mm 缝隙；75″ 卖到 85″ 价性价比偏低。</li>
+            </ul>
+          </div>
+          <div class="mask-tip">
+            <strong>🛡️ 防马甲铁律：</strong>线下壁纸马甲繁杂且“零缝隙”多附苛刻墙面前提；除非铁心只要 75″ 壁纸颜值，否则不作主选，买前必写死全包无缝挂架与打孔上限。
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= MODULE 4: 3-MIN SOP & 6 IRON CLAUSES ================= -->
+    <section id="sec-clauses" class="sec-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">OFFLINE NEGOTIATION PROTOCOL · STAMPED IRON CLAUSES</div>
+          <h2>④ 线下寄存谈单 3 分钟红绿灯速查 + 6 条公章书面铁条款</h2>
+          <p class="sec-sub">适用于任何线下大卖场或品牌专卖店寄存谈单场景。不轻信口头延期承诺，先过 3 问合规闸门，再对照红绿灯拍板，签约必附 6 条盖公章书面协议。</p>
+        </div>
+      </div>
+
+      <div class="alert-strip" style="margin-bottom:14px;">
+        <strong>🚫 合规底线红字置顶（触碰任一条立刻起身离场）：</strong>
+        ① <strong>绝不配合“虚拟签收”</strong>、绝不在商务部门回访电话中撒谎称“已收到货”；
+        ② <strong>绝不接受提前拆箱激活 SN 码后留仓寄存</strong>（直接废掉 7 天无理由、15 天换新与 2.5 个月质保）；
+        ③ <strong>拒收无法律效力的“业务受理章”或纯口头保证</strong>——所有条款必须写进正式购销合同或收据背面并加盖<strong>门店公章 / 财务专用章</strong>！
+      </div>
+
+      <h3>第 1 分钟：进店先抛「灵魂 3 问」测合规底线</h3>
+      <div class="ask-grid">
+        <div class="ask-card">
+          <div class="ask-num">灵魂第 1 问 · 型号与双票</div>
+          “我只要精确官方型号（如 <code>BLE77EU1+STF77EU1</code> 或 <code>CE B10LWBU1+CG S10FWBU1</code>），不要线下改尾缀款；洗烘能不能拆两笔独立订单、开两张厦门发票各享 15%？”
+        </div>
+        <div class="ask-card">
+          <div class="ask-num">灵魂第 2 问 · 1-15 死线怎么过</div>
+          “厦门收官通告写了 2027-01-15 前必须真实交付采 SN 码、严禁滞留和伪造签收——寄存到 3 月，1 月 15 号这道关怎么合法过？会不会要我虚拟签收或回访时撒谎？”
+        </div>
+        <div class="ask-card">
+          <div class="ask-num">灵魂第 3 问 · 全包落地一口价</div>
+          “把扣除所有补贴后的最终实付落地价（含原厂叠放支架、28F 电梯免费送货入户与标准安装、零增项）直接白纸黑字写下来。”
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:10px;">第 2–3 分钟：现场红绿灯拍板矩阵</h3>
+      <div class="table-wrap">
+        <table class="decision-tbl">
+          <thead>
+            <tr>
+              <th style="width:18%;">信号灯</th>
+              <th style="width:52%;">必须同时满足的硬条件</th>
+              <th style="width:30%;">当场执行动作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-green">
+              <td><span class="badge badge-ok">🟢 绿灯 · 只锁洗烘</span></td>
+              <td>
+                ① 精确编码一致（非专供马甲）且<strong>双笔独立开票吃双 15%</strong>；<br>
+                ② 落地全包价击穿绿灯底价（如云溪 77E <strong>≤ ¥5,400</strong>，或揽光 WB <strong>≤ ¥7,000–¥8,200</strong> 视线上比价锚定）；<br>
+                ③ 门店不要求回访撒谎，且抽查/驳回风险书面由门店兜底；<br>
+                ④ <strong>下方第 1、2、3、5、6 五条全签并盖门店公章</strong>。
+              </td>
+              <td><strong>可锁洗烘纯双机！</strong>付款前拍合同正反面清晰照片并留文字确认；冰箱与彩电留到 3 月复尺后再买。</td>
+            </tr>
+            <tr class="row-green">
+              <td><span class="badge badge-ok">🟢 绿灯 · 冰洗联锁</span></td>
+              <td>
+                在满足上方洗烘绿灯全部条件的基础上，额外满足：<br>
+                ① 打包总实付极优（和悦 625L 等效 <strong>≤ ¥6,400</strong> + 洗烘绿灯价，如和悦+云溪 77E ≤ ¥11,800）；<br>
+                ② <strong>第 4 条（3 月复尺 &lt;915mm 无损平权换 892mm 冰箱）一字不改手写盖公章</strong>。
+              </td>
+              <td><strong>仅在此极窄条件下才顺手联锁冰洗！</strong>依然严禁把彩电打包进寄存单。</td>
+            </tr>
+            <tr class="row-yellow">
+              <td><span class="badge badge-warn">🟡 黄灯 · 压价暂缓</span></td>
+              <td>
+                型号、双票与公章条款全部肯签，但价格落在黄灯区间（如云溪 ¥5,500–¥5,700，或扣风险后净省不足 ¥300）。
+              </td>
+              <td>亮年末全网实付价现场再砍 ¥300–¥500，或要求免费赠 2 年官方延保/原厂耗材；砍不动切勿冲动刷卡，回家冷静再定。</td>
+            </tr>
+            <tr class="row-red">
+              <td><span class="badge badge-bad">🔴 红灯 · 立刻走人</span></td>
+              <td>
+                <strong>任踩 1 条即一票否决：</strong><br>
+                ❌ 推销全网查无实价的线下专供马甲码；<br>
+                ❌ 价格虚高或合开单票吞掉干衣机补贴（仅单洗补）；<br>
+                ❌ 暗示“1-15 先虚拟签收，商务局回访你就说送到家了”；<br>
+                ❌ 拒签第 3 条（断货/抽查门店全责）或第 5 条（安装日起保），或只肯口头保证、<strong>不肯盖门店公章</strong>；<br>
+                ❌ 强推把<strong>彩电</strong>或<strong>不签第 4 条的 905mm 冰箱</strong>一并锁单寄存。
+              </td>
+              <td><strong>1 秒都不要犹豫，微笑起身直接走人！</strong>等 2027 年 3 月收房激光复尺后，走 38/春季家装节现货下单，零风险、全质保、享 7 天无理由。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 6 Stamped Clauses -->
+      <div class="clause-toolbar">
+        <div>
+          <h3>✍️ 6 条盖公章书面铁条款（附合同/收据背面）</h3>
+          <p class="sec-sub" id="clauseProgressText">已核对勾选 0 / 6 条 · 勾选态自动本地+云端同步</p>
+        </div>
+        <div class="pill-row">
+          <button type="button" class="btn btn-primary" id="copyClausesBtn">📋 一键复制 6 条公章条款全文</button>
+          <button type="button" class="btn btn-sm" id="clearChecksBtn">清空勾选</button>
+        </div>
+      </div>
+
+      <div class="clause-list" id="clauseList">
+        <label class="clause-item" data-check-key="clause_1">
+          <input type="checkbox" data-check-id="clause_1">
+          <div>
+            <div class="clause-title">1. 【精确型号防马甲与双票条】</div>
+            <div class="clause-text">所购商品严格锁定精确官方型号：________（1 级能效），严禁更换任何线下专供/尾缀变更型号或减配核心部件（DD 直驱、双擎热泵、真双系统）；洗烘拆为两笔独立订单分别开具厦门正规个人发票。货不对板无条件全额退款并依法赔付。</div>
+          </div>
+        </label>
+
+        <label class="clause-item" data-check-key="clause_2">
+          <input type="checkbox" data-check-id="clause_2">
+          <div>
+            <div class="clause-title">2. 【全新原封与开箱验机条】</div>
+            <div class="clause-text">保证交付原厂全新未拆封正品，出厂日期距实际送货日不超过 6 个月，严禁交付展厅样机、退换机、返修机或二次封箱机；送货上门当场开箱核验外观与机身 SN 码（与开票/核销凭证一致），异常当场拒收并无条件换新或全额退款。</div>
+          </div>
+        </label>
+
+        <label class="clause-item" data-check-key="clause_3">
+          <input type="checkbox" data-check-id="clause_3">
+          <div>
+            <div class="clause-title">3. 【免费寄存 + 断货升级 + 抽查门店全责条】</div>
+            <div class="clause-text">卖方承诺免费代管寄存至 <strong>2027 年 4 月 30 日</strong>，零仓储费、零违约金，不得单方催收或逼退单。实际入户签收前，一切仓储灭失/货损、停产断货（无货须免费升级同品牌更高配置机型，严禁加价），以及<strong>因延期交付、国补审核或商务部门抽查导致的补贴驳回/追补责任，全部由卖方门店自行承担，严禁向买方追讨任何补贴差额</strong>。</div>
+          </div>
+        </label>
+
+        <label class="clause-item" data-check-key="clause_4">
+          <input type="checkbox" data-check-id="clause_4">
+          <div>
+            <div class="clause-title">4. 【3 月复尺 &lt;915mm 无损换 892mm 冰箱铁契约】<span class="badge badge-warn" style="margin-left:5px;">锁冰箱必填</span></div>
+            <div class="clause-text">若买方 2027 年 3 月收房复尺实测冰箱位净宽 &lt;915mm 致海尔和悦 625L（<code>BCD-625WLHTD2BW4U1</code>）无法零嵌安装，卖方承诺无条件按原订单同等折扣比例置换指定 892mm 型号（东芝 <code>GR-RF639WI-PM1</code> / 美的 <code>BCD-600WUFIPZM</code>）或海尔 830mm 零嵌款，置换计价不高于置换日公开自营实付价、多退少补，<strong>绝不扣减或追讨原已享补贴</strong>；无合适机型则无损全额退还实付款。</div>
+          </div>
+        </label>
+
+        <label class="clause-item" data-check-key="clause_5">
+          <input type="checkbox" data-check-id="clause_5">
+          <div>
+            <div class="clause-title">5. 【实际安装日起保 + 退换顺延条】</div>
+            <div class="clause-text">7 天无理由、30 天质量包退 / 365 天质量包换及整机/核心部件三包质保期，一律自 <strong>2027 年实际送货安装验收签字日</strong>起算。若因 2026-12-31 提前开票导致厂家系统保修期提前起算或缩短，由卖方免费补赠对应时长官方延保，或书面承担顺延差额期间的全部免费维修/换新费用。</div>
+          </div>
+        </label>
+
+        <label class="clause-item" data-check-key="clause_6">
+          <input type="checkbox" data-check-id="clause_6">
+          <div>
+            <div class="clause-title">6. 【一价全包无增项条】</div>
+            <div class="clause-text">订单总实付价已包含：<strong>原厂专用叠放支架 1 套</strong>、高层 28F 电梯免费送货入户与官方标准安装、冰箱通过玄关 860mm 过道必要时的免费拆门复位服务，无高楼搬运费、加价支架费等隐形增项。（加盖门店公章/财务章 + 负责人亲笔签字生效）</div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- ================= MODULE 5: MARCH 2027 ROADMAP & 28F INSPECTION ================= -->
+    <section id="sec-roadmap" class="sec-card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">MARCH 2027 PROCUREMENT ROADMAP · 28F ACCEPTANCE</div>
+          <h2>⑤ 2027 年 3 月收房后采购路线图 &amp; 28F 进户验机清单</h2>
+          <p class="sec-sub">把钱花在“实测无误差 + 新政稳吃补 + 7 天退换完整”的确定性上，以下检查项同样支持勾选保存与跨设备同步。</p>
+        </div>
+        <span class="badge badge-primary" id="roadmapProgressBadge">已完成 0 / 9 项</span>
+      </div>
+
+      <div class="roadmap-grid">
+        <!-- Col 1: 2027 New Subsidy Wins -->
+        <div class="roadmap-col">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <h3>🌱 2027 新国补稳赢利好</h3>
+            <span class="badge badge-ok">发改环资〔2026〕1897号</span>
+          </div>
+
+          <label class="check-card" data-check-key="rm_g30">
+            <input type="checkbox" data-check-id="rm_g30">
+            <div>
+              <strong>扫地机器人（石头 G30 上下水版 · ~¥4,800）</strong><br>
+              2027 首次纳入全国统补（15%、封顶 ¥500），与 2026 仅差约 ¥220；3 月实测阳台 R1 舱净空（<code>460–500×520–600×380–400mm</code>）与进水静压（<code>0.1–0.4 MPa</code>）后下单。
+            </div>
+          </label>
+
+          <label class="check-card" data-check-key="rm_toilet">
+            <input type="checkbox" data-check-id="rm_toilet">
+            <div>
+              <strong>双智能马桶（主卫 + 公卫 · ¥5,500–¥7,800）</strong><br>
+              2027 保留 1 级水效坐便器统补（15%、封顶 ¥500/件）。夫妻实名各买 1 台最高合补 <strong>¥1,000</strong>；3 月逐卫实测坑距（305 vs 400mm）与 15 秒水压流量后购入。
+            </div>
+          </label>
+
+          <label class="check-card" data-check-key="rm_oven">
+            <input type="checkbox" data-check-id="rm_oven">
+            <div>
+              <strong>灶下纯蒸烤 + 独立 20L 微波炉（¥3,500–¥5,950）</strong><br>
+              2026 厦门与 2027 国家均无该品类国补。3 月实测灶下开孔净高、燃气管避让与东墙 16A 独立电源后，在三强候选中定稿下单。
+            </div>
+          </label>
+        </div>
+
+        <!-- Col 2: March Measurement & Ordering -->
+        <div class="roadmap-col">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <h3>📐 3 月实测后再下单节奏</h3>
+            <span class="badge badge-accent">38 / 春季家装节</span>
+          </div>
+
+          <label class="check-card" data-check-key="rm_fridge_measure">
+            <input type="checkbox" data-check-id="rm_fridge_measure">
+            <div>
+              <strong>冰箱洞口激光定尺分流</strong><br>
+              玄关北墙扣门吸净宽：<strong>≥915mm</strong>（加围板 ≥955mm）锁和悦 625L 或换代云溪 625；<strong>900–912mm</strong> 切 892mm 美的熊墩墩 Pro 600L / 东芝 638·639（靠墙必留 5–10cm）；<strong>&lt;900mm</strong> 兜底 830mm 零嵌。
+            </div>
+          </label>
+
+          <label class="check-card" data-check-key="rm_balcony_measure">
+            <input type="checkbox" data-check-id="rm_balcony_measure">
+            <div>
+              <strong>阳台东端墙与全铝柜定图联购</strong><br>
+              核定 <code>H94</code> 净深（1240 vs 1600mm）与 <code>Φ100</code> 过水洞，水电侧置防卡萨帝凸出 3–5cm；带年末底价截图走 38/家装节海尔冰洗套购谈厂补。
+            </div>
+          </label>
+
+          <label class="check-card" data-check-key="rm_tv_measure">
+            <input type="checkbox" data-check-id="rm_tv_measure">
+            <div>
+              <strong>西墙 2.64m 贴框定 75″ vs 85″</strong><br>
+              清场后贴 75″（167×96cm）与 85″（189×109cm）纸胶带外框实坐核视距与右墙面板避让，趁 3 月 AWE 新品潮挑小米 S Pro 2026/2027 RGB 或 TCL T7M Pro。
+            </div>
+          </label>
+        </div>
+
+        <!-- Col 3: 28F Delivery & Acceptance Redlines -->
+        <div class="roadmap-col">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <h3>🚨 28F 进户与验机硬红线</h3>
+            <span class="badge badge-bad">签收前必核</span>
+          </div>
+
+          <label class="check-card" data-check-key="rm_elevator">
+            <input type="checkbox" data-check-id="rm_elevator">
+            <div>
+              <strong>下单前必量 28F 电梯与 860mm 过道</strong><br>
+              实测客梯/货梯轿厢对角线（85″ 电视外箱约 <code>2.05×1.25m</code>），复核 905mm 冰箱按 594mm 窄边竖转过 860mm 玄关方案，严防现场天价吊装/拆门费。
+            </div>
+          </label>
+
+          <label class="check-card" data-check-key="rm_tv_screen">
+            <input type="checkbox" data-check-id="rm_tv_screen">
+            <div>
+              <strong>彩电当场纯色验屏 + 防 ¥600 挂装刺客</strong><br>
+              签收前当场通电全屏播放<strong>红/绿/蓝/黑/白</strong>纯色图查坏点、亮点与四角暗斑，有瑕当场拒收；85″ 提前书面确认挂架与打孔总价；NAS 原盘走 Wi-Fi 6（勿插百兆网口）。
+            </div>
+          </label>
+
+          <label class="check-card" data-check-key="rm_laundry_install">
+            <input type="checkbox" data-check-id="rm_laundry_install">
+            <div>
+              <strong>洗烘叠放验机与 4 颗运输螺栓</strong><br>
+              核对原厂叠放架、水平尺调平地脚并<strong>亲眼确认拆净背部 4 颗运输螺栓</strong>；当场通水试洗 + 试烘 15 分钟排查开箱即坏（DOA）报错，核对官方安装工单起保日期。
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      国贸天琴海 28F · 12.31 节点与家电采购决策专刊 · 纯静态离线运行（零外部依赖）<br>
+      政策核验基准：发改环资〔2026〕1897 号 · 厦商务〔2026〕68/175 号及厦门 2026 收官通告 · 所有价格锚点均为 2026 年末公开行情与决策测算参考，不构成采购授权。
+    </footer>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'tqh-dec31-decision-20261230';
+
+      var PRESETS = {
+        laundry: [
+          {
+            id: 'yunxi77e',
+            name: '海尔云溪 4.0 77E',
+            storePrice: 5400,
+            marchPrice: 6200,
+            riskCost: 800,
+            anchor: '年末全网实付参考 <strong>¥4,999–¥5,599</strong>（常规 ¥5.5k–6.2k）；3 月无补联购预期 <strong>¥6,200</strong>。双票双 15% 省约 ¥1,020–¥1,100；单洗补仅省 ¥480–¥520。'
+          },
+          {
+            id: 'yunxi583',
+            name: '海尔云溪 4.0 583（双智投）',
+            storePrice: 5100,
+            marchPrice: 6000,
+            riskCost: 800,
+            anchor: '年末全网实付参考 <strong>¥4,500–¥5,500</strong>（带双路智能投放，常比 77E 更便宜）；3 月无补联购预期 <strong>¥6,000</strong>。'
+          },
+          {
+            id: 'casarte_wb',
+            name: '卡萨帝揽光 10kg WB',
+            storePrice: 7000,
+            marchPrice: 8800,
+            riskCost: 900,
+            anchor: '⚠️ 防虚标！线下常报 ¥8,000–¥10,500，但 <strong>2026 年末线上/团购实付已打到 ¥4,451–¥7,100</strong>（12kg 约 ¥5,376）；3 月常规无补预期 ¥8,800–¥9,800。双票省约 ¥1,350–¥1,650。'
+          },
+          {
+            id: 'xiaowumei3',
+            name: '小天鹅小乌梅 3.0',
+            storePrice: 5300,
+            marchPrice: 6400,
+            riskCost: 800,
+            anchor: '年末全网实付 <strong>¥5,000–¥6,500</strong>；注意标准版烘干机为单电机热泵易缠绕，且无法与海尔冰箱走套购。'
+          }
+        ],
+        fridge: [
+          {
+            id: 'heyue625',
+            name: '海尔和悦 625L（905mm）',
+            storePrice: 6400,
+            marchPrice: 7800,
+            riskCost: 1400,
+            anchor: '⚠️ 官方虚标 ¥13,999，小红书/电商真实实付 <strong>¥6,735–¥8,000</strong>（福建常 ¥8,000）；单蒸发器+无制冰+传换代下市。未复尺 905mm 宽风险极高，绝不单锁！'
+          },
+          {
+            id: 'midea600',
+            name: '美的熊墩墩 Pro 600L（892mm）',
+            storePrice: 4800,
+            marchPrice: 5800,
+            riskCost: 900,
+            anchor: '892mm 窄口性价比王：真双系统二代+自动制冰，年末电商实付 <strong>¥4,800–¥5,400</strong>（严防线下 MR- 马甲溢价）。'
+          },
+          {
+            id: 'toshiba639',
+            name: '东芝大白梨 638/639（892mm）',
+            storePrice: 8000,
+            marchPrice: 9200,
+            riskCost: 1100,
+            anchor: '年末大促实付 <strong>¥8,300–¥8,800</strong>（真双系统+制冰）；注意靠墙侧必留 5–10cm 防 90° 卡抽屉，国内美的承接售后且整机 1 年保，必加延保。'
+          }
+        ],
+        tv: [
+          {
+            id: 'mi2026_85',
+            name: '小米 S Pro 2026 · 85″',
+            storePrice: 5200,
+            marchPrice: 5800,
+            riskCost: 1500,
+            anchor: '⛔ 彩电原则不寄存！年末团购/实付 <strong>¥4,332–¥5,900</strong>；3 月 AWE 换代降价基本抹平国补，提前寄存面临未定尺、¥600 挂装刺客、坏点抽奖无法 7 天退换。'
+          },
+          {
+            id: 'mi2026_75',
+            name: '小米 S Pro 2026 · 75″',
+            storePrice: 4200,
+            marchPrice: 4700,
+            riskCost: 1300,
+            anchor: '⛔ 彩电原则不寄存！年末实付 <strong>¥3,548–¥4,800</strong>；3.0–3.4m 客厅普遍反馈 75″ 越看越小，务必 3 月清场贴框再定 75″ 还是 85″。'
+          },
+          {
+            id: 'tcl_85t7m',
+            name: 'TCL 85T7M Pro',
+            storePrice: 6800,
+            marchPrice: 7300,
+            riskCost: 1500,
+            anchor: '⛔ 彩电原则不寄存！年末实付 <strong>¥6,500–¥7,800</strong>；3 月 AWE 新品上市前常规让路降价，稳等收房送装一体+7 天实景验屏。'
+          },
+          {
+            id: 'skyworth_75q7k',
+            name: '创维壁纸 75Q7K',
+            storePrice: 6800,
+            marchPrice: 6800,
+            riskCost: 1600,
+            anchor: '⛔ 仅 2 口 HDMI 2.1 + AG25 雾面暗室发灰 + 挂架打孔二次加价重灾区，75″ 卖 85″ 价（实付 ¥6,999–¥7,999），不推荐为主选更不应寄存。'
+          }
+        ]
+      };
+
+      var CLAUSE_COPY_TEXT = [
+        '【国贸天琴海 28F · 线下家电寄存购销附加协议（6 条公章铁条款）】',
+        '（注：须附于正式购销合同或收据背面，加盖门店公章或财务专用章及负责人亲笔签字方生效；拒收“业务受理章”）',
+        '',
+        '1. 【精确型号防马甲与双票条】所购商品严格锁定精确官方型号：________________（1 级能效），严禁更换任何线下专供/尾缀变更型号或减配核心部件（DD 直驱、双擎热泵、真双系统）；洗烘拆为两笔独立订单分别开具厦门正规个人发票。货不对板无条件全额退款并依法赔付。',
+        '',
+        '2. 【全新原封与开箱验机条】保证交付原厂全新未拆封正品，出厂日期距实际送货日不超过 6 个月，严禁交付展厅样机、退换机、返修机或二次封箱机；送货上门当场开箱核验外观与机身 SN 码（与开票/核销凭证一致），异常当场拒收并无条件换新或全额退款。',
+        '',
+        '3. 【免费寄存 + 断货升级 + 抽查门店全责条】卖方承诺免费代管寄存至 2027 年 4 月 30 日，零仓储费、零违约金，不得单方催收或逼退单。实际入户签收前，一切仓储灭失/货损、停产断货（无货须免费升级同品牌更高配置机型，严禁加价），以及因延期交付、国补审核或商务部门抽查导致的补贴驳回/追补责任，全部由卖方门店自行承担，严禁向买方追讨任何补贴差额。',
+        '',
+        '4. 【3 月复尺 <915mm 无损换 892mm 冰箱铁契约（锁冰箱必填，不锁划掉）】若买方 2027 年 3 月收房复尺实测冰箱位净宽 <915mm 致海尔和悦 625L（BCD-625WLHTD2BW4U1）无法零嵌安装，卖方承诺无条件按原订单同等折扣比例置换指定 892mm 型号（东芝 GR-RF639WI-PM1 / 美的 BCD-600WUFIPZM）或海尔 830mm 零嵌款，置换计价不高于置换日公开自营实付价、多退少补，绝不扣减或追讨原已享补贴；无合适机型则无损全额退还实付款。',
+        '',
+        '5. 【实际安装日起保 + 退换顺延条】7 天无理由、30 天质量包退 / 365 天质量包换及整机/核心部件三包质保期，一律自 2027 年实际送货安装验收签字日起算。若因 2026-12-31 提前开票导致厂家系统保修期提前起算或缩短，由卖方免费补赠对应时长官方延保，或书面承担顺延差额期间的全部免费维修/换新费用。',
+        '',
+        '6. 【一价全包无增项条】订单总实付价已包含：原厂专用叠放支架 1 套、高层 28F 电梯免费送货入户与官方标准安装、冰箱通过玄关 860mm 过道必要时的免费拆门复位服务，无高楼搬运费、加价支架费等隐形增项。',
+        '',
+        '卖方门店公章/财务专用章：________________   负责人签字/工号：________________   日期：2026 年 12 月 ___ 日'
+      ].join('\n');
+
+      var defaultState = {
+        checks: {},
+        calc: {
+          cat: 'laundry',
+          modelId: 'yunxi77e',
+          hasDryerVoucher: true,
+          storePrice: 5400,
+          marchPrice: 6200,
+          riskCost: 800,
+          signedStamp: true,
+          signedClause4: false
+        }
+      };
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          var parsed = JSON.parse(raw);
+          return {
+            checks: (parsed && typeof parsed.checks === 'object' && parsed.checks) ? parsed.checks : {},
+            calc: Object.assign({}, defaultState.calc, (parsed && parsed.calc) || {})
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      var state = loadState();
+      var saveTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          var el = document.getElementById('saveStatus');
+          if (el) {
+            el.textContent = '已保存 · 接入云同步';
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(function () {
+              el.textContent = '勾选已自动保存';
+            }, 1800);
+          }
+        } catch (e) {}
+      }
+
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2400);
+      }
+
+      function fmtYuan(n) {
+        var num = Math.round(Number(n) || 0);
+        return '¥' + Math.abs(num).toLocaleString('zh-CN');
+      }
+      function fmtSignedYuan(n) {
+        var num = Math.round(Number(n) || 0);
+        if (num > 0) return '+' + fmtYuan(num);
+        if (num < 0) return '−' + fmtYuan(num);
+        return '¥0';
+      }
+
+      /* ================= CALCULATOR LOGIC ================= */
+      var calcCatBtns = document.querySelectorAll('[data-calc-cat]');
+      var presetBar = document.getElementById('presetBar');
+      var anchorNote = document.getElementById('anchorNote');
+      var voucherWrap = document.getElementById('voucherWrap');
+      var voucherYesBtn = document.getElementById('voucherYesBtn');
+      var voucherNoBtn = document.getElementById('voucherNoBtn');
+      var inpStorePrice = document.getElementById('inpStorePrice');
+      var inpMarchPrice = document.getElementById('inpMarchPrice');
+      var inpRiskCost = document.getElementById('inpRiskCost');
+      var riskValLabel = document.getElementById('riskValLabel');
+      var chkStamp = document.getElementById('chkStamp');
+      var clause4Wrap = document.getElementById('clause4Wrap');
+      var chkClause4 = document.getElementById('chkClause4');
+
+      var calcResultCard = document.getElementById('calcResultCard');
+      var calcModelBadge = document.getElementById('calcModelBadge');
+      var calcVoucherBadge = document.getElementById('calcVoucherBadge');
+      var calcVerdictTitle = document.getElementById('calcVerdictTitle');
+      var metricGross = document.getElementById('metricGross');
+      var metricNet = document.getElementById('metricNet');
+      var thresholdBar = document.getElementById('thresholdBar');
+      var calcReason = document.getElementById('calcReason');
+
+      function getCurrentPreset() {
+        var list = PRESETS[state.calc.cat] || PRESETS.laundry;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === state.calc.modelId) return list[i];
+        }
+        return list[0];
+      }
+
+      function renderPresets() {
+        var list = PRESETS[state.calc.cat] || PRESETS.laundry;
+        presetBar.innerHTML = '';
+        list.forEach(function (p) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-btn' + (p.id === state.calc.modelId ? ' active' : '');
+          btn.textContent = p.name;
+          btn.dataset.presetId = p.id;
+          btn.addEventListener('click', function () {
+            state.calc.modelId = p.id;
+            state.calc.storePrice = p.storePrice;
+            state.calc.marchPrice = p.marchPrice;
+            state.calc.riskCost = p.riskCost;
+            syncCalcInputsFromState();
+            renderPresets();
+            evaluateCalc();
+            saveState();
+          });
+          presetBar.appendChild(btn);
+        });
+      }
+
+      function syncCalcInputsFromState() {
+        calcCatBtns.forEach(function (btn) {
+          var isAct = btn.dataset.calcCat === state.calc.cat;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        inpStorePrice.value = state.calc.storePrice;
+        inpMarchPrice.value = state.calc.marchPrice;
+        inpRiskCost.value = state.calc.riskCost;
+        riskValLabel.textContent = fmtYuan(state.calc.riskCost);
+        chkStamp.checked = !!state.calc.signedStamp;
+        chkClause4.checked = !!state.calc.signedClause4;
+
+        voucherWrap.hidden = state.calc.cat !== 'laundry';
+        clause4Wrap.hidden = state.calc.cat !== 'fridge';
+        voucherYesBtn.classList.toggle('active', !!state.calc.hasDryerVoucher);
+        voucherNoBtn.classList.toggle('active', !state.calc.hasDryerVoucher);
+      }
+
+      function evaluateCalc() {
+        var preset = getCurrentPreset();
+        var cat = state.calc.cat;
+        var storePrice = Number(state.calc.storePrice) || 0;
+        var marchPrice = Number(state.calc.marchPrice) || 0;
+        var riskCost = Number(state.calc.riskCost) || 0;
+        var hasVoucher = !!state.calc.hasDryerVoucher;
+        var signedStamp = !!state.calc.signedStamp;
+        var signedClause4 = !!state.calc.signedClause4;
+
+        anchorNote.innerHTML = '<strong>📌 2026 年末真实行情锚点：</strong>' + preset.anchor;
+        calcModelBadge.textContent = preset.name;
+
+        if (cat === 'laundry') {
+          calcVoucherBadge.textContent = hasVoucher ? '情景 A：双机各 15%' : '情景 B：仅单洗 15%';
+          calcVoucherBadge.className = 'badge ' + (hasVoucher ? 'badge-ok' : 'badge-bad');
+        } else if (cat === 'fridge') {
+          calcVoucherBadge.textContent = '单件 15%（未复尺高危）';
+          calcVoucherBadge.className = 'badge badge-warn';
+        } else {
+          calcVoucherBadge.textContent = '彩电原则不寄存';
+          calcVoucherBadge.className = 'badge badge-bad';
+        }
+
+        var grossDiff = marchPrice - storePrice;
+        var netDiff = grossDiff - riskCost;
+        var greenTarget = Math.max(0, marchPrice - riskCost - 100);
+        var redCeiling = Math.max(0, marchPrice - riskCost + 300);
+
+        metricGross.textContent = fmtSignedYuan(grossDiff);
+        metricGross.className = 'metric-val ' + (grossDiff > 0 ? 'pos' : (grossDiff < 0 ? 'neg' : ''));
+        metricNet.textContent = fmtSignedYuan(netDiff);
+        metricNet.className = 'metric-val ' + (netDiff >= 100 ? 'pos' : (netDiff < 0 ? 'neg' : ''));
+
+        thresholdBar.innerHTML =
+          '<span class="badge badge-ok">🟢 绿灯线 ≤ ' + fmtYuan(greenTarget) + '</span>' +
+          '<span class="badge badge-warn">🟡 黄灯带 ' + fmtYuan(greenTarget + 1) + '–' + fmtYuan(redCeiling - 1) + '</span>' +
+          '<span class="badge badge-bad">🔴 红灯线 ≥ ' + fmtYuan(redCeiling) + '</span>';
+
+        var light = 'red';
+        var title = '';
+        var reason = '';
+
+        if (cat === 'tv') {
+          light = 'red';
+          title = '🔴 红灯禁区 · 坚决等 3 月（¥0 不寄存）';
+          reason = '<strong>一票否决理由：</strong>当前 75″ vs 85″ 尚未进房贴框复尺，且 3 月 AWE 新品换代降价将直接对冲国补；提前寄存面临丧失 7 天验坏点退货权、85″ 二次搬运破屏风险与 ¥600 挂装刺客。即便账面便宜 ' + fmtSignedYuan(grossDiff) + '，扣风险后净差 ' + fmtSignedYuan(netDiff) + '，<strong>一律等 3 月现货送装一体！</strong>';
+        } else if (!signedStamp) {
+          light = 'red';
+          title = '🔴 红灯等 3 月 · 无公章协议绝不付款';
+          reason = '<strong>合规一票否决：</strong>门店不肯加盖门店公章/财务章签书面防坑条款，或暗示虚拟签收/回访撒谎。在无书面兜底的情况下，任何价格优势都无法对冲断货退款、审计追补与失权风险，<strong>立刻起身等 3 月！</strong>';
+        } else if (cat === 'fridge' && !signedClause4) {
+          light = 'red';
+          title = '🔴 红灯等 3 月 · 未签换型铁契约禁锁冰箱';
+          reason = '<strong>尺寸一票否决：</strong>玄关北墙扣门吸尚未激光实测（905mm 机身需 ≥915mm）。未公章签死第 4 条（3 月 &lt;915mm 无损平权换 892mm），跨年退货将致国补永久蒸发并遭遇门店坐地起价，<strong>直接等 3 月复尺后再买！</strong>';
+        } else if (cat === 'laundry' && !hasVoucher) {
+          if (netDiff >= 400) {
+            light = 'yellow';
+            title = '🟡 黄灯慎审 · 缺干衣机券仍须严防虚标';
+            reason = '当前处于<strong>情景 B（仅单洗衣机补 ¥480–¥825）</strong>，能比 3 月预期净省 ' + fmtYuan(netDiff) + ' 仅可能来自门店大幅自让厂补；请反复核对是否被换成线下减配马甲型号，否则仍建议 3 月直接现货购买。';
+          } else {
+            light = 'red';
+            title = '🔴 红灯等 3 月 · 单洗补不抵寄存风险';
+            reason = '<strong>情景 B 触发劝退：</strong>无干衣机券/拒拆单时仅单洗衣机享 15%（省 ¥480–¥825），低于 2.5 个月寄存摩擦与失权成本（' + fmtYuan(riskCost) + '），真实净盈余仅 <strong>' + fmtSignedYuan(netDiff) + '</strong>。<strong>毫无提前锁单必要，转身等 3 月！</strong>';
+          }
+        } else if (netDiff >= 100) {
+          light = 'green';
+          title = cat === 'fridge' ? '🟢 极窄绿灯 · 仅限冰洗联锁且全签 6 条' : '🟢 绿灯可锁 · 价穿底线且条款齐备';
+          reason = '线下报价 <strong>' + fmtYuan(storePrice) + '</strong> 较 3 月无补预期（' + fmtYuan(marchPrice) + '）账面省 <strong>' + fmtYuan(grossDiff) + '</strong>，扣除 ' + fmtYuan(riskCost) + ' 寄存风险成本后仍净赚 <strong>' + fmtYuan(netDiff) + '</strong>！' +
+            (cat === 'fridge'
+              ? '确认第 4 条无损换 892mm 条款已逐字手写并加盖门店公章后方可随洗烘联锁。'
+              : '确认洗烘拆两笔独立订单、开两张厦门发票，并核对精准官方型号编码与 5 条公章协议后可现场锁单。');
+        } else if (netDiff >= -300) {
+          light = 'yellow';
+          title = '🟡 黄灯慎审 · 现场再砍 ¥300–¥500 或等 3 月';
+          reason = '线下报价 <strong>' + fmtYuan(storePrice) + '</strong> 扣除寄存风险折价（' + fmtYuan(riskCost) + '）后净差仅 <strong>' + fmtSignedYuan(netDiff) + '</strong>，基本属于帮门店冲业绩、自己白担 2.5 个月风险。建议亮出上方全网实付锚点再砍至 <strong>≤ ' + fmtYuan(greenTarget) + '</strong> 或要求免费赠 2 年官方延保，谈不拢就稳等 3 月。';
+        } else {
+          light = 'red';
+          title = '🔴 红灯直接转身等 3 月 · 反被高价收割';
+          reason = '线下报价 <strong>' + fmtYuan(storePrice) + '</strong> 扣除寄存隐性成本（' + fmtYuan(riskCost) + '）后，相比 3 月无补预期反而<strong>净亏 ' + fmtYuan(Math.abs(netDiff)) + '</strong>！切勿被虚高挂牌价打折话术迷惑，直接等 2027 年 3 月收房后走 38/春季家装节现货下单。';
+        }
+
+        calcResultCard.className = 'result-card light-' + light;
+        calcVerdictTitle.textContent = title;
+        calcReason.innerHTML = reason;
+      }
+
+      calcCatBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextCat = btn.dataset.calcCat;
+          if (state.calc.cat === nextCat) return;
+          state.calc.cat = nextCat;
+          var first = PRESETS[nextCat][0];
+          state.calc.modelId = first.id;
+          state.calc.storePrice = first.storePrice;
+          state.calc.marchPrice = first.marchPrice;
+          state.calc.riskCost = first.riskCost;
+          syncCalcInputsFromState();
+          renderPresets();
+          evaluateCalc();
+          saveState();
+        });
+      });
+
+      [voucherYesBtn, voucherNoBtn].forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.calc.hasDryerVoucher = btn.dataset.voucher === '1';
+          syncCalcInputsFromState();
+          evaluateCalc();
+          saveState();
+        });
+      });
+
+      inpStorePrice.addEventListener('input', function () {
+        state.calc.storePrice = Number(inpStorePrice.value) || 0;
+        evaluateCalc();
+        saveState();
+      });
+      inpMarchPrice.addEventListener('input', function () {
+        state.calc.marchPrice = Number(inpMarchPrice.value) || 0;
+        evaluateCalc();
+        saveState();
+      });
+      inpRiskCost.addEventListener('input', function () {
+        state.calc.riskCost = Number(inpRiskCost.value) || 0;
+        riskValLabel.textContent = fmtYuan(state.calc.riskCost);
+        evaluateCalc();
+        saveState();
+      });
+      chkStamp.addEventListener('change', function () {
+        state.calc.signedStamp = chkStamp.checked;
+        evaluateCalc();
+        saveState();
+      });
+      chkClause4.addEventListener('change', function () {
+        state.calc.signedClause4 = chkClause4.checked;
+        evaluateCalc();
+        saveState();
+      });
+
+      document.getElementById('resetCalcBtn').addEventListener('click', function () {
+        var p = getCurrentPreset();
+        state.calc.storePrice = p.storePrice;
+        state.calc.marchPrice = p.marchPrice;
+        state.calc.riskCost = p.riskCost;
+        state.calc.hasDryerVoucher = true;
+        state.calc.signedStamp = true;
+        state.calc.signedClause4 = false;
+        syncCalcInputsFromState();
+        evaluateCalc();
+        saveState();
+        showToast('已重置为「' + p.name + '」默认锚点');
+      });
+
+      /* ================= 9 MODELS TAB FILTER ================= */
+      var modelFilterBtns = document.querySelectorAll('[data-model-filter]');
+      var modelCards = document.querySelectorAll('#modelGrid .model-card');
+      modelFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.dataset.modelFilter;
+          modelFilterBtns.forEach(function (b) {
+            var act = b === btn;
+            b.classList.toggle('active', act);
+            b.setAttribute('aria-selected', act ? 'true' : 'false');
+          });
+          modelCards.forEach(function (card) {
+            card.hidden = (filter !== 'all' && card.dataset.cat !== filter);
+          });
+        });
+      });
+
+      /* ================= CHECKLISTS & COPY CLAUSES ================= */
+      var checkInputs = document.querySelectorAll('input[type="checkbox"][data-check-id]');
+      var clauseProgressText = document.getElementById('clauseProgressText');
+      var roadmapProgressBadge = document.getElementById('roadmapProgressBadge');
+
+      function updateCheckUI() {
+        var clauseDone = 0;
+        var roadmapDone = 0;
+        checkInputs.forEach(function (inp) {
+          var id = inp.dataset.checkId;
+          var isChecked = !!state.checks[id];
+          inp.checked = isChecked;
+          var parent = inp.closest('.clause-item, .check-card');
+          if (parent) parent.classList.toggle('checked', isChecked);
+          if (id.indexOf('clause_') === 0 && isChecked) clauseDone++;
+          if (id.indexOf('rm_') === 0 && isChecked) roadmapDone++;
+        });
+        if (clauseProgressText) {
+          clauseProgressText.textContent = '已核对勾选 ' + clauseDone + ' / 6 条 · 勾选态自动本地+云端同步';
+        }
+        if (roadmapProgressBadge) {
+          roadmapProgressBadge.textContent = '已完成 ' + roadmapDone + ' / 9 项';
+        }
+      }
+
+      checkInputs.forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          state.checks[inp.dataset.checkId] = inp.checked;
+          updateCheckUI();
+          saveState();
+        });
+      });
+
+      document.getElementById('clearChecksBtn').addEventListener('click', function () {
+        state.checks = {};
+        updateCheckUI();
+        saveState();
+        showToast('已清空本页全部勾选记录');
+      });
+
+      document.getElementById('copyClausesBtn').addEventListener('click', function () {
+        function fallbackCopy(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          return ok;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(CLAUSE_COPY_TEXT).then(function () {
+            showToast('✅ 已复制 6 条公章条款全文，可直接粘贴打印或发微信');
+          }).catch(function () {
+            if (fallbackCopy(CLAUSE_COPY_TEXT)) {
+              showToast('✅ 已复制 6 条公章条款全文，可直接粘贴打印或发微信');
+            } else {
+              showToast('复制失败，请手动长按复制页面条款');
+            }
+          });
+        } else if (fallbackCopy(CLAUSE_COPY_TEXT)) {
+          showToast('✅ 已复制 6 条公章条款全文，可直接粘贴打印或发微信');
+        } else {
+          showToast('当前浏览器不支持自动复制，请手动长按复制');
+        }
+      });
+
+      /* ================= INIT ================= */
+      syncCalcInputsFromState();
+      renderPresets();
+      evaluateCalc();
+      updateCheckUI();
+    })();
+  </script>
+</body>
+</html>

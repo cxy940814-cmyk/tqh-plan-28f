@@ -28,7 +28,8 @@
 
   // 全站核心交互模块注册表（面向用户的展示名称严禁出现内部版本号）
   var MODULE_DEFS = [
-    { key: 'tqh-total-budget-v1',      label: '全屋装修总预算',       tab: 'totalBudget', icon: '📊' },
+    { key: 'tqh-total-budget-v1',      label: '全屋装修总预算',       tab: 'totalBudget',    icon: '📊' },
+    { key: 'tqh-dec31-decision-20261230', label: '12.31 节点决策清单', tab: 'dec31_decision', icon: '⚖️' },
     { key: 'tqh-cabinets-20261223',    label: '全屋定制柜',           tab: 'cabinets',    icon: '🪵' },
     { key: 'tqh-paint-v1',             label: '墙面涂刷方案',         tab: 'paint',       icon: '🎨' },
     { key: 'tqh-checklist-v1',         label: '现场复尺单',           tab: 'checklist',   icon: '📏' },
